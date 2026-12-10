@@ -1,0 +1,303 @@
+import { useEffect, useState } from 'react';
+import { CheckCircle2, ExternalLink } from 'lucide-react';
+import type { OsmPlace } from '../types/osm';
+import {
+  submitCorrectionRequest,
+  type CorrectionRequestRecord,
+} from '../services/firebase/architecture';
+import { useSeo } from '../hooks/useSeo';
+import { useLanguage } from '../context/LanguageContext';
+
+interface ContactCorrectionPageProps {
+  prefilledPlace: OsmPlace | null;
+  onClearPrefill: () => void;
+}
+
+export function ContactCorrectionPage({
+  prefilledPlace,
+  onClearPrefill,
+}: ContactCorrectionPageProps) {
+  const { lang, t } = useLanguage();
+  const [requestType, setRequestType] =
+    useState<CorrectionRequestRecord['requestType']>('correction');
+  const [placeName, setPlaceName] = useState('');
+  const [osmReference, setOsmReference] = useState('');
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [details, setDetails] = useState('');
+
+  const [formError, setFormError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedRecord, setSubmittedRecord] = useState<CorrectionRequestRecord | null>(null);
+
+  useSeo({
+    title: 'Contact, Listing Corrections & Removal Requests | JAWAI CONNECT',
+    description:
+      'Submit a business listing correction, data update, or removal request to JAWAI CONNECT, or learn how to update public OpenStreetMap entries directly.',
+    canonicalPath: '/contact',
+  });
+
+  useEffect(() => {
+    if (prefilledPlace) {
+      setRequestType('correction');
+      setPlaceName(prefilledPlace.name);
+      setOsmReference(prefilledPlace.isDemo ? '' : prefilledPlace.osmUrl);
+      setSubmittedRecord(null);
+    }
+  }, [prefilledPlace]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!contactName.trim()) {
+      setFormError(lang === 'hi' ? 'कृपया अपना नाम लिखें।' : 'Please enter your name.');
+      return;
+    }
+    if (!emailRegex.test(contactEmail.trim())) {
+      setFormError(
+        lang === 'hi'
+          ? 'कृपया सही ईमेल पता लिखें।'
+          : 'Please enter a valid email address so we can follow up.'
+      );
+      return;
+    }
+    if (!details.trim() || details.trim().length < 10) {
+      setFormError(
+        lang === 'hi'
+          ? 'कृपया सुधार या अनुरोध का विवरण कम से कम 10 अक्षरों में लिखें।'
+          : 'Please describe the requested correction, removal, or message (at least 10 characters).'
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const record = await submitCorrectionRequest({
+        requestType,
+        placeName: placeName.trim() || 'General Inquiry',
+        osmReference: osmReference.trim() || undefined,
+        contactName: contactName.trim(),
+        contactEmail: contactEmail.trim(),
+        details: details.trim(),
+      });
+      setSubmittedRecord(record);
+      onClearPrefill();
+    } catch {
+      setFormError('Something went wrong while recording your request. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div className="max-w-2xl space-y-3 mb-10">
+        <p className="text-xs font-medium text-[#1C3B2E]">{t.contact.kicker}</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
+          {t.contact.heading}
+        </h1>
+        <p className="text-base text-[#4C524E] leading-relaxed">
+          {t.contact.subtitle}
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Form Column */}
+        <div className="lg:col-span-7 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-8">
+          {submittedRecord ? (
+            <div className="space-y-4 py-4">
+              <CheckCircle2 className="w-8 h-8 text-[#1C3B2E]" aria-hidden="true" />
+              <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                {t.contact.recordedTitle}
+              </h2>
+              <p className="text-sm text-[#4C524E] leading-relaxed">
+                Thank you, {submittedRecord.contactName}. Your{' '}
+                <strong>{submittedRecord.requestType.replace('_', ' ')}</strong> request for{' '}
+                <strong>{submittedRecord.placeName}</strong> has been logged with reference ID{' '}
+                <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>.
+              </p>
+              <p className="text-xs text-[#4C524E] leading-relaxed bg-[#F7F4EE] border border-[#DDD6C9] rounded-lg p-3.5">
+                Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSubmittedRecord(null);
+                  setPlaceName('');
+                  setOsmReference('');
+                  setDetails('');
+                }}
+                className="px-4 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
+              >
+                {t.contact.submitAnother}
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+              <div>
+                <label
+                  htmlFor="requestType"
+                  className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                >
+                  {t.contact.requestType}
+                </label>
+                <select
+                  id="requestType"
+                  value={requestType}
+                  onChange={(e) =>
+                    setRequestType(e.target.value as CorrectionRequestRecord['requestType'])
+                  }
+                  className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                >
+                  <option value="correction">{t.contact.typeCorrection}</option>
+                  <option value="removal">{t.contact.typeRemoval}</option>
+                  <option value="new_osm_note">{t.contact.typeNewPlace}</option>
+                  <option value="general">{t.contact.typeGeneral}</option>
+                </select>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="placeName"
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    {t.contact.placeName}
+                  </label>
+                  <input
+                    id="placeName"
+                    type="text"
+                    value={placeName}
+                    onChange={(e) => setPlaceName(e.target.value)}
+                    placeholder="e.g., Bera Guest House"
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="osmReference"
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    {t.contact.osmUrl}
+                  </label>
+                  <input
+                    id="osmReference"
+                    type="url"
+                    value={osmReference}
+                    onChange={(e) => setOsmReference(e.target.value)}
+                    placeholder="https://www.openstreetmap.org/node/..."
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="contactName"
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    {t.contact.yourName}
+                  </label>
+                  <input
+                    id="contactName"
+                    type="text"
+                    required
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                    placeholder={t.contact.yourName}
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="contactEmail"
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    {t.contact.email}
+                  </label>
+                  <input
+                    id="contactEmail"
+                    type="email"
+                    required
+                    value={contactEmail}
+                    onChange={(e) => setContactEmail(e.target.value)}
+                    placeholder="name@example.com"
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="details"
+                  className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                >
+                  {t.contact.details}
+                </label>
+                <textarea
+                  id="details"
+                  rows={4}
+                  required
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
+                  placeholder={t.contact.details}
+                  className="w-full p-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                />
+              </div>
+
+              {formError && (
+                <p className="text-xs font-medium text-[#7A3E2D]" role="alert">
+                  {formError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="h-11 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                {submitting ? t.contact.submitting : t.contact.submit}
+              </button>
+            </form>
+          )}
+        </div>
+
+        {/* Side Guidance Column */}
+        <aside className="lg:col-span-5 space-y-5">
+          <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 space-y-3">
+            <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+              {t.contact.howOsmWorksTitle}
+            </h2>
+            <p className="text-sm text-[#4C524E] leading-relaxed">
+              Every business pin on JAWAI CONNECT is fetched dynamically from public OpenStreetMap records via the Overpass API. We do not manually host scraped hotel databases or accept paid ranking placements.
+            </p>
+            <p className="text-sm text-[#4C524E] leading-relaxed">
+              Property owners and residents can also edit or flag outdated information directly on OpenStreetMap:
+            </p>
+            <a
+              href="https://www.openstreetmap.org/#map=12/25.0938/73.1518"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
+            >
+              <span>Open Jawai on OpenStreetMap.org</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-2.5">
+            <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+              {t.contact.noBookingTitle}
+            </h2>
+            <p className="text-sm text-[#4C524E] leading-relaxed">
+              Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  );
+}

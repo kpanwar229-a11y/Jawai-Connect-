@@ -1,0 +1,10 @@
+{
+  "name": "JAWAI CONNECT",
+  "description": "Discover Jawai. Explore More. An interactive OpenStreetMap tourism directory and travel guide for Jawai Dam, Bera, and Pali, Rajasthan.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,215 @@
+import { ArrowRight } from 'lucide-react';
+import { useSeo } from '../hooks/useSeo';
+import { useLanguage } from '../context/LanguageContext';
+
+interface LegalPageProps {
+  onNavigate: (path: string) => void;
+}
+
+export function AboutPage({ onNavigate }: LegalPageProps) {
+  const { t } = useLanguage();
+  useSeo({
+    title: 'About JAWAI CONNECT – Open Tourism Discovery for Jawai, Rajasthan',
+    description:
+      'Learn how JAWAI CONNECT provides transparent OpenStreetMap-powered tourism discovery and original travel guides for Jawai Dam and Pali, Rajasthan.',
+    canonicalPath: '/about',
+  });
+
+  return (
+    <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
+        <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.aboutKicker}</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
+          {t.legal.aboutTitle}
+        </h1>
+        <p className="text-base text-[#4C524E] leading-relaxed">
+          {t.footer.tagline}
+        </p>
+      </header>
+
+      <section className="space-y-4 text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
+        <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+          Our Guiding Principles
+        </h2>
+        <p>
+          Rural destinations like Jawai Bandh, Bera, Sena, and Perwa are often misrepresented online by aggregator sites filled with recycled photographs, unverified prices, and automated reviews. JAWAI CONNECT was built as a calm, honest alternative.
+        </p>
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Open Data Only:</strong> Map tiles, geocoding, and business records come directly from OpenStreetMap (Nominatim &amp; Overpass API).
+          </li>
+          <li>
+            <strong>Zero Fabricated Fields:</strong> We display only the tags actually published in OpenStreetMap—never invented room rates, fake star ratings, or artificial verification badges.
+          </li>
+          <li>
+            <strong>No Copied Hotel Photos:</strong> Business cards use clear category icons and neutral placeholders instead of scraped images.
+          </li>
+          <li>
+            <strong>Informational Purpose:</strong> We do not process hotel reservations, safari bookings, or online payments.
+          </li>
+        </ul>
+      </section>
+
+      <section className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-3">
+        <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+          Need a Listing Corrected or Removed?
+        </h2>
+        <p className="text-sm text-[#4C524E] leading-relaxed">
+          If you manage a property or local attraction around Jawai and notice outdated public data, visit our Contact &amp; Correction page for assistance.
+        </p>
+        <button
+          type="button"
+          onClick={() => onNavigate('/contact')}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+        >
+          <span>Go to Contact &amp; Corrections</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </section>
+    </main>
+  );
+}
+
+export function PrivacyPage({ onNavigate }: LegalPageProps) {
+  const { t } = useLanguage();
+  useSeo({
+    title: 'Privacy Policy | JAWAI CONNECT',
+    description:
+      'Privacy policy for JAWAI CONNECT explaining browser geolocation handling, OpenStreetMap API queries, local caching, and contact requests.',
+    canonicalPath: '/privacy',
+  });
+
+  return (
+    <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
+        <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.privacyKicker}</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
+          {t.legal.privacyTitle}
+        </h1>
+        <p className="text-sm text-[#4C524E]">
+          How JAWAI CONNECT handles location permissions, public map requests, and user inquiries.
+        </p>
+      </header>
+
+      <div className="space-y-6 text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            1. Location Services (&ldquo;Near Me&rdquo;)
+          </h2>
+          <p>
+            When you click &ldquo;Find Hotels Near Me&rdquo; or &ldquo;Near Me&rdquo;, your browser asks for permission to read your geographic coordinates. Coordinates are used strictly in your browser to center the Leaflet map and query nearby public OpenStreetMap records via the Overpass API. We do not store your real-time GPS location on external servers.
+          </p>
+        </section>
+
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            2. Third-Party OpenStreetMap Services
+          </h2>
+          <p>
+            Loading map tiles, searching place names, and discovering nearby listings sends direct requests from your browser to public OpenStreetMap tile servers, Nominatim, and Overpass API endpoints. Those services are governed by the OpenStreetMap Foundation privacy policy.
+          </p>
+        </section>
+
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            3. Browser Caching &amp; Contact Forms
+          </h2>
+          <p>
+            To respect OpenStreetMap API rate limits and speed up repeat visits, JAWAI CONNECT caches recent Overpass and Nominatim responses temporarily in your browser’s local storage. Correction or contact requests submitted in Phase 1 are recorded locally for reference; no payment or financial data is ever collected.
+          </p>
+        </section>
+
+        <p className="text-sm text-[#4C524E] pt-2">
+          Questions regarding privacy or data removal can be sent via our{' '}
+          <button
+            type="button"
+            onClick={() => onNavigate('/contact')}
+            className="text-[#1C3B2E] font-medium underline cursor-pointer"
+          >
+            Contact &amp; Corrections page
+          </button>
+          .
+        </p>
+      </div>
+    </main>
+  );
+}
+
+export function DisclaimerPage({ onNavigate }: LegalPageProps) {
+  const { t } = useLanguage();
+  useSeo({
+    title: 'Disclaimer & OpenStreetMap Attribution | JAWAI CONNECT',
+    description:
+      'Important disclaimer for JAWAI CONNECT: informational directory only, OpenStreetMap ODbL data notice, no booking or availability guarantees.',
+    canonicalPath: '/disclaimer',
+  });
+
+  return (
+    <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
+        <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.disclaimerKicker}</p>
+        <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
+          {t.legal.disclaimerTitle}
+        </h1>
+        <p className="text-sm text-[#4C524E]">
+          Please read before planning travel or contacting establishments listed through OpenStreetMap.
+        </p>
+      </header>
+
+      <div className="space-y-6 text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            Informational Directory Only
+          </h2>
+          <p>
+            JAWAI CONNECT is an independent tourism information resource. It is <strong>not</strong> a hotel booking platform, travel agency, or government authority. We do not accept online payments, guarantee room availability, endorse specific safari operators, or verify commercial pricing.
+          </p>
+        </section>
+
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            OpenStreetMap Data Accuracy &amp; Attribution
+          </h2>
+          <p>
+            All map tiles and dynamic business or attraction listings are sourced from{' '}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#1C3B2E] underline font-medium"
+            >
+              OpenStreetMap
+            </a>{' '}
+            contributors under the Open Database License (ODbL). Because OpenStreetMap is community-maintained, listings around Jawai may be incomplete, temporarily closed, relocated, or outdated. Always verify phone numbers, operating hours, permits, and directions directly with the relevant establishment or local authorities before traveling.
+          </p>
+        </section>
+
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            Generic Regional Imagery
+          </h2>
+          <p>
+            Landscape visuals shown on editorial guide and homepage hero sections represent generic regional scenery of Jawai’s granite hills and reservoir—they do not represent any specific hotel, resort, or private property.
+          </p>
+        </section>
+
+        <section className="space-y-2.5">
+          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            Corrections &amp; Removal Requests
+          </h2>
+          <p>
+            If you believe a listing displayed from OpenStreetMap contains an error or requires removal assistance, please submit a notice through our{' '}
+            <button
+              type="button"
+              onClick={() => onNavigate('/contact')}
+              className="text-[#1C3B2E] font-medium underline cursor-pointer"
+            >
+              Correction &amp; Removal page
+            </button>
+            .
+          </p>
+        </section>
+      </div>
+    </main>
+  );
+}

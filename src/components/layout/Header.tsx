@@ -1,0 +1,165 @@
+import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface HeaderProps {
+  currentPath: string;
+  onNavigate: (path: string) => void;
+}
+
+export function Header({ currentPath, onNavigate }: HeaderProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const { lang, setLang, t } = useLanguage();
+
+  const navLinks = [
+    { label: t.nav.home, path: '/' },
+    { label: t.nav.liveMap, path: '/map' },
+    { label: t.nav.travelGuide, path: '/guide/about-jawai' },
+    { label: t.nav.articles, path: '/articles' },
+    { label: t.nav.contact, path: '/contact' },
+  ];
+
+  const isActive = (path: string) => {
+    if (path === '/') return currentPath === '/';
+    if (path.startsWith('/guide')) return currentPath.startsWith('/guide');
+    if (path.startsWith('/articles')) return currentPath.startsWith('/articles');
+    return currentPath === path;
+  };
+
+  const handleLinkClick = (e: React.MouseEvent, path: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigate(path);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#DDD6C9]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+        {/* Zone 1: Single text element wordmark */}
+        <a
+          href="/"
+          onClick={(e) => handleLinkClick(e, '/')}
+          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+        >
+          JAWAI CONNECT
+        </a>
+
+        {/* Zone 2: 5 clean single-line text links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#4C524E]"
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.path);
+            return (
+              <a
+                key={link.path}
+                href={link.path}
+                onClick={(e) => handleLinkClick(e, link.path)}
+                aria-current={active ? 'page' : undefined}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                  active
+                    ? 'text-[#1C3B2E] border-[#1C3B2E]'
+                    : 'border-transparent hover:text-[#1A1D1B] hover:border-[#DDD6C9]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Zone 3: Language Switch + CTA (desktop) / Language Switch + Menu Toggle (mobile) */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <div
+            role="group"
+            aria-label="Language switch"
+            className="inline-flex items-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] p-0.5 shrink-0"
+          >
+            <button
+              type="button"
+              onClick={() => setLang('en')}
+              aria-pressed={lang === 'en'}
+              className={`h-9 md:h-8 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'en'
+                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                  : 'text-[#4C524E] hover:text-[#1A1D1B]'
+              }`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLang('hi')}
+              aria-pressed={lang === 'hi'}
+              className={`h-9 md:h-8 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                lang === 'hi'
+                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                  : 'text-[#4C524E] hover:text-[#1A1D1B]'
+              }`}
+            >
+              हिन्दी
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/map')}
+            className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            {t.nav.exploreMap}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] cursor-pointer"
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="md:hidden border-t border-[#DDD6C9] bg-[#FDFCF9] px-4 py-4 space-y-1"
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.path);
+            return (
+              <a
+                key={link.path}
+                href={link.path}
+                onClick={(e) => handleLinkClick(e, link.path)}
+                aria-current={active ? 'page' : undefined}
+                className={`block px-3.5 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  active
+                    ? 'bg-[#E8EFEA] text-[#1C3B2E]'
+                    : 'text-[#1A1D1B] hover:bg-[#F7F4EE]'
+                }`}
+              >
+                {link.label}
+              </a>
+            );
+          })}
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigate('/map');
+              }}
+              className="w-full h-11 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
+            >
+              {t.nav.openLiveMap}
+            </button>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
+}

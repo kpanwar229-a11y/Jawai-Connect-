@@ -1,0 +1,655 @@
+import { useState } from 'react';
+import {
+  ArrowRight,
+  Compass,
+  LocateFixed,
+  MapPin,
+  Search,
+} from 'lucide-react';
+import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
+import { EXPLORE_CATEGORIES } from '../data/categories';
+import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
+import { JAWAI_VILLAGES } from '../data/villages';
+import { TRAVEL_ARTICLES } from '../data/articles';
+import { searchLocationsNominatim } from '../services/osm/nominatim';
+import { CategoryIcon } from '../components/CategoryIcon';
+import { LandscapeFigure } from '../components/LandscapeFigure';
+import { MapExplorer } from '../components/map/MapExplorer';
+import { useSeo } from '../hooks/useSeo';
+import { useLanguage } from '../context/LanguageContext';
+
+interface HomePageProps {
+  area: SearchArea;
+  activeCategory: PlaceCategory;
+  onAreaChange: (area: SearchArea) => void;
+  onCategoryChange: (category: PlaceCategory) => void;
+  onNavigate: (path: string) => void;
+  onExploreCategory: (category: PlaceCategory) => void;
+  onExploreVillage: (village: VillageArea) => void;
+  onFindHotelsNearMe: () => void;
+  onReportCorrection: (place: OsmPlace) => void;
+  triggerNearMeCounter: number;
+}
+
+export function HomePage({
+  area,
+  activeCategory,
+  onAreaChange,
+  onCategoryChange,
+  onNavigate,
+  onExploreCategory,
+  onExploreVillage,
+  onFindHotelsNearMe,
+  onReportCorrection,
+  triggerNearMeCounter,
+}: HomePageProps) {
+  const { lang, t } = useLanguage();
+  const [heroQuery, setHeroQuery] = useState('');
+  const [heroCategory, setHeroCategory] = useState<PlaceCategory>('all');
+  const [heroSearching, setHeroSearching] = useState(false);
+  const [heroError, setHeroError] = useState<string | null>(null);
+  const [heroKeywordFilter, setHeroKeywordFilter] = useState('');
+
+  useSeo({
+    title:
+      lang === 'hi'
+        ? 'JAWAI CONNECT – जवाई, राजस्थान को जानें | लाइव मैप और ट्रैवल गाइड'
+        : 'JAWAI CONNECT – Discover Jawai, Rajasthan | Live Map & Travel Guide',
+    description:
+      lang === 'hi'
+        ? 'जवाई को जानें। और अधिक खोजें। जवाई बांध, बेरा और आसपास के होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट लाइव OpenStreetMap पर देखें।'
+        : 'Discover Jawai. Explore More. Search nearby hotels, resorts, camping sites, restaurants, and tourist places around Jawai Dam, Rajasthan using live OpenStreetMap data.',
+    canonicalPath: '/',
+    ogType: 'website',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'JAWAI CONNECT',
+      description:
+        'Informational OpenStreetMap tourism discovery directory and original travel guide for Jawai, Rajasthan, India.',
+      inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
+    },
+  });
+
+  const handleHeroSearchSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setHeroError(null);
+    const trimmed = heroQuery.trim();
+
+    onCategoryChange(heroCategory);
+
+    if (!trimmed) {
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    // Check if query matches one of the known local villages (English or Hindi name)
+    const lower = trimmed.toLowerCase();
+    const matchedVillage = JAWAI_VILLAGES.find((v) => {
+      const hiName = t.villageNamesHi[v.slug]?.name ?? '';
+      return (
+        v.name.toLowerCase().includes(lower) ||
+        (hiName && hiName.toLowerCase().includes(lower))
+      );
+    });
+    if (matchedVillage) {
+      onAreaChange({
+        label: `${matchedVillage.name}, ${matchedVillage.district}`,
+        lat: matchedVillage.lat,
+        lng: matchedVillage.lng,
+        zoom: matchedVillage.zoom,
+        radiusMeters: area.radiusMeters,
+      });
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    // Check if query is a category keyword (English or Hindi)
+    if (/hotel|guest|motel|stay|होटल|गेस्ट/.test(lower)) {
+      onCategoryChange('hotels');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (/resort|lodge|रिसॉर्ट|लॉज/.test(lower)) {
+      onCategoryChange('resorts');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (/safari|leopard|wildlife|सफारी|तेंदुआ|लेपर्ड/.test(lower)) {
+      onCategoryChange('safari');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (/camp|tent|कैंप|टेंट/.test(lower)) {
+      onCategoryChange('camping');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (/restaurant|food|cafe|dining|रेस्टोरेंट|खाना|भोजनालय/.test(lower)) {
+      onCategoryChange('restaurants');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (/dam|viewpoint|attraction|temple|बांध|पर्यटन|मंदिर/.test(lower)) {
+      onCategoryChange('tourist_places');
+      setHeroKeywordFilter('');
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    // Otherwise run live Nominatim search
+    setHeroSearching(true);
+    try {
+      const results = await searchLocationsNominatim(trimmed, { biasRajasthan: true });
+      if (results.length > 0) {
+        const best = results[0];
+        onAreaChange({
+          label: best.shortName,
+          lat: best.lat,
+          lng: best.lng,
+          zoom: 13,
+          radiusMeters: area.radiusMeters,
+        });
+        setHeroKeywordFilter('');
+      } else {
+        setHeroKeywordFilter(trimmed);
+      }
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+    } catch {
+      setHeroError(
+        lang === 'hi'
+          ? 'अभी स्थान खोज उपलब्ध नहीं है। वर्तमान मैप पर फ़िल्टर कर रहे हैं।'
+          : 'Could not reach location search right now. Filtering current map instead.'
+      );
+      setHeroKeywordFilter(trimmed);
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+    } finally {
+      setHeroSearching(false);
+    }
+  };
+
+  return (
+    <main>
+      {/* 1. HERO SECTION */}
+      <section className="relative border-b border-[#DDD6C9] bg-[#F7F4EE]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+            {/* Left Column: Editorial Headline + Search Form */}
+            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
+              <div className="space-y-3">
+                <p className="text-xs font-medium text-[#1C3B2E] tracking-wide">
+                  {t.hero.regionKicker}
+                </p>
+                <h1 className="font-serif text-[clamp(2.2rem,4.3vw,3.65rem)] font-medium leading-[1.12] tracking-tight text-[#1A1D1B]">
+                  {t.hero.headline}
+                </h1>
+                <p className="text-base text-[#4C524E] leading-relaxed max-w-xl">
+                  {t.hero.subtitle}
+                </p>
+              </div>
+
+              {/* Search Bar for Locations & Categories */}
+              <form
+                onSubmit={handleHeroSearchSubmit}
+                className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-3 space-y-2.5"
+              >
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="relative flex-1">
+                    <Search
+                      className="w-4 h-4 text-[#4C524E] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                      aria-hidden="true"
+                    />
+                    <input
+                      type="text"
+                      value={heroQuery}
+                      onChange={(e) => setHeroQuery(e.target.value)}
+                      placeholder={t.hero.searchPlaceholder}
+                      aria-label={t.hero.searchPlaceholder}
+                      className="w-full h-11 pl-10 pr-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/80 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                    />
+                  </div>
+                  <select
+                    value={heroCategory}
+                    onChange={(e) => setHeroCategory(e.target.value as PlaceCategory)}
+                    aria-label={t.hero.allCategories}
+                    className="h-11 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] cursor-pointer"
+                  >
+                    <option value="all">{t.hero.allCategories}</option>
+                    {EXPLORE_CATEGORIES.map((cat) => (
+                      <option key={cat.id} value={cat.id}>
+                        {t.categories.items[cat.id].shortLabel}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <button
+                    type="submit"
+                    disabled={heroSearching}
+                    className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap cursor-pointer flex-1 sm:flex-none"
+                  >
+                    {heroSearching ? t.hero.searching : t.hero.searchBtn}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onFindHotelsNearMe}
+                    className="h-11 px-4 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-sm font-medium hover:bg-[#DCE7E0] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+                  >
+                    <LocateFixed className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{t.hero.findNearMe}</span>
+                  </button>
+                </div>
+
+                {heroError && (
+                  <p className="text-xs text-[#7A3E2D] px-1">{heroError}</p>
+                )}
+              </form>
+
+              <p className="text-xs text-[#4C524E] leading-relaxed">
+                {t.hero.footnote}
+              </p>
+            </div>
+
+            {/* Right Column: Generic Regional Landscape Hero */}
+            <div className="lg:col-span-6 flex">
+              <div className="w-full flex flex-col justify-between">
+                <div className="relative flex-1 min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#E8EFEA]">
+                  <img
+                    src={GENERIC_LANDSCAPE_IMAGES.damHero}
+                    alt="Generic sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/35 to-transparent p-5">
+                    <p className="text-xs text-[#EFEAE0]/90 font-mono tabular-nums">
+                      {t.hero.heroCaptionCoords}
+                    </p>
+                    <p className="text-sm text-[#FDFCF9] mt-0.5">
+                      {t.hero.heroCaptionText}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. EXPLORE CATEGORIES */}
+      <section
+        aria-labelledby="explore-categories-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-medium text-[#1C3B2E]">{t.categories.kicker}</p>
+            <h2
+              id="explore-categories-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {t.categories.heading}
+            </h2>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/map')}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer self-start sm:self-auto"
+          >
+            <span>{t.categories.openFullMap}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {EXPLORE_CATEGORIES.map((category) => {
+            const locCat = t.categories.items[category.id];
+            return (
+              <button
+                key={category.id}
+                type="button"
+                onClick={() => onExploreCategory(category.id)}
+                className="group text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors cursor-pointer flex items-start gap-4"
+              >
+                <div className="w-12 h-12 rounded-xl bg-[#EFEAE0] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center shrink-0 transition-colors">
+                  <CategoryIcon category={category.id} className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                      {locCat.shortLabel}
+                    </h3>
+                    <ArrowRight
+                      className="w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] group-hover:translate-x-0.5 transition-transform shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <p className="text-sm text-[#4C524E] mt-1 leading-relaxed">
+                    {locCat.description}
+                  </p>
+                  <p className="text-[11px] font-mono text-[#4C524E]/80 mt-2.5 truncate">
+                    {category.osmTagsSummary}
+                  </p>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 3. INTERACTIVE LIVE MAP PREVIEW */}
+      <section
+        id="live-map-preview"
+        aria-labelledby="live-map-preview-heading"
+        className="border-y border-[#DDD6C9] bg-[#EFEAE0]/50 py-14 lg:py-16"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <p className="text-xs font-medium text-[#1C3B2E]">
+                {t.mapSection.kicker}
+              </p>
+              <h2
+                id="live-map-preview-heading"
+                className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+              >
+                {t.mapSection.heading}
+              </h2>
+            </div>
+            <p className="text-sm text-[#4C524E] max-w-md">
+              {t.mapSection.subtitle}
+            </p>
+          </div>
+
+          <MapExplorer
+            area={area}
+            activeCategory={activeCategory}
+            initialKeyword={heroKeywordFilter}
+            onAreaChange={onAreaChange}
+            onCategoryChange={onCategoryChange}
+            onReportCorrection={onReportCorrection}
+            onOpenFullMap={() => onNavigate('/map')}
+            mode="preview"
+            triggerNearMeCounter={triggerNearMeCounter}
+          />
+        </div>
+      </section>
+
+      {/* 4. EXPLORE JAWAI TOURISM GUIDE */}
+      <section
+        aria-labelledby="tourism-guide-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-medium text-[#1C3B2E]">{t.guideSection.kicker}</p>
+            <h2
+              id="tourism-guide-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {t.guideSection.heading}
+            </h2>
+          </div>
+          <a
+            href="/guide/about-jawai"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/guide/about-jawai');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+          >
+            <span>{t.guideSection.readAll}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Featured Lead Chapter */}
+          <article className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+            <LandscapeFigure
+              src={GENERIC_LANDSCAPE_IMAGES.graniteHills}
+              alt="Generic granite boulder hills and unpaved track in Jawai, Rajasthan"
+              aspectClass="aspect-[4/3]"
+              className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
+            />
+            <div className="p-6 space-y-3">
+              <div className="text-xs text-[#4C524E]">
+                <span>01. {TOURISM_GUIDES[0].eyebrow}</span>
+                <span className="mx-1.5" aria-hidden="true">·</span>
+                <span>{TOURISM_GUIDES[0].readingTime}</span>
+              </div>
+              <h3 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                <a
+                  href={`/guide/${TOURISM_GUIDES[0].slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`);
+                  }}
+                  className="hover:text-[#1C3B2E] transition-colors"
+                >
+                  {lang === 'hi'
+                    ? t.guideTitlesHi[TOURISM_GUIDES[0].slug] ?? TOURISM_GUIDES[0].title
+                    : TOURISM_GUIDES[0].title}
+                </a>
+              </h3>
+              <p className="text-sm text-[#4C524E] leading-relaxed">
+                {TOURISM_GUIDES[0].summary}
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`)}
+                className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+              >
+                <span>{t.guideSection.readGuide}</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+          </article>
+
+          {/* Remaining 6 Chapters in Clean Editorial Index */}
+          <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+            {TOURISM_GUIDES.slice(1).map((guide, index) => (
+              <div
+                key={guide.slug}
+                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
+              >
+                <div className="space-y-1 max-w-xl">
+                  <div className="text-xs text-[#4C524E]">
+                    <span className="tabular-nums">0{index + 2}.</span> {guide.eyebrow}
+                    <span className="mx-1.5" aria-hidden="true">·</span>
+                    <span>{guide.readingTime}</span>
+                  </div>
+                  <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                    <a
+                      href={`/guide/${guide.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/guide/${guide.slug}`);
+                      }}
+                      className="hover:text-[#1C3B2E] transition-colors"
+                    >
+                      {lang === 'hi' ? t.guideTitlesHi[guide.slug] ?? guide.title : guide.title}
+                    </a>
+                  </h3>
+                  <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/guide/${guide.slug}`)}
+                  className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer self-start sm:self-center"
+                >
+                  <span>{t.guideSection.read}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. POPULAR AREAS & NEARBY VILLAGES */}
+      <section
+        aria-labelledby="popular-areas-heading"
+        className="border-y border-[#DDD6C9] bg-[#FDFCF9] py-14 lg:py-16"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p className="text-xs font-medium text-[#1C3B2E]">{t.villagesSection.kicker}</p>
+              <h2
+                id="popular-areas-heading"
+                className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+              >
+                {t.villagesSection.heading}
+              </h2>
+            </div>
+            <p className="text-sm text-[#4C524E] max-w-md">
+              {t.villagesSection.subtitle}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {JAWAI_VILLAGES.map((village) => {
+              const locVillage = lang === 'hi' ? t.villageNamesHi[village.slug] : undefined;
+              return (
+                <div
+                  key={village.slug}
+                  className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 p-5 flex flex-col justify-between gap-4"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
+                      <span>{locVillage?.distance ?? village.distanceFromDam}</span>
+                      <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-serif text-xl font-medium text-[#1A1D1B] mt-1.5">
+                      {locVillage?.name ?? village.name}
+                    </h3>
+                    <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
+                      {village.summary}
+                    </p>
+                  </div>
+
+                  <div className="pt-3 border-t border-[#DDD6C9]/80 flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] text-[#4C524E] tabular-nums">
+                      {village.lat.toFixed(3)}°N, {village.lng.toFixed(3)}°E
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onExploreVillage(village)}
+                      className="text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer"
+                    >
+                      {t.villagesSection.exploreOnMap}
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. TRAVEL ARTICLES */}
+      <section
+        aria-labelledby="travel-articles-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-medium text-[#1C3B2E]">{t.articlesSection.kicker}</p>
+            <h2
+              id="travel-articles-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {t.articlesSection.heading}
+            </h2>
+          </div>
+          <a
+            href="/articles"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/articles');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+          >
+            <span>{t.articlesSection.viewAll}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {TRAVEL_ARTICLES.map((article) => (
+            <article
+              key={article.slug}
+              className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="text-xs text-[#4C524E]">
+                  <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
+                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span>{article.publishedLabel}</span>
+                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span>{article.readingTime}</span>
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
+                  <a
+                    href={`/articles/${article.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/articles/${article.slug}`);
+                    }}
+                    className="hover:text-[#1C3B2E] transition-colors"
+                  >
+                    {article.title}
+                  </a>
+                </h3>
+                <p className="text-sm text-[#4C524E] leading-relaxed">{article.excerpt}</p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(`/articles/${article.slug}`)}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+                >
+                  <span>{t.articlesSection.readArticle}</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Quiet Transparency & Correction Callout */}
+        <div className="mt-14 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="space-y-1.5 max-w-2xl">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+              <Compass className="w-4 h-4" aria-hidden="true" />
+              <span>{t.transparencyCallout.kicker}</span>
+            </div>
+            <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
+              {t.transparencyCallout.heading}
+            </h3>
+            <p className="text-sm text-[#4C524E] leading-relaxed">
+              {t.transparencyCallout.body}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/contact')}
+            className="px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-center"
+          >
+            {t.transparencyCallout.cta}
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}

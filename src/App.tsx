@@ -1,0 +1,200 @@
+import { useCallback, useEffect, useState } from 'react';
+import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
+import { JAWAI_DAM_CENTER } from './services/osm/overpass';
+import { Header } from './components/layout/Header';
+import { Footer } from './components/layout/Footer';
+import { HomePage } from './pages/HomePage';
+import { LiveMapPage } from './pages/LiveMapPage';
+import { GuidePage } from './pages/GuidePage';
+import { ArticlesPage } from './pages/ArticlesPage';
+import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
+import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
+import { LanguageProvider } from './context/LanguageContext';
+
+function normalizePath(pathname: string): string {
+  if (!pathname || pathname === '/') return '/';
+  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+}
+
+function AppContent() {
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname)
+  );
+  const [mapArea, setMapArea] = useState<SearchArea>(JAWAI_DAM_CENTER);
+  const [activeCategory, setActiveCategory] = useState<PlaceCategory>('all');
+  const [nearMeCounter, setNearMeCounter] = useState(0);
+  const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigate = useCallback((targetPath: string) => {
+    const normalized = normalizePath(targetPath);
+    if (normalized !== normalizePath(window.location.pathname)) {
+      window.history.pushState({}, '', normalized);
+    }
+    setCurrentPath(normalized);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleExploreCategory = useCallback(
+    (category: PlaceCategory) => {
+      setActiveCategory(category);
+      navigate('/map');
+    },
+    [navigate]
+  );
+
+  const handleExploreVillage = useCallback(
+    (village: VillageArea) => {
+      setMapArea({
+        label: `${village.name}, ${village.district}`,
+        lat: village.lat,
+        lng: village.lng,
+        zoom: village.zoom,
+        radiusMeters: 25000,
+      });
+      setActiveCategory('all');
+      navigate('/map');
+    },
+    [navigate]
+  );
+
+  const handleOpenMapFocus = useCallback(
+    (area: SearchArea, category: PlaceCategory = 'all') => {
+      setMapArea(area);
+      setActiveCategory(category);
+      navigate('/map');
+    },
+    [navigate]
+  );
+
+  const handleFindHotelsNearMe = useCallback(() => {
+    setActiveCategory('all');
+    setNearMeCounter((c) => c + 1);
+    if (currentPath === '/') {
+      document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate('/map');
+    }
+  }, [currentPath, navigate]);
+
+  const handleReportCorrection = useCallback(
+    (place: OsmPlace) => {
+      setCorrectionPlace(place);
+      navigate('/contact');
+    },
+    [navigate]
+  );
+
+  const renderPage = () => {
+    if (currentPath === '/' || currentPath === '') {
+      return (
+        <HomePage
+          area={mapArea}
+          activeCategory={activeCategory}
+          onAreaChange={setMapArea}
+          onCategoryChange={setActiveCategory}
+          onNavigate={navigate}
+          onExploreCategory={handleExploreCategory}
+          onExploreVillage={handleExploreVillage}
+          onFindHotelsNearMe={handleFindHotelsNearMe}
+          onReportCorrection={handleReportCorrection}
+          triggerNearMeCounter={nearMeCounter}
+        />
+      );
+    }
+
+    if (currentPath === '/map') {
+      return (
+        <LiveMapPage
+          area={mapArea}
+          activeCategory={activeCategory}
+          onAreaChange={setMapArea}
+          onCategoryChange={setActiveCategory}
+          onReportCorrection={handleReportCorrection}
+          triggerNearMeCounter={nearMeCounter}
+        />
+      );
+    }
+
+    if (currentPath === '/guide' || currentPath.startsWith('/guide/')) {
+      const slug = currentPath.startsWith('/guide/')
+        ? currentPath.slice('/guide/'.length)
+        : 'about-jawai';
+      return (
+        <GuidePage
+          slug={slug}
+          onNavigate={navigate}
+          onOpenMapFocus={handleOpenMapFocus}
+          onExploreVillage={handleExploreVillage}
+        />
+      );
+    }
+
+    if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {
+      const slug = currentPath.startsWith('/articles/')
+        ? currentPath.slice('/articles/'.length)
+        : undefined;
+      return <ArticlesPage slug={slug} onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/contact') {
+      return (
+        <ContactCorrectionPage
+          prefilledPlace={correctionPlace}
+          onClearPrefill={() => setCorrectionPlace(null)}
+        />
+      );
+    }
+
+    if (currentPath === '/about') {
+      return <AboutPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/privacy') {
+      return <PrivacyPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/disclaimer') {
+      return <DisclaimerPage onNavigate={navigate} />;
+    }
+
+    // Fallback to HomePage for any unrecognized path
+    return (
+      <HomePage
+        area={mapArea}
+        activeCategory={activeCategory}
+        onAreaChange={setMapArea}
+        onCategoryChange={setActiveCategory}
+        onNavigate={navigate}
+        onExploreCategory={handleExploreCategory}
+        onExploreVillage={handleExploreVillage}
+        onFindHotelsNearMe={handleFindHotelsNearMe}
+        onReportCorrection={handleReportCorrection}
+        triggerNearMeCounter={nearMeCounter}
+      />
+    );
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1A1D1B]">
+      <Header currentPath={currentPath} onNavigate={navigate} />
+      <div className="flex-1">{renderPage()}</div>
+      <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <LanguageProvider>
+      <AppContent />
+    </LanguageProvider>
+  );
+}

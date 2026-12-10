@@ -1,0 +1,167 @@
+import { TOURISM_GUIDES } from '../../data/guides';
+import { JAWAI_VILLAGES } from '../../data/villages';
+import type { VillageArea } from '../../types/osm';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface FooterProps {
+  onNavigate: (path: string) => void;
+  onExploreVillage: (village: VillageArea) => void;
+}
+
+export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
+  const { lang, toggleLang, t } = useLanguage();
+
+  const handleLink = (e: React.MouseEvent, path: string) => {
+    e.preventDefault();
+    onNavigate(path);
+  };
+
+  return (
+    <footer className="bg-[#1A1D1B] text-[#EFEAE0] border-t border-[#2E3330] mt-20">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+          {/* Brand & Mission */}
+          <div className="lg:col-span-4 space-y-4">
+            <a
+              href="/"
+              onClick={(e) => handleLink(e, '/')}
+              className="font-serif text-xl font-semibold tracking-tight text-[#FDFCF9] inline-block"
+            >
+              JAWAI CONNECT
+            </a>
+            <p className="text-sm text-[#C7C2B8] leading-relaxed max-w-sm">
+              {t.footer.tagline}
+            </p>
+            <p className="text-xs text-[#A39E94] leading-relaxed max-w-sm">
+              {t.footer.nonBooking}
+            </p>
+          </div>
+
+          {/* Tourism Guide */}
+          <div className="lg:col-span-3 space-y-3">
+            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              {t.footer.tourismGuide}
+            </h2>
+            <ul className="space-y-2 text-sm text-[#C7C2B8]">
+              {TOURISM_GUIDES.map((guide) => (
+                <li key={guide.slug}>
+                  <a
+                    href={`/guide/${guide.slug}`}
+                    onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
+                    className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  >
+                    {lang === 'hi' ? t.guideTitlesHi[guide.slug] ?? guide.title : guide.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Popular Villages */}
+          <div className="lg:col-span-3 space-y-3">
+            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              {t.footer.nearbyAreas}
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#C7C2B8]">
+              {JAWAI_VILLAGES.map((village) => (
+                <li key={village.slug}>
+                  <button
+                    type="button"
+                    onClick={() => onExploreVillage(village)}
+                    className="hover:text-[#FDFCF9] hover:underline transition-colors text-left cursor-pointer"
+                  >
+                    {lang === 'hi'
+                      ? t.villageNamesHi[village.slug]?.name ?? village.name
+                      : village.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Directory Info & Legal */}
+          <div className="lg:col-span-2 space-y-3">
+            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              {t.footer.directory}
+            </h2>
+            <ul className="space-y-2 text-sm text-[#C7C2B8]">
+              <li>
+                <a
+                  href="/about"
+                  onClick={(e) => handleLink(e, '/about')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.about}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  onClick={(e) => handleLink(e, '/contact')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.contactCorrections}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/privacy"
+                  onClick={(e) => handleLink(e, '/privacy')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.privacy}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/disclaimer"
+                  onClick={(e) => handleLink(e, '/disclaimer')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.disclaimer}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/articles"
+                  onClick={(e) => handleLink(e, '/articles')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.travelArticles}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Attribution Bar */}
+        <div className="mt-12 pt-6 border-t border-[#2E3330] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#A39E94]">
+          <div className="flex flex-wrap items-center gap-4">
+            <p>
+              © {new Date().getFullYear()} JAWAI CONNECT. {t.footer.copyrightRegion}
+            </p>
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="text-[#EFEAE0] underline hover:text-white cursor-pointer"
+            >
+              {lang === 'en' ? 'हिन्दी में देखें' : 'View in English'}
+            </button>
+          </div>
+          <p>
+            {t.footer.osmCreditPrefix}{' '}
+            <a
+              href="https://www.openstreetmap.org/copyright"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#EFEAE0] underline hover:text-white"
+            >
+              OpenStreetMap
+            </a>{' '}
+            {t.footer.osmCreditSuffix}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
