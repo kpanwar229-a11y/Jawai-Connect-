@@ -151,26 +151,6 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                   {t.footer.travelArticles}
                 </a>
               </li>
-              <li>
-                <a
-                  href="/sitemap.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
-                >
-                  Sitemap (XML)
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rss.xml"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
-                >
-                  Weekly RSS Feed
-                </a>
-              </li>
             </ul>
           </div>
         </div>
