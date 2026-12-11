@@ -716,14 +716,11 @@ async function createServer() {
     const urlBlocks = entries
       .map((entry) => {
         const loc = escapeXml(buildAbsoluteUrl(origin, entry.path));
-        const imageBlock = entry.image
-          ? `\n    <image:image>\n      <image:loc>${escapeXml(buildAbsoluteUrl(origin, entry.image.loc))}</image:loc>\n      <image:title>${escapeXml(entry.image.title)}</image:title>\n      <image:caption>${escapeXml(entry.image.caption)}</image:caption>\n    </image:image>`
-          : '';
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageBlock}\n  </url>`;
+        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
       })
       .join('\n');
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlBlocks}\n</urlset>\n`;
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlBlocks}\n</urlset>\n`;
 
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
