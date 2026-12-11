@@ -1,4 +1,4 @@
-import { ArrowRight, Building2 } from 'lucide-react';
+import { ArrowRight, Building2, CloudSun, Compass, Train } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea } from '../types/osm';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -70,6 +70,106 @@ export function LiveMapPage({
         mode="full"
         triggerNearMeCounter={triggerNearMeCounter}
       />
+
+      {/* Helpful Travel Map Guide & Quick Tool Links */}
+      <section
+        aria-labelledby="map-guide-heading"
+        className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-4"
+      >
+        <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-2.5">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+            <Compass className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>
+              {isHi
+                ? 'लाइव लोकेशन और 10 किमी नज़दीकी खोज'
+                : 'Live Location & 10 km Nearby Search'}
+            </span>
+          </div>
+          <h2 id="map-guide-heading" className="font-serif text-lg font-medium text-[#1A1D1B]">
+            {isHi
+              ? 'आपकी लोकेशन के आसपास लोकप्रिय स्थान'
+              : 'Map Near Me & Popular Places Nearby'}
+          </h2>
+          <p className="text-xs text-[#4C524E] leading-relaxed">
+            {isHi
+              ? 'अपनी लाइव लोकेशन से 10 km, 25 km या 50 km दायरे में राजस्थान ट्रैवल मैप, गांव मैप (बेरा, सेना, परवा, सुमेरपुर) और कैंपिंग मैप पर नज़दीकी होटल व व्यूपॉइंट्स खोजें।'
+              : 'Use your location on this live open map to discover places nearby within 10 km, 25 km, or 50 km—covering the Rajasthan map, Bera village map, and Jawai camping map.'}
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+              <Train className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isHi ? 'रेलवे स्टेशन व ट्रेन मैप' : 'Train Map & Nearest Railway Station'}</span>
+            </div>
+            <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+              {isHi
+                ? 'जवाई के पास रेलवे स्टेशन (फालना व जवाई बांध)'
+                : 'Railway Station Near Me — Jawai Corridors'}
+            </h2>
+            <p className="text-xs text-[#4C524E] leading-relaxed">
+              {isHi
+                ? 'दिल्ली, मुंबई, अहमदाबाद, जयपुर और जोधपुर से जवाई बांध (JWB), मोरी बेरा (MOI) और फालना (FA) का पूरा रेलवे मैप व दूरी देखें।'
+                : 'Compare Jawai Bandh (JWB), Mori Bera (MOI), and Falna Junction (FA) on our railway map with road times to Jawai Dam.'}
+            </p>
+          </div>
+          <a
+            href="/explore?tab=trains"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/explore?tab=trains');
+            }}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] hover:underline"
+          >
+            <span>{isHi ? 'ट्रेन और स्टेशन गाइड खोलें' : 'Open Train & Railway Finder'}</span>
+            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3">
+          <div className="space-y-2">
+            <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+              <CloudSun className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isHi ? 'लाइव मौसम व ट्रिप प्लानर' : 'Live Map Weather & Travel Planner'}</span>
+            </div>
+            <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+              {isHi
+                ? 'जवाई का लाइव मौसम और यात्रा कार्यक्रम'
+                : 'Build Your Travel Itinerary & Check Weather'}
+            </h2>
+            <p className="text-xs text-[#4C524E] leading-relaxed">
+              {isHi
+                ? 'अपनी यात्रा के लिए जवाई बांध का लाइव मौसम, सूर्योदय-सूर्यास्त समय और 1–4 दिन का फ्री ट्रैवल प्लानर व बजट कैलकुलेटर इस्तेमाल करें।'
+                : 'Pair this travel map with live map weather, sunrise golden-hour times, and our free 1–4 day travel planner and itinerary builder.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="/explore?tab=weather"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/explore?tab=weather');
+              }}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] hover:underline"
+            >
+              <span>{isHi ? 'लाइव मौसम' : 'Live Weather'}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href="/explore?tab=planner"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/explore?tab=planner');
+              }}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] hover:underline"
+            >
+              <span>{isHi ? 'ट्रिप प्लानर' : 'Travel Planner'}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Hotel / Resort / Camp Owner CTA */}
       <section className="mt-8 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">

@@ -39,29 +39,84 @@ export const DEFAULT_OG_IMAGE_ALT =
 
 export const JAWAI_CORE_KEYWORDS = [
   'Jawai',
+  'Jawai safari',
+  'Jawai leopard',
+  'Jawai camp',
+  'Jawai hotels',
+  'Jawai bandh',
+  'Jawai station',
+  'Jawai safari camp',
+  'wildlife Jawai',
+  'Jawai wildlife',
+  'Jawai wildlife sanctuary',
   'Jawai Rajasthan',
   'Jawai Dam',
-  'Jawai Bandh',
+  'Jawai Dam Rajasthan',
   'Jawai Leopard Safari',
-  'Jawai Hotels',
+  'Jawai leopard reserve',
+  'Jawai Bandh Leopard Conservation Reserve',
+  'Jawai jungle safari',
+  'Jawai leopard safari price',
   'Jawai Resorts',
+  'best resorts in Jawai',
+  'luxury camps in Jawai',
+  'Jawai tent stay',
+  'Jawai homestay',
   'Jawai Camping',
   'Bera Jawai',
+  'Bera leopard safari',
+  'Jawai Bera Rajasthan',
   'Jawai Tourism',
   'Jawai Dam Pali',
-  'Jawai Bandh Leopard Conservation Reserve',
+  'Jawai Bandh railway station',
   'Hotels near Jawai Dam',
   'Resorts in Jawai',
+  'places to visit in Jawai',
+  'Jawai crocodile',
+  'Jawai bird watching',
+  'Jawai flamingos',
+  'Jawai weather',
   'How to reach Jawai',
   'Best time to visit Jawai',
+  'Udaipur to Jawai',
+  'Jodhpur to Jawai',
+  'Mount Abu to Jawai',
+  'Ahmedabad to Jawai',
   'Sumerpur Jawai',
   'Falna to Jawai',
   'Jawai Connect',
+  'travel map',
+  'rajasthan map',
+  'live location',
+  'location map live',
+  'open map',
+  'camping map',
+  'village map',
+  'train map',
+  'railway map',
+  'places nearby',
+  'popular places near me',
+  'map near me',
+  'your location',
+  'railway station near me',
+  'near me railway station',
+  'travel planner',
+  'planner travel',
+  'travel itinerary',
+  'map in travel',
+  'live map weather',
+  '10 km',
   'जवाई',
+  'जवाई सफारी',
+  'जवाई लेपर्ड',
+  'जवाई कैंप',
+  'जवाई होटल',
   'जवाई बांध',
+  'जवाई स्टेशन',
+  'जवाई वाइल्डलाइफ',
   'जवाई राजस्थान',
   'जवाई लेपर्ड सफारी',
-  'जवाई होटल',
+  'बेरा जवाई',
   'जवाई रिसॉर्ट',
 ];
 
@@ -115,6 +170,22 @@ export const HOME_FAQS: HomeFaqItem[] = [
     questionHi: 'जवाई के सबसे नज़दीक कौन सा रेलवे स्टेशन और एयरपोर्ट है?',
     answerHi:
       'जवाई बांध (JWB) और मोरी बेरा (MOI) सबसे नज़दीकी स्टेशन हैं, जबकि फालना जंक्शन (FA, ~20–30 किमी) प्रमुख एक्सप्रेस हब है। निकटतम एयरपोर्ट उदयपुर (UDR) और जोधपुर (JDH) हैं।',
+  },
+  {
+    questionEn: 'What is Jawai famous for — Jawai safari, leopard camps, Jawai station & wildlife?',
+    answerEn:
+      'Jawai (Jawai Bandh & Bera, Rajasthan) is renowned for granite-hill Jawai leopard sightings, open 4x4 Jawai safari drives, luxury Jawai safari camps, riverside Jawai hotels and resorts, and rich wildlife in Jawai including marsh crocodiles, striped hyenas, flamingos, and 100+ migratory bird species. Travelers arrive easily via Jawai station (Jawai Bandh JWB), Mori Bera, or Falna Junction from Udaipur, Jodhpur, Mount Abu, and Ahmedabad.',
+    questionHi: 'जवाई किस लिए प्रसिद्ध है — जवाई सफारी, लेपर्ड कैंप, जवाई स्टेशन और वाइल्डलाइफ?',
+    answerHi:
+      'जवाई (जवाई बांध और बेरा, राजस्थान) ग्रेनाइट पहाड़ियों में जवाई लेपर्ड सफारी, लग्ज़री जवाई सफारी कैंप, जवाई होटल-रिसॉर्ट और समृद्ध वाइल्डलाइफ (तेंदुए, मगरमच्छ, प्रवासी फ्लेमिंगो व पक्षी) के लिए विश्व प्रसिद्ध है। यहाँ जवाई स्टेशन (JWB), मोरी बेरा या फालना जंक्शन से आसानी से पहुँचा जा सकता है।',
+  },
+  {
+    questionEn: 'How can I check popular places near me, camping map, or railway station near me in Jawai?',
+    answerEn:
+      'Open the JAWAI CONNECT live Rajasthan travel map and tap "Near Me" to use your location and explore places nearby within a 10 km, 25 km, or 50 km radius—including the Bera village map, leopard camping map, nearest railway station (Jawai Bandh JWB, Mori Bera MOI, Falna FA), live map weather, and custom travel itinerary planner.',
+    questionHi: 'जवाई में मेरे पास घूमने की जगहें, कैंपिंग मैप या नज़दीकी रेलवे स्टेशन कैसे देखें?',
+    answerHi:
+      'JAWAI CONNECT का लाइव राजस्थान ट्रैवल मैप खोलें और "मेरे पास" बटन दबाकर अपनी लाइव लोकेशन से 10 किमी, 25 किमी या 50 किमी के दायरे में गांव मैप, कैंपिंग मैप, नज़दीकी रेलवे स्टेशन (जवाई बांध, मोरी बेरा, फालना), लाइव मौसम और ट्रिप प्लानर देखें।',
   },
   {
     questionEn: 'Does JAWAI CONNECT process hotel or safari bookings?',
@@ -266,11 +337,14 @@ export function getRouteSeoData(
               'Jawai Bandh',
               'Jawai Dam',
               'Bera Jawai',
+              'Jawai Leopard Reserve',
               'Jawai Leopard Hills',
+              'Jawai Wildlife Area',
+              'Jawai Safari Rajasthan',
               'जवाई बांध, राजस्थान',
             ],
             description:
-              'Granite hill landscape and Jawai Dam reservoir in Pali district, Rajasthan, known for pastoral heritage, winter migratory birds, and human-wildlife coexistence.',
+              'Granite hill landscape and Jawai Dam reservoir in Pali district, Rajasthan, celebrated for Jawai leopard safari, Jawai safari camps, Jawai hotels, marsh crocodiles, winter migratory birds, and human-wildlife coexistence.',
             keywords: JAWAI_CORE_KEYWORDS.join(', '),
             url: `${cleanOrigin}/`,
             image: buildAbsoluteUrl(cleanOrigin, GENERIC_LANDSCAPE_IMAGES.damHero),
@@ -329,7 +403,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: 'Interactive OpenStreetMap guide for Jawai Dam and Pali district',
       keywords:
-        'Jawai live map, Jawai Dam map, hotels near Jawai Dam, Bera resorts map, Jawai safari map, OpenStreetMap Jawai Rajasthan',
+        'Jawai live map, travel map, rajasthan map, live location, location map live, open map, camping map, village map, places nearby, popular places near me, map near me, your location, map in travel, railway station near me, near me railway station, train map, railway map, live map weather, 10 km, hotels near Jawai Dam, Bera resorts map, OpenStreetMap Jawai Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -338,12 +412,18 @@ export function getRouteSeoData(
           orgNode,
           {
             '@type': 'WebApplication',
-            name: 'JAWAI CONNECT Live Map',
+            name: 'JAWAI CONNECT Live Travel Map & Rajasthan Village Map',
             url: `${cleanOrigin}/map`,
             applicationCategory: 'TravelApplication',
             operatingSystem: 'All',
             inLanguage,
             description,
+            featureList: [
+              'Live location map near me with 10 km, 25 km, and 50 km radius filters',
+              'Interactive Rajasthan map, Bera village map, and Jawai camping map',
+              'Open map discovery for places nearby, popular places near me, and nearest railway stations',
+              'Integrated travel planner, travel itinerary builder, and live map weather',
+            ],
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -428,7 +508,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai trip planner, Jawai trip cost budget calculator, best time to visit Jawai month by month, Falna to Jawai train, Jawai Bandh railway station, Jawai Dam live weather, Jawai wildlife checklist, जवाई ट्रिप प्लानर, जवाई बजट',
+        'travel planner, planner travel, travel itinerary, Jawai trip planner, live map weather, train map, railway map, railway station near me, near me railway station, travel map, map in travel, rajasthan map, 10 km, Jawai trip cost budget calculator, best time to visit Jawai, Falna to Jawai train, Jawai Bandh railway station, जवाई ट्रिप प्लानर, जवाई बजट',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -437,12 +517,18 @@ export function getRouteSeoData(
           orgNode,
           {
             '@type': 'WebApplication',
-            name: 'JAWAI CONNECT Interactive Trip Planner & Toolkit',
+            name: 'JAWAI CONNECT Travel Planner, Itinerary, Train Map & Live Weather',
             url: `${cleanOrigin}/explore`,
             applicationCategory: 'TravelApplication',
             operatingSystem: 'All',
             inLanguage,
             description,
+            featureList: [
+              'Custom 1–4 day travel planner and downloadable travel itinerary',
+              'Live map weather, golden hour sunrise/sunset & 7-day Rajasthan forecast',
+              'Railway map & train map guide for Falna, Jawai Bandh & Mori Bera stations',
+              'INR Jawai budget estimator and 12-month leopard & bird season calendar',
+            ],
             offers: {
               '@type': 'Offer',
               price: '0',
@@ -1039,17 +1125,17 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     ).join('');
 
     innerHtml = `
-      <h1>Discover Jawai. Explore More.</h1>
-      <p>Interactive OpenStreetMap tourism directory and original travel guide for Jawai Dam, Bera, Sumerpur, and Pali district in Rajasthan, India. Find nearby hotels, resorts, safari zones, camping sites, restaurants, and tourist viewpoints.</p>
+      <h1>Discover Jawai – Jawai Leopard Safari, Jawai Safari Camp, Jawai Hotels &amp; Live Travel Map</h1>
+      <p>Interactive OpenStreetMap travel map, Rajasthan map, village map, and camping map for Jawai, Jawai Bandh, Jawai Dam, and Bera in Pali district. Discover Jawai safari zones, Jawai leopard granite hills, wildlife Jawai (crocodiles, flamingos &amp; migratory birds), Jawai camp stays, Jawai hotels and resorts, Jawai station (JWB) &amp; Falna rail corridors, places nearby within 10 km of your location, travel itinerary planner, and live map weather.</p>
       <h2>Explore Jawai Tourism Guide</h2><ul>${guidesList}</ul>
-      <h2>Popular Villages Around Jawai Dam</h2><ul>${villagesList}</ul>
+      <h2>Popular Villages Around Jawai Dam (Village Map)</h2><ul>${villagesList}</ul>
       <h2>Weekly Jawai Travel Articles</h2><ul>${articlesList}</ul>
       <h2>Frequently Asked Questions About Jawai</h2><dl>${faqList}</dl>
     `;
   } else if (normalized === '/map') {
     innerHtml = `
-      <h1>Jawai Live Interactive Map – Hotels, Resorts, Safari &amp; Camping</h1>
-      <p>Search public OpenStreetMap records around Jawai Dam, Bera, Sena, Perwa, Bisalpur, Sumerpur, Falna, and Bijapur in Pali district, Rajasthan.</p>
+      <h1>Jawai Live Travel Map – Jawai Hotels, Jawai Safari Camp, Village Map &amp; Places Nearby</h1>
+      <p>Explore the live Rajasthan map around Jawai Bandh, Jawai Dam, Bera leopard hills, Sena, Perwa, Bisalpur, Sumerpur (10 km from Jawai Dam), and Falna. Use live location (your location) as a map near me to find popular places near me, Jawai hotels, Jawai camp &amp; safari camps, wildlife Jawai viewpoints, and Jawai station / railway station near me on our open map in travel.</p>
     `;
   } else if (normalized === '/gallery') {
     const galleryItems = JAWAI_GALLERY_PHOTOS.map(
@@ -1062,8 +1148,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     `;
   } else if (normalized === '/explore') {
     innerHtml = `
-      <h1>Plan Your Jawai Journey – Trip Planner, Budget Estimator, 12-Month Calendar &amp; Train Finder</h1>
-      <p>Customize a 1 to 4 day Jawai itinerary, calculate realistic INR stay and leopard safari budgets, check the January–December Jawai season calendar, find the best railway stations (Falna FA, Jawai Bandh JWB, Mori Bera MOI) from Delhi, Mumbai, Ahmedabad, Jaipur, Jodhpur, and Surat, inspect live Jawai Dam weather, track 12 local wildlife and bird species, take the Jawai quiz, and explore road-trip routes.</p>
+      <h1>Jawai Travel Planner, Travel Itinerary, Train Map &amp; Live Map Weather</h1>
+      <p>Free planner travel toolkit for Jawai, Rajasthan: customize a 1 to 4 day travel itinerary, estimate INR stay and safari budgets, view the 12-month season calendar, explore the railway map and train map for the nearest railway station (Falna FA, Jawai Bandh JWB, Mori Bera MOI), check live map weather and golden hour, track 12 wildlife species, and plan road routes.</p>
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `

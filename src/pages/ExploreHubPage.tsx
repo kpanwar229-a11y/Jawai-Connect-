@@ -117,8 +117,8 @@ export function ExploreHubPage({
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
             {isHi
-              ? 'कस्टम दिन-वार ट्रिप प्लानर, ₹ बजट कैलकुलेटर, 12-महीने का सीज़न कैलेंडर, फालना व जवाई बांध ट्रेन गाइड, लाइव मौसम, 12 वन्यजीवों की चेकलिस्ट, जवाई क्विज़ और रोड-ट्रिप रूट्स — सब एक ही जगह।'
-              : 'Build a custom day-by-day itinerary, estimate your INR trip budget, inspect the 12-month leopard & bird season calendar, find trains to Falna & Jawai Bandh, check live weather, track 12 wildlife species, and explore scenic road routes.'}
+              ? 'फ्री ट्रैवल प्लानर और 1–4 दिन का यात्रा कार्यक्रम (travel itinerary), ₹ बजट कैलकुलेटर, 12-महीने का सीज़न कैलेंडर, फालना व जवाई बांध ट्रेन मैप, लाइव मौसम, 12 वन्यजीवों की चेकलिस्ट और रोड-ट्रिप रूट्स — सब एक ही जगह।'
+              : 'Your free Rajasthan travel planner & day-by-day travel itinerary builder: estimate your INR trip budget, inspect the 12-month leopard season calendar, check the Falna & Jawai Bandh train map, view live map weather, track 12 wildlife species, and explore scenic road routes.'}
           </p>
         </div>
       </div>
