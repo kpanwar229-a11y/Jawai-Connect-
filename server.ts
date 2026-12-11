@@ -730,7 +730,12 @@ async function createServer() {
     res.send(xml);
   });
 
-  // Google Search Console HTML file verification (when GOOGLE_VERIFICATION_FILE is configured)
+  // Google Search Console HTML file verification
+  app.get('/googlec91edd28dac1f558.html', (_req, res) => {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.send('google-site-verification: googlec91edd28dac1f558.html');
+  });
+
   app.get('/:filename(google[a-zA-Z0-9_-]+\\.html)', (req, res, next) => {
     const configured = process.env.GOOGLE_VERIFICATION_FILE?.trim();
     if (
