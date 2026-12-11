@@ -29,7 +29,7 @@ export const GALLERY_CATEGORIES: {
 export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
     id: 'leopard-golden-boulder',
-    src: '/src/assets/images/jawai_leopard_boulder_1796976610054.jpg',
+    src: '/gallery-images/leopard-golden-boulder.jpg',
     category: 'wildlife',
     titleEn: 'Dawn Watch on Jawai Granite',
     titleHi: 'जवाई की ग्रेनाइट चट्टान पर भोर का दृश्य',
@@ -43,7 +43,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'jawai-dam-reflection',
-    src: '/src/assets/images/jawai_dam_reflection_1796976611023.jpg',
+    src: '/gallery-images/jawai-dam-reflection.jpg',
     category: 'dam',
     titleEn: 'Mirror Waters of Jawai Reservoir',
     titleHi: 'जवाई जलाशय का शांत दर्पण दृश्य',
@@ -57,7 +57,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'safari-track-boulders',
-    src: '/src/assets/images/jawai_safari_track_1796976611370.jpg',
+    src: '/gallery-images/safari-track-boulders.jpg',
     category: 'wildlife',
     titleEn: 'Morning 4x4 Trail Through Boulder Country',
     titleHi: 'ग्रेनाइट पहाड़ियों के बीच सुबह का सफारी मार्ग',
@@ -71,7 +71,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'winter-demoiselle-cranes',
-    src: '/src/assets/images/jawai_cranes_winter_1796976639782.jpg',
+    src: '/gallery-images/winter-demoiselle-cranes.jpg',
     category: 'birds',
     titleEn: 'Winter Migratory Cranes at Sunrise',
     titleHi: 'सर्दियों में जवाई बांध पर प्रवासी कुरजां पक्षी',
@@ -85,7 +85,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'rabari-shepherd-heritage',
-    src: '/src/assets/images/jawai_rabari_shepherd_1796976643098.jpg',
+    src: '/gallery-images/rabari-shepherd-heritage.jpg',
     category: 'villages',
     titleEn: 'Rabari Pastoral Heritage of Marwar',
     titleHi: 'मारवाड़ की रबारी पशुपालक परंपरा',
@@ -99,7 +99,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'sunset-panorama-dam',
-    src: '/src/assets/images/jawai_sunset_panorama_1796976672616.jpg',
+    src: '/gallery-images/sunset-panorama-dam.jpg',
     category: 'dam',
     titleEn: 'Fiery Dusk Over Jawai Dam',
     titleHi: 'जवाई बांध पर सुनहरा सूर्यास्त',
@@ -113,7 +113,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'leopard-sunrise-ridge',
-    src: '/src/assets/images/jawai_leopard_ridge_1796976610621.jpg',
+    src: '/gallery-images/leopard-sunrise-ridge.jpg',
     category: 'wildlife',
     titleEn: 'Silhouette on the Aravalli Crest',
     titleHi: 'सूर्योदय की आभा में चट्टान पर लेपर्ड',
@@ -126,7 +126,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'jawai-dam-morning-mist',
-    src: '/src/assets/images/jawai_dam_mist_1796976611628.jpg',
+    src: '/gallery-images/jawai-dam-morning-mist.jpg',
     category: 'dam',
     titleEn: 'Winter Mist Across the Lake',
     titleHi: 'सर्दियों की सुबह झील पर हल्की धुंध',
@@ -139,7 +139,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'monsoon-emerald-hills',
-    src: '/src/assets/images/jawai_monsoon_hills_1796976612363.jpg',
+    src: '/gallery-images/monsoon-emerald-hills.jpg',
     category: 'dam',
     titleEn: 'Monsoon Greens & Full Reservoir',
     titleHi: 'मानसून में हरी-भरी जवाई पहाड़ियां',
@@ -152,7 +152,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'dam-masonry-embankment',
-    src: '/src/assets/images/jawai_dam_spillway_1796976612548.jpg',
+    src: '/gallery-images/dam-masonry-embankment.jpg',
     category: 'dam',
     titleEn: 'Historic Stone Dam Embankment',
     titleHi: 'जवाई बांध की ऐतिहासिक पत्थर की दीवार',
@@ -165,7 +165,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'mugger-crocodile-basking',
-    src: '/src/assets/images/jawai_mugger_crocodile_1796976642418.jpg',
+    src: '/gallery-images/mugger-crocodile-basking.jpg',
     category: 'birds',
     titleEn: 'Marsh Crocodile on Sunlit Granite',
     titleHi: 'चट्टान पर धूप सेंकता मगरमच्छ',
@@ -178,7 +178,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'flamingos-dawn-inlet',
-    src: '/src/assets/images/jawai_flamingos_water_1796976641504.jpg',
+    src: '/gallery-images/flamingos-dawn-inlet.jpg',
     category: 'birds',
     titleEn: 'Greater Flamingos in Golden Shallows',
     titleHi: 'सुनहरे पानी में राजहंस (फ्लेमिंगो)',
@@ -191,7 +191,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'peacock-stone-wall',
-    src: '/src/assets/images/jawai_peacock_dawn_1796976643760.jpg',
+    src: '/gallery-images/peacock-stone-wall.jpg',
     category: 'birds',
     titleEn: 'Peacock Calls at Village Dawn',
     titleHi: 'गांव की सुबह और राष्ट्रीय पक्षी मोर',
@@ -204,7 +204,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'hilltop-shrine-sunrise',
-    src: '/src/assets/images/jawai_hilltop_temple_1796976644584.jpg',
+    src: '/gallery-images/hilltop-shrine-sunrise.jpg',
     category: 'villages',
     titleEn: 'Hilltop Shrine Above the Granite Valley',
     titleHi: 'ग्रेनाइट शिखर पर शांत ग्रामीण मंदिर',
@@ -217,7 +217,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'village-stone-lanes',
-    src: '/src/assets/images/jawai_village_walls_1796976644596.jpg',
+    src: '/gallery-images/village-stone-lanes.jpg',
     category: 'villages',
     titleEn: 'Dry-Stone Lanes & Rural Farms',
     titleHi: 'पत्थर की मुंडेर और शांत ग्रामीण पगडंडियां',
@@ -230,7 +230,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'wilderness-tents-dusk',
-    src: '/src/assets/images/jawai_luxury_tent_dusk_1796976668934.jpg',
+    src: '/gallery-images/wilderness-tents-dusk.jpg',
     category: 'nights',
     titleEn: 'Lantern-Lit Camp Atmosphere at Dusk',
     titleHi: 'शाम के समय लालटेन की रोशनी में कैंपिंग माहौल',
@@ -243,7 +243,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'milky-way-granite',
-    src: '/src/assets/images/jawai_starry_sky_1796976671955.jpg',
+    src: '/gallery-images/milky-way-granite.jpg',
     category: 'nights',
     titleEn: 'Stargazing Under Clear Marwar Skies',
     titleHi: 'जवाई के स्वच्छ आकाश में तारों भरी रात',
@@ -256,7 +256,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'bonfire-courtyard-dusk',
-    src: '/src/assets/images/jawai_bonfire_evening_1796976670925.jpg',
+    src: '/gallery-images/bonfire-courtyard-dusk.jpg',
     category: 'nights',
     titleEn: 'Winter Evenings by the Warm Hearth',
     titleHi: 'सर्द शामें और अलाव के पास सुकून',
@@ -269,7 +269,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'ancient-granite-caves',
-    src: '/src/assets/images/jawai_granite_caves_1796976671725.jpg',
+    src: '/gallery-images/ancient-granite-caves.jpg',
     category: 'wildlife',
     titleEn: 'Ancient Weathered Granite Overhangs',
     titleHi: 'करोड़ों वर्ष पुरानी प्राकृतिक ग्रेनाइट गुफाएं',
@@ -282,7 +282,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'ranakpur-aravalli-road',
-    src: '/src/assets/images/jawai_ranakpur_road_1796976672842.jpg',
+    src: '/gallery-images/ranakpur-aravalli-road.jpg',
     category: 'nights',
     titleEn: 'Scenic Drive Toward Ranakpur & Udaipur',
     titleHi: 'जवाई से रणकपुर और उदयपुर का सुरम्य मार्ग',
@@ -295,7 +295,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'kulhad-chai-sunrise',
-    src: '/src/assets/images/jawai_chai_morning_1796976672653.jpg',
+    src: '/gallery-images/kulhad-chai-sunrise.jpg',
     category: 'nights',
     titleEn: 'Morning Kulhad Chai Overlooking the Hills',
     titleHi: 'पहाड़ियों के सामने सुबह की गरमा-गरम कुल्हड़ चाय',
@@ -308,7 +308,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'jawai-dam-golden-hero',
-    src: '/src/assets/images/jawai_dam_hero_1796904789304.jpg',
+    src: '/gallery-images/jawai-dam-golden-hero.jpg',
     category: 'dam',
     titleEn: 'First Light Across the Jawai Basin',
     titleHi: 'जवाई जलाशय पर सूर्योदय की पहली किरण',
@@ -321,7 +321,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'granite-hills-panorama',
-    src: '/src/assets/images/jawai_granite_hills_1796904786675.jpg',
+    src: '/gallery-images/granite-hills-panorama.jpg',
     category: 'wildlife',
     titleEn: 'Rolling Granite Ridges of Bera',
     titleHi: 'बेरा की विशाल ग्रेनाइट पहाड़ियां',
@@ -334,7 +334,7 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: 'marwar-countryside-dusk',
-    src: '/src/assets/images/jawai_countryside_dusk_1796904786751.jpg',
+    src: '/gallery-images/marwar-countryside-dusk.jpg',
     category: 'villages',
     titleEn: 'Quiet Twilight in Rural Marwar',
     titleHi: 'ग्रामीण मारवाड़ में शांत गोधूलि बेला',
