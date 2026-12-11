@@ -174,7 +174,9 @@ export function MapExplorer({
     () => {
       if (!navigator.geolocation) {
         setGeoNotice(
-          'Location services are unavailable in this browser. Search your village or town name below to find nearby hotels, resorts, and safaris.'
+          lang === 'hi'
+            ? 'इस ब्राउज़र में लोकेशन सेवा उपलब्ध नहीं है। पास के होटल, रिज़ॉर्ट और सफ़ारी खोजने के लिए नीचे अपने गाँव या शहर का नाम लिखें।'
+            : 'Location services are unavailable in this browser. Search your village or town name below to find nearby hotels, resorts, and safaris.'
         );
         return;
       }
@@ -276,11 +278,19 @@ export function MapExplorer({
       const results = await searchLocationsNominatim(trimmed, { biasRajasthan: true });
       setLocationResults(results);
       if (results.length === 0) {
-        setLocationError('No matching places found in OpenStreetMap Nominatim.');
+        setLocationError(
+          lang === 'hi'
+            ? 'OpenStreetMap पर इस नाम से कोई स्थान नहीं मिला।'
+            : 'No matching places found in OpenStreetMap Nominatim.'
+        );
       }
     } catch (err) {
       setLocationError(
-        err instanceof Error ? err.message : 'Unable to search locations right now.'
+        err instanceof Error
+          ? err.message
+          : lang === 'hi'
+            ? 'अभी स्थान खोजने में समस्या आ रही है।'
+            : 'Unable to search locations right now.'
       );
       setLocationResults([]);
     } finally {
@@ -316,7 +326,10 @@ export function MapExplorer({
   const handleSearchPannedArea = () => {
     if (!pannedCenter) return;
     onAreaChange({
-      label: `Map Area (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`,
+      label:
+        lang === 'hi'
+          ? `मैप क्षेत्र (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`
+          : `Map Area (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`,
       lat: pannedCenter.lat,
       lng: pannedCenter.lng,
       zoom: pannedCenter.zoom,
@@ -434,7 +447,9 @@ export function MapExplorer({
                 {searchingLocation && (
                   <div className="px-4 py-3 text-xs text-[#4C524E] flex items-center gap-2">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1C3B2E]" />
-                    Searching OpenStreetMap Nominatim...
+                    {lang === 'hi'
+                      ? 'OpenStreetMap पर खोजा जा रहा है...'
+                      : 'Searching OpenStreetMap Nominatim...'}
                   </div>
                 )}
 
@@ -624,7 +639,11 @@ export function MapExplorer({
         {/* Status / Geolocation Notice */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C524E]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-medium text-[#1A1D1B]">{area.label}</span>
+            <span className="font-medium text-[#1A1D1B]">
+              {lang === 'hi' && area.label === JAWAI_DAM_CENTER.label
+                ? 'जवाई बांध, पाली (राजस्थान)'
+                : area.label}
+            </span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
               {Math.round(area.radiusMeters / 1000)} {t.mapExplorer.radiusSuffix}
@@ -653,10 +672,14 @@ export function MapExplorer({
                 <span aria-hidden="true">·</span>
                 <span>
                   {fromCache
-                    ? 'Cached OSM'
+                    ? lang === 'hi'
+                      ? 'कैश्ड OSM'
+                      : 'Cached OSM'
                     : dataSource === 'nominatim'
                       ? 'OpenStreetMap Nominatim'
-                      : 'OpenStreetMap Live'}
+                      : lang === 'hi'
+                        ? 'लाइव OpenStreetMap'
+                        : 'OpenStreetMap Live'}
                 </span>
               </>
             )}
@@ -695,14 +718,22 @@ export function MapExplorer({
         {isDemoMode && (
           <div className="rounded-lg border border-[#7A3E2D]/30 bg-[#FAF1ED] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A3E2D]">
             <span>
-              <strong>Demo Preview Active:</strong> Showing clearly labeled sample geographic markers because live OpenStreetMap data could not be reached.
+              {lang === 'hi' ? (
+                <>
+                  <strong>डेमो प्रीव्यू सक्रिय:</strong> लाइव OpenStreetMap से संपर्क नहीं हो पाने के कारण केवल नमूना भौगोलिक बिंदु दिखाए जा रहे हैं।
+                </>
+              ) : (
+                <>
+                  <strong>Demo Preview Active:</strong> Showing clearly labeled sample geographic markers because live OpenStreetMap data could not be reached.
+                </>
+              )}
             </span>
             <button
               type="button"
               onClick={() => loadPlaces(area, true)}
               className="font-semibold underline whitespace-nowrap cursor-pointer"
             >
-              Retry Live OpenStreetMap
+              {lang === 'hi' ? 'लाइव OpenStreetMap पुनः आज़माएँ' : 'Retry Live OpenStreetMap'}
             </button>
           </div>
         )}

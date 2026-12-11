@@ -46,6 +46,19 @@ export function ContactCorrectionPage({
     }
   }, [prefilledPlace]);
 
+  const requestTypeLabel = (type: CorrectionRequestRecord['requestType']) => {
+    switch (type) {
+      case 'correction':
+        return t.contact.typeCorrection;
+      case 'removal':
+        return t.contact.typeRemoval;
+      case 'new_osm_note':
+        return t.contact.typeNewPlace;
+      default:
+        return t.contact.typeGeneral;
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormError(null);
@@ -76,7 +89,7 @@ export function ContactCorrectionPage({
     try {
       const record = await submitCorrectionRequest({
         requestType,
-        placeName: placeName.trim() || 'General Inquiry',
+        placeName: placeName.trim() || (lang === 'hi' ? 'सामान्य पूछताछ' : 'General Inquiry'),
         osmReference: osmReference.trim() || undefined,
         contactName: contactName.trim(),
         contactEmail: contactEmail.trim(),
@@ -85,7 +98,11 @@ export function ContactCorrectionPage({
       setSubmittedRecord(record);
       onClearPrefill();
     } catch {
-      setFormError('Something went wrong while recording your request. Please try again.');
+      setFormError(
+        lang === 'hi'
+          ? 'आपका अनुरोध दर्ज करने में समस्या आई। कृपया पुनः प्रयास करें।'
+          : 'Something went wrong while recording your request. Please try again.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -125,13 +142,28 @@ export function ContactCorrectionPage({
                 {t.contact.recordedTitle}
               </h2>
               <p className="text-sm text-[#4C524E] leading-relaxed">
-                Thank you, {submittedRecord.contactName}. Your{' '}
-                <strong>{submittedRecord.requestType.replace('_', ' ')}</strong> request for{' '}
-                <strong>{submittedRecord.placeName}</strong> has been logged with reference ID{' '}
-                <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>.
+                {lang === 'hi' ? (
+                  <>
+                    धन्यवाद, {submittedRecord.contactName}।{' '}
+                    <strong>{submittedRecord.placeName}</strong> के लिए आपका{' '}
+                    <strong>{requestTypeLabel(submittedRecord.requestType)}</strong> अनुरोध संदर्भ
+                    आईडी{' '}
+                    <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>{' '}
+                    के साथ दर्ज कर लिया गया है।
+                  </>
+                ) : (
+                  <>
+                    Thank you, {submittedRecord.contactName}. Your{' '}
+                    <strong>{submittedRecord.requestType.replace('_', ' ')}</strong> request for{' '}
+                    <strong>{submittedRecord.placeName}</strong> has been logged with reference ID{' '}
+                    <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>.
+                  </>
+                )}
               </p>
               <p className="text-xs text-[#4C524E] leading-relaxed bg-[#F7F4EE] border border-[#DDD6C9] rounded-lg p-3.5">
-                Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.
+                {lang === 'hi'
+                  ? 'चूँकि लाइव मैप के सभी स्थान सीधे OpenStreetMap से आते हैं, इसलिए OpenStreetMap.org पर मूल रिकॉर्ड अपडेट करना JAWAI CONNECT और अन्य सभी ओपन-मैप सेवाओं में बदलाव दिखने का सबसे तेज़ तरीका है।'
+                  : 'Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.'}
               </p>
               <button
                 type="button"
@@ -183,7 +215,7 @@ export function ContactCorrectionPage({
                     type="text"
                     value={placeName}
                     onChange={(e) => setPlaceName(e.target.value)}
-                    placeholder="e.g., Bera Guest House"
+                    placeholder={lang === 'hi' ? 'जैसे: बेरा गेस्ट हाउस' : 'e.g., Bera Guest House'}
                     className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                   />
                 </div>
@@ -284,10 +316,14 @@ export function ContactCorrectionPage({
               {t.contact.howOsmWorksTitle}
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              Every business pin on JAWAI CONNECT is fetched dynamically from public OpenStreetMap records via the Overpass API. We do not manually host scraped hotel databases or accept paid ranking placements.
+              {lang === 'hi'
+                ? 'JAWAI CONNECT पर हर बिज़नेस पिन सीधे सार्वजनिक OpenStreetMap रिकॉर्ड से Overpass API द्वारा लाया जाता है। हम नकली होटल डेटाबेस नहीं बनाते और न ही पेड रैंकिंग बेचते हैं।'
+                : 'Every business pin on JAWAI CONNECT is fetched dynamically from public OpenStreetMap records via the Overpass API. We do not manually host scraped hotel databases or accept paid ranking placements.'}
             </p>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              Property owners and residents can also edit or flag outdated information directly on OpenStreetMap:
+              {lang === 'hi'
+                ? 'प्रॉपर्टी मालिक और स्थानीय निवासी सीधे OpenStreetMap पर भी पुरानी जानकारी संपादित या अपडेट कर सकते हैं:'
+                : 'Property owners and residents can also edit or flag outdated information directly on OpenStreetMap:'}
             </p>
             <a
               href="https://www.openstreetmap.org/#map=12/25.0938/73.1518"
@@ -295,7 +331,11 @@ export function ContactCorrectionPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
             >
-              <span>Open Jawai on OpenStreetMap.org</span>
+              <span>
+                {lang === 'hi'
+                  ? 'OpenStreetMap.org पर जवाई खोलें'
+                  : 'Open Jawai on OpenStreetMap.org'}
+              </span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -305,7 +345,9 @@ export function ContactCorrectionPage({
               {t.contact.noBookingTitle}
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.
+              {lang === 'hi'
+                ? 'कृपया ध्यान दें कि JAWAI CONNECT कमरों की उपलब्धता नहीं जाँचता, सफ़ारी शुल्क तय नहीं करता और न ही ऑनलाइन बुकिंग लेता है। हमेशा होटल और स्थानीय संचालकों से सीधे उनके आधिकारिक फ़ोन या वेबसाइट पर संपर्क करें।'
+                : 'Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.'}
             </p>
           </div>
         </aside>

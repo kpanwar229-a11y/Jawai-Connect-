@@ -159,7 +159,7 @@ export const TRANSLATIONS = {
     guideSection: {
       kicker: 'Original Regional Handbook',
       heading: 'Explore Jawai Tourism Guide',
-      readAll: 'Read all 7 chapters',
+      readAll: 'Read all 10 chapters',
       readGuide: 'Read guide',
       read: 'Read',
       sidebarTitle: 'Jawai Tourism Guide',
@@ -403,7 +403,7 @@ export const TRANSLATIONS = {
     guideSection: {
       kicker: 'मूल क्षेत्रीय यात्रा पुस्तिका',
       heading: 'जवाई पर्यटन गाइड पढ़ें',
-      readAll: 'सभी 7 अध्याय पढ़ें',
+      readAll: 'सभी 10 अध्याय पढ़ें',
       readGuide: 'गाइड पढ़ें',
       read: 'पढ़ें',
       sidebarTitle: 'जवाई ट्रैवल गाइड',

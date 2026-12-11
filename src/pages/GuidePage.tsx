@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { TOURISM_GUIDES, getGuideBySlug } from '../data/guides';
+import { getLocalizedGuide } from '../data/guidesHi';
 import { getPublishedArticles } from '../data/articles';
+import { getLocalizedArticle } from '../data/articlesHi';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getRouteSeoData } from '../data/seoRoutes';
 import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
@@ -23,15 +25,20 @@ export function GuidePage({
   onExploreVillage,
 }: GuidePageProps) {
   const { lang, t } = useLanguage();
-  const guide = getGuideBySlug(slug || 'about-jawai') ?? TOURISM_GUIDES[0];
-  const currentIndex = TOURISM_GUIDES.findIndex((g) => g.slug === guide.slug);
-  const prevGuide = currentIndex > 0 ? TOURISM_GUIDES[currentIndex - 1] : null;
+  const rawGuide = getGuideBySlug(slug || 'about-jawai') ?? TOURISM_GUIDES[0];
+  const guide = getLocalizedGuide(rawGuide, lang);
+  const currentIndex = TOURISM_GUIDES.findIndex((g) => g.slug === rawGuide.slug);
+  const prevGuide =
+    currentIndex > 0 ? getLocalizedGuide(TOURISM_GUIDES[currentIndex - 1], lang) : null;
   const nextGuide =
-    currentIndex < TOURISM_GUIDES.length - 1 ? TOURISM_GUIDES[currentIndex + 1] : null;
-  const displayGuideTitle = (g: (typeof TOURISM_GUIDES)[number]) =>
-    lang === 'hi' ? t.guideTitlesHi[g.slug] ?? g.title : g.title;
+    currentIndex < TOURISM_GUIDES.length - 1
+      ? getLocalizedGuide(TOURISM_GUIDES[currentIndex + 1], lang)
+      : null;
 
   useSeo(getRouteSeoData(`/guide/${guide.slug}`, window.location.origin, lang));
+
+  const chapterCurrent = String(currentIndex + 1).padStart(2, '0');
+  const chapterTotal = String(TOURISM_GUIDES.length).padStart(2, '0');
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
@@ -39,7 +46,7 @@ export function GuidePage({
         items={[
           { label: t.nav.home, path: '/' },
           { label: t.nav.travelGuide, path: '/guide/about-jawai' },
-          { label: displayGuideTitle(guide) },
+          { label: guide.title },
         ]}
         onNavigate={onNavigate}
         className="mb-6"
@@ -55,7 +62,8 @@ export function GuidePage({
               {t.guideSection.sidebarTitle}
             </h2>
             <nav className="space-y-1">
-              {TOURISM_GUIDES.map((item, idx) => {
+              {TOURISM_GUIDES.map((rawItem, idx) => {
+                const item = getLocalizedGuide(rawItem, lang);
                 const active = item.slug === guide.slug;
                 return (
                   <a
@@ -72,8 +80,10 @@ export function GuidePage({
                         : 'text-[#4C524E] hover:bg-[#F7F4EE] hover:text-[#1A1D1B]'
                     }`}
                   >
-                    <span className="tabular-nums opacity-75 mr-1.5">0{idx + 1}.</span>
-                    {displayGuideTitle(item)}
+                    <span className="tabular-nums opacity-75 mr-1.5">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    {item.title}
                   </a>
                 );
               })}
@@ -117,14 +127,14 @@ export function GuidePage({
               <span className="mx-1.5" aria-hidden="true">·</span>
               <span>
                 {lang === 'hi'
-                  ? `अध्याय 0${currentIndex + 1} / 0${TOURISM_GUIDES.length}`
-                  : `Chapter 0${currentIndex + 1} of 0${TOURISM_GUIDES.length}`}
+                  ? `अध्याय ${chapterCurrent} / ${chapterTotal}`
+                  : `Chapter ${chapterCurrent} of ${chapterTotal}`}
               </span>
               <span className="mx-1.5" aria-hidden="true">·</span>
               <span>{guide.readingTime}</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
-              {displayGuideTitle(guide)}
+              {guide.title}
             </h1>
             <p className="text-base sm:text-lg text-[#4C524E] leading-relaxed">
               {guide.summary}
@@ -134,7 +144,7 @@ export function GuidePage({
           {guide.heroImage && (
             <LandscapeFigure
               src={guide.heroImage}
-              alt={`${guide.title} — generic regional landscape of Jawai, Rajasthan`}
+              alt={`${guide.title} — ${lang === 'hi' ? 'जवाई, राजस्थान का क्षेत्रीय दृश्य' : 'generic regional landscape of Jawai, Rajasthan'}`}
               caption={guide.heroCaption}
               aspectClass="aspect-[16/9]"
               className="mt-8"
@@ -195,13 +205,16 @@ export function GuidePage({
                     >
                       <div>
                         <p className="text-xs text-[#4C524E]">
-                          {locV?.distance ?? village.distanceFromDam}
+                          {locV?.distance ??
+                            (lang === 'hi' && village.distanceFromDamHi
+                              ? village.distanceFromDamHi
+                              : village.distanceFromDam)}
                         </p>
                         <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-0.5">
                           {vName}
                         </h3>
                         <p className="text-sm text-[#4C524E] mt-1 leading-relaxed">
-                          {village.summary}
+                          {lang === 'hi' && village.summaryHi ? village.summaryHi : village.summary}
                         </p>
                       </div>
                       <button
@@ -220,9 +233,9 @@ export function GuidePage({
 
           {/* Related Travel Articles (Internal Topic-Cluster Linking) */}
           {(() => {
-            const matchingArticles = getPublishedArticles().filter(
-              (a) => a.relatedGuideSlug === guide.slug
-            );
+            const matchingArticles = getPublishedArticles()
+              .filter((a) => a.relatedGuideSlug === guide.slug)
+              .map((a) => getLocalizedArticle(a, lang));
             if (matchingArticles.length === 0) return null;
             return (
               <section className="mt-10 pt-8 border-t border-[#DDD6C9] space-y-4">
@@ -273,7 +286,7 @@ export function GuidePage({
                   {t.guideSection.prevChapter}
                 </span>
                 <p className="font-serif text-base font-medium text-[#1A1D1B] mt-1">
-                  {displayGuideTitle(prevGuide)}
+                  {prevGuide.title}
                 </p>
               </a>
             ) : (
@@ -294,7 +307,7 @@ export function GuidePage({
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
                 <p className="font-serif text-base font-medium text-[#1A1D1B] mt-1">
-                  {displayGuideTitle(nextGuide)}
+                  {nextGuide.title}
                 </p>
               </a>
             )}

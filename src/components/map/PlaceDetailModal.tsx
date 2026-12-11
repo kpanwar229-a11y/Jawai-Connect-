@@ -293,7 +293,15 @@ export function PlaceDetailModal({
             <div className="p-5 sm:p-7 space-y-6">
               {place.isDemo && (
                 <div className="rounded-xl border border-[#7A3E2D]/30 bg-[#FAF1ED] p-4 text-xs text-[#7A3E2D]">
-                  <strong>Demo Sample Entry:</strong> This entry is a clearly labeled geographic preview, not a live business record.
+                  {lang === 'hi' ? (
+                    <>
+                      <strong>डेमो नमूना प्रविष्टि:</strong> यह केवल एक भौगोलिक प्रीव्यू है, लाइव बिज़नेस रिकॉर्ड नहीं।
+                    </>
+                  ) : (
+                    <>
+                      <strong>Demo Sample Entry:</strong> This entry is a clearly labeled geographic preview, not a live business record.
+                    </>
+                  )}
                 </div>
               )}
 
@@ -334,9 +342,19 @@ export function PlaceDetailModal({
                     <p className="text-sm sm:text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
                       {richInfo?.overview ||
                         place.description ||
-                        `${place.name} is listed on OpenStreetMap under ${place.osmTagLabel} (${place.rawOsmTag})${
-                          resolvedAddress ? ` in ${resolvedAddress}` : ''
-                        }. ${categoryMeta.description}`}
+                        (lang === 'hi'
+                          ? `${place.name} को OpenStreetMap पर ${
+                              t.categories.items[place.primaryCategory]?.shortLabel ??
+                              place.osmTagLabel
+                            } (${place.rawOsmTag}) श्रेणी के अंतर्गत${
+                              resolvedAddress ? ` ${resolvedAddress} में` : ''
+                            } सूचीबद्ध किया गया है। ${
+                              t.categories.items[place.primaryCategory]?.description ??
+                              categoryMeta.description
+                            }`
+                          : `${place.name} is listed on OpenStreetMap under ${place.osmTagLabel} (${place.rawOsmTag})${
+                              resolvedAddress ? ` in ${resolvedAddress}` : ''
+                            }. ${categoryMeta.description}`)}
                     </p>
 
                     {infoError && (

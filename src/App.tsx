@@ -6,7 +6,7 @@ import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
 
@@ -68,6 +68,7 @@ function normalizePath(pathname: string): string {
 }
 
 function AppContent() {
+  const { lang } = useLanguage();
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(window.location.pathname)
   );
@@ -347,7 +348,7 @@ function AppContent() {
               className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-sm text-[#4C524E]"
               aria-live="polite"
             >
-              Loading JAWAI CONNECT…
+              {lang === 'hi' ? 'JAWAI CONNECT लोड हो रहा है…' : 'Loading JAWAI CONNECT…'}
             </div>
           }
         >

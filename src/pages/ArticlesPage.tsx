@@ -4,7 +4,9 @@ import {
   getPublishedArticles,
   getUpcomingWeeklyArticles,
 } from '../data/articles';
+import { getLocalizedArticle } from '../data/articlesHi';
 import { getGuideBySlug } from '../data/guides';
+import { getLocalizedGuide } from '../data/guidesHi';
 import { getRouteSeoData } from '../data/seoRoutes';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -32,9 +34,10 @@ function formatEditorialDate(isoDate: string, lang: 'en' | 'hi'): string {
 
 export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
   const { lang, t } = useLanguage();
-  const publishedArticles = getPublishedArticles();
-  const upcomingArticles = getUpcomingWeeklyArticles();
-  const article = slug ? getArticleBySlug(slug) : undefined;
+  const publishedArticles = getPublishedArticles().map((a) => getLocalizedArticle(a, lang));
+  const upcomingArticles = getUpcomingWeeklyArticles().map((a) => getLocalizedArticle(a, lang));
+  const rawArticle = slug ? getArticleBySlug(slug) : undefined;
+  const article = rawArticle ? getLocalizedArticle(rawArticle, lang) : undefined;
 
   useSeo(
     getRouteSeoData(
@@ -46,9 +49,10 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
 
   if (article) {
     const related = publishedArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
-    const relatedGuide = article.relatedGuideSlug
+    const rawRelatedGuide = article.relatedGuideSlug
       ? getGuideBySlug(article.relatedGuideSlug)
       : undefined;
+    const relatedGuide = rawRelatedGuide ? getLocalizedGuide(rawRelatedGuide, lang) : undefined;
 
     return (
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
@@ -96,7 +100,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           {article.image && (
             <LandscapeFigure
               src={article.image}
-              alt={`${article.title} — generic regional Jawai scenery`}
+              alt={`${article.title} — ${lang === 'hi' ? 'जवाई का क्षेत्रीय दृश्य' : 'generic regional Jawai scenery'}`}
               caption={article.imageCaption}
               aspectClass="aspect-[16/9]"
               className="mt-8"
@@ -133,7 +137,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               <p className="text-sm text-[#4C524E]">
                 {relatedGuide
                   ? lang === 'hi'
-                    ? `पूरा अध्याय पढ़ें: ${t.guideTitlesHi[relatedGuide.slug] ?? relatedGuide.title}`
+                    ? `पूरा अध्याय पढ़ें: ${relatedGuide.title}`
                     : `Read the full regional guide: ${relatedGuide.title}`
                   : lang === 'hi'
                     ? 'जवाई के आसपास उपलब्ध स्थान लाइव मैप पर देखें।'
@@ -264,7 +268,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               {item.image && (
                 <LandscapeFigure
                   src={item.image}
-                  alt={`${item.title} — generic regional Jawai landscape`}
+                  alt={`${item.title} — ${lang === 'hi' ? 'जवाई का क्षेत्रीय दृश्य' : 'generic regional Jawai landscape'}`}
                   aspectClass="aspect-[16/9]"
                   className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
                 />

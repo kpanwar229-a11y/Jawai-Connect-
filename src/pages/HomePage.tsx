@@ -22,8 +22,10 @@ import {
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
 import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
+import { getLocalizedGuide } from '../data/guidesHi';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticles } from '../data/articles';
+import { getLocalizedArticle } from '../data/articlesHi';
 import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
 import { searchLocationsNominatim } from '../services/osm/nominatim';
@@ -612,91 +614,102 @@ export function HomePage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Featured Lead Chapter */}
-          <article className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
-            <LandscapeFigure
-              src={GENERIC_LANDSCAPE_IMAGES.graniteHills}
-              alt="Generic granite boulder hills and unpaved track in Jawai, Rajasthan"
-              aspectClass="aspect-[4/3]"
-              className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
-            />
-            <div className="p-6 space-y-3">
-              <div className="text-xs text-[#4C524E]">
-                <span>01. {TOURISM_GUIDES[0].eyebrow}</span>
-                <span className="mx-1.5" aria-hidden="true">·</span>
-                <span>{TOURISM_GUIDES[0].readingTime}</span>
-              </div>
-              <h3 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                <a
-                  href={`/guide/${TOURISM_GUIDES[0].slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`);
-                  }}
-                  className="hover:text-[#1C3B2E] transition-colors"
-                >
-                  {lang === 'hi'
-                    ? t.guideTitlesHi[TOURISM_GUIDES[0].slug] ?? TOURISM_GUIDES[0].title
-                    : TOURISM_GUIDES[0].title}
-                </a>
-              </h3>
-              <p className="text-sm text-[#4C524E] leading-relaxed">
-                {TOURISM_GUIDES[0].summary}
-              </p>
-              <a
-                href={`/guide/${TOURISM_GUIDES[0].slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`);
-                }}
-                className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
-              >
-                <span>{t.guideSection.readGuide}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </a>
-            </div>
-          </article>
-
-          {/* Remaining 6 Chapters in Clean Editorial Index */}
-          <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
-            {TOURISM_GUIDES.slice(1).map((guide, index) => (
-              <div
-                key={guide.slug}
-                className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
-              >
-                <div className="space-y-1 max-w-xl">
+          {(() => {
+            const leadGuide = getLocalizedGuide(TOURISM_GUIDES[0], lang);
+            return (
+              <article className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+                <LandscapeFigure
+                  src={GENERIC_LANDSCAPE_IMAGES.graniteHills}
+                  alt={
+                    lang === 'hi'
+                      ? 'जवाई, राजस्थान की ग्रेनाइट पहाड़ियाँ और ग्रामीण मार्ग'
+                      : 'Generic granite boulder hills and unpaved track in Jawai, Rajasthan'
+                  }
+                  aspectClass="aspect-[4/3]"
+                  className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
+                />
+                <div className="p-6 space-y-3">
                   <div className="text-xs text-[#4C524E]">
-                    <span className="tabular-nums">{String(index + 2).padStart(2, '0')}.</span> {guide.eyebrow}
+                    <span>01. {leadGuide.eyebrow}</span>
                     <span className="mx-1.5" aria-hidden="true">·</span>
-                    <span>{guide.readingTime}</span>
+                    <span>{leadGuide.readingTime}</span>
                   </div>
-                  <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                  <h3 className="font-serif text-2xl font-medium text-[#1A1D1B]">
                     <a
-                      href={`/guide/${guide.slug}`}
+                      href={`/guide/${leadGuide.slug}`}
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate(`/guide/${guide.slug}`);
+                        onNavigate(`/guide/${leadGuide.slug}`);
                       }}
                       className="hover:text-[#1C3B2E] transition-colors"
                     >
-                      {lang === 'hi' ? t.guideTitlesHi[guide.slug] ?? guide.title : guide.title}
+                      {leadGuide.title}
                     </a>
                   </h3>
-                  <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
+                  <p className="text-sm text-[#4C524E] leading-relaxed">
+                    {leadGuide.summary}
+                  </p>
+                  <a
+                    href={`/guide/${leadGuide.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/guide/${leadGuide.slug}`);
+                    }}
+                    className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
+                  >
+                    <span>{t.guideSection.readGuide}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
                 </div>
+              </article>
+            );
+          })()}
 
-                <a
-                  href={`/guide/${guide.slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/guide/${guide.slug}`);
-                  }}
-                  className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
+          {/* Remaining Chapters in Clean Editorial Index */}
+          <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+            {TOURISM_GUIDES.slice(1).map((rawGuide, index) => {
+              const guide = getLocalizedGuide(rawGuide, lang);
+              return (
+                <div
+                  key={guide.slug}
+                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
                 >
-                  <span>{t.guideSection.read}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
-            ))}
+                  <div className="space-y-1 max-w-xl">
+                    <div className="text-xs text-[#4C524E]">
+                      <span className="tabular-nums">{String(index + 2).padStart(2, '0')}.</span>{' '}
+                      {guide.eyebrow}
+                      <span className="mx-1.5" aria-hidden="true">·</span>
+                      <span>{guide.readingTime}</span>
+                    </div>
+                    <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                      <a
+                        href={`/guide/${guide.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate(`/guide/${guide.slug}`);
+                        }}
+                        className="hover:text-[#1C3B2E] transition-colors"
+                      >
+                        {guide.title}
+                      </a>
+                    </h3>
+                    <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
+                  </div>
+
+                  <a
+                    href={`/guide/${guide.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/guide/${guide.slug}`);
+                    }}
+                    className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
+                  >
+                    <span>{t.guideSection.read}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -732,14 +745,19 @@ export function HomePage({
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
-                      <span>{locVillage?.distance ?? village.distanceFromDam}</span>
+                      <span>
+                        {locVillage?.distance ??
+                          (lang === 'hi' && village.distanceFromDamHi
+                            ? village.distanceFromDamHi
+                            : village.distanceFromDam)}
+                      </span>
                       <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
                     </div>
                     <h3 className="font-serif text-xl font-medium text-[#1A1D1B] mt-1.5">
                       {locVillage?.name ?? village.name}
                     </h3>
                     <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
-                      {village.summary}
+                      {lang === 'hi' && village.summaryHi ? village.summaryHi : village.summary}
                     </p>
                   </div>
 
@@ -865,11 +883,13 @@ export function HomePage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {getPublishedArticles()
             .slice(0, 4)
-            .map((article) => (
-              <article
-                key={article.slug}
-                className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
-              >
+            .map((rawArticle) => {
+              const article = getLocalizedArticle(rawArticle, lang);
+              return (
+                <article
+                  key={article.slug}
+                  className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
+                >
                 <div className="space-y-2.5">
                   <div className="text-xs text-[#4C524E]">
                     <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
@@ -907,7 +927,8 @@ export function HomePage({
                 </a>
               </div>
             </article>
-          ))}
+              );
+            })}
         </div>
 
         {/* 7. FREQUENTLY ASKED QUESTIONS (Matches FAQPage Schema.org structured data) */}
