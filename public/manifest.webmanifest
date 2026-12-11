@@ -1,10 +1,28 @@
 {
   "name": "JAWAI CONNECT – Discover Jawai, Rajasthan",
   "short_name": "JAWAI CONNECT",
-  "description": "Interactive OpenStreetMap tourism directory and weekly travel guide for Jawai Dam, Bera, and Pali district, Rajasthan.",
+  "description": "Interactive OpenStreetMap tourism directory, live map, and weekly travel guide for Jawai Dam, Bera, and Pali district, Rajasthan.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F7F4EE",
   "theme_color": "#1C3B2E",
-  "lang": "en-IN"
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/favicon-48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }

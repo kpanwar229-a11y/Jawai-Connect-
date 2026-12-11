@@ -80,7 +80,7 @@ export function useSeo({
       upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
     }
 
-    // OpenGraph tags
+    // OpenGraph tags (including WhatsApp / Facebook / LinkedIn logo & dimensions)
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME);
     upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', primaryLocale);
@@ -88,7 +88,12 @@ export function useSeo({
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
+    upsertMeta('meta[property="og:logo"]', 'property', 'og:logo', buildAbsoluteUrl(origin, '/logo.png'));
     upsertMeta('meta[property="og:image"]', 'property', 'og:image', absoluteImageUrl);
+    upsertMeta('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', absoluteImageUrl);
+    upsertMeta('meta[property="og:image:type"]', 'property', 'og:image:type', 'image/jpeg');
+    upsertMeta('meta[property="og:image:width"]', 'property', 'og:image:width', '1200');
+    upsertMeta('meta[property="og:image:height"]', 'property', 'og:image:height', '630');
     upsertMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', ogImageAlt);
 
     // Twitter / X tags

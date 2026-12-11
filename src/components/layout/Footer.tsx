@@ -1,5 +1,6 @@
 import { TOURISM_GUIDES } from '../../data/guides';
 import { JAWAI_VILLAGES } from '../../data/villages';
+import { JAWAI_HASHTAGS } from '../../data/seoRoutes';
 import type { VillageArea } from '../../types/osm';
 import { useLanguage } from '../../context/LanguageContext';
 
@@ -25,9 +26,17 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="font-serif text-xl font-semibold tracking-tight text-[#FDFCF9] inline-block"
+              className="inline-flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-[#FDFCF9]"
             >
-              JAWAI CONNECT
+              <img
+                src="/logo.png"
+                alt="JAWAI CONNECT logo"
+                width={32}
+                height={32}
+                loading="lazy"
+                className="w-8 h-8 rounded-full object-cover border border-[#D6A461]/40 shrink-0"
+              />
+              <span>JAWAI CONNECT</span>
             </a>
             <p className="text-sm text-[#C7C2B8] leading-relaxed max-w-sm">
               {t.footer.tagline}
@@ -157,8 +166,25 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
           </div>
         </div>
 
+        {/* Jawai Discovery Topics & Hashtags */}
+        <div className="mt-10 pt-6 border-t border-[#2E3330] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A39E94]">
+          <span className="font-medium text-[#EFEAE0]">
+            {lang === 'hi' ? 'जवाई खोजें:' : 'Explore Jawai:'}
+          </span>
+          {JAWAI_HASHTAGS.map((item) => (
+            <a
+              key={item.tag}
+              href={item.path}
+              onClick={(e) => handleLink(e, item.path)}
+              className="hover:text-[#FDFCF9] hover:underline transition-colors whitespace-nowrap"
+            >
+              {item.tag}
+            </a>
+          ))}
+        </div>
+
         {/* Bottom Attribution Bar */}
-        <div className="mt-12 pt-6 border-t border-[#2E3330] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#A39E94]">
+        <div className="mt-6 pt-6 border-t border-[#2E3330] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#A39E94]">
           <div className="flex flex-wrap items-center gap-4">
             <p>
               © {new Date().getFullYear()} JAWAI CONNECT. {t.footer.copyrightRegion}

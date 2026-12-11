@@ -69,9 +69,33 @@ function AppContent() {
   }, []);
 
   const navigate = useCallback((targetPath: string) => {
-    const normalized = normalizePath(targetPath);
-    if (normalized !== normalizePath(window.location.pathname)) {
-      window.history.pushState({}, '', normalized);
+    const [rawPathname, rawSearch] = targetPath.split('?');
+    const normalized = normalizePath(rawPathname);
+    const fullUrl = rawSearch ? `${normalized}?${rawSearch}` : normalized;
+
+    if (rawSearch) {
+      const params = new URLSearchParams(rawSearch);
+      const villageSlug = params.get('village');
+      if (villageSlug) {
+        const matched = JAWAI_VILLAGES.find((v) => v.slug === villageSlug);
+        if (matched) {
+          setMapArea({
+            label: `${matched.name}, ${matched.district}`,
+            lat: matched.lat,
+            lng: matched.lng,
+            zoom: matched.zoom,
+            radiusMeters: 25000,
+          });
+        }
+      }
+      const cat = params.get('category') as PlaceCategory | null;
+      if (cat && VALID_CATEGORIES.includes(cat)) {
+        setActiveCategory(cat);
+      }
+    }
+
+    if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
+      window.history.pushState({}, '', fullUrl);
     }
     setCurrentPath(normalized);
     window.scrollTo({ top: 0, behavior: 'smooth' });

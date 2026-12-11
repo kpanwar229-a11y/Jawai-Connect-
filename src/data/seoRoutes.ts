@@ -31,9 +31,53 @@ export interface HomeFaqItem {
 
 export const SITE_NAME = 'JAWAI CONNECT';
 export const DEFAULT_PRODUCTION_ORIGIN = 'https://jawaiconnect.vercel.app';
-export const DEFAULT_OG_IMAGE = GENERIC_LANDSCAPE_IMAGES.damHero;
+export const DEFAULT_LOGO_IMAGE = '/logo.png';
+export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 export const DEFAULT_OG_IMAGE_ALT =
-  'Sunrise view over Jawai Dam reservoir and granite hills in Pali district, Rajasthan';
+  'JAWAI CONNECT logo over sunrise view of Jawai Dam and granite hills in Pali, Rajasthan';
+
+export const JAWAI_CORE_KEYWORDS = [
+  'Jawai',
+  'Jawai Rajasthan',
+  'Jawai Dam',
+  'Jawai Bandh',
+  'Jawai Leopard Safari',
+  'Jawai Hotels',
+  'Jawai Resorts',
+  'Jawai Camping',
+  'Bera Jawai',
+  'Jawai Tourism',
+  'Jawai Dam Pali',
+  'Jawai Bandh Leopard Conservation Reserve',
+  'Hotels near Jawai Dam',
+  'Resorts in Jawai',
+  'How to reach Jawai',
+  'Best time to visit Jawai',
+  'Sumerpur Jawai',
+  'Falna to Jawai',
+  'Jawai Connect',
+  'जवाई',
+  'जवाई बांध',
+  'जवाई राजस्थान',
+  'जवाई लेपर्ड सफारी',
+  'जवाई होटल',
+  'जवाई रिसॉर्ट',
+];
+
+export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
+  { tag: '#Jawai', path: '/guide/about-jawai' },
+  { tag: '#JawaiDam', path: '/guide/jawai-dam-travel-guide' },
+  { tag: '#JawaiBandh', path: '/map?village=jawai-bandh' },
+  { tag: '#JawaiLeopardSafari', path: '/guide/leopard-safari-guide' },
+  { tag: '#BeraJawai', path: '/map?village=bera' },
+  { tag: '#JawaiHotels', path: '/map?category=hotels' },
+  { tag: '#JawaiResorts', path: '/map?category=resorts' },
+  { tag: '#JawaiCamping', path: '/map?category=camping' },
+  { tag: '#JawaiRajasthan', path: '/guide/best-time-to-visit' },
+  { tag: '#JawaiTourism', path: '/articles' },
+  { tag: '#PaliRajasthan', path: '/guide/nearby-villages' },
+  { tag: '#JawaiConnect', path: '/' },
+];
 
 export const HOME_FAQS: HomeFaqItem[] = [
   {
@@ -109,12 +153,20 @@ function buildOrganizationNode(origin: string) {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: SITE_NAME,
+    alternateName: ['Jawai Connect', 'Jawai Connect Rajasthan'],
     url: `${origin}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: buildAbsoluteUrl(origin, DEFAULT_LOGO_IMAGE),
+      width: 512,
+      height: 512,
+    },
+    image: buildAbsoluteUrl(origin, DEFAULT_OG_IMAGE),
     description:
-      'Independent informational tourism discovery platform and OpenStreetMap directory for Jawai Dam, Bera, and Pali district, Rajasthan.',
+      'Independent informational tourism discovery platform and OpenStreetMap directory for Jawai, Jawai Dam, Bera, and Pali district, Rajasthan.',
     areaServed: {
       '@type': 'AdministrativeArea',
-      name: 'Pali District, Rajasthan, India',
+      name: 'Jawai, Pali District, Rajasthan, India',
     },
   };
 }
@@ -160,12 +212,16 @@ export function getRouteSeoData(
   if (normalized === '/') {
     const title =
       lang === 'hi'
-        ? 'JAWAI CONNECT – जवाई बांध, राजस्थान लाइव मैप और ट्रैवल गाइड'
-        : 'JAWAI CONNECT – Jawai Dam, Rajasthan Map & Travel Guide';
+        ? 'JAWAI CONNECT – जवाई, राजस्थान | जवाई बांध, सफारी और होटल मैप'
+        : 'JAWAI CONNECT – Jawai, Rajasthan | Dam, Safari & Hotels Map';
     const description =
       lang === 'hi'
-        ? 'जवाई को जानें। जवाई बांध, बेरा और पाली के आसपास होटल, रिसॉर्ट, सफारी, कैंपिंग, रेस्टोरेंट और पर्यटन स्थल लाइव OpenStreetMap मैप पर खोजें।'
-        : 'Discover Jawai, Rajasthan. Explore nearby hotels, resorts, safari zones, camping sites, restaurants, and Jawai Dam viewpoints on a live OpenStreetMap guide.';
+        ? 'जवाई, राजस्थान की पूरी जानकारी। जवाई बांध, बेरा लेपर्ड हिल्स, होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट लाइव OpenStreetMap मैप पर खोजें।'
+        : 'Discover Jawai, Rajasthan. Explore Jawai Dam, Bera leopard hills, nearby hotels, resorts, safari spots, camping, and restaurants on a live OpenStreetMap guide.';
+    const combinedKeywords = [
+      ...JAWAI_CORE_KEYWORDS,
+      ...JAWAI_HASHTAGS.map((h) => h.tag),
+    ].join(', ');
 
     return {
       title,
@@ -174,8 +230,7 @@ export function getRouteSeoData(
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
-      keywords:
-        'Jawai, Jawai Dam, Jawai Bandh, Bera Rajasthan, Jawai leopard safari guide, Jawai hotels map, Jawai resorts, Jawai camping, Pali tourism, Rajasthan travel guide',
+      keywords: combinedKeywords,
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
       lang,
       jsonLd: {
@@ -186,8 +241,10 @@ export function getRouteSeoData(
             '@type': 'WebSite',
             '@id': `${cleanOrigin}/#website`,
             name: SITE_NAME,
+            alternateName: 'Jawai Rajasthan Travel Directory',
             url: `${cleanOrigin}/`,
             description,
+            keywords: combinedKeywords,
             inLanguage: ['en-IN', 'hi-IN'],
             publisher: { '@id': `${cleanOrigin}/#organization` },
             potentialAction: {
@@ -200,11 +257,19 @@ export function getRouteSeoData(
             '@type': 'TouristDestination',
             '@id': `${cleanOrigin}/#destination`,
             name: 'Jawai, Rajasthan',
-            alternateName: ['Jawai Bandh', 'Jawai Dam Region', 'Bera Jawai'],
+            alternateName: [
+              'Jawai',
+              'Jawai Bandh',
+              'Jawai Dam',
+              'Bera Jawai',
+              'Jawai Leopard Hills',
+              'जवाई बांध, राजस्थान',
+            ],
             description:
               'Granite hill landscape and Jawai Dam reservoir in Pali district, Rajasthan, known for pastoral heritage, winter migratory birds, and human-wildlife coexistence.',
+            keywords: JAWAI_CORE_KEYWORDS.join(', '),
             url: `${cleanOrigin}/`,
-            image: buildAbsoluteUrl(cleanOrigin, DEFAULT_OG_IMAGE),
+            image: buildAbsoluteUrl(cleanOrigin, GENERIC_LANDSCAPE_IMAGES.damHero),
             geo: {
               '@type': 'GeoCoordinates',
               latitude: 25.0938,
@@ -216,7 +281,7 @@ export function getRouteSeoData(
             },
             containsPlace: JAWAI_VILLAGES.map((v) => ({
               '@type': 'Place',
-              name: `${v.name}, Rajasthan`,
+              name: `${v.name}, Jawai, Rajasthan`,
               description: v.summary,
               geo: {
                 '@type': 'GeoCoordinates',
@@ -306,9 +371,9 @@ export function getRouteSeoData(
       description: guide.seoDescription,
       canonicalPath,
       ogType: 'article',
-      ogImage: imagePath,
-      ogImageAlt: guide.heroCaption || `${guide.title} — Jawai, Rajasthan`,
-      keywords: `${guide.title}, Jawai travel guide, Jawai Dam, Pali Rajasthan, ${guide.eyebrow}, Bera Jawai`,
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords: `${guide.title}, Jawai, Jawai Dam, Jawai Bandh, Jawai Rajasthan, Jawai travel guide, Bera Jawai, Pali Rajasthan, ${guide.eyebrow}, #Jawai, #JawaiDam`,
       robots: isValidSlug
         ? 'index, follow, max-image-preview:large, max-snippet:-1'
         : 'noindex, follow',
@@ -421,9 +486,9 @@ export function getRouteSeoData(
         description: article.seoDescription,
         canonicalPath,
         ogType: 'article',
-        ogImage: imagePath,
-        ogImageAlt: article.imageCaption || `${article.title} — Jawai, Rajasthan`,
-        keywords: keywordsStr,
+        ogImage: DEFAULT_OG_IMAGE,
+        ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+        keywords: `${keywordsStr}, #Jawai, #JawaiDam, #JawaiRajasthan`,
         robots: 'index, follow, max-image-preview:large, max-snippet:-1',
         lang,
         jsonLd: {
@@ -733,9 +798,17 @@ export function buildSeoHeadHtml(
   const seo = getRouteSeoData(pathname, origin, lang, now);
   const canonicalUrl = buildAbsoluteUrl(origin, seo.canonicalPath);
   const imageUrl = buildAbsoluteUrl(origin, seo.ogImage);
+  const logoUrl = buildAbsoluteUrl(origin, DEFAULT_LOGO_IMAGE);
   const primaryLocale = seo.lang === 'hi' ? 'hi_IN' : 'en_IN';
   const altLocale = seo.lang === 'hi' ? 'en_IN' : 'hi_IN';
   const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
+
+  const articleTags =
+    seo.ogType === 'article'
+      ? ['Jawai', 'Jawai Dam', 'Jawai Rajasthan', 'Jawai Leopard Safari', 'Bera Jawai'].map(
+          (tag) => `<meta property="article:tag" content="${escapeHtml(tag)}" />`
+        )
+      : [];
 
   const tags = [
     `<title>${escapeHtml(seo.title)}</title>`,
@@ -753,8 +826,14 @@ export function buildSeoHeadHtml(
     `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+    `<meta property="og:logo" content="${escapeHtml(logoUrl)}" />`,
     `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`,
+    `<meta property="og:image:secure_url" content="${escapeHtml(imageUrl)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${escapeHtml(seo.ogImageAlt)}" />`,
+    ...articleTags,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,

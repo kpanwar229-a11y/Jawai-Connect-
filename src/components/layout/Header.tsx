@@ -35,13 +35,20 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   return (
     <header className="sticky top-0 z-40 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#DDD6C9]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
-        {/* Zone 1: Single text element wordmark */}
+        {/* Zone 1: Brand emblem + wordmark */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+          className="inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
         >
-          JAWAI CONNECT
+          <img
+            src="/logo.png"
+            alt=""
+            width={30}
+            height={30}
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-[#1C3B2E]/20 shrink-0"
+          />
+          <span>JAWAI CONNECT</span>
         </a>
 
         {/* Zone 2: 5 clean single-line text links */}
