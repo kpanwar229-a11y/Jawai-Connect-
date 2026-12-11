@@ -216,12 +216,12 @@ export function getRouteSeoData(
   if (normalized === '/') {
     const title =
       lang === 'hi'
-        ? 'JAWAI CONNECT – जवाई, राजस्थान | जवाई बांध, सफारी और होटल मैप'
-        : 'JAWAI CONNECT – Jawai, Rajasthan | Dam, Safari & Hotels Map';
+        ? 'जवाई लेपर्ड सफारी, बेस्ट होटल व लाइव मैप | JAWAI CONNECT'
+        : 'Jawai Leopard Safari, Best Stays & Live Map | JAWAI CONNECT';
     const description =
       lang === 'hi'
-        ? 'जवाई, राजस्थान की पूरी जानकारी। जवाई बांध, बेरा लेपर्ड हिल्स, होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट लाइव OpenStreetMap मैप पर खोजें।'
-        : 'Discover Jawai, Rajasthan. Explore Jawai Dam, Bera leopard hills, nearby hotels, resorts, safari spots, camping, and restaurants on a live OpenStreetMap guide.';
+        ? 'जवाई, राजस्थान की ट्रिप 1 मिनट में प्लान करें! बेरा लेपर्ड हिल्स, जवाई बांध, पास के होटल-कैंप लाइव मैप, लाइव मौसम, 24 असली फ़ोटो और फ्री ट्रिप प्लानर देखें।'
+        : 'Plan your Jawai, Rajasthan trip in 1 min! See Bera leopard hills, Jawai Dam, nearby resorts & camps on Live Map, live weather, 24 real photos & free guide.';
     const combinedKeywords = [
       ...JAWAI_CORE_KEYWORDS,
       ...JAWAI_HASHTAGS.map((h) => h.tag),
@@ -314,12 +314,12 @@ export function getRouteSeoData(
   if (normalized === '/map') {
     const title =
       lang === 'hi'
-        ? 'लाइव मैप – जवाई बांध होटल, रिसॉर्ट, सफारी | JAWAI CONNECT'
-        : 'Live Jawai Map – Hotels, Resorts & Safari | JAWAI CONNECT';
+        ? 'जवाई लाइव मैप: पास के होटल, लेपर्ड कैंप और सफारी स्पॉट्स'
+        : 'Jawai Live Map: Hotels, Leopard Camps & Safari Spots Nearby';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध, बेरा, सुमेरपुर और आसपास के गांवों का लाइव OpenStreetMap मैप। होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट की वास्तविक जानकारी खोजें।'
-        : 'Search Jawai Dam, Bera, Sumerpur, and nearby Rajasthan villages on a live OpenStreetMap map. Discover hotels, resorts, camps, restaurants, and viewpoints.';
+        ? 'जवाई बांध और बेरा के आसपास के होटल, रिसॉर्ट, लेपर्ड कैंप, रेस्टोरेंट और व्यूपॉइंट्स लाइव मैप पर देखें। गांव चुनें या "मेरे पास" से सीधे खोजें।'
+        : 'Find hotels, resorts, leopard camps, restaurants & viewpoints around Jawai Dam and Bera live on map. Filter by village, use Near Me & view direct info.';
 
     return {
       title,
@@ -364,12 +364,12 @@ export function getRouteSeoData(
   if (normalized === '/gallery') {
     const title =
       lang === 'hi'
-        ? 'जवाई फोटो गैलरी – जवाई बांध, लेपर्ड, पक्षी व पहाड़ियां | JAWAI CONNECT'
-        : 'Jawai Photo Gallery – Dam, Leopards & Granite Hills | JAWAI CONNECT';
+        ? '24 शानदार जवाई फ़ोटो: लेपर्ड, बांध और पहाड़ियां | गैलरी'
+        : '24 Stunning Jawai Photos: Leopards, Dam & Hills | Gallery';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध के सूर्योदय, बेरा की ग्रेनाइट पहाड़ियां, लेपर्ड, सर्दियों के प्रवासी पक्षी और मारवाड़ गांवों की 24 कॉपीराइट-मुक्त तस्वीरें देखें।'
-        : 'Browse 24 original, copyright-free photos of Jawai Dam, Bera leopard granite hills, winter migratory birds, Rabari heritage, and starry Rajasthan nights.';
+        ? 'जवाई आने से पहले देखें जवाई बांध के सूर्योदय, बेरा की ग्रेनाइट लेपर्ड पहाड़ियां, प्रवासी पक्षी, रबारी संस्कृति और तारों भरी रातों की 24 अद्भुत तस्वीरें।'
+        : 'See 24 breathtaking views of Jawai Dam sunrises, Bera granite leopard hills, winter flamingos, Rabari heritage & starry desert skies before you visit.';
 
     return {
       title,
@@ -413,12 +413,12 @@ export function getRouteSeoData(
   if (normalized === '/explore') {
     const title =
       lang === 'hi'
-        ? 'जवाई ट्रिप प्लानर, लाइव मौसम, वाइल्डलाइफ स्पॉटर व क्विज़ | JAWAI CONNECT'
-        : 'Jawai Trip Planner, Live Weather, Wildlife Spotter & Quiz | JAWAI CONNECT';
+        ? 'फ्री जवाई ट्रिप प्लानर, लाइव मौसम, वाइल्डलाइफ और मज़ेदार क्विज़'
+        : 'Free Jawai Trip Planner, Live Weather, Wildlife & Fun Quiz';
     const description =
       lang === 'hi'
-        ? '1 से 4 दिन का कस्टम जवाई ट्रिप प्लान बनाएं, जवाई बांध का लाइव मौसम व गोल्डन आवर देखें, 12 वन्यजीवों की चेकलिस्ट भरें और जवाई क्विज़ खेलें।'
-        : 'Build a custom 1–4 day Jawai itinerary, check live Jawai Dam weather & golden hour, track 12 wildlife & bird species, play the Jawai quiz, and explore road-trip routes.';
+        ? 'सेकंडों में अपना 1–4 दिन का जवाई ट्रिप प्लान बनाएं! जवाई बांध का लाइव मौसम व गोल्डन आवर देखें, 12 वन्यजीवों की लिस्ट भरें और जवाई क्विज़ खेलें।'
+        : 'Build your 1–4 day Jawai itinerary in seconds! Check live Jawai Dam weather & golden hour, track 12 wildlife species, play the Jawai quiz & road routes.';
 
     return {
       title,
