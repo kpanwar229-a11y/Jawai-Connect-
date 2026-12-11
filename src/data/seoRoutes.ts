@@ -78,6 +78,7 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#JawaiTourism', path: '/articles' },
   { tag: '#JawaiGallery', path: '/gallery' },
   { tag: '#JawaiTripPlanner', path: '/explore' },
+  { tag: '#ListYourHotelJawai', path: '/list-property' },
   { tag: '#PaliRajasthan', path: '/guide/nearby-villages' },
   { tag: '#JawaiConnect', path: '/' },
 ];
@@ -458,6 +459,48 @@ export function getRouteSeoData(
     };
   }
 
+  // 2D. List Your Property / Hotel Partner Page
+  if (normalized === '/list-property') {
+    const title =
+      lang === 'hi'
+        ? 'अपना जवाई होटल, रिसॉर्ट या कैंप फ्री लिस्ट करें (0% कमीशन) | JAWAI CONNECT'
+        : 'List Your Jawai Hotel, Resort, Camp or Safari Free (0% Commission) | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'बेरा, जवाई बांध, सुमेरपुर या फालना में आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? JAWAI CONNECT पर बिल्कुल फ्री लिस्ट करें और 0% कमीशन में सीधे यात्री पूछताछ पाएं।'
+        : 'Own a hotel, resort, leopard camp, homestay, or safari around Jawai Dam, Bera, Sumerpur, or Falna? List free on JAWAI CONNECT and get direct tourist inquiries with 0% commission.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/list-property',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai homestay directory, free hotel listing Pali Rajasthan, 0% commission hotel leads Jawai, जवाई होटल लिस्टिंग',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'WebPage',
+            name: 'List Your Property on JAWAI CONNECT',
+            description,
+            url: `${cleanOrigin}/list-property`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'List Your Property', path: '/list-property' },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
     const rawSlug = normalized.startsWith('/guide/')
@@ -806,6 +849,7 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
     { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/list-property', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
   ];
 
   for (const guide of TOURISM_GUIDES) {
@@ -970,6 +1014,7 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/explore">Trip Planner</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
+    '<a href="/list-property">List Your Property</a>',
     '<a href="/about">About</a>',
     '<a href="/contact">Contact</a>',
   ].join(' · ');
@@ -1019,6 +1064,11 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     innerHtml = `
       <h1>Plan Your Jawai Journey – Interactive Trip Planner, Live Weather &amp; Wildlife Spotter</h1>
       <p>Customize a 1 to 4 day Jawai itinerary from Udaipur, Jodhpur, Ahmedabad, Jaipur, Mumbai, or Delhi, inspect live Jawai Dam weather and golden hour times, track 12 local wildlife and bird species, take the 10-question Jawai quiz, and explore scenic road-trip stopovers via Ranakpur and Falna.</p>
+    `;
+  } else if (normalized === '/list-property') {
+    innerHtml = `
+      <h1>List Your Jawai Hotel, Resort, Leopard Camp or Safari Free – 0% Commission</h1>
+      <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries with zero commission.</p>
     `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);

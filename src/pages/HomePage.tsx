@@ -1,14 +1,18 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  BadgeCheck,
   Binoculars,
+  Building2,
   Calendar,
+  Check,
   ChevronDown,
   CloudSun,
   Compass,
   HelpCircle,
   LocateFixed,
   MapPin,
+  Phone,
   Route,
   Search,
 } from 'lucide-react';
@@ -37,6 +41,7 @@ interface HomePageProps {
   onExploreVillage: (village: VillageArea) => void;
   onFindHotelsNearMe: () => void;
   onReportCorrection: (place: OsmPlace) => void;
+  onClaimProperty: (place: OsmPlace) => void;
   triggerNearMeCounter: number;
 }
 
@@ -50,6 +55,7 @@ export function HomePage({
   onExploreVillage,
   onFindHotelsNearMe,
   onReportCorrection,
+  onClaimProperty,
   triggerNearMeCounter,
 }: HomePageProps) {
   const { lang, t } = useLanguage();
@@ -479,6 +485,7 @@ export function HomePage({
             onAreaChange={onAreaChange}
             onCategoryChange={onCategoryChange}
             onReportCorrection={onReportCorrection}
+            onClaimProperty={onClaimProperty}
             onOpenFullMap={() => onNavigate('/map')}
             mode="preview"
             triggerNearMeCounter={triggerNearMeCounter}
@@ -848,6 +855,147 @@ export function HomePage({
                 </p>
               </details>
             ))}
+          </div>
+        </section>
+
+        {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (Partner Showcase + Sample Preview) */}
+        <section
+          aria-labelledby="partner-showcase-heading"
+          className="mt-16 pt-12 border-t border-[#DDD6C9]"
+        >
+          <div className="rounded-xl border border-[#1C3B2E]/25 bg-[#1C3B2E] text-[#FDFCF9] p-6 sm:p-8 lg:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Pitch */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D6A461]">
+                  <Building2 className="w-4 h-4" aria-hidden="true" />
+                  <span>
+                    {lang === 'hi'
+                      ? 'जवाई, बेरा, सुमेरपुर व फालना होटल-कैंप संचालकों के लिए'
+                      : 'For Jawai, Bera, Sumerpur & Falna Property Owners'}
+                  </span>
+                </div>
+
+                <h2
+                  id="partner-showcase-heading"
+                  className="font-serif text-2xl sm:text-3xl font-medium text-[#FDFCF9] leading-tight [text-wrap:balance]"
+                >
+                  {lang === 'hi'
+                    ? 'आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? 0% कमीशन में सीधे यात्री पाएं'
+                    : 'Own a Hotel, Resort, Homestay, or Safari Camp Near Jawai?'}
+                </h2>
+
+                <p className="text-sm sm:text-[15px] text-[#E5E0D5] leading-relaxed max-w-2xl">
+                  {lang === 'hi'
+                    ? 'OTA ऐप्स को 15–25% कमीशन देने के बजाय JAWAI CONNECT पर अपनी प्रॉपर्टी बिल्कुल फ्री लिस्ट करें या वेरिफाइड पार्टनर बनें। यात्री सीधे आपके फ़ोन, व्हाट्सएप और वेबसाइट पर संपर्क करेंगे।'
+                    : 'List your stay free or become a Verified Featured Partner on JAWAI CONNECT. Travelers exploring our Live Map, Trip Planner, and Travel Guides contact your desk directly—no 15–25% booking portal commission.'}
+                </p>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F7F4EE] pt-1">
+                  {(lang === 'hi'
+                    ? [
+                        'फ्री लिस्टिंग और मैप क्लेम (₹0)',
+                        '0% कमीशन — सीधे कॉल व WhatsApp',
+                        'English + हिन्दी दोनों में पहचान',
+                        'वेरिफाइड पार्टनर व प्राथमिकता स्थान',
+                      ]
+                    : [
+                        'Free listing & map claim (₹0)',
+                        '0% commission — direct call & WhatsApp',
+                        'Bilingual English + हिन्दी visibility',
+                        'Optional Verified Featured Partner spot',
+                      ]
+                  ).map((point) => (
+                    <li key={point} className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-[#D6A461] shrink-0" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href="/list-property"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/list-property');
+                    }}
+                    className="h-11 px-5 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-sm font-semibold hover:bg-[#EFEAE0] inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+                  >
+                    <span>
+                      {lang === 'hi' ? 'अपनी प्रॉपर्टी फ्री लिस्ट करें' : 'List Your Property Free'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="/map"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/map');
+                    }}
+                    className="h-11 px-4 rounded-lg border border-[#FDFCF9]/30 text-[#FDFCF9] text-sm font-medium hover:bg-[#FDFCF9]/10 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                  >
+                    <span>{lang === 'hi' ? 'मैप पर अपनी लिस्टिंग खोजें' : 'Find & Claim on Map'}</span>
+                  </a>
+                </div>
+              </div>
+
+              {/* Right Sample Featured Stay Preview Card */}
+              <div className="lg:col-span-5">
+                <a
+                  href="/list-property"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('/list-property');
+                  }}
+                  className="block rounded-xl border border-[#DDD6C9]/30 bg-[#FDFCF9] text-[#1A1D1B] overflow-hidden hover:border-[#D6A461] transition-colors"
+                >
+                  <div className="px-4 py-2 bg-[#EFEAE0] border-b border-[#DDD6C9] flex items-center justify-between text-[11px] font-medium text-[#1C3B2E]">
+                    <span>
+                      {lang === 'hi' ? 'सैंपल पार्टनर कार्ड' : 'Sample Featured Stay Card'}
+                    </span>
+                    <span className="text-[#4C524E]">
+                      {lang === 'hi' ? 'आपकी प्रॉपर्टी यहाँ' : 'Your Property Here'}
+                    </span>
+                  </div>
+                  <div className="relative aspect-[16/9] bg-[#E8EFEA] overflow-hidden">
+                    <img
+                      src="/gallery-images/wilderness-tents-dusk.jpg"
+                      alt="Sample preview of a featured Jawai camp listing"
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4 space-y-2">
+                    <div className="flex items-center gap-2 text-[11px] text-[#4C524E]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#1C3B2E]">
+                        <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                        {lang === 'hi' ? 'वेरिफाइड पार्टनर' : 'Verified Partner'}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>{lang === 'hi' ? 'बेरा / जवाई बांध' : 'Bera · Jawai Bandh'}</span>
+                    </div>
+                    <p className="font-serif text-lg font-medium text-[#1A1D1B]">
+                      {lang === 'hi'
+                        ? 'आपका होटल / लेपर्ड कैंप (उदाहरण)'
+                        : 'Your Resort or Leopard Camp (Sample)'}
+                    </p>
+                    <div className="pt-1 flex items-center justify-between text-xs font-medium text-[#1C3B2E]">
+                      <span className="inline-flex items-center gap-1">
+                        <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                        {lang === 'hi' ? 'सीधा कॉल व WhatsApp' : 'Direct Call & WhatsApp'}
+                      </span>
+                      <span className="inline-flex items-center gap-1 underline">
+                        {lang === 'hi' ? 'अभी जुड़ें' : 'Claim Spot'}
+                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 

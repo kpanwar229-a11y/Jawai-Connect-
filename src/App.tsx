@@ -10,6 +10,7 @@ import { GuidePage } from './pages/GuidePage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { ExploreHubPage } from './pages/ExploreHubPage';
+import { ListPropertyPage } from './pages/ListPropertyPage';
 import type { ExploreTabId } from './data/exploreData';
 import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
 import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
@@ -69,6 +70,7 @@ function AppContent() {
   });
   const [nearMeCounter, setNearMeCounter] = useState(0);
   const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
+  const [claimedPlace, setClaimedPlace] = useState<OsmPlace | null>(null);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -172,6 +174,14 @@ function AppContent() {
     [navigate]
   );
 
+  const handleClaimProperty = useCallback(
+    (place: OsmPlace) => {
+      setClaimedPlace(place);
+      navigate('/list-property');
+    },
+    [navigate]
+  );
+
   const renderPage = () => {
     if (currentPath === '/' || currentPath === '') {
       return (
@@ -185,6 +195,7 @@ function AppContent() {
           onExploreVillage={handleExploreVillage}
           onFindHotelsNearMe={handleFindHotelsNearMe}
           onReportCorrection={handleReportCorrection}
+          onClaimProperty={handleClaimProperty}
           triggerNearMeCounter={nearMeCounter}
         />
       );
@@ -200,6 +211,7 @@ function AppContent() {
           onCategoryChange={setActiveCategory}
           onNavigate={navigate}
           onReportCorrection={handleReportCorrection}
+          onClaimProperty={handleClaimProperty}
           triggerNearMeCounter={nearMeCounter}
         />
       );
@@ -225,6 +237,16 @@ function AppContent() {
 
     if (currentPath === '/explore') {
       return <ExploreHubPage initialTab={exploreTab} onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/list-property') {
+      return (
+        <ListPropertyPage
+          claimedPlace={claimedPlace}
+          onClearClaim={() => setClaimedPlace(null)}
+          onNavigate={navigate}
+        />
+      );
     }
 
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {
@@ -268,6 +290,7 @@ function AppContent() {
         onExploreVillage={handleExploreVillage}
         onFindHotelsNearMe={handleFindHotelsNearMe}
         onReportCorrection={handleReportCorrection}
+        onClaimProperty={handleClaimProperty}
         triggerNearMeCounter={nearMeCounter}
       />
     );

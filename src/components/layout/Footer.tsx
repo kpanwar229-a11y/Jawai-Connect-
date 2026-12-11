@@ -99,6 +99,15 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
               <li>
                 <a
+                  href="/list-property"
+                  onClick={(e) => handleLink(e, '/list-property')}
+                  className="text-[#D6A461] font-medium hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.listProperty}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/about"
                   onClick={(e) => handleLink(e, '/about')}
                   className="hover:text-[#FDFCF9] hover:underline transition-colors"

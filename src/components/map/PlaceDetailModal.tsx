@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  BadgeCheck,
   BookOpen,
   Check,
   Clock,
@@ -31,6 +32,7 @@ interface PlaceDetailModalProps {
   onSelectAnotherPlace?: (place: OsmPlace) => void;
   onFocusOnMap: (place: OsmPlace) => void;
   onReportCorrection: (place: OsmPlace) => void;
+  onClaimProperty?: (place: OsmPlace) => void;
 }
 
 export function PlaceDetailModal({
@@ -41,6 +43,7 @@ export function PlaceDetailModal({
   onSelectAnotherPlace,
   onFocusOnMap,
   onReportCorrection,
+  onClaimProperty,
 }: PlaceDetailModalProps) {
   const { lang, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<'website' | 'info'>(initialTab);
@@ -674,18 +677,35 @@ export function PlaceDetailModal({
         </div>
 
         {/* Modal Footer */}
-        <div className="px-4 sm:px-6 py-3 border-t border-[#DDD6C9] bg-[#F7F4EE] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C524E] shrink-0">
+        <div className="px-4 sm:px-6 py-3 border-t border-[#DDD6C9] bg-[#F7F4EE] flex flex-wrap items-center justify-between gap-2.5 text-xs text-[#4C524E] shrink-0">
           <span>{t.placeModal.footerDisclaimer}</span>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onReportCorrection(place);
-            }}
-            className="text-[#1C3B2E] font-medium hover:underline whitespace-nowrap cursor-pointer"
-          >
-            {t.placeModal.suggestCorrection}
-          </button>
+          <div className="flex flex-wrap items-center gap-4">
+            {!place.isDemo &&
+              place.primaryCategory !== 'tourist_places' &&
+              onClaimProperty && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onClaimProperty(place);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-[#1C3B2E] font-semibold hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  <BadgeCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.placeModal.claimProperty}</span>
+                </button>
+              )}
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onReportCorrection(place);
+              }}
+              className="text-[#4C524E] hover:text-[#1C3B2E] font-medium hover:underline whitespace-nowrap cursor-pointer"
+            >
+              {t.placeModal.suggestCorrection}
+            </button>
+          </div>
         </div>
       </div>
     </div>

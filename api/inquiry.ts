@@ -12,11 +12,18 @@ interface MinimalResponse {
 }
 
 interface ValidatedInquiry {
+  type: 'visitor' | 'property_listing';
   name: string;
   city: string;
   mobile: string;
   query: string;
   lang: 'en' | 'hi';
+  propertyName?: string;
+  propertyType?: string;
+  locationArea?: string;
+  listingPlan?: 'free' | 'featured' | 'claim';
+  websiteOrSocial?: string;
+  osmUrl?: string;
 }
 
 // Recipient address is strictly server-side and NEVER returned to the browser.
@@ -57,6 +64,13 @@ function cleanMultiLine(raw: unknown, maxLen: number): string {
     .slice(0, maxLen);
 }
 
+function cleanOptionalUrl(raw: unknown, maxLen: number): string {
+  const cleaned = cleanSingleLine(raw, maxLen);
+  if (!cleaned) return '';
+  if (/^javascript:/i.test(cleaned) || /^data:/i.test(cleaned)) return '';
+  return cleaned;
+}
+
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -75,12 +89,78 @@ function resolveClientIp(req: MinimalRequest): string {
   return req.socket?.remoteAddress || 'unknown';
 }
 
+function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
+  if (plan === 'featured') return 'Featured / Verified Partner Inquiry';
+  if (plan === 'claim') return 'Claim & Verify Existing Map Listing';
+  return 'Free Directory Listing';
+}
+
 function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
   const submittedAt = new Date().toLocaleString('en-IN', {
     timeZone: 'Asia/Kolkata',
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+
+  if (inquiry.type === 'property_listing') {
+    const tag = inquiry.listingPlan === 'claim' ? 'PROPERTY CLAIM' : 'HOTEL PARTNER';
+    const propTitle = inquiry.propertyName || inquiry.name;
+    const areaTitle = inquiry.locationArea || inquiry.city;
+    const subject = `[JAWAI CONNECT ${tag}] ${propTitle} (${areaTitle}) - ${referenceId}`;
+
+    const textLines = [
+      'New Property Partner / Listing Request - JAWAI CONNECT',
+      '------------------------------------------------------',
+      `Reference ID  : ${referenceId}`,
+      `Request Type  : ${planLabel(inquiry.listingPlan)}`,
+      `Property Name : ${inquiry.propertyName || 'Not specified'}`,
+      `Category      : ${inquiry.propertyType || 'Not specified'}`,
+      `Village/Area  : ${areaTitle}`,
+      `Owner/Manager : ${inquiry.name}`,
+      `Mobile/WA     : ${inquiry.mobile}`,
+      ...(inquiry.websiteOrSocial ? [`Website/Insta : ${inquiry.websiteOrSocial}`] : []),
+      ...(inquiry.osmUrl ? [`OSM Record    : ${inquiry.osmUrl}`] : []),
+      `Submitted At  : ${submittedAt} IST`,
+      '',
+      'Property Details & Message:',
+      inquiry.query,
+    ];
+
+    const extraRows = [
+      inquiry.websiteOrSocial
+        ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>Website / Social</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.websiteOrSocial)}</td></tr>`
+        : '',
+      inquiry.osmUrl
+        ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>OSM Link</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.osmUrl)}</td></tr>`
+        : '',
+    ].join('');
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 620px; color: #1A1D1B; border: 1px solid #DDD6C9; border-radius: 12px; overflow: hidden;">
+        <div style="background: #1C3B2E; color: #FDFCF9; padding: 18px 22px;">
+          <h2 style="margin: 0; font-size: 18px;">${escapeHtml(planLabel(inquiry.listingPlan))}</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; opacity: 0.85;">JAWAI CONNECT Partner Desk · Ref ${escapeHtml(referenceId)}</p>
+        </div>
+        <div style="padding: 20px 22px; background: #FDFCF9;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 6px 0; color: #4C524E; width: 140px;"><strong>Property Name</strong></td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(inquiry.propertyName || '')}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Category</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.propertyType || '')}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Village / Area</strong></td><td style="padding: 6px 0;">${escapeHtml(areaTitle)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Owner / Manager</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.name)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Mobile / WhatsApp</strong></td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(inquiry.mobile)}</td></tr>
+            ${extraRows}
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Time (IST)</strong></td><td style="padding: 6px 0;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+          <div style="margin-top: 16px; padding: 14px; background: #F7F4EE; border: 1px solid #DDD6C9; border-radius: 8px;">
+            <p style="margin: 0 0 6px; font-size: 12px; font-weight: bold; color: #1C3B2E;">Property Highlights &amp; Request</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(inquiry.query)}</p>
+          </div>
+        </div>
+      </div>
+    `.trim();
+
+    return { subject, text: textLines.join('\n'), html, submittedAt };
+  }
 
   const subject = `[JAWAI CONNECT] New Inquiry from ${inquiry.name} (${inquiry.city}) - ${referenceId}`;
 
@@ -165,9 +245,17 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
           access_key: web3FormsKey,
           subject,
           from_name: 'JAWAI CONNECT',
+          request_type:
+            inquiry.type === 'property_listing'
+              ? planLabel(inquiry.listingPlan)
+              : 'Visitor Inquiry',
+          property_name: inquiry.propertyName || undefined,
+          property_category: inquiry.propertyType || undefined,
           name: inquiry.name,
-          city: inquiry.city,
+          city: inquiry.locationArea || inquiry.city,
           mobile: inquiry.mobile,
+          website_or_social: inquiry.websiteOrSocial || undefined,
+          osm_url: inquiry.osmUrl || undefined,
           message: inquiry.query,
           reference_id: referenceId,
         }),
@@ -183,6 +271,36 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 9000);
   try {
+    const relayPayload: Record<string, string> =
+      inquiry.type === 'property_listing'
+        ? {
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            Reference_ID: referenceId,
+            Request_Type: planLabel(inquiry.listingPlan),
+            Property_Name: inquiry.propertyName || '',
+            Category: inquiry.propertyType || '',
+            Village_Area: inquiry.locationArea || inquiry.city,
+            Owner_Manager: inquiry.name,
+            Mobile_WhatsApp: inquiry.mobile,
+            ...(inquiry.websiteOrSocial ? { Website_Social: inquiry.websiteOrSocial } : {}),
+            ...(inquiry.osmUrl ? { OSM_Record: inquiry.osmUrl } : {}),
+            Details: inquiry.query,
+            Submitted_IST: submittedAt,
+          }
+        : {
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            Reference_ID: referenceId,
+            Name: inquiry.name,
+            City: inquiry.city,
+            Mobile: inquiry.mobile,
+            Query: inquiry.query,
+            Submitted_IST: submittedAt,
+          };
+
     const relayRes = await fetch(
       `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
       {
@@ -194,17 +312,7 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
           Referer: `${siteOrigin}/`,
           'User-Agent': 'Mozilla/5.0 (compatible; JawaiConnect/1.0)',
         },
-        body: JSON.stringify({
-          _subject: subject,
-          _template: 'table',
-          _captcha: 'false',
-          Reference_ID: referenceId,
-          Name: inquiry.name,
-          City: inquiry.city,
-          Mobile: inquiry.mobile,
-          Query: inquiry.query,
-          Submitted_IST: submittedAt,
-        }),
+        body: JSON.stringify(relayPayload),
         signal: controller.signal,
       }
     );
@@ -260,13 +368,34 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     return;
   }
 
-  const name = cleanSingleLine(rawBody.name, 80);
-  const city = cleanSingleLine(rawBody.city, 80);
-  const mobile = cleanSingleLine(rawBody.mobile, 24);
-  const query = cleanMultiLine(rawBody.query, 1200);
+  const type: 'visitor' | 'property_listing' =
+    rawBody.type === 'property_listing' ? 'property_listing' : 'visitor';
   const lang: 'en' | 'hi' = rawBody.lang === 'hi' ? 'hi' : 'en';
+  const name = cleanSingleLine(rawBody.name, 80);
+  const locationArea = cleanSingleLine(rawBody.locationArea, 80);
+  const city = cleanSingleLine(rawBody.city, 80) || locationArea;
+  const mobile = cleanSingleLine(rawBody.mobile, 24);
+  const query = cleanMultiLine(rawBody.query, 1500);
+  const propertyName = cleanSingleLine(rawBody.propertyName, 120);
+  const propertyType = cleanSingleLine(rawBody.propertyType, 60);
+  const websiteOrSocial = cleanOptionalUrl(rawBody.websiteOrSocial, 200);
+  const osmUrl = cleanOptionalUrl(rawBody.osmUrl, 240);
+  const listingPlan: 'free' | 'featured' | 'claim' =
+    rawBody.listingPlan === 'featured' || rawBody.listingPlan === 'claim'
+      ? rawBody.listingPlan
+      : 'free';
 
   const mobileDigits = mobile.replace(/\D/g, '');
+  if (type === 'property_listing' && propertyName.length < 2) {
+    res.status(400).json({
+      ok: false,
+      error:
+        lang === 'hi'
+          ? 'कृपया अपने होटल, रिसॉर्ट या कैंप का नाम लिखें।'
+          : 'Please enter your hotel, resort, camp, or business name.',
+    });
+    return;
+  }
   if (name.length < 2) {
     res.status(400).json({
       ok: false,
@@ -277,7 +406,10 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   if (city.length < 2) {
     res.status(400).json({
       ok: false,
-      error: lang === 'hi' ? 'कृपया अपने शहर का नाम लिखें।' : 'Please enter your city.',
+      error:
+        lang === 'hi'
+          ? 'कृपया अपने गांव या शहर का नाम लिखें।'
+          : 'Please enter your village or city.',
     });
     return;
   }
@@ -286,8 +418,8 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       ok: false,
       error:
         lang === 'hi'
-          ? 'कृपया सही मोबाइल नंबर लिखें।'
-          : 'Please enter a valid mobile number.',
+          ? 'कृपया सही मोबाइल या व्हाट्सएप नंबर लिखें।'
+          : 'Please enter a valid mobile or WhatsApp number.',
     });
     return;
   }
@@ -296,14 +428,31 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       ok: false,
       error:
         lang === 'hi'
-          ? 'कृपया अपना प्रश्न कम से कम 8 अक्षरों में लिखें।'
-          : 'Please enter your query (at least 8 characters).',
+          ? 'कृपया कम से कम 8 अक्षरों में विवरण लिखें।'
+          : 'Please enter details (at least 8 characters).',
     });
     return;
   }
 
-  const referenceId = `JC-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-  const delivered = await deliverInquiryEmail({ name, city, mobile, query, lang }, referenceId);
+  const prefix = type === 'property_listing' ? 'JP' : 'JC';
+  const referenceId = `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+  const delivered = await deliverInquiryEmail(
+    {
+      type,
+      name,
+      city,
+      mobile,
+      query,
+      lang,
+      propertyName: propertyName || undefined,
+      propertyType: propertyType || undefined,
+      locationArea: locationArea || undefined,
+      listingPlan: type === 'property_listing' ? listingPlan : undefined,
+      websiteOrSocial: websiteOrSocial || undefined,
+      osmUrl: osmUrl || undefined,
+    },
+    referenceId
+  );
 
   if (!delivered) {
     res.status(503).json({

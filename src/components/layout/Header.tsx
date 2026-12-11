@@ -18,6 +18,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     { label: t.nav.planTrip, path: '/explore' },
     { label: t.nav.travelGuide, path: '/guide/about-jawai' },
     { label: t.nav.articles, path: '/articles' },
+    { label: t.nav.listProperty, path: '/list-property' },
     { label: t.nav.contact, path: '/contact' },
   ];
 
@@ -26,6 +27,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     if (path.startsWith('/guide')) return currentPath.startsWith('/guide');
     if (path.startsWith('/articles')) return currentPath.startsWith('/articles');
     if (path === '/explore') return currentPath === '/explore';
+    if (path === '/list-property') return currentPath === '/list-property';
     return currentPath === path;
   };
 
@@ -57,7 +59,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         {/* Zone 2: Clean single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#4C524E]"
+          className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-[#4C524E]"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);

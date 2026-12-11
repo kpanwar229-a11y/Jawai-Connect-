@@ -33,6 +33,7 @@ interface MapExplorerProps {
   onAreaChange: (area: SearchArea) => void;
   onCategoryChange: (category: PlaceCategory) => void;
   onReportCorrection: (place: OsmPlace) => void;
+  onClaimProperty?: (place: OsmPlace) => void;
   onOpenFullMap?: () => void;
   mode?: 'preview' | 'full';
   triggerNearMeCounter?: number;
@@ -51,6 +52,7 @@ export function MapExplorer({
   onAreaChange,
   onCategoryChange,
   onReportCorrection,
+  onClaimProperty,
   onOpenFullMap,
   mode = 'full',
   triggerNearMeCounter = 0,
@@ -875,6 +877,7 @@ export function MapExplorer({
                 }}
                 onLocateOnMap={handleSelectPlace}
                 onReportCorrection={onReportCorrection}
+                onClaimProperty={onClaimProperty}
               />
             ))
           )}
@@ -893,6 +896,7 @@ export function MapExplorer({
         }}
         onFocusOnMap={handleSelectPlace}
         onReportCorrection={onReportCorrection}
+        onClaimProperty={onClaimProperty}
       />
 
       {/* Mandatory OpenStreetMap Attribution & Non-Booking Disclosure */}

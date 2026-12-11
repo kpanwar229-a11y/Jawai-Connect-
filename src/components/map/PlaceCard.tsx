@@ -1,4 +1,4 @@
-import { Clock, ExternalLink, Globe, Info, MapPin, Phone } from 'lucide-react';
+import { BadgeCheck, Clock, ExternalLink, Globe, Info, MapPin, Phone } from 'lucide-react';
 import type { OsmPlace } from '../../types/osm';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
@@ -9,6 +9,7 @@ interface PlaceCardProps {
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
   onLocateOnMap: (place: OsmPlace) => void;
   onReportCorrection: (place: OsmPlace) => void;
+  onClaimProperty?: (place: OsmPlace) => void;
 }
 
 export function PlaceCard({
@@ -17,8 +18,11 @@ export function PlaceCard({
   onOpenDetails,
   onLocateOnMap,
   onReportCorrection,
+  onClaimProperty,
 }: PlaceCardProps) {
   const { t } = useLanguage();
+  const isClaimableBusiness =
+    !place.isDemo && place.primaryCategory !== 'tourist_places';
 
   return (
     <article
@@ -158,7 +162,17 @@ export function PlaceCard({
               </button>
             </div>
 
-            <div className="flex items-center gap-3 text-[#4C524E]">
+            <div className="flex flex-wrap items-center gap-3 text-[#4C524E]">
+              {isClaimableBusiness && onClaimProperty && (
+                <button
+                  type="button"
+                  onClick={() => onClaimProperty(place)}
+                  className="inline-flex items-center gap-1 font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer"
+                >
+                  <BadgeCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.placeCard.claimListing}</span>
+                </button>
+              )}
               <a
                 href={place.osmUrl}
                 target="_blank"

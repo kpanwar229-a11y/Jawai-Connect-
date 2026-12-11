@@ -9,8 +9,9 @@ export const TRANSLATIONS = {
       liveMap: 'Live Map',
       gallery: 'Gallery',
       planTrip: 'Plan Trip',
-      travelGuide: 'Travel Guide',
+      travelGuide: 'Guide',
       articles: 'Articles',
+      listProperty: 'List Hotel',
       contact: 'Contact',
       exploreMap: 'Explore Map',
       openLiveMap: 'Open Live Map',
@@ -114,6 +115,7 @@ export const TRANSLATIONS = {
       onMap: 'On Map',
       osm: 'OSM',
       correction: 'Correction',
+      claimListing: 'Own this? Claim',
       demoWarning: 'Clearly labeled demo sample — not a live business record.',
     },
     placeModal: {
@@ -152,6 +154,7 @@ export const TRANSLATIONS = {
       footerDisclaimer:
         'Informational directory sourced from OpenStreetMap, Wikipedia & public web references · Verify details directly before visiting.',
       suggestCorrection: 'Suggest Correction',
+      claimProperty: 'Own this property? Claim & Verify',
     },
     guideSection: {
       kicker: 'Original Regional Handbook',
@@ -206,6 +209,7 @@ export const TRANSLATIONS = {
       travelArticles: 'Travel Articles',
       photoGallery: 'Photo Gallery',
       tripPlanner: 'Trip Planner & Quiz',
+      listProperty: 'List Your Property (Free)',
       copyrightRegion: 'Pali, Rajasthan, India.',
       osmCreditPrefix: 'Map tiles & business listings sourced from',
       osmCreditSuffix: 'contributors (ODbL).',
@@ -249,8 +253,9 @@ export const TRANSLATIONS = {
       liveMap: 'लाइव मैप',
       gallery: 'गैलरी',
       planTrip: 'ट्रिप प्लानर',
-      travelGuide: 'ट्रैवल गाइड',
+      travelGuide: 'गाइड',
       articles: 'लेख',
+      listProperty: 'होटल जोड़ें',
       contact: 'संपर्क',
       exploreMap: 'मैप देखें',
       openLiveMap: 'लाइव मैप खोलें',
@@ -354,6 +359,7 @@ export const TRANSLATIONS = {
       onMap: 'मैप पर',
       osm: 'OSM',
       correction: 'सुधार',
+      claimListing: 'आपकी प्रॉपर्टी? क्लेम करें',
       demoWarning: 'डेमो सैंपल — यह लाइव बिजनेस रिकॉर्ड नहीं है।',
     },
     placeModal: {
@@ -392,6 +398,7 @@ export const TRANSLATIONS = {
       footerDisclaimer:
         'OpenStreetMap, विकिपीडिया और सार्वजनिक स्रोतों से प्राप्त सूचना · यात्रा से पहले विवरण सीधे सत्यापित करें।',
       suggestCorrection: 'सुधार भेजें',
+      claimProperty: 'यह आपकी प्रॉपर्टी है? क्लेम व वेरिफाई करें',
     },
     guideSection: {
       kicker: 'मूल क्षेत्रीय यात्रा पुस्तिका',
@@ -446,6 +453,7 @@ export const TRANSLATIONS = {
       travelArticles: 'ट्रैवल लेख',
       photoGallery: 'फोटो गैलरी',
       tripPlanner: 'ट्रिप प्लानर व क्विज़',
+      listProperty: 'अपना होटल फ्री लिस्ट करें',
       copyrightRegion: 'पाली, राजस्थान, भारत।',
       osmCreditPrefix: 'मैप टाइल्स और स्थान डेटा का स्रोत:',
       osmCreditSuffix: 'योगदानकर्ता (ODbL)।',
