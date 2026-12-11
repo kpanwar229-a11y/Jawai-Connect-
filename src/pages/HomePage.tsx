@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  ChevronDown,
   Compass,
   LocateFixed,
   MapPin,
@@ -11,6 +12,7 @@ import { EXPLORE_CATEGORIES } from '../data/categories';
 import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { TRAVEL_ARTICLES } from '../data/articles';
+import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { searchLocationsNominatim } from '../services/osm/nominatim';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
@@ -50,26 +52,7 @@ export function HomePage({
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroKeywordFilter, setHeroKeywordFilter] = useState('');
 
-  useSeo({
-    title:
-      lang === 'hi'
-        ? 'JAWAI CONNECT – जवाई, राजस्थान को जानें | लाइव मैप और ट्रैवल गाइड'
-        : 'JAWAI CONNECT – Discover Jawai, Rajasthan | Live Map & Travel Guide',
-    description:
-      lang === 'hi'
-        ? 'जवाई को जानें। और अधिक खोजें। जवाई बांध, बेरा और आसपास के होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट लाइव OpenStreetMap पर देखें।'
-        : 'Discover Jawai. Explore More. Search nearby hotels, resorts, camping sites, restaurants, and tourist places around Jawai Dam, Rajasthan using live OpenStreetMap data.',
-    canonicalPath: '/',
-    ogType: 'website',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'JAWAI CONNECT',
-      description:
-        'Informational OpenStreetMap tourism discovery directory and original travel guide for Jawai, Rajasthan, India.',
-      inLanguage: lang === 'hi' ? 'hi-IN' : 'en-IN',
-    },
-  });
+  useSeo(getRouteSeoData('/', window.location.origin, lang));
 
   const handleHeroSearchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -298,14 +281,17 @@ export function HomePage({
               {t.categories.heading}
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/map')}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer self-start sm:self-auto"
+          <a
+            href="/map"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/map');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             <span>{t.categories.openFullMap}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -442,14 +428,17 @@ export function HomePage({
               <p className="text-sm text-[#4C524E] leading-relaxed">
                 {TOURISM_GUIDES[0].summary}
               </p>
-              <button
-                type="button"
-                onClick={() => onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`)}
-                className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+              <a
+                href={`/guide/${TOURISM_GUIDES[0].slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/guide/${TOURISM_GUIDES[0].slug}`);
+                }}
+                className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
               >
                 <span>{t.guideSection.readGuide}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
 
@@ -481,14 +470,17 @@ export function HomePage({
                   <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/guide/${guide.slug}`)}
-                  className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer self-start sm:self-center"
+                <a
+                  href={`/guide/${guide.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/guide/${guide.slug}`);
+                  }}
+                  className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
                 >
                   <span>{t.guideSection.read}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             ))}
           </div>
@@ -541,13 +533,16 @@ export function HomePage({
                     <span className="font-mono text-[11px] text-[#4C524E] tabular-nums">
                       {village.lat.toFixed(3)}°N, {village.lng.toFixed(3)}°E
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => onExploreVillage(village)}
-                      className="text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer"
+                    <a
+                      href={`/map?village=${village.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onExploreVillage(village);
+                      }}
+                      className="text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
                     >
                       {t.villagesSection.exploreOnMap}
-                    </button>
+                    </a>
                   </div>
                 </div>
               );
@@ -614,18 +609,58 @@ export function HomePage({
               </div>
 
               <div>
-                <button
-                  type="button"
-                  onClick={() => onNavigate(`/articles/${article.slug}`)}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+                <a
+                  href={`/articles/${article.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/articles/${article.slug}`);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
                 >
                   <span>{t.articlesSection.readArticle}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             </article>
           ))}
         </div>
+
+        {/* 7. FREQUENTLY ASKED QUESTIONS (Matches FAQPage Schema.org structured data) */}
+        <section
+          aria-labelledby="jawai-faq-heading"
+          className="mt-16 pt-12 border-t border-[#DDD6C9]"
+        >
+          <div className="max-w-2xl mb-7">
+            <p className="text-xs font-medium text-[#1C3B2E]">
+              {lang === 'hi' ? 'यात्री प्रश्नोत्तर' : 'Visitor Questions'}
+            </p>
+            <h2
+              id="jawai-faq-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {lang === 'hi'
+                ? 'जवाई यात्रा से जुड़े सामान्य प्रश्न'
+                : 'Frequently Asked Questions About Jawai'}
+            </h2>
+          </div>
+
+          <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+            {HOME_FAQS.map((faq, idx) => (
+              <details key={idx} className="group p-5">
+                <summary className="flex items-center justify-between gap-4 list-none cursor-pointer font-serif text-base sm:text-lg font-medium text-[#1A1D1B] hover:text-[#1C3B2E] transition-colors">
+                  <span>{lang === 'hi' ? faq.questionHi : faq.questionEn}</span>
+                  <ChevronDown
+                    className="w-4 h-4 text-[#4C524E] shrink-0 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <p className="mt-3 text-sm text-[#4C524E] leading-relaxed max-w-3xl">
+                  {lang === 'hi' ? faq.answerHi : faq.answerEn}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* Quiet Transparency & Correction Callout */}
         <div className="mt-14 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -641,13 +676,16 @@ export function HomePage({
               {t.transparencyCallout.body}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact')}
-            className="px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer self-start lg:self-center"
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/contact');
+            }}
+            className="px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 self-start lg:self-center"
           >
             {t.transparencyCallout.cta}
-          </button>
+          </a>
         </div>
       </section>
     </main>

@@ -1,6 +1,8 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { TRAVEL_ARTICLES, getArticleBySlug } from '../data/articles';
+import { getRouteSeoData } from '../data/seoRoutes';
 import { LandscapeFigure } from '../components/LandscapeFigure';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -10,32 +12,15 @@ interface ArticlesPageProps {
 }
 
 export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const article = slug ? getArticleBySlug(slug) : undefined;
 
   useSeo(
-    article
-      ? {
-          title: article.seoTitle,
-          description: article.seoDescription,
-          canonicalPath: `/articles/${article.slug}`,
-          ogType: 'article',
-          jsonLd: {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: article.title,
-            description: article.seoDescription,
-            inLanguage: 'en-IN',
-            publisher: { '@type': 'Organization', name: 'JAWAI CONNECT' },
-          },
-        }
-      : {
-          title: 'Travel Articles & Field Notes – Jawai, Rajasthan | JAWAI CONNECT',
-          description:
-            'Original editorial essays and practical travel notes on Jawai’s granite hills, winter birdwatching, slow Rajasthan road routes, and open map data.',
-          canonicalPath: '/articles',
-          ogType: 'website',
-        }
+    getRouteSeoData(
+      article ? `/articles/${article.slug}` : '/articles',
+      window.location.origin,
+      lang
+    )
   );
 
   if (article) {
@@ -43,14 +28,27 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
 
     return (
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
-        <button
-          type="button"
-          onClick={() => onNavigate('/articles')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline mb-8 cursor-pointer"
+        <Breadcrumbs
+          items={[
+            { label: t.nav.home, path: '/' },
+            { label: t.nav.articles, path: '/articles' },
+            { label: article.title },
+          ]}
+          onNavigate={onNavigate}
+          className="mb-5"
+        />
+
+        <a
+          href="/articles"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/articles');
+          }}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline mb-8"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>{t.articlesSection.allArticles}</span>
-        </button>
+        </a>
 
         <article>
           <header className="space-y-4 pb-6 border-b border-[#DDD6C9]">
@@ -107,11 +105,14 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {related.map((item) => (
-              <button
+              <a
                 key={item.slug}
-                type="button"
-                onClick={() => onNavigate(`/articles/${item.slug}`)}
-                className="text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors cursor-pointer"
+                href={`/articles/${item.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/articles/${item.slug}`);
+                }}
+                className="text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors block"
               >
                 <p className="text-xs text-[#4C524E]">
                   {item.topic} · {item.readingTime}
@@ -119,7 +120,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                 <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-1">
                   {item.title}
                 </h3>
-              </button>
+              </a>
             ))}
           </div>
         </section>
@@ -129,6 +130,14 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.nav.articles },
+        ]}
+        onNavigate={onNavigate}
+        className="mb-5"
+      />
       <div className="max-w-2xl space-y-3 mb-10">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.articlesSection.kicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B]">
@@ -179,14 +188,17 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             </div>
 
             <div className="px-6 pb-6">
-              <button
-                type="button"
-                onClick={() => onNavigate(`/articles/${item.slug}`)}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+              <a
+                href={`/articles/${item.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/articles/${item.slug}`);
+                }}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
               >
                 <span>{t.articlesSection.readFull}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
+              </a>
             </div>
           </article>
         ))}

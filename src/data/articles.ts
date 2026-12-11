@@ -5,7 +5,7 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
   {
     slug: 'granite-hills-and-coexistence',
     title: 'Granite Monoliths and Quiet Coexistence in Southern Pali',
-    seoTitle: 'Granite Monoliths and Quiet Coexistence in Jawai | JAWAI CONNECT',
+    seoTitle: 'Granite Monoliths & Coexistence in Jawai | JAWAI CONNECT',
     seoDescription:
       'How Jawai’s ancient Aravalli granite hills and pastoral traditions shaped one of Rajasthan’s most unusual shared landscapes.',
     topic: 'Landscape & Culture',
@@ -34,7 +34,7 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
   {
     slug: 'winter-birdlife-at-jawai-dam',
     title: 'Dawn on the Reservoir: Winter Birdwatching Around Jawai Dam',
-    seoTitle: 'Winter Birdwatching Around Jawai Dam, Rajasthan | JAWAI CONNECT',
+    seoTitle: 'Winter Birdwatching at Jawai Dam | JAWAI CONNECT',
     seoDescription:
       'A seasonal look at migratory waterfowl, shoreline habitats, and patient birdwatching ethics around Jawai Dam in winter.',
     topic: 'Nature & Birdlife',
@@ -63,7 +63,7 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
   {
     slug: 'slow-road-trip-udaipur-jawai-jodhpur',
     title: 'Connecting Udaipur, Ranakpur, Jawai, and Jodhpur at a Slower Pace',
-    seoTitle: 'Udaipur to Jodhpur Road Route via Ranakpur and Jawai | JAWAI CONNECT',
+    seoTitle: 'Udaipur to Jodhpur Road Trip via Jawai | JAWAI CONNECT',
     seoDescription:
       'Plan a balanced Rajasthan road journey linking Udaipur, Ranakpur, Jawai Dam, and Jodhpur without rushing rural transfers.',
     topic: 'Itinerary Planning',

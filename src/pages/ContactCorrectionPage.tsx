@@ -7,15 +7,19 @@ import {
 } from '../services/firebase/architecture';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { getRouteSeoData } from '../data/seoRoutes';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 
 interface ContactCorrectionPageProps {
   prefilledPlace: OsmPlace | null;
   onClearPrefill: () => void;
+  onNavigate: (path: string) => void;
 }
 
 export function ContactCorrectionPage({
   prefilledPlace,
   onClearPrefill,
+  onNavigate,
 }: ContactCorrectionPageProps) {
   const { lang, t } = useLanguage();
   const [requestType, setRequestType] =
@@ -30,12 +34,7 @@ export function ContactCorrectionPage({
   const [submitting, setSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<CorrectionRequestRecord | null>(null);
 
-  useSeo({
-    title: 'Contact, Listing Corrections & Removal Requests | JAWAI CONNECT',
-    description:
-      'Submit a business listing correction, data update, or removal request to JAWAI CONNECT, or learn how to update public OpenStreetMap entries directly.',
-    canonicalPath: '/contact',
-  });
+  useSeo(getRouteSeoData('/contact', window.location.origin, lang));
 
   useEffect(() => {
     if (prefilledPlace) {
@@ -93,6 +92,14 @@ export function ContactCorrectionPage({
 
   return (
     <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.nav.contact },
+        ]}
+        onNavigate={onNavigate}
+        className="mb-5"
+      />
       <div className="max-w-2xl space-y-3 mb-10">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.contact.kicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">

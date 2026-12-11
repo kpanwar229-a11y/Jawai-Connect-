@@ -1,22 +1,26 @@
 import { ArrowRight } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { getRouteSeoData } from '../data/seoRoutes';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 
 interface LegalPageProps {
   onNavigate: (path: string) => void;
 }
 
 export function AboutPage({ onNavigate }: LegalPageProps) {
-  const { t } = useLanguage();
-  useSeo({
-    title: 'About JAWAI CONNECT – Open Tourism Discovery for Jawai, Rajasthan',
-    description:
-      'Learn how JAWAI CONNECT provides transparent OpenStreetMap-powered tourism discovery and original travel guides for Jawai Dam and Pali, Rajasthan.',
-    canonicalPath: '/about',
-  });
+  const { lang, t } = useLanguage();
+  useSeo(getRouteSeoData('/about', window.location.origin, lang));
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.footer.about },
+        ]}
+        onNavigate={onNavigate}
+      />
       <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.aboutKicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
@@ -57,30 +61,35 @@ export function AboutPage({ onNavigate }: LegalPageProps) {
         <p className="text-sm text-[#4C524E] leading-relaxed">
           If you manage a property or local attraction around Jawai and notice outdated public data, visit our Contact &amp; Correction page for assistance.
         </p>
-        <button
-          type="button"
-          onClick={() => onNavigate('/contact')}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+        <a
+          href="/contact"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/contact');
+          }}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
         >
           <span>Go to Contact &amp; Corrections</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </button>
+        </a>
       </section>
     </main>
   );
 }
 
 export function PrivacyPage({ onNavigate }: LegalPageProps) {
-  const { t } = useLanguage();
-  useSeo({
-    title: 'Privacy Policy | JAWAI CONNECT',
-    description:
-      'Privacy policy for JAWAI CONNECT explaining browser geolocation handling, OpenStreetMap API queries, local caching, and contact requests.',
-    canonicalPath: '/privacy',
-  });
+  const { lang, t } = useLanguage();
+  useSeo(getRouteSeoData('/privacy', window.location.origin, lang));
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.footer.privacy },
+        ]}
+        onNavigate={onNavigate}
+      />
       <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.privacyKicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
@@ -121,13 +130,16 @@ export function PrivacyPage({ onNavigate }: LegalPageProps) {
 
         <p className="text-sm text-[#4C524E] pt-2">
           Questions regarding privacy or data removal can be sent via our{' '}
-          <button
-            type="button"
-            onClick={() => onNavigate('/contact')}
-            className="text-[#1C3B2E] font-medium underline cursor-pointer"
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/contact');
+            }}
+            className="text-[#1C3B2E] font-medium underline"
           >
             Contact &amp; Corrections page
-          </button>
+          </a>
           .
         </p>
       </div>
@@ -136,16 +148,18 @@ export function PrivacyPage({ onNavigate }: LegalPageProps) {
 }
 
 export function DisclaimerPage({ onNavigate }: LegalPageProps) {
-  const { t } = useLanguage();
-  useSeo({
-    title: 'Disclaimer & OpenStreetMap Attribution | JAWAI CONNECT',
-    description:
-      'Important disclaimer for JAWAI CONNECT: informational directory only, OpenStreetMap ODbL data notice, no booking or availability guarantees.',
-    canonicalPath: '/disclaimer',
-  });
+  const { lang, t } = useLanguage();
+  useSeo(getRouteSeoData('/disclaimer', window.location.origin, lang));
 
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-8">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.footer.disclaimer },
+        ]}
+        onNavigate={onNavigate}
+      />
       <header className="space-y-3 pb-6 border-b border-[#DDD6C9]">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.legal.disclaimerKicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
@@ -199,13 +213,16 @@ export function DisclaimerPage({ onNavigate }: LegalPageProps) {
           </h2>
           <p>
             If you believe a listing displayed from OpenStreetMap contains an error or requires removal assistance, please submit a notice through our{' '}
-            <button
-              type="button"
-              onClick={() => onNavigate('/contact')}
-              className="text-[#1C3B2E] font-medium underline cursor-pointer"
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/contact');
+              }}
+              className="text-[#1C3B2E] font-medium underline"
             >
               Correction &amp; Removal page
-            </button>
+            </a>
             .
           </p>
         </section>

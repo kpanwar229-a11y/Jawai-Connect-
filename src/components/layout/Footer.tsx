@@ -65,15 +65,18 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#C7C2B8]">
               {JAWAI_VILLAGES.map((village) => (
                 <li key={village.slug}>
-                  <button
-                    type="button"
-                    onClick={() => onExploreVillage(village)}
-                    className="hover:text-[#FDFCF9] hover:underline transition-colors text-left cursor-pointer"
+                  <a
+                    href={`/map?village=${village.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onExploreVillage(village);
+                    }}
+                    className="hover:text-[#FDFCF9] hover:underline transition-colors text-left inline-block"
                   >
                     {lang === 'hi'
                       ? t.villageNamesHi[village.slug]?.name ?? village.name
                       : village.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -128,6 +131,16 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                   className="hover:text-[#FDFCF9] hover:underline transition-colors"
                 >
                   {t.footer.travelArticles}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/sitemap.xml"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  Sitemap (XML)
                 </a>
               </li>
             </ul>

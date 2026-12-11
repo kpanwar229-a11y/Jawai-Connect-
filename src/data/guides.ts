@@ -10,7 +10,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'about-jawai',
     title: 'About Jawai',
-    seoTitle: 'About Jawai, Rajasthan – Geography, Wildlife & Culture | JAWAI CONNECT',
+    seoTitle: 'About Jawai, Rajasthan – Hills & Culture | JAWAI CONNECT',
     seoDescription:
       'Discover Jawai in Pali district, Rajasthan: ancient granite hills, Jawai Dam reservoir, pastoral Rabari heritage, and human-wildlife coexistence.',
     eyebrow: 'Regional Overview',
@@ -52,7 +52,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-dam-travel-guide',
     title: 'Jawai Dam Travel Guide',
-    seoTitle: 'Jawai Dam Travel Guide – Reservoir, Viewpoints & Birdlife | JAWAI CONNECT',
+    seoTitle: 'Jawai Dam Travel Guide – Reservoir & Birds | JAWAI CONNECT',
     seoDescription:
       'Plan your visit to Jawai Dam in Pali, Rajasthan. Learn about dam history, sunrise viewpoints, winter migratory birds, and local access guidelines.',
     eyebrow: 'Landmark Guide',
@@ -99,7 +99,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'best-time-to-visit',
     title: 'Best Time to Visit Jawai',
-    seoTitle: 'Best Time to Visit Jawai – Seasons, Weather & Wildlife Calendar | JAWAI CONNECT',
+    seoTitle: 'Best Time to Visit Jawai – Seasons Guide | JAWAI CONNECT',
     seoDescription:
       'Month-by-month weather guide for Jawai, Rajasthan. Compare winter birdwatching, spring drives, monsoon greenery, and summer heat before traveling.',
     eyebrow: 'Seasonal Planning',
@@ -148,7 +148,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'how-to-reach',
     title: 'How to Reach Jawai',
-    seoTitle: 'How to Reach Jawai – Nearest Airport, Railway Stations & Road Routes | JAWAI CONNECT',
+    seoTitle: 'How to Reach Jawai – Train, Air & Road | JAWAI CONNECT',
     seoDescription:
       'Travel logistics for reaching Jawai Dam and Bera in Rajasthan by train (Jawai Bandh, Falna, Mori Bera), air (Udaipur, Jodhpur), and highway road routes.',
     eyebrow: 'Transit & Routes',
@@ -196,7 +196,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'leopard-safari-guide',
     title: 'Jawai Leopard Safari Guide',
-    seoTitle: 'Jawai Leopard Safari Guide – Ethics, Timings & Responsible Viewing | JAWAI CONNECT',
+    seoTitle: 'Jawai Leopard Safari Guide – Ethics & Tips | JAWAI CONNECT',
     seoDescription:
       'Independent informational guide to Jawai leopard excursions: typical morning and evening windows, granite hill terrain, and ethical wildlife viewing rules.',
     eyebrow: 'Wildlife & Ethics',
@@ -244,7 +244,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'nearby-villages',
     title: 'Nearby Villages Around Jawai',
-    seoTitle: 'Nearby Villages Around Jawai – Bera, Sena, Perwa, Bisalpur & Sumerpur | JAWAI CONNECT',
+    seoTitle: 'Nearby Villages Around Jawai – Bera & More | JAWAI CONNECT',
     seoDescription:
       'Explore villages around Jawai Dam including Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, and Bijapur with interactive map links.',
     eyebrow: 'Local Geography',
@@ -284,7 +284,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'travel-safety-tips',
     title: 'Travel Safety and Visitor Tips',
-    seoTitle: 'Jawai Travel Safety & Visitor Tips – Practical Checklist | JAWAI CONNECT',
+    seoTitle: 'Jawai Travel Safety & Visitor Tips | JAWAI CONNECT',
     seoDescription:
       'Practical safety advice for visiting Jawai, Rajasthan: rural night driving, wildlife distance, mobile connectivity, hydration, and village etiquette.',
     eyebrow: 'Visitor Advisory',

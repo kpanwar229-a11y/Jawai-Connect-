@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
 import { JAWAI_DAM_CENTER } from './services/osm/overpass';
+import { JAWAI_VILLAGES } from './data/villages';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
@@ -11,6 +12,16 @@ import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
 import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
 import { LanguageProvider } from './context/LanguageContext';
 
+const VALID_CATEGORIES: PlaceCategory[] = [
+  'all',
+  'hotels',
+  'resorts',
+  'safari',
+  'camping',
+  'restaurants',
+  'tourist_places',
+];
+
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
   return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
@@ -20,8 +31,32 @@ function AppContent() {
   const [currentPath, setCurrentPath] = useState<string>(() =>
     normalizePath(window.location.pathname)
   );
-  const [mapArea, setMapArea] = useState<SearchArea>(JAWAI_DAM_CENTER);
-  const [activeCategory, setActiveCategory] = useState<PlaceCategory>('all');
+  const [mapArea, setMapArea] = useState<SearchArea>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const villageSlug = params.get('village');
+    if (villageSlug) {
+      const matched = JAWAI_VILLAGES.find((v) => v.slug === villageSlug);
+      if (matched) {
+        return {
+          label: `${matched.name}, ${matched.district}`,
+          lat: matched.lat,
+          lng: matched.lng,
+          zoom: matched.zoom,
+          radiusMeters: 25000,
+        };
+      }
+    }
+    return JAWAI_DAM_CENTER;
+  });
+  const [activeCategory, setActiveCategory] = useState<PlaceCategory>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cat = params.get('category') as PlaceCategory | null;
+    return cat && VALID_CATEGORIES.includes(cat) ? cat : 'all';
+  });
+  const [mapInitialKeyword] = useState<string>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return (params.get('q') || '').trim().slice(0, 80);
+  });
   const [nearMeCounter, setNearMeCounter] = useState(0);
   const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
 
@@ -115,8 +150,10 @@ function AppContent() {
         <LiveMapPage
           area={mapArea}
           activeCategory={activeCategory}
+          initialKeyword={mapInitialKeyword}
           onAreaChange={setMapArea}
           onCategoryChange={setActiveCategory}
+          onNavigate={navigate}
           onReportCorrection={handleReportCorrection}
           triggerNearMeCounter={nearMeCounter}
         />
@@ -149,6 +186,7 @@ function AppContent() {
         <ContactCorrectionPage
           prefilledPlace={correctionPlace}
           onClearPrefill={() => setCorrectionPlace(null)}
+          onNavigate={navigate}
         />
       );
     }

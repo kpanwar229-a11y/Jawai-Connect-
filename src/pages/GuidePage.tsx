@@ -1,8 +1,10 @@
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { TOURISM_GUIDES, getGuideBySlug } from '../data/guides';
 import { JAWAI_VILLAGES } from '../data/villages';
+import { getRouteSeoData } from '../data/seoRoutes';
 import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { LandscapeFigure } from '../components/LandscapeFigure';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -28,26 +30,19 @@ export function GuidePage({
   const displayGuideTitle = (g: (typeof TOURISM_GUIDES)[number]) =>
     lang === 'hi' ? t.guideTitlesHi[g.slug] ?? g.title : g.title;
 
-  useSeo({
-    title: guide.seoTitle,
-    description: guide.seoDescription,
-    canonicalPath: `/guide/${guide.slug}`,
-    ogType: 'article',
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Article',
-      headline: guide.title,
-      description: guide.seoDescription,
-      inLanguage: 'en-IN',
-      publisher: {
-        '@type': 'Organization',
-        name: 'JAWAI CONNECT',
-      },
-    },
-  });
+  useSeo(getRouteSeoData(`/guide/${guide.slug}`, window.location.origin, lang));
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.nav.travelGuide, path: '/guide/about-jawai' },
+          { label: displayGuideTitle(guide) },
+        ]}
+        onNavigate={onNavigate}
+        className="mb-6"
+      />
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Sidebar Chapter Index */}
         <aside
@@ -228,10 +223,13 @@ export function GuidePage({
             className="mt-12 pt-6 border-t border-[#DDD6C9] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4"
           >
             {prevGuide ? (
-              <button
-                type="button"
-                onClick={() => onNavigate(`/guide/${prevGuide.slug}`)}
-                className="text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 hover:border-[#1C3B2E] transition-colors cursor-pointer sm:max-w-xs"
+              <a
+                href={`/guide/${prevGuide.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/guide/${prevGuide.slug}`);
+                }}
+                className="text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 hover:border-[#1C3B2E] transition-colors sm:max-w-xs"
               >
                 <span className="text-xs text-[#4C524E] inline-flex items-center gap-1">
                   <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -240,16 +238,19 @@ export function GuidePage({
                 <p className="font-serif text-base font-medium text-[#1A1D1B] mt-1">
                   {displayGuideTitle(prevGuide)}
                 </p>
-              </button>
+              </a>
             ) : (
               <div />
             )}
 
             {nextGuide && (
-              <button
-                type="button"
-                onClick={() => onNavigate(`/guide/${nextGuide.slug}`)}
-                className="text-left sm:text-right rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 hover:border-[#1C3B2E] transition-colors cursor-pointer sm:max-w-xs"
+              <a
+                href={`/guide/${nextGuide.slug}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/guide/${nextGuide.slug}`);
+                }}
+                className="text-left sm:text-right rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 hover:border-[#1C3B2E] transition-colors sm:max-w-xs"
               >
                 <span className="text-xs text-[#4C524E] inline-flex items-center sm:justify-end gap-1">
                   {t.guideSection.nextChapter}
@@ -258,7 +259,7 @@ export function GuidePage({
                 <p className="font-serif text-base font-medium text-[#1A1D1B] mt-1">
                   {displayGuideTitle(nextGuide)}
                 </p>
-              </button>
+              </a>
             )}
           </nav>
         </article>

@@ -1,13 +1,17 @@
 import type { OsmPlace, PlaceCategory, SearchArea } from '../types/osm';
 import { MapExplorer } from '../components/map/MapExplorer';
+import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { getRouteSeoData } from '../data/seoRoutes';
 
 interface LiveMapPageProps {
   area: SearchArea;
   activeCategory: PlaceCategory;
+  initialKeyword?: string;
   onAreaChange: (area: SearchArea) => void;
   onCategoryChange: (category: PlaceCategory) => void;
+  onNavigate: (path: string) => void;
   onReportCorrection: (place: OsmPlace) => void;
   triggerNearMeCounter: number;
 }
@@ -15,28 +19,28 @@ interface LiveMapPageProps {
 export function LiveMapPage({
   area,
   activeCategory,
+  initialKeyword = '',
   onAreaChange,
   onCategoryChange,
+  onNavigate,
   onReportCorrection,
   triggerNearMeCounter,
 }: LiveMapPageProps) {
   const { lang, t } = useLanguage();
 
-  useSeo({
-    title:
-      lang === 'hi'
-        ? 'लाइव मैप – जवाई बांध, होटल, रिसॉर्ट, सफारी और कैंपिंग | JAWAI CONNECT'
-        : 'Live Interactive Map – Jawai Dam, Hotels, Camps & Places | JAWAI CONNECT',
-    description:
-      lang === 'hi'
-        ? 'जवाई बांध, बेरा, सुमेरपुर और आसपास के गांवों का लाइव OpenStreetMap मैप। होटल, रिसॉर्ट, सफारी, कैंपिंग और रेस्टोरेंट खोजें।'
-        : 'Explore the live OpenStreetMap directory for Jawai Dam, Bera, Sumerpur, and nearby Rajasthan villages. Search hotels, resorts, camping sites, restaurants, and tourist viewpoints.',
-    canonicalPath: '/map',
-    ogType: 'website',
-  });
+  useSeo(getRouteSeoData('/map', window.location.origin, lang));
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-10">
+      <Breadcrumbs
+        items={[
+          { label: t.nav.home, path: '/' },
+          { label: t.nav.liveMap },
+        ]}
+        onNavigate={onNavigate}
+        className="mb-4"
+      />
+
       <div className="mb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <p className="text-xs font-medium text-[#1C3B2E]">
@@ -54,6 +58,7 @@ export function LiveMapPage({
       <MapExplorer
         area={area}
         activeCategory={activeCategory}
+        initialKeyword={initialKeyword}
         onAreaChange={onAreaChange}
         onCategoryChange={onCategoryChange}
         onReportCorrection={onReportCorrection}

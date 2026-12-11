@@ -4,6 +4,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import {
+  SITE_NAME,
+  buildAbsoluteUrl,
+  getRouteSeoData,
+  getSitemapEntries,
+} from './src/data/seoRoutes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -577,10 +583,167 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function resolveSiteOrigin(req: express.Request): string {
+  const envUrl = process.env.APP_URL?.trim();
+  if (envUrl && envUrl !== 'MY_APP_URL') {
+    try {
+      const parsed = new URL(envUrl);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Fall through to request host
+    }
+  }
+  const proto = req.protocol === 'https' ? 'https' : 'http';
+  const rawHost = req.get('host') || `localhost:${PORT}`;
+  const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '');
+  return `${proto}://${safeHost}`;
+}
+
+function getGoogleVerificationToken(): string | undefined {
+  const raw = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  if (!raw) return undefined;
+  const contentMatch = raw.match(/content\s*=\s*["']([^"']+)["']/i);
+  const candidate = (contentMatch ? contentMatch[1] : raw).trim();
+  if (/^[a-zA-Z0-9._-]{8,128}$/.test(candidate)) {
+    return candidate;
+  }
+  return undefined;
+}
+
+function buildSeoHeadHtml(pathname: string, origin: string, lang: 'en' | 'hi' = 'en'): string {
+  const seo = getRouteSeoData(pathname, origin, lang);
+  const canonicalUrl = buildAbsoluteUrl(origin, seo.canonicalPath);
+  const imageUrl = buildAbsoluteUrl(origin, seo.ogImage);
+  const primaryLocale = seo.lang === 'hi' ? 'hi_IN' : 'en_IN';
+  const altLocale = seo.lang === 'hi' ? 'en_IN' : 'hi_IN';
+  const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
+  const gscToken = getGoogleVerificationToken();
+
+  const tags = [
+    `<title>${escapeHtmlAttr(seo.title)}</title>`,
+    `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords)}" />`,
+    `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
+    ...(gscToken
+      ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(gscToken)}" />`]
+      : []),
+    `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
+    `<meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />`,
+    `<meta property="og:site_name" content="${escapeHtmlAttr(SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${primaryLocale}" />`,
+    `<meta property="og:locale:alternate" content="${altLocale}" />`,
+    `<meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`,
+    `<meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
+    `<meta property="og:image" content="${escapeHtmlAttr(imageUrl)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtmlAttr(imageUrl)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
+    `<script id="jawai-dynamic-jsonld" type="application/ld+json">${safeJsonLd}</script>`,
+  ];
+
+  return tags.join('\n    ');
+}
+
+function injectSeoIntoHtml(
+  html: string,
+  pathname: string,
+  origin: string,
+  lang: 'en' | 'hi' = 'en'
+): string {
+  const seoHead = buildSeoHeadHtml(pathname, origin, lang);
+  const updatedHtml = html.replace(
+    /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,
+    `<!-- SEO_HEAD_START -->\n    ${seoHead}\n    <!-- SEO_HEAD_END -->`
+  );
+  if (lang === 'hi') {
+    return updatedHtml.replace('<html lang="en">', '<html lang="hi">');
+  }
+  return updatedHtml;
+}
+
 async function createServer() {
   const app = express();
   app.set('trust proxy', 1);
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    next();
+  });
   app.use(express.json({ limit: '32kb' }));
+
+  app.get('/robots.txt', (req, res) => {
+    const origin = resolveSiteOrigin(req);
+    const robotsTxt = [
+      'User-agent: *',
+      'Allow: /',
+      'Disallow: /api/',
+      '',
+      `Sitemap: ${origin}/sitemap.xml`,
+      '',
+    ].join('\n');
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(robotsTxt);
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const origin = resolveSiteOrigin(req);
+    const today = new Date().toISOString().split('T')[0];
+    const entries = getSitemapEntries();
+
+    const urlBlocks = entries
+      .map((entry) => {
+        const loc = escapeXml(buildAbsoluteUrl(origin, entry.path));
+        const imageBlock = entry.image
+          ? `\n    <image:image>\n      <image:loc>${escapeXml(buildAbsoluteUrl(origin, entry.image.loc))}</image:loc>\n      <image:title>${escapeXml(entry.image.title)}</image:title>\n      <image:caption>${escapeXml(entry.image.caption)}</image:caption>\n    </image:image>`
+          : '';
+        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>${imageBlock}\n  </url>`;
+      })
+      .join('\n');
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlBlocks}\n</urlset>\n`;
+
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(xml);
+  });
+
+  // Google Search Console HTML file verification (when GOOGLE_VERIFICATION_FILE is configured)
+  app.get('/:filename(google[a-zA-Z0-9_-]+\\.html)', (req, res, next) => {
+    const configured = process.env.GOOGLE_VERIFICATION_FILE?.trim();
+    if (
+      configured &&
+      /^google[a-zA-Z0-9_-]{4,64}\.html$/.test(configured) &&
+      req.params.filename === configured
+    ) {
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(`google-site-verification: ${configured}`);
+      return;
+    }
+    next();
+  });
 
   app.post('/api/place-info', async (req, res) => {
     const clientIp = req.ip || 'unknown';
@@ -800,22 +963,50 @@ STRICT RULES:
 
   if (IS_PROD) {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.use((_req, res) => {
-      const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
-        res.sendFile(indexFile);
-      } else {
+    const indexFile = path.join(distDir, 'index.html');
+    const cachedProdTemplate = fs.existsSync(indexFile)
+      ? fs.readFileSync(indexFile, 'utf-8')
+      : null;
+
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', (req, res) => {
+      if (!cachedProdTemplate) {
         res.status(404).send('Build output not found.');
+        return;
       }
+      const origin = resolveSiteOrigin(req);
+      const langParam = req.query.lang === 'hi' ? 'hi' : 'en';
+      const rendered = injectSeoIntoHtml(cachedProdTemplate, req.path, origin, langParam);
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.send(rendered);
     });
   } else {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
-      appType: 'spa',
+      appType: 'custom',
     });
     app.use(vite.middlewares);
+
+    app.get('*', async (req, res, next) => {
+      // Skip non-HTML asset paths that slipped past Vite middleware
+      if (/\.[a-zA-Z0-9]{2,6}$/.test(req.path)) {
+        next();
+        return;
+      }
+      try {
+        const indexPath = path.resolve(__dirname, 'index.html');
+        const rawTemplate = fs.readFileSync(indexPath, 'utf-8');
+        const origin = resolveSiteOrigin(req);
+        const langParam = req.query.lang === 'hi' ? 'hi' : 'en';
+        const withSeo = injectSeoIntoHtml(rawTemplate, req.path, origin, langParam);
+        const transformed = await vite.transformIndexHtml(req.originalUrl, withSeo);
+        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+      } catch (err) {
+        vite.ssrFixStacktrace(err as Error);
+        next(err);
+      }
+    });
   }
 
   app.listen(PORT, '0.0.0.0', () => {
