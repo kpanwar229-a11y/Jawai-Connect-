@@ -148,9 +148,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'how-to-reach',
     title: 'How to Reach Jawai',
-    seoTitle: 'How to Reach Jawai – Train, Air & Road | JAWAI CONNECT',
+    seoTitle: 'How to Reach Jawai – Jawai Station & Routes | JAWAI CONNECT',
     seoDescription:
-      'Travel logistics for reaching Jawai Dam and Bera in Rajasthan by train (Jawai Bandh, Falna, Mori Bera), air (Udaipur, Jodhpur), and highway road routes.',
+      'Reach Jawai Dam & Bera via Jawai Bandh station (JWB), Falna Junction (FA), Mori Bera (MOI), Udaipur/Jodhpur airports & NH 62 road routes.',
     eyebrow: 'Transit & Routes',
     readingTime: '5 min read',
     summary:
@@ -196,9 +196,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'leopard-safari-guide',
     title: 'Jawai Leopard Safari Guide',
-    seoTitle: 'Jawai Leopard Safari Guide – Ethics & Tips | JAWAI CONNECT',
+    seoTitle: 'Jawai Leopard Safari – Timings, Zones & Tips | JAWAI CONNECT',
     seoDescription:
-      'Independent informational guide to Jawai leopard excursions: typical morning and evening windows, granite hill terrain, and ethical wildlife viewing rules.',
+      'Complete Jawai safari guide: morning & evening leopard safari timings, Bera & Jawai Bandh granite hill zones, 4x4 jeep tips & ethical wildlife viewing rules.',
     eyebrow: 'Wildlife & Ethics',
     readingTime: '5 min read',
     summary:
@@ -324,6 +324,147 @@ export const TOURISM_GUIDES: GuidePageData[] = [
           'Carry sufficient cash for small rural purchases, as card terminals may be unavailable outside main towns.',
           'Confirm all stay details, directions, and local timings directly with the relevant establishment using official contact details.',
           'Pack out all plastic wrappers and bottles to keep the Jawai catchment clean.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-hotels-resorts-stay',
+    title: 'Jawai Hotels, Resorts & Stay Guide',
+    seoTitle: 'Jawai Hotels, Resorts & Best Stays Near Dam | JAWAI CONNECT',
+    seoDescription:
+      'Compare Jawai hotels, boutique resorts, homestays & family stays around Jawai Bandh, Bera, Sumerpur & Falna. Find stays on our Live Map with 0% commission.',
+    eyebrow: 'Stays & Accommodation',
+    readingTime: '5 min read',
+    summary:
+      'How to choose the right Jawai stay—comparing hillside resorts in Bera, lakeside stays near Jawai Bandh, and budget hotels in Sumerpur and Falna.',
+    heroImage: '/gallery-images/wilderness-tents-dusk.jpg',
+    heroCaption: 'Dusk over granite hills and countryside stay zones in the Jawai region of Pali, Rajasthan.',
+    mapFocus: {
+      label: 'Jawai Bandh & Bera Hotels',
+      lat: 25.075,
+      lng: 73.145,
+      zoom: 12,
+      category: 'hotels',
+    },
+    practicalNotes: [
+      { label: 'Hillside & Resort Belt', value: 'Bera, Sena, Perwa, Bisalpur & Jawai Bandh' },
+      { label: 'Budget Hotel Hubs', value: 'Sumerpur (~10 km) & Falna Station (~23 km)' },
+      { label: 'Stay Types', value: 'Budget hotels, farm homestays, boutique resorts & luxury camps' },
+      { label: 'Booking Note', value: 'Use Live Map to contact properties directly (0% commission)' },
+    ],
+    sections: [
+      {
+        heading: 'Where to Stay in Jawai: Choosing the Right Zone',
+        paragraphs: [
+          'Travelers searching for Jawai hotels or a Jawai stay quickly notice that properties are spread across several peaceful villages rather than one crowded street. Staying around Bera, Sena, Perwa, or Bisalpur puts you closest to granite leopard hills and quiet countryside tracks, while Jawai Bandh places you right beside the dam embankment and railway station.',
+          'For budget-friendly Jawai hotels, highway convenience, and quick access to pharmacies, ATMs, and local restaurants, Sumerpur (roughly 10 km from Jawai Dam) and Falna Junction offer practical rooms with easy morning drives into the safari belt.',
+        ],
+      },
+      {
+        heading: 'Comparing Hotels, Resorts, and Village Homestays',
+        paragraphs: [
+          'Jawai stays span three clear tiers: clean town hotels and family homestays for road-trippers, mid-range countryside resorts with pools and gardens, and boutique heritage lodges overlooking granite domes. Because many countryside stays include meals or arrange morning and evening 4x4 safari drives, always check what is included before confirming.',
+        ],
+        bullets: [
+          'Verify exact village coordinates on the JAWAI CONNECT Live Map so you know your drive time to Jawai Dam and Bera hills.',
+          'Ask directly about meal plans (breakfast/dinner), since late-night standalone restaurants are limited in rural villages.',
+          'Book early for October–March weekends, Diwali, Christmas, and New Year holidays when Jawai resorts fill fastest.',
+          'Own a hotel or resort in Jawai? Submit a free listing on JAWAI CONNECT so travelers can contact your desk directly.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-safari-camps',
+    title: 'Jawai Safari Camps & Tent Stay Guide',
+    seoTitle: 'Jawai Camp & Safari Tent Stays in Bera | JAWAI CONNECT',
+    seoDescription:
+      'Explore Jawai safari camps, luxury tented stays & riverside glamping near Bera and Jawai Dam. Compare camp zones, seasons, stargazing & live camping map.',
+    eyebrow: 'Camping & Glamping',
+    readingTime: '5 min read',
+    summary:
+      'A practical guide to Jawai camp stays—from canvas luxury leopard camps and countryside glamping tents to bonfire evenings and starry desert skies.',
+    heroImage: '/gallery-images/wilderness-tents-dusk.jpg',
+    heroCaption: 'Evening glow around a Jawai wilderness safari camp beneath Aravalli granite silhouettes.',
+    mapFocus: {
+      label: 'Bera & Jawai Safari Camps',
+      lat: 25.04,
+      lng: 73.14,
+      zoom: 12,
+      category: 'camping',
+    },
+    practicalNotes: [
+      { label: 'Popular Camp Belt', value: 'Bera, Jawai Bandh, Perwa, Sena & Bisalpur' },
+      { label: 'Best Camping Season', value: 'October to March (crisp nights & clear skies)' },
+      { label: 'Key Experiences', value: 'Morning/evening 4x4 safari, bonfires & stargazing' },
+      { label: 'Map Filter', value: 'Select "Camping" on our Live Map to inspect camp locations' },
+    ],
+    sections: [
+      {
+        heading: 'Why Travelers Choose a Jawai Safari Camp',
+        paragraphs: [
+          'A Jawai safari camp delivers one of Rajasthan’s most distinctive outdoor stays: spacious canvas tents or stone-and-canvas cottages set against raw granite boulders, open scrubland, and quiet village pastures. Unlike city hotels, camp stays keep you immersed in dawn birdsong, sunset tea overlooking the hills, and unpolluted night skies.',
+          'Most established safari camps in Jawai and Bera feature attached modern bathrooms, seasonal air-conditioning or winter heating, private sit-outs, and curated local Rajasthani dining.',
+        ],
+      },
+      {
+        heading: 'Planning Your Jawai Camp & Tent Stay',
+        paragraphs: [
+          'Winter evenings from November to February drop to 7°C–12°C, making bonfire dinners cozy and early morning open-jeep rides brisk. In late spring and summer (April–June), confirm whether your chosen camp offers air-conditioned cottages or stone suites alongside tents.',
+        ],
+        bullets: [
+          'Use the Camping filter on the JAWAI CONNECT Live Map to compare camps near Bera hills versus near Jawai Dam.',
+          'Confirm in advance whether morning and evening leopard safari drives are bundled or charged separately.',
+          'Carry warm layers for dawn safaris and a small torch for walking between tents after dusk.',
+          'Respect rural quiet hours—avoid loud music so local wildlife and neighboring villages remain undisturbed.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-wildlife-guide',
+    title: 'Wildlife in Jawai – Leopards, Crocodiles & Birds',
+    seoTitle: 'Wildlife in Jawai: Leopards, Birds & Crocs | JAWAI CONNECT',
+    seoDescription:
+      'Complete guide to wildlife in Jawai, Rajasthan: free-roaming granite-hill leopards, Jawai Dam mugger crocodiles, striped hyenas, flamingos & migratory birds.',
+    eyebrow: 'Wildlife & Ecology',
+    readingTime: '5 min read',
+    summary:
+      'Explore the rich biodiversity of Jawai: free-roaming Indian leopards, basking marsh crocodiles, striped hyenas, and over 100 resident and migratory bird species.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    heroCaption: 'Granite boulder caves and scrublands that form the natural wildlife corridor of Jawai, Rajasthan.',
+    mapFocus: {
+      label: 'Jawai Wildlife & Dam Belt',
+      lat: 25.07,
+      lng: 73.15,
+      zoom: 12,
+      category: 'safari',
+    },
+    practicalNotes: [
+      { label: 'Signature Species', value: 'Indian Leopard (Panthera pardus fusca)' },
+      { label: 'Dam Reptiles', value: 'Marsh (Mugger) Crocodiles along rocky shorelines' },
+      { label: 'Other Mammals', value: 'Striped hyena, nilgai, jungle cat, Indian wolf, sloth bear' },
+      { label: 'Peak Birding', value: 'November to February (100+ resident & migratory species)' },
+    ],
+    sections: [
+      {
+        heading: 'Granite Hills and Free-Roaming Jawai Leopards',
+        paragraphs: [
+          'Jawai wildlife is unique across India because there are no core fences separating wild animals from rural villages. The Indian leopards of Jawai Bandh and Bera den inside natural granite caves, scan the valleys from elevated boulder ledges at sunrise and dusk, and share the broader landscape peacefully with Rabari pastoralists.',
+          'While leopards draw most visitors, patience on morning and evening drives often reveals striped hyenas, jungle cats, Indian foxes, nilgai (blue bull), chinkara, and occasionally sloth bears near rocky Aravalli foothills.',
+        ],
+      },
+      {
+        heading: 'Jawai Dam Crocodiles and Winter Migratory Birds',
+        paragraphs: [
+          'The Jawai Dam reservoir transforms an arid Marwar landscape into a thriving wetland sanctuary. Large marsh (mugger) crocodiles regularly bask on warm granite shelves along the water’s edge—especially during winter mornings.',
+          'Between November and February, birdwatchers record Greater Flamingos, Demoiselle Cranes, Bar-headed Geese, Dalmatian Pelicans, Sarus Cranes, ospreys, and dozens of waders and raptors. Try our interactive Wildlife Spotter on the Explore page to log sightings during your visit.',
+        ],
+        bullets: [
+          'Bring 8x42 or 10x42 binoculars to enjoy distant rock-perched leopards and shoreline flamingos without crowding.',
+          'Visit Jawai Dam wetlands right after sunrise when birds are actively feeding and light is soft for photography.',
+          'Remember that all sightings in Jawai occur in wild open habitat—patience and ethical distance reward the best moments.',
         ],
       },
     ],

@@ -506,6 +506,9 @@ export const TRANSLATIONS = {
       'leopard-safari-guide': 'जवाई लेपर्ड सफारी गाइड',
       'nearby-villages': 'जवाई के आसपास के गांव',
       'travel-safety-tips': 'यात्रा सुरक्षा और सुझाव',
+      'jawai-hotels-resorts-stay': 'जवाई होटल, रिसॉर्ट और स्टे गाइड',
+      'jawai-safari-camps': 'जवाई सफारी कैंप और टेंट स्टे गाइड',
+      'jawai-wildlife-guide': 'जवाई वाइल्डलाइफ – लेपर्ड, मगरमच्छ व पक्षी',
     } as Record<string, string>,
   },
 } as const;

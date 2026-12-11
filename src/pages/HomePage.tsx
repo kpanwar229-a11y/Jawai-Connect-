@@ -607,7 +607,7 @@ export function HomePage({
               >
                 <div className="space-y-1 max-w-xl">
                   <div className="text-xs text-[#4C524E]">
-                    <span className="tabular-nums">0{index + 2}.</span> {guide.eyebrow}
+                    <span className="tabular-nums">{String(index + 2).padStart(2, '0')}.</span> {guide.eyebrow}
                     <span className="mx-1.5" aria-hidden="true">·</span>
                     <span>{guide.readingTime}</span>
                   </div>
