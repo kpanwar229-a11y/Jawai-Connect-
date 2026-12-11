@@ -8,6 +8,7 @@ import {
   Copy,
   Globe,
   Loader2,
+  Mail,
   MapPin,
   Phone,
   Send,
@@ -19,6 +20,10 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
+import {
+  OFFICIAL_INQUIRY_EMAIL,
+  submitInquiryWithFallback,
+} from '../services/inquiryDelivery';
 
 interface ListPropertyPageProps {
   claimedPlace?: OsmPlace | null;
@@ -94,6 +99,7 @@ export function ListPropertyPage({
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [previewImgError, setPreviewImgError] = useState(false);
@@ -153,6 +159,7 @@ export function ListPropertyPage({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setFallbackMailto(null);
 
     const trimmedProp = propertyName.trim();
     const trimmedOwner = ownerName.trim();
@@ -191,49 +198,43 @@ export function ListPropertyPage({
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'property_listing',
-          listingPlan,
-          propertyName: trimmedProp,
-          propertyType,
-          locationArea,
-          city: locationArea,
-          name: trimmedOwner,
-          mobile: trimmedMobile,
-          websiteOrSocial: websiteOrSocial.trim(),
-          osmUrl: osmUrl.trim(),
-          query: trimmedDetails,
-          lang,
-          company: honeypot,
-        }),
+      const result = await submitInquiryWithFallback({
+        type: 'property_listing',
+        listingPlan,
+        propertyName: trimmedProp,
+        propertyType,
+        locationArea,
+        city: locationArea,
+        name: trimmedOwner,
+        mobile: trimmedMobile,
+        websiteOrSocial: websiteOrSocial.trim(),
+        osmUrl: osmUrl.trim(),
+        query: trimmedDetails,
+        lang,
+        company: honeypot,
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        referenceId?: string;
-        error?: string;
-      };
-
-      if (!response.ok || !data.ok) {
+      if (!result.ok) {
         setErrorMsg(
-          data.error ||
+          result.error ||
             (isHi
               ? 'अनुरोध अभी भेजा नहीं जा सका। कृपया थोड़ी देर बाद फिर प्रयास करें।'
               : 'Could not send your listing request right now. Please try again in a moment.')
         );
+        if (result.mailtoHref) {
+          setFallbackMailto(result.mailtoHref);
+        }
         return;
       }
 
-      setReferenceId(data.referenceId || 'JP-OK');
+      setReferenceId(result.referenceId || 'JP-OK');
       setPropertyName('');
       setOwnerName('');
       setMobile('');
       setWebsiteOrSocial('');
       setOsmUrl('');
       setDetails('');
+      setFallbackMailto(null);
       if (onClearClaim) onClearClaim();
     } catch {
       setErrorMsg(
@@ -899,9 +900,27 @@ export function ListPropertyPage({
                 </div>
 
                 {errorMsg && (
-                  <p className="text-xs font-medium text-[#7A3E2D]" role="alert">
-                    {errorMsg}
-                  </p>
+                  <div
+                    className="rounded-lg border border-[#7A3E2D]/30 bg-[#7A3E2D]/5 p-3.5 space-y-2.5"
+                    role="alert"
+                  >
+                    <p className="text-xs font-medium text-[#7A3E2D] leading-relaxed">
+                      {errorMsg}
+                    </p>
+                    {fallbackMailto && (
+                      <a
+                        href={fallbackMailto}
+                        className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-[#1C3B2E] bg-[#FDFCF9] text-xs font-semibold text-[#1C3B2E] hover:bg-[#E8EFEA] transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span>
+                          {isHi
+                            ? `ईमेल ऐप से सीधे भेजें (${OFFICIAL_INQUIRY_EMAIL})`
+                            : `Send Directly via Email App (${OFFICIAL_INQUIRY_EMAIL})`}
+                        </span>
+                      </a>
+                    )}
+                  </div>
                 )}
 
                 <button

@@ -1,0 +1,253 @@
+export const OFFICIAL_INQUIRY_EMAIL = 'jawaiconnect@gmail.com';
+
+export interface InquirySubmissionPayload {
+  type?: 'visitor' | 'property_listing';
+  name: string;
+  city: string;
+  mobile: string;
+  query: string;
+  lang: 'en' | 'hi';
+  company?: string;
+  propertyName?: string;
+  propertyType?: string;
+  locationArea?: string;
+  listingPlan?: 'free' | 'featured' | 'claim';
+  websiteOrSocial?: string;
+  osmUrl?: string;
+}
+
+export interface InquiryDeliveryResult {
+  ok: boolean;
+  referenceId?: string;
+  error?: string;
+  needsActivation?: boolean;
+  mailtoHref?: string;
+}
+
+function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
+  if (plan === 'featured') return 'Featured / Verified Partner Inquiry';
+  if (plan === 'claim') return 'Claim & Verify Existing Map Listing';
+  return 'Free Directory Listing';
+}
+
+function createReferenceId(type?: 'visitor' | 'property_listing'): string {
+  const prefix = type === 'property_listing' ? 'JP' : 'JC';
+  return `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+}
+
+function formatSubject(payload: InquirySubmissionPayload, referenceId: string): string {
+  if (payload.type === 'property_listing') {
+    const tag = payload.listingPlan === 'claim' ? 'PROPERTY CLAIM' : 'HOTEL PARTNER';
+    const propTitle = payload.propertyName || payload.name;
+    const areaTitle = payload.locationArea || payload.city;
+    return `[JAWAI CONNECT ${tag}] ${propTitle} (${areaTitle}) - ${referenceId}`;
+  }
+  return `[JAWAI CONNECT] New Inquiry from ${payload.name} (${payload.city}) - ${referenceId}`;
+}
+
+export function buildInquiryMailtoHref(
+  payload: InquirySubmissionPayload,
+  referenceId?: string
+): string {
+  const ref = referenceId || createReferenceId(payload.type);
+  const subject = formatSubject(payload, ref);
+
+  const lines =
+    payload.type === 'property_listing'
+      ? [
+          `Reference ID: ${ref}`,
+          `Request Type: ${planLabel(payload.listingPlan)}`,
+          `Property Name: ${payload.propertyName || ''}`,
+          `Category: ${payload.propertyType || ''}`,
+          `Village / Area: ${payload.locationArea || payload.city}`,
+          `Owner / Manager: ${payload.name}`,
+          `Mobile / WhatsApp: ${payload.mobile}`,
+          ...(payload.websiteOrSocial ? [`Website / Social: ${payload.websiteOrSocial}`] : []),
+          ...(payload.osmUrl ? [`OSM Link: ${payload.osmUrl}`] : []),
+          '',
+          'Property Details:',
+          payload.query,
+        ]
+      : [
+          `Reference ID: ${ref}`,
+          `Name: ${payload.name}`,
+          `City: ${payload.city}`,
+          `Mobile: ${payload.mobile}`,
+          '',
+          'Query:',
+          payload.query,
+        ];
+
+  return `mailto:${OFFICIAL_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+    lines.join('\n')
+  )}`;
+}
+
+async function fetchJsonWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...init, signal: controller.signal });
+    const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+    return { ok: response.ok, status: response.status, data };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+async function sendViaBrowserFormSubmit(
+  payload: InquirySubmissionPayload,
+  referenceId: string
+): Promise<{ delivered: boolean; needsActivation?: boolean }> {
+  const submittedAt = new Date().toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+  const subject = formatSubject(payload, referenceId);
+
+  const relayBody: Record<string, string> =
+    payload.type === 'property_listing'
+      ? {
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          Reference_ID: referenceId,
+          Request_Type: planLabel(payload.listingPlan),
+          Property_Name: payload.propertyName || '',
+          Category: payload.propertyType || '',
+          Village_Area: payload.locationArea || payload.city,
+          Owner_Manager: payload.name,
+          Mobile_WhatsApp: payload.mobile,
+          ...(payload.websiteOrSocial ? { Website_Social: payload.websiteOrSocial } : {}),
+          ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
+          Details: payload.query,
+          Submitted_IST: submittedAt,
+        }
+      : {
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+          Reference_ID: referenceId,
+          Name: payload.name,
+          City: payload.city,
+          Mobile: payload.mobile,
+          Query: payload.query,
+          Submitted_IST: submittedAt,
+        };
+
+  try {
+    const res = await fetchJsonWithTimeout(
+      `https://formsubmit.co/ajax/${encodeURIComponent(OFFICIAL_INQUIRY_EMAIL)}`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(relayBody),
+      },
+      15000
+    );
+
+    const successFlag = res.data.success;
+    const messageText = typeof res.data.message === 'string' ? res.data.message : '';
+
+    if (res.ok && (successFlag === true || successFlag === 'true')) {
+      return { delivered: true };
+    }
+    if (/activat/i.test(messageText)) {
+      return { delivered: false, needsActivation: true };
+    }
+  } catch {
+    // Browser could be offline or an ad-blocker blocked formsubmit.co
+  }
+
+  return { delivered: false };
+}
+
+export async function submitInquiryWithFallback(
+  payload: InquirySubmissionPayload
+): Promise<InquiryDeliveryResult> {
+  const isHi = payload.lang === 'hi';
+  let referenceId = createReferenceId(payload.type);
+  let serverNeedsActivation = false;
+
+  // Step 1: Submit through server-side /api/inquiry (validates, rate-limits, tries Resend/Web3Forms/FormSubmit)
+  try {
+    const serverRes = await fetchJsonWithTimeout(
+      '/api/inquiry',
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      },
+      8000
+    );
+
+    if (typeof serverRes.data.referenceId === 'string' && serverRes.data.referenceId) {
+      referenceId = serverRes.data.referenceId;
+    }
+
+    if (serverRes.ok && serverRes.data.ok === true) {
+      return { ok: true, referenceId };
+    }
+
+    // Never bypass genuine client validation or rate-limit errors
+    if (serverRes.status === 400 || serverRes.status === 429) {
+      return {
+        ok: false,
+        error:
+          (typeof serverRes.data.error === 'string' && serverRes.data.error) ||
+          (isHi
+            ? 'कृपया सभी आवश्यक जानकारी सही से भरें।'
+            : 'Please check your entered details and try again.'),
+      };
+    }
+
+    if (serverRes.data.needsActivation === true) {
+      serverNeedsActivation = true;
+    }
+  } catch {
+    // Server route timed out or temporarily unreachable — fall through to direct browser delivery
+  }
+
+  // Step 2: Direct browser CORS submission to FormSubmit (bypasses datacenter IP blocking)
+  if (!serverNeedsActivation) {
+    const browserResult = await sendViaBrowserFormSubmit(payload, referenceId);
+    if (browserResult.delivered) {
+      return { ok: true, referenceId };
+    }
+    if (browserResult.needsActivation) {
+      serverNeedsActivation = true;
+    }
+  }
+
+  // Step 3: Provide clear status + one-tap email fallback so the visitor is never stuck
+  const mailtoHref = buildInquiryMailtoHref(payload, referenceId);
+
+  if (serverNeedsActivation) {
+    return {
+      ok: false,
+      needsActivation: true,
+      referenceId,
+      mailtoHref,
+      error: isHi
+        ? `${OFFICIAL_INQUIRY_EMAIL} पर एक बार का फॉर्म एक्टिवेशन ईमेल भेजा गया है। एडमिन द्वारा लिंक कन्फर्म होने तक आप नीचे दिए बटन से सीधे ईमेल भेज सकते हैं।`
+        : `A one-time form activation email was just sent to ${OFFICIAL_INQUIRY_EMAIL}. Until it is confirmed in the inbox, you can send your inquiry directly using the email button below.`,
+    };
+  }
+
+  return {
+    ok: false,
+    referenceId,
+    mailtoHref,
+    error: isHi
+      ? 'ऑटोमैटिक मेल सेवा अभी व्यस्त है। आप नीचे दिए बटन से सीधे ईमेल ऐप द्वारा अपनी पूछताछ भेज सकते हैं।'
+      : 'Automatic mail delivery is temporarily busy. You can send your inquiry directly via your email app using the button below.',
+  };
+}

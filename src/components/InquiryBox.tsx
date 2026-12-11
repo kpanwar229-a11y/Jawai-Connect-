@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { CheckCircle2, Loader2, Send, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, Loader2, Mail, Send, ShieldCheck } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import {
+  OFFICIAL_INQUIRY_EMAIL,
+  submitInquiryWithFallback,
+} from '../services/inquiryDelivery';
 
 interface InquiryBoxProps {
   id?: string;
@@ -23,6 +27,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [success, setSuccess] = useState<InquirySuccessState | null>(null);
 
   const isHi = lang === 'hi';
@@ -30,6 +35,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setFallbackMailto(null);
 
     const trimmedName = name.trim();
     const trimmedCity = city.trim();
@@ -64,37 +70,31 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
 
     setSubmitting(true);
     try {
-      const response = await fetch('/api/inquiry', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: trimmedName,
-          city: trimmedCity,
-          mobile: trimmedMobile,
-          query: trimmedQuery,
-          lang,
-          company,
-        }),
+      const result = await submitInquiryWithFallback({
+        type: 'visitor',
+        name: trimmedName,
+        city: trimmedCity,
+        mobile: trimmedMobile,
+        query: trimmedQuery,
+        lang,
+        company,
       });
 
-      const data = (await response.json().catch(() => ({}))) as {
-        ok?: boolean;
-        referenceId?: string;
-        error?: string;
-      };
-
-      if (!response.ok || !data.ok) {
+      if (!result.ok) {
         setError(
-          data.error ||
+          result.error ||
             (isHi
               ? 'अभी आपकी पूछताछ भेजने में समस्या आई। कृपया थोड़ी देर बाद फिर कोशिश करें।'
               : 'Could not send your inquiry right now. Please try again in a moment.')
         );
+        if (result.mailtoHref) {
+          setFallbackMailto(result.mailtoHref);
+        }
         return;
       }
 
       setSuccess({
-        referenceId: data.referenceId || 'JC-INQ',
+        referenceId: result.referenceId || 'JC-INQ',
         name: trimmedName,
       });
       setName('');
@@ -102,6 +102,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
       setMobile('');
       setQuery('');
       setCompany('');
+      setFallbackMailto(null);
     } catch {
       setError(
         isHi
@@ -292,9 +293,25 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
               </div>
 
               {error && (
-                <p className="text-xs font-medium text-[#7A3E2D]" role="alert">
-                  {error}
-                </p>
+                <div
+                  className="rounded-lg border border-[#7A3E2D]/30 bg-[#7A3E2D]/5 p-3.5 space-y-2.5"
+                  role="alert"
+                >
+                  <p className="text-xs font-medium text-[#7A3E2D] leading-relaxed">{error}</p>
+                  {fallbackMailto && (
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-[#1C3B2E] bg-[#FDFCF9] text-xs font-semibold text-[#1C3B2E] hover:bg-[#E8EFEA] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        {isHi
+                          ? `ईमेल ऐप से सीधे भेजें (${OFFICIAL_INQUIRY_EMAIL})`
+                          : `Send Directly via Email App (${OFFICIAL_INQUIRY_EMAIL})`}
+                      </span>
+                    </a>
+                  )}
+                </div>
               )}
 
               <button

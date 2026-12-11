@@ -201,7 +201,29 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
   return { subject, text, html, submittedAt };
 }
 
-async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: string): Promise<boolean> {
+interface DeliveryOutcome {
+  delivered: boolean;
+  needsActivation?: boolean;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function deliverInquiryEmail(
+  inquiry: ValidatedInquiry,
+  referenceId: string
+): Promise<DeliveryOutcome> {
   const recipient = (process.env.INQUIRY_TO_EMAIL || '').trim() || DEFAULT_INQUIRY_RECIPIENT;
   const { subject, text, html, submittedAt } = buildEmailContent(inquiry, referenceId);
 
@@ -209,23 +231,27 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   if (resendKey) {
     try {
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${resendKey}`,
-          'Content-Type': 'application/json',
+      const res = await fetchWithTimeout(
+        'https://api.resend.com/emails',
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${resendKey}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from:
+              (process.env.RESEND_FROM_EMAIL || '').trim() ||
+              'JAWAI CONNECT <onboarding@resend.dev>',
+            to: [recipient],
+            subject,
+            text,
+            html,
+          }),
         },
-        body: JSON.stringify({
-          from:
-            (process.env.RESEND_FROM_EMAIL || '').trim() ||
-            'JAWAI CONNECT <onboarding@resend.dev>',
-          to: [recipient],
-          subject,
-          text,
-          html,
-        }),
-      });
-      if (res.ok) return true;
+        7000
+      );
+      if (res.ok) return { delivered: true };
     } catch {
       // Fall through to secondary email providers
     }
@@ -235,41 +261,47 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
   const web3FormsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
   if (web3FormsKey) {
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
+      const res = await fetchWithTimeout(
+        'https://api.web3forms.com/submit',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3FormsKey,
+            subject,
+            from_name: 'JAWAI CONNECT',
+            request_type:
+              inquiry.type === 'property_listing'
+                ? planLabel(inquiry.listingPlan)
+                : 'Visitor Inquiry',
+            property_name: inquiry.propertyName || undefined,
+            property_category: inquiry.propertyType || undefined,
+            name: inquiry.name,
+            city: inquiry.locationArea || inquiry.city,
+            mobile: inquiry.mobile,
+            website_or_social: inquiry.websiteOrSocial || undefined,
+            osm_url: inquiry.osmUrl || undefined,
+            message: inquiry.query,
+            reference_id: referenceId,
+          }),
         },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          subject,
-          from_name: 'JAWAI CONNECT',
-          request_type:
-            inquiry.type === 'property_listing'
-              ? planLabel(inquiry.listingPlan)
-              : 'Visitor Inquiry',
-          property_name: inquiry.propertyName || undefined,
-          property_category: inquiry.propertyType || undefined,
-          name: inquiry.name,
-          city: inquiry.locationArea || inquiry.city,
-          mobile: inquiry.mobile,
-          website_or_social: inquiry.websiteOrSocial || undefined,
-          osm_url: inquiry.osmUrl || undefined,
-          message: inquiry.query,
-          reference_id: referenceId,
-        }),
-      });
-      if (res.ok) return true;
+        7000
+      );
+      if (res.ok) {
+        const parsed = (await res.json().catch(() => ({}))) as { success?: boolean };
+        if (parsed.success !== false) return { delivered: true };
+      }
     } catch {
       // Fall through to FormSubmit server-side relay
     }
   }
 
-  // 3. Zero-config server-to-server FormSubmit AJAX relay (recipient stays completely hidden from browser)
+  // 3. Server-to-server FormSubmit AJAX relay with a short 3.5s timeout so blocked datacenter IPs
+  // fail fast and hand off cleanly to the browser's direct CORS submission.
   const siteOrigin = (process.env.SITE_URL || 'https://jawaiconnect.vercel.app').replace(/\/+$/, '');
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 9000);
   try {
     const relayPayload: Record<string, string> =
       inquiry.type === 'property_listing'
@@ -301,7 +333,7 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
             Submitted_IST: submittedAt,
           };
 
-    const relayRes = await fetch(
+    const relayRes = await fetchWithTimeout(
       `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
       {
         method: 'POST',
@@ -313,19 +345,25 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
           'User-Agent': 'Mozilla/5.0 (compatible; JawaiConnect/1.0)',
         },
         body: JSON.stringify(relayPayload),
-        signal: controller.signal,
-      }
+      },
+      3500
     );
-    if (relayRes.ok) {
-      return true;
+
+    const relayBody = (await relayRes.json().catch(() => ({}))) as {
+      success?: boolean | string;
+      message?: string;
+    };
+    if (relayRes.ok && (relayBody.success === true || relayBody.success === 'true')) {
+      return { delivered: true };
+    }
+    if (typeof relayBody.message === 'string' && /activat/i.test(relayBody.message)) {
+      return { delivered: false, needsActivation: true };
     }
   } catch {
-    // Delivery attempt failed
-  } finally {
-    clearTimeout(timeout);
+    // Datacenter IP likely timed out or blocked by FormSubmit — client will use direct browser relay
   }
 
-  return false;
+  return { delivered: false };
 }
 
 export default async function handler(req: MinimalRequest, res: MinimalResponse) {
@@ -436,7 +474,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
 
   const prefix = type === 'property_listing' ? 'JP' : 'JC';
   const referenceId = `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-  const delivered = await deliverInquiryEmail(
+  const delivery = await deliverInquiryEmail(
     {
       type,
       name,
@@ -454,9 +492,12 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     referenceId
   );
 
-  if (!delivered) {
+  if (!delivery.delivered) {
     res.status(503).json({
       ok: false,
+      useClientRelay: !delivery.needsActivation,
+      needsActivation: Boolean(delivery.needsActivation),
+      referenceId,
       error:
         lang === 'hi'
           ? 'मेल सेवा अभी व्यस्त है। कृपया कुछ समय बाद फिर प्रयास करें।'
