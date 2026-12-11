@@ -237,8 +237,8 @@ export async function submitInquiryWithFallback(
       referenceId,
       mailtoHref,
       error: isHi
-        ? `${OFFICIAL_INQUIRY_EMAIL} पर एक बार का फॉर्म एक्टिवेशन ईमेल भेजा गया है। एडमिन द्वारा लिंक कन्फर्म होने तक आप नीचे दिए बटन से सीधे ईमेल भेज सकते हैं।`
-        : `A one-time form activation email was just sent to ${OFFICIAL_INQUIRY_EMAIL}. Until it is confirmed in the inbox, you can send your inquiry directly using the email button below.`,
+        ? `${OFFICIAL_INQUIRY_EMAIL} पर नया एक्टिवेशन ईमेल भेजा गया है। कृपया पुराने FormSubmit ईमेल डिलीट करके सबसे नए ईमेल में 'Activate Form' पर क्लिक करें (लाइव साइट jawaiconnect.vercel.app से)। तब तक नीचे दिए बटन से सीधे ईमेल भेजें।`
+        : `A fresh activation email was sent to ${OFFICIAL_INQUIRY_EMAIL}. Delete any older FormSubmit emails and click 'Activate Form' in the newest email from your live domain, or send directly via email below.`,
     };
   }
 

@@ -203,6 +203,7 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
 
 interface DeliveryOutcome {
   delivered: boolean;
+  useClientRelay?: boolean;
   needsActivation?: boolean;
 }
 
@@ -225,9 +226,9 @@ async function deliverInquiryEmail(
   referenceId: string
 ): Promise<DeliveryOutcome> {
   const recipient = (process.env.INQUIRY_TO_EMAIL || '').trim() || DEFAULT_INQUIRY_RECIPIENT;
-  const { subject, text, html, submittedAt } = buildEmailContent(inquiry, referenceId);
+  const { subject, text, html } = buildEmailContent(inquiry, referenceId);
 
-  // 1. Resend HTTPS API (optional, when RESEND_API_KEY is configured in Vercel env vars)
+  // 1. Resend HTTPS API (instant server-side delivery when RESEND_API_KEY is configured)
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   if (resendKey) {
     try {
@@ -257,7 +258,7 @@ async function deliverInquiryEmail(
     }
   }
 
-  // 2. Web3Forms HTTPS API (optional, when WEB3FORMS_ACCESS_KEY is configured)
+  // 2. Web3Forms HTTPS API (instant server-side delivery when WEB3FORMS_ACCESS_KEY is configured)
   const web3FormsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
   if (web3FormsKey) {
     try {
@@ -295,75 +296,14 @@ async function deliverInquiryEmail(
         if (parsed.success !== false) return { delivered: true };
       }
     } catch {
-      // Fall through to FormSubmit server-side relay
+      // Fall through to browser-direct relay
     }
   }
 
-  // 3. Server-to-server FormSubmit AJAX relay with a short 3.5s timeout so blocked datacenter IPs
-  // fail fast and hand off cleanly to the browser's direct CORS submission.
-  const siteOrigin = (process.env.SITE_URL || 'https://jawaiconnect.vercel.app').replace(/\/+$/, '');
-  try {
-    const relayPayload: Record<string, string> =
-      inquiry.type === 'property_listing'
-        ? {
-            _subject: subject,
-            _template: 'table',
-            _captcha: 'false',
-            Reference_ID: referenceId,
-            Request_Type: planLabel(inquiry.listingPlan),
-            Property_Name: inquiry.propertyName || '',
-            Category: inquiry.propertyType || '',
-            Village_Area: inquiry.locationArea || inquiry.city,
-            Owner_Manager: inquiry.name,
-            Mobile_WhatsApp: inquiry.mobile,
-            ...(inquiry.websiteOrSocial ? { Website_Social: inquiry.websiteOrSocial } : {}),
-            ...(inquiry.osmUrl ? { OSM_Record: inquiry.osmUrl } : {}),
-            Details: inquiry.query,
-            Submitted_IST: submittedAt,
-          }
-        : {
-            _subject: subject,
-            _template: 'table',
-            _captcha: 'false',
-            Reference_ID: referenceId,
-            Name: inquiry.name,
-            City: inquiry.city,
-            Mobile: inquiry.mobile,
-            Query: inquiry.query,
-            Submitted_IST: submittedAt,
-          };
-
-    const relayRes = await fetchWithTimeout(
-      `https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`,
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-          Origin: siteOrigin,
-          Referer: `${siteOrigin}/`,
-          'User-Agent': 'Mozilla/5.0 (compatible; JawaiConnect/1.0)',
-        },
-        body: JSON.stringify(relayPayload),
-      },
-      3500
-    );
-
-    const relayBody = (await relayRes.json().catch(() => ({}))) as {
-      success?: boolean | string;
-      message?: string;
-    };
-    if (relayRes.ok && (relayBody.success === true || relayBody.success === 'true')) {
-      return { delivered: true };
-    }
-    if (typeof relayBody.message === 'string' && /activat/i.test(relayBody.message)) {
-      return { delivered: false, needsActivation: true };
-    }
-  } catch {
-    // Datacenter IP likely timed out or blocked by FormSubmit — client will use direct browser relay
-  }
-
-  return { delivered: false };
+  // 3. No server-side API key configured (or provider failed): hand off immediately to the
+  // browser's direct CORS submission so we NEVER fire a duplicate datacenter request to
+  // FormSubmit (which causes timeouts and invalidates pending activation links).
+  return { delivered: false, useClientRelay: true };
 }
 
 export default async function handler(req: MinimalRequest, res: MinimalResponse) {
@@ -493,9 +433,9 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   );
 
   if (!delivery.delivered) {
-    res.status(503).json({
+    res.status(delivery.useClientRelay ? 202 : 503).json({
       ok: false,
-      useClientRelay: !delivery.needsActivation,
+      useClientRelay: Boolean(delivery.useClientRelay && !delivery.needsActivation),
       needsActivation: Boolean(delivery.needsActivation),
       referenceId,
       error:
