@@ -675,6 +675,12 @@ async function createServer() {
     res.send('google-site-verification: googlec91edd28dac1f558.html');
   });
 
+  // Bing Webmaster Tools XML verification
+  app.get('/BingSiteAuth.xml', (_req, res) => {
+    res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.send('<?xml version="1.0"?>\n<users>\n\t<user>841D6EC95FDD74ACBAD0C2BA47895510</user>\n</users>\n');
+  });
+
   app.get('/:filename(google[a-zA-Z0-9_-]+\\.html)', (req, res, next) => {
     const configured = process.env.GOOGLE_VERIFICATION_FILE?.trim();
     if (
