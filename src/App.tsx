@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import { LiveMapPage } from './pages/LiveMapPage';
 import { GuidePage } from './pages/GuidePage';
 import { ArticlesPage } from './pages/ArticlesPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
 import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
 import { LanguageProvider } from './context/LanguageContext';
@@ -196,6 +197,10 @@ function AppContent() {
           onExploreVillage={handleExploreVillage}
         />
       );
+    }
+
+    if (currentPath === '/gallery') {
+      return <GalleryPage onNavigate={navigate} />;
     }
 
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {

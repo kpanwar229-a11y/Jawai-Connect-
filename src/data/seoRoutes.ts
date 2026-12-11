@@ -1,6 +1,7 @@
 import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guides';
 import { getPublishedArticles, getArticleBySlug } from './articles';
 import { JAWAI_VILLAGES } from './villages';
+import { JAWAI_GALLERY_PHOTOS } from './gallery';
 
 export interface RouteSeoData {
   title: string;
@@ -75,6 +76,7 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#JawaiCamping', path: '/map?category=camping' },
   { tag: '#JawaiRajasthan', path: '/guide/best-time-to-visit' },
   { tag: '#JawaiTourism', path: '/articles' },
+  { tag: '#JawaiGallery', path: '/gallery' },
   { tag: '#PaliRajasthan', path: '/guide/nearby-villages' },
   { tag: '#JawaiConnect', path: '/' },
 ];
@@ -350,6 +352,55 @@ export function getRouteSeoData(
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Live Map', path: '/map' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2B. Jawai Photo Gallery Page
+  if (normalized === '/gallery') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई फोटो गैलरी – जवाई बांध, लेपर्ड, पक्षी व पहाड़ियां | JAWAI CONNECT'
+        : 'Jawai Photo Gallery – Dam, Leopards & Granite Hills | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'जवाई बांध के सूर्योदय, बेरा की ग्रेनाइट पहाड़ियां, लेपर्ड, सर्दियों के प्रवासी पक्षी और मारवाड़ गांवों की 24 कॉपीराइट-मुक्त तस्वीरें देखें।'
+        : 'Browse 24 original, copyright-free photos of Jawai Dam, Bera leopard granite hills, winter migratory birds, Rabari heritage, and starry Rajasthan nights.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/gallery',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai photos, Jawai gallery, Jawai Dam images, Bera leopard photos, Jawai Rajasthan tourism pictures, #JawaiGallery, #Jawai, जवाई फोटो गैलरी',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'ImageGallery',
+            name: 'Jawai Photo Gallery – JAWAI CONNECT',
+            description,
+            url: `${cleanOrigin}/gallery`,
+            inLanguage,
+            publisher: { '@id': `${cleanOrigin}/#organization` },
+            associatedMedia: JAWAI_GALLERY_PHOTOS.slice(0, 12).map((photo) => ({
+              '@type': 'ImageObject',
+              name: photo.titleEn,
+              caption: photo.captionEn,
+              contentUrl: buildAbsoluteUrl(cleanOrigin, photo.src),
+            })),
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Jawai Gallery', path: '/gallery' },
           ]),
         ],
       },
@@ -702,6 +753,7 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     { path: '/', lastmod: latestArticleDate, changefreq: 'weekly', priority: '1.0' },
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
+    { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
   ];
 
   for (const guide of TOURISM_GUIDES) {
@@ -862,6 +914,7 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
   const navLinks = [
     '<a href="/">Home</a>',
     '<a href="/map">Live Map</a>',
+    '<a href="/gallery">Gallery</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/about">About</a>',
@@ -899,6 +952,15 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     innerHtml = `
       <h1>Jawai Live Interactive Map – Hotels, Resorts, Safari &amp; Camping</h1>
       <p>Search public OpenStreetMap records around Jawai Dam, Bera, Sena, Perwa, Bisalpur, Sumerpur, Falna, and Bijapur in Pali district, Rajasthan.</p>
+    `;
+  } else if (normalized === '/gallery') {
+    const galleryItems = JAWAI_GALLERY_PHOTOS.map(
+      (p) => `<li><strong>${escapeHtml(p.titleEn)}</strong> (${escapeHtml(p.locationEn)}): ${escapeHtml(p.captionEn)}</li>`
+    ).join('');
+    innerHtml = `
+      <h1>Experience Jawai in Frames – Photo Gallery</h1>
+      <p>Browse ${JAWAI_GALLERY_PHOTOS.length} original, copyright-free visuals of Jawai Dam, Bera leopard granite hills, migratory birds, Rabari pastoral heritage, and Rajasthan starry nights.</p>
+      <ul>${galleryItems}</ul>
     `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);

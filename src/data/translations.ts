@@ -7,6 +7,7 @@ export const TRANSLATIONS = {
     nav: {
       home: 'Home',
       liveMap: 'Live Map',
+      gallery: 'Gallery',
       travelGuide: 'Travel Guide',
       articles: 'Articles',
       contact: 'Contact',
@@ -202,6 +203,7 @@ export const TRANSLATIONS = {
       privacy: 'Privacy Policy',
       disclaimer: 'Disclaimer',
       travelArticles: 'Travel Articles',
+      photoGallery: 'Photo Gallery',
       copyrightRegion: 'Pali, Rajasthan, India.',
       osmCreditPrefix: 'Map tiles & business listings sourced from',
       osmCreditSuffix: 'contributors (ODbL).',
@@ -243,6 +245,7 @@ export const TRANSLATIONS = {
     nav: {
       home: 'होम',
       liveMap: 'लाइव मैप',
+      gallery: 'गैलरी',
       travelGuide: 'ट्रैवल गाइड',
       articles: 'लेख',
       contact: 'संपर्क',
@@ -438,6 +441,7 @@ export const TRANSLATIONS = {
       privacy: 'गोपनीयता नीति',
       disclaimer: 'अस्वीकरण',
       travelArticles: 'ट्रैवल लेख',
+      photoGallery: 'फोटो गैलरी',
       copyrightRegion: 'पाली, राजस्थान, भारत।',
       osmCreditPrefix: 'मैप टाइल्स और स्थान डेटा का स्रोत:',
       osmCreditSuffix: 'योगदानकर्ता (ODbL)।',

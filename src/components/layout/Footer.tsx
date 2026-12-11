@@ -135,6 +135,15 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/gallery"
+                  onClick={(e) => handleLink(e, '/gallery')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.photoGallery}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/articles"
                   onClick={(e) => handleLink(e, '/articles')}
                   className="hover:text-[#FDFCF9] hover:underline transition-colors"

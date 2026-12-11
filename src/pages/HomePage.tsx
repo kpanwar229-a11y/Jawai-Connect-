@@ -13,9 +13,11 @@ import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticles } from '../data/articles';
 import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
+import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
 import { searchLocationsNominatim } from '../services/osm/nominatim';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
+import { InquiryBox } from '../components/InquiryBox';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
@@ -553,6 +555,75 @@ export function HomePage({
         </div>
       </section>
 
+      {/* 5B. JAWAI PHOTO GALLERY PREVIEW */}
+      <section
+        aria-labelledby="jawai-gallery-preview-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 border-b border-[#DDD6C9]"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <p className="text-xs font-medium text-[#1C3B2E]">
+              {lang === 'hi'
+                ? `${JAWAI_GALLERY_PHOTOS.length} मूल क्षेत्रीय फ़ोटो`
+                : `${JAWAI_GALLERY_PHOTOS.length} Original Regional Visuals`}
+            </p>
+            <h2
+              id="jawai-gallery-preview-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {lang === 'hi' ? 'जवाई फोटो गैलरी' : 'Explore Jawai Photo Gallery'}
+            </h2>
+          </div>
+          <a
+            href="/gallery"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gallery');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+          >
+            <span>
+              {lang === 'hi'
+                ? `सभी ${JAWAI_GALLERY_PHOTOS.length} फ़ोटो देखें`
+                : `View all ${JAWAI_GALLERY_PHOTOS.length} photos`}
+            </span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {JAWAI_GALLERY_PHOTOS.filter((p) => p.featured)
+            .slice(0, 6)
+            .map((photo) => (
+              <a
+                key={photo.id}
+                href="/gallery"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/gallery');
+                }}
+                className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0] block"
+              >
+                <img
+                  src={photo.src}
+                  alt={lang === 'hi' ? photo.titleHi : photo.titleEn}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/85 via-[#1A1D1B]/35 to-transparent p-4">
+                  <p className="text-[11px] text-[#D6A461] font-medium">
+                    {lang === 'hi' ? photo.locationHi : photo.locationEn}
+                  </p>
+                  <p className="font-serif text-base text-[#FDFCF9] mt-0.5 leading-snug">
+                    {lang === 'hi' ? photo.titleHi : photo.titleEn}
+                  </p>
+                </div>
+              </a>
+            ))}
+        </div>
+      </section>
+
       {/* 6. TRAVEL ARTICLES */}
       <section
         aria-labelledby="travel-articles-heading"
@@ -665,6 +736,11 @@ export function HomePage({
             ))}
           </div>
         </section>
+
+        {/* 8. VISITOR INQUIRY BOX */}
+        <div className="mt-16 pt-12 border-t border-[#DDD6C9]">
+          <InquiryBox id="home-inquiry" />
+        </div>
 
         {/* Quiet Transparency & Correction Callout */}
         <div className="mt-14 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">

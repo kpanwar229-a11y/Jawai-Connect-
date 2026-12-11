@@ -9,6 +9,7 @@ import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { getRouteSeoData } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { InquiryBox } from '../components/InquiryBox';
 
 interface ContactCorrectionPageProps {
   prefilledPlace: OsmPlace | null;
@@ -100,7 +101,11 @@ export function ContactCorrectionPage({
         onNavigate={onNavigate}
         className="mb-5"
       />
-      <div className="max-w-2xl space-y-3 mb-10">
+      <div className="mb-12">
+        <InquiryBox id="contact-inquiry" compact />
+      </div>
+
+      <div className="max-w-2xl space-y-3 mb-8 pt-6 border-t border-[#DDD6C9]">
         <p className="text-xs font-medium text-[#1C3B2E]">{t.contact.kicker}</p>
         <h1 className="font-serif text-3xl sm:text-4xl font-medium text-[#1A1D1B]">
           {t.contact.heading}

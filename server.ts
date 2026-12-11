@@ -9,6 +9,7 @@ import {
   buildSeoHeadHtml,
   buildSitemapXml,
 } from './src/data/seoRoutes.ts';
+import inquiryHandler from './api/inquiry.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -686,6 +687,10 @@ async function createServer() {
       return;
     }
     next();
+  });
+
+  app.post('/api/inquiry', async (req, res) => {
+    await inquiryHandler(req, res);
   });
 
   app.post('/api/place-info', async (req, res) => {

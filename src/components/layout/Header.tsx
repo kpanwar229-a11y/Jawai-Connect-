@@ -14,6 +14,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
   const navLinks = [
     { label: t.nav.home, path: '/' },
     { label: t.nav.liveMap, path: '/map' },
+    { label: t.nav.gallery, path: '/gallery' },
     { label: t.nav.travelGuide, path: '/guide/about-jawai' },
     { label: t.nav.articles, path: '/articles' },
     { label: t.nav.contact, path: '/contact' },
@@ -51,10 +52,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <span>JAWAI CONNECT</span>
         </a>
 
-        {/* Zone 2: 5 clean single-line text links */}
+        {/* Zone 2: 6 clean single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-[#4C524E]"
+          className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-[#4C524E]"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);
