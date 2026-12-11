@@ -1,5 +1,3 @@
-import nodemailer from 'nodemailer';
-
 interface MinimalRequest {
   method?: string;
   body?: unknown;
@@ -127,46 +125,7 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
   const recipient = (process.env.INQUIRY_TO_EMAIL || '').trim() || DEFAULT_INQUIRY_RECIPIENT;
   const { subject, text, html, submittedAt } = buildEmailContent(inquiry, referenceId);
 
-  // 1. Direct Gmail or Custom SMTP via nodemailer (when server env vars are configured)
-  const gmailPass = (process.env.GMAIL_APP_PASSWORD || '').trim();
-  const smtpHost = (process.env.SMTP_HOST || '').trim();
-  const smtpUser = (process.env.SMTP_USER || '').trim();
-  const smtpPass = (process.env.SMTP_PASS || '').trim();
-
-  if (gmailPass || (smtpHost && smtpUser && smtpPass)) {
-    try {
-      const transporter = gmailPass
-        ? nodemailer.createTransport({
-            service: 'gmail',
-            auth: {
-              user: smtpUser || recipient,
-              pass: gmailPass,
-            },
-          })
-        : nodemailer.createTransport({
-            host: smtpHost,
-            port: Number(process.env.SMTP_PORT) || 587,
-            secure: Number(process.env.SMTP_PORT) === 465,
-            auth: {
-              user: smtpUser,
-              pass: smtpPass,
-            },
-          });
-
-      await transporter.sendMail({
-        from: `"JAWAI CONNECT Inquiries" <${smtpUser || recipient}>`,
-        to: recipient,
-        subject,
-        text,
-        html,
-      });
-      return true;
-    } catch {
-      // Fall through to secondary email providers
-    }
-  }
-
-  // 2. Resend HTTPS API (when RESEND_API_KEY is configured)
+  // 1. Resend HTTPS API (optional, when RESEND_API_KEY is configured in Vercel env vars)
   const resendKey = (process.env.RESEND_API_KEY || '').trim();
   if (resendKey) {
     try {
@@ -177,7 +136,9 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: (process.env.RESEND_FROM_EMAIL || '').trim() || 'JAWAI CONNECT <onboarding@resend.dev>',
+          from:
+            (process.env.RESEND_FROM_EMAIL || '').trim() ||
+            'JAWAI CONNECT <onboarding@resend.dev>',
           to: [recipient],
           subject,
           text,
@@ -186,11 +147,38 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
       });
       if (res.ok) return true;
     } catch {
+      // Fall through to secondary email providers
+    }
+  }
+
+  // 2. Web3Forms HTTPS API (optional, when WEB3FORMS_ACCESS_KEY is configured)
+  const web3FormsKey = (process.env.WEB3FORMS_ACCESS_KEY || '').trim();
+  if (web3FormsKey) {
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject,
+          from_name: 'JAWAI CONNECT',
+          name: inquiry.name,
+          city: inquiry.city,
+          mobile: inquiry.mobile,
+          message: inquiry.query,
+          reference_id: referenceId,
+        }),
+      });
+      if (res.ok) return true;
+    } catch {
       // Fall through to FormSubmit server-side relay
     }
   }
 
-  // 3. Zero-config server-to-server FormSubmit AJAX relay (recipient remains completely hidden from browser)
+  // 3. Zero-config server-to-server FormSubmit AJAX relay (recipient stays completely hidden from browser)
   const siteOrigin = (process.env.SITE_URL || 'https://jawaiconnect.vercel.app').replace(/\/+$/, '');
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 9000);
@@ -204,7 +192,7 @@ async function deliverInquiryEmail(inquiry: ValidatedInquiry, referenceId: strin
           Accept: 'application/json',
           Origin: siteOrigin,
           Referer: `${siteOrigin}/`,
-          'User-Agent': 'JawaiConnect-Server/1.0',
+          'User-Agent': 'Mozilla/5.0 (compatible; JawaiConnect/1.0)',
         },
         body: JSON.stringify({
           _subject: subject,
