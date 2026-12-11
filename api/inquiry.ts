@@ -27,7 +27,7 @@ interface ValidatedInquiry {
 }
 
 // Recipient address is strictly server-side and NEVER returned to the browser.
-const DEFAULT_INQUIRY_RECIPIENT = 'kpanwar229@gmail.com';
+const DEFAULT_INQUIRY_RECIPIENT = 'jawaiconnect@gmail.com';
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
