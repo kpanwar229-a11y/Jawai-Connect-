@@ -34,6 +34,8 @@ export function LandscapeFigure({
             src={src}
             alt={alt}
             loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
+            fetchPriority={priority ? 'high' : 'auto'}
             referrerPolicy="no-referrer"
             onError={() => setHasError(true)}
             className="w-full h-full object-cover"

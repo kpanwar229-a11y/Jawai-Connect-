@@ -1,5 +1,5 @@
 import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guides';
-import { TRAVEL_ARTICLES, getArticleBySlug } from './articles';
+import { getPublishedArticles, getArticleBySlug } from './articles';
 import { JAWAI_VILLAGES } from './villages';
 
 export interface RouteSeoData {
@@ -17,13 +17,9 @@ export interface RouteSeoData {
 
 export interface SitemapEntry {
   path: string;
+  lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: string;
-  image?: {
-    loc: string;
-    title: string;
-    caption: string;
-  };
 }
 
 export interface HomeFaqItem {
@@ -34,6 +30,7 @@ export interface HomeFaqItem {
 }
 
 export const SITE_NAME = 'JAWAI CONNECT';
+export const DEFAULT_PRODUCTION_ORIGIN = 'https://jawaiconnect.vercel.app';
 export const DEFAULT_OG_IMAGE = GENERIC_LANDSCAPE_IMAGES.damHero;
 export const DEFAULT_OG_IMAGE_ALT =
   'Sunrise view over Jawai Dam reservoir and granite hills in Pali district, Rajasthan';
@@ -81,6 +78,23 @@ export const HOME_FAQS: HomeFaqItem[] = [
   },
 ];
 
+export function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+export function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
 export function buildAbsoluteUrl(origin: string, pathOrUrl: string): string {
   const cleanOrigin = origin.replace(/\/+$/, '');
   if (/^https?:\/\//i.test(pathOrUrl)) {
@@ -117,10 +131,18 @@ function buildBreadcrumbList(origin: string, items: { name: string; path: string
   };
 }
 
+function countWords(blocks: { heading?: string; paragraphs: string[]; bullets?: string[] }[]): number {
+  const text = blocks
+    .map((b) => [b.heading || '', ...b.paragraphs, ...(b.bullets || [])].join(' '))
+    .join(' ');
+  return text.trim().split(/\s+/).filter(Boolean).length;
+}
+
 export function getRouteSeoData(
   pathname: string,
   origin: string,
-  lang: 'en' | 'hi' = 'en'
+  lang: 'en' | 'hi' = 'en',
+  now: Date = new Date()
 ): RouteSeoData {
   const cleanOrigin = origin.replace(/\/+$/, '');
   const normalized =
@@ -132,6 +154,7 @@ export function getRouteSeoData(
 
   const orgNode = buildOrganizationNode(cleanOrigin);
   const inLanguage = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const publishedArticles = getPublishedArticles(now);
 
   // 1. Home Page
   if (normalized === '/') {
@@ -270,7 +293,9 @@ export function getRouteSeoData(
 
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
-    const rawSlug = normalized.startsWith('/guide/') ? normalized.slice('/guide/'.length) : 'about-jawai';
+    const rawSlug = normalized.startsWith('/guide/')
+      ? normalized.slice('/guide/'.length)
+      : 'about-jawai';
     const guide = getGuideBySlug(rawSlug) ?? TOURISM_GUIDES[0];
     const isValidSlug = normalized === '/guide' || Boolean(getGuideBySlug(rawSlug));
     const canonicalPath = `/guide/${guide.slug}`;
@@ -298,6 +323,9 @@ export function getRouteSeoData(
             description: guide.seoDescription,
             inLanguage,
             articleSection: guide.eyebrow,
+            datePublished: '2026-10-15',
+            dateModified: guide.updatedAt || '2026-12-10',
+            wordCount: countWords(guide.sections),
             image: buildAbsoluteUrl(cleanOrigin, imagePath),
             mainEntityOfPage: {
               '@type': 'WebPage',
@@ -329,12 +357,12 @@ export function getRouteSeoData(
   if (normalized === '/articles') {
     const title =
       lang === 'hi'
-        ? 'जवाई यात्रा लेख और फील्ड नोट्स | JAWAI CONNECT'
-        : 'Jawai Travel Articles & Field Notes | JAWAI CONNECT';
+        ? 'जवाई यात्रा लेख और साप्ताहिक जर्नल | JAWAI CONNECT'
+        : 'Jawai Travel Articles & Weekly Journal | JAWAI CONNECT';
     const description =
       lang === 'hi'
-        ? 'जवाई की ग्रेनाइट पहाड़ियों, शीतकालीन पक्षियों, उदयपुर-जोधपुर रोड ट्रिप और OpenStreetMap डेटा पर मौलिक यात्रा लेख पढ़ें।'
-        : 'Read original travel essays on Jawai’s granite hills, winter birdwatching at Jawai Dam, Udaipur-to-Jodhpur road routes, and open tourism map data.';
+        ? 'जवाई की ग्रेनाइट पहाड़ियों, 2-दिवसीय यात्रा योजना, शीतकालीन पक्षियों, उदयपुर-जोधपुर रोड ट्रिप और OpenStreetMap डेटा पर साप्ताहिक यात्रा लेख पढ़ें।'
+        : 'Read original weekly travel articles on Jawai itineraries, granite hills, Jawai Dam birdwatching, Rajasthan road trips, and transparent OpenStreetMap travel.';
 
     return {
       title,
@@ -344,7 +372,7 @@ export function getRouteSeoData(
       ogImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
       ogImageAlt: 'Granite boulder hills and countryside trails in Jawai, Rajasthan',
       keywords:
-        'Jawai travel articles, Jawai birdwatching, Udaipur to Jodhpur via Jawai, Jawai granite hills, Rajasthan rural travel blog',
+        'Jawai travel articles, Jawai blog, Jawai itinerary, Jawai birdwatching, Udaipur to Jodhpur via Jawai, Rajasthan travel guide',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -353,13 +381,13 @@ export function getRouteSeoData(
           orgNode,
           {
             '@type': 'CollectionPage',
-            name: 'Jawai Travel Articles & Field Notes',
+            name: 'Jawai Travel Articles & Weekly Journal',
             description,
             url: `${cleanOrigin}/articles`,
             inLanguage,
             mainEntity: {
               '@type': 'ItemList',
-              itemListElement: TRAVEL_ARTICLES.map((art, index) => ({
+              itemListElement: publishedArticles.map((art, index) => ({
                 '@type': 'ListItem',
                 position: index + 1,
                 name: art.title,
@@ -378,10 +406,16 @@ export function getRouteSeoData(
 
   if (normalized.startsWith('/articles/')) {
     const slug = normalized.slice('/articles/'.length);
-    const article = getArticleBySlug(slug);
+    const article = getArticleBySlug(slug, now);
     if (article) {
       const canonicalPath = `/articles/${article.slug}`;
       const imagePath = article.image || DEFAULT_OG_IMAGE;
+      const keywordsStr = [
+        ...(article.keywords || []),
+        article.topic,
+        'Jawai Rajasthan',
+        'Pali district',
+      ].join(', ');
       return {
         title: article.seoTitle,
         description: article.seoDescription,
@@ -389,7 +423,7 @@ export function getRouteSeoData(
         ogType: 'article',
         ogImage: imagePath,
         ogImageAlt: article.imageCaption || `${article.title} — Jawai, Rajasthan`,
-        keywords: `${article.topic}, Jawai travel article, Jawai Rajasthan, Pali district, ${article.title}`,
+        keywords: keywordsStr,
         robots: 'index, follow, max-image-preview:large, max-snippet:-1',
         lang,
         jsonLd: {
@@ -401,6 +435,10 @@ export function getRouteSeoData(
               headline: article.title,
               description: article.seoDescription,
               articleSection: article.topic,
+              keywords: keywordsStr,
+              datePublished: article.publishedAt,
+              dateModified: article.updatedAt || article.publishedAt,
+              wordCount: countWords(article.body),
               inLanguage,
               image: buildAbsoluteUrl(cleanOrigin, imagePath),
               mainEntityOfPage: {
@@ -439,7 +477,8 @@ export function getRouteSeoData(
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
-      keywords: 'JAWAI CONNECT contact, listing correction, OpenStreetMap update Jawai, removal request',
+      keywords:
+        'JAWAI CONNECT contact, listing correction, OpenStreetMap update Jawai, removal request',
       robots: 'index, follow',
       lang,
       jsonLd: {
@@ -585,72 +624,248 @@ export function getRouteSeoData(
 
   // Fallback for unrecognized paths: canonical to '/', noindex to prevent soft-404 indexing
   return {
-    ...getRouteSeoData('/', cleanOrigin, lang),
+    ...getRouteSeoData('/', cleanOrigin, lang, now),
     robots: 'noindex, follow',
   };
 }
 
-export function getSitemapEntries(): SitemapEntry[] {
+export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
+  const safeToday = now.toISOString().split('T')[0];
+  const publishedArticles = getPublishedArticles(now);
+  const latestArticleDate = publishedArticles[0]?.publishedAt || safeToday;
+
   const entries: SitemapEntry[] = [
-    {
-      path: '/',
-      changefreq: 'weekly',
-      priority: '1.0',
-      image: {
-        loc: DEFAULT_OG_IMAGE,
-        title: 'JAWAI CONNECT – Jawai Dam, Rajasthan',
-        caption: DEFAULT_OG_IMAGE_ALT,
-      },
-    },
-    {
-      path: '/map',
-      changefreq: 'daily',
-      priority: '0.9',
-    },
+    { path: '/', lastmod: latestArticleDate, changefreq: 'weekly', priority: '1.0' },
+    { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
   ];
 
   for (const guide of TOURISM_GUIDES) {
     entries.push({
       path: `/guide/${guide.slug}`,
+      lastmod: guide.updatedAt || '2026-12-10',
       changefreq: 'monthly',
       priority: '0.85',
-      image: guide.heroImage
-        ? {
-            loc: guide.heroImage,
-            title: guide.title,
-            caption: guide.heroCaption || guide.summary,
-          }
-        : undefined,
     });
   }
 
   entries.push({
     path: '/articles',
+    lastmod: latestArticleDate,
     changefreq: 'weekly',
-    priority: '0.8',
+    priority: '0.85',
   });
 
-  for (const article of TRAVEL_ARTICLES) {
+  for (const article of publishedArticles) {
     entries.push({
       path: `/articles/${article.slug}`,
+      lastmod: article.updatedAt || article.publishedAt,
       changefreq: 'monthly',
-      priority: '0.75',
-      image: article.image
-        ? {
-            loc: article.image,
-            title: article.title,
-            caption: article.imageCaption || article.excerpt,
-          }
-        : undefined,
+      priority: '0.8',
     });
   }
 
   entries.push(
-    { path: '/about', changefreq: 'monthly', priority: '0.6' },
-    { path: '/contact', changefreq: 'monthly', priority: '0.6' },
-    { path: '/privacy', changefreq: 'monthly', priority: '0.4' },
-    { path: '/disclaimer', changefreq: 'monthly', priority: '0.4' }
+    { path: '/about', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
+    { path: '/contact', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
+    { path: '/privacy', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.4' },
+    { path: '/disclaimer', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.4' }
   );
 
   return entries;
+}
+
+export function buildSitemapXml(origin: string, now: Date = new Date()): string {
+  const entries = getSitemapEntries(now);
+  const urlBlocks = entries
+    .map((entry) => {
+      const loc = escapeXml(buildAbsoluteUrl(origin, entry.path));
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlBlocks}\n</urlset>\n`;
+}
+
+export function buildRssFeedXml(origin: string, now: Date = new Date()): string {
+  const cleanOrigin = origin.replace(/\/+$/, '');
+  const publishedArticles = getPublishedArticles(now);
+
+  const itemsXml = publishedArticles
+    .map((article) => {
+      const link = escapeXml(`${cleanOrigin}/articles/${article.slug}`);
+      const pubDate = new Date(`${article.publishedAt}T03:00:00Z`).toUTCString();
+      return [
+        '    <item>',
+        `      <title>${escapeXml(article.title)}</title>`,
+        `      <link>${link}</link>`,
+        `      <guid isPermaLink="true">${link}</guid>`,
+        `      <pubDate>${escapeXml(pubDate)}</pubDate>`,
+        `      <category>${escapeXml(article.topic)}</category>`,
+        `      <description>${escapeXml(article.seoDescription)}</description>`,
+        '    </item>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+    '  <channel>',
+    `    <title>${escapeXml(`${SITE_NAME} – Jawai Weekly Travel Journal`)}</title>`,
+    `    <link>${escapeXml(`${cleanOrigin}/articles`)}</link>`,
+    `    <atom:link href="${escapeXml(`${cleanOrigin}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
+    `    <description>${escapeXml('Weekly original tourism articles, route notes, and open-data guides for Jawai Dam, Bera, and Pali district, Rajasthan.')}</description>`,
+    '    <language>en-in</language>',
+    itemsXml,
+    '  </channel>',
+    '</rss>',
+    '',
+  ].join('\n');
+}
+
+export function buildSeoHeadHtml(
+  pathname: string,
+  origin: string,
+  lang: 'en' | 'hi' = 'en',
+  gscToken?: string,
+  now: Date = new Date()
+): string {
+  const seo = getRouteSeoData(pathname, origin, lang, now);
+  const canonicalUrl = buildAbsoluteUrl(origin, seo.canonicalPath);
+  const imageUrl = buildAbsoluteUrl(origin, seo.ogImage);
+  const primaryLocale = seo.lang === 'hi' ? 'hi_IN' : 'en_IN';
+  const altLocale = seo.lang === 'hi' ? 'en_IN' : 'hi_IN';
+  const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
+
+  const tags = [
+    `<title>${escapeHtml(seo.title)}</title>`,
+    `<meta name="description" content="${escapeHtml(seo.description)}" />`,
+    `<meta name="keywords" content="${escapeHtml(seo.keywords)}" />`,
+    `<meta name="robots" content="${escapeHtml(seo.robots)}" />`,
+    ...(gscToken
+      ? [`<meta name="google-site-verification" content="${escapeHtml(gscToken)}" />`]
+      : []),
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+    `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
+    `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
+    `<meta property="og:locale" content="${primaryLocale}" />`,
+    `<meta property="og:locale:alternate" content="${altLocale}" />`,
+    `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
+    `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+    `<meta property="og:image" content="${escapeHtml(imageUrl)}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(seo.ogImageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`,
+    `<meta name="twitter:description" content="${escapeHtml(seo.description)}" />`,
+    `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" />`,
+    `<meta name="twitter:image:alt" content="${escapeHtml(seo.ogImageAlt)}" />`,
+    `<script id="jawai-dynamic-jsonld" type="application/ld+json">${safeJsonLd}</script>`,
+  ];
+
+  return tags.join('\n    ');
+}
+
+/**
+ * Generates clean semantic pre-rendered HTML placed inside <div id="root">
+ * during static Vite builds for Vercel so zero-JS crawlers immediately read
+ * real page headings, paragraphs, FAQs, and internal links on every route.
+ * React replaces this container seamlessly on client mount.
+ */
+export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new Date()): string {
+  const normalized =
+    !pathname || pathname === '/'
+      ? '/'
+      : pathname.endsWith('/')
+        ? pathname.slice(0, -1)
+        : pathname;
+
+  const navLinks = [
+    '<a href="/">Home</a>',
+    '<a href="/map">Live Map</a>',
+    '<a href="/guide/about-jawai">Travel Guide</a>',
+    '<a href="/articles">Travel Articles</a>',
+    '<a href="/about">About</a>',
+    '<a href="/contact">Contact</a>',
+  ].join(' · ');
+
+  let innerHtml = '';
+
+  if (normalized === '/') {
+    const guidesList = TOURISM_GUIDES.map(
+      (g) => `<li><a href="/guide/${escapeHtml(g.slug)}">${escapeHtml(g.title)}</a> — ${escapeHtml(g.summary)}</li>`
+    ).join('');
+    const articlesList = getPublishedArticles(now)
+      .map(
+        (a) =>
+          `<li><a href="/articles/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> — ${escapeHtml(a.excerpt)}</li>`
+      )
+      .join('');
+    const villagesList = JAWAI_VILLAGES.map(
+      (v) => `<li>${escapeHtml(v.name)} (${escapeHtml(v.distanceFromDam)}): ${escapeHtml(v.summary)}</li>`
+    ).join('');
+    const faqList = HOME_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
+
+    innerHtml = `
+      <h1>Discover Jawai. Explore More.</h1>
+      <p>Interactive OpenStreetMap tourism directory and original travel guide for Jawai Dam, Bera, Sumerpur, and Pali district in Rajasthan, India. Find nearby hotels, resorts, safari zones, camping sites, restaurants, and tourist viewpoints.</p>
+      <h2>Explore Jawai Tourism Guide</h2><ul>${guidesList}</ul>
+      <h2>Popular Villages Around Jawai Dam</h2><ul>${villagesList}</ul>
+      <h2>Weekly Jawai Travel Articles</h2><ul>${articlesList}</ul>
+      <h2>Frequently Asked Questions About Jawai</h2><dl>${faqList}</dl>
+    `;
+  } else if (normalized === '/map') {
+    innerHtml = `
+      <h1>Jawai Live Interactive Map – Hotels, Resorts, Safari &amp; Camping</h1>
+      <p>Search public OpenStreetMap records around Jawai Dam, Bera, Sena, Perwa, Bisalpur, Sumerpur, Falna, and Bijapur in Pali district, Rajasthan.</p>
+    `;
+  } else if (normalized.startsWith('/guide/')) {
+    const slug = normalized.slice('/guide/'.length);
+    const guide = getGuideBySlug(slug) ?? TOURISM_GUIDES[0];
+    const sectionsHtml = guide.sections
+      .map(
+        (s) =>
+          `<section><h2>${escapeHtml(s.heading)}</h2>${s.paragraphs
+            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .join('')}${
+            s.bullets ? `<ul>${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>` : ''
+          }</section>`
+      )
+      .join('');
+    innerHtml = `<article><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.summary)}</p>${sectionsHtml}</article>`;
+  } else if (normalized === '/articles') {
+    const listHtml = getPublishedArticles(now)
+      .map(
+        (a) =>
+          `<article><h2><a href="/articles/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></h2><p>${escapeHtml(a.excerpt)}</p></article>`
+      )
+      .join('');
+    innerHtml = `<h1>Jawai Travel Articles &amp; Weekly Journal</h1><p>Original weekly tourism stories, itineraries, birdwatching notes, and open-data guides for Jawai, Rajasthan.</p>${listHtml}`;
+  } else if (normalized.startsWith('/articles/')) {
+    const slug = normalized.slice('/articles/'.length);
+    const article = getArticleBySlug(slug, now);
+    if (article) {
+      const sectionsHtml = article.body
+        .map(
+          (b) =>
+            `<section>${b.heading ? `<h2>${escapeHtml(b.heading)}</h2>` : ''}${b.paragraphs
+              .map((p) => `<p>${escapeHtml(p)}</p>`)
+              .join('')}</section>`
+        )
+        .join('');
+      innerHtml = `<article><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.excerpt)}</p>${sectionsHtml}</article>`;
+    }
+  } else if (normalized === '/about') {
+    innerHtml = `<h1>About JAWAI CONNECT</h1><p>An independent, open-data tourism discovery directory and original travel guide for Jawai Dam, Bera, and Pali district, Rajasthan powered by OpenStreetMap.</p>`;
+  } else if (normalized === '/contact') {
+    innerHtml = `<h1>Contact, Listing Corrections &amp; Removal Requests</h1><p>Submit a correction or removal request for a Jawai OpenStreetMap listing, or learn how to update records directly on OpenStreetMap.org.</p>`;
+  } else if (normalized === '/privacy') {
+    innerHtml = `<h1>Privacy Policy – JAWAI CONNECT</h1><p>Details on how JAWAI CONNECT handles browser geolocation, OpenStreetMap API queries, local caching, and contact requests.</p>`;
+  } else if (normalized === '/disclaimer') {
+    innerHtml = `<h1>Disclaimer &amp; OpenStreetMap Attribution</h1><p>JAWAI CONNECT is an informational directory only, powered by OpenStreetMap contributors under ODbL, with no hotel booking or commercial pricing claims.</p>`;
+  }
+
+  return `<header><nav>${navLinks}</nav></header><main>${innerHtml}</main>`;
 }

@@ -2,7 +2,30 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
+import {
+  DEFAULT_PRODUCTION_ORIGIN,
+  buildRssFeedXml,
+  buildSeoHeadHtml,
+  buildSitemapXml,
+  buildStaticPreRenderBodyHtml,
+  getSitemapEntries,
+} from './src/data/seoRoutes';
+
+function resolveBuildOrigin(): string {
+  const candidate = (process.env.SITE_URL || '').trim();
+  if (candidate) {
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        return parsed.origin;
+      }
+    } catch {
+      // Fall back to default production origin
+    }
+  }
+  return DEFAULT_PRODUCTION_ORIGIN;
+}
 
 export default defineConfig(() => {
   return {
@@ -23,8 +46,66 @@ export default defineConfig(() => {
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+            fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
+        },
+      },
+      // Static SEO pre-renderer for Vercel & static hosts:
+      // Generates dedicated dist/<route>/index.html files with unique <title>,
+      // <link rel="canonical">, OpenGraph/Twitter cards, JSON-LD @graph, and
+      // crawlable HTML body content, plus fresh dist/sitemap.xml & dist/rss.xml.
+      {
+        name: 'jawai-static-seo-prerender',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          const rootIndexPath = path.join(distDir, 'index.html');
+          if (!fs.existsSync(rootIndexPath)) {
+            return;
+          }
+
+          const origin = resolveBuildOrigin();
+          const now = new Date();
+          const baseHtml = fs.readFileSync(rootIndexPath, 'utf-8');
+          const entries = getSitemapEntries(now);
+
+          for (const entry of entries) {
+            const seoHead = buildSeoHeadHtml(entry.path, origin, 'en', undefined, now);
+            const preRenderBody = buildStaticPreRenderBodyHtml(entry.path, now);
+
+            let pageHtml = baseHtml.replace(
+              /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,
+              `<!-- SEO_HEAD_START -->\n    ${seoHead}\n    <!-- SEO_HEAD_END -->`
+            );
+            pageHtml = pageHtml.replace(
+              '<div id="root"></div>',
+              `<div id="root">${preRenderBody}</div>`
+            );
+
+            if (entry.path === '/') {
+              fs.writeFileSync(rootIndexPath, pageHtml, 'utf-8');
+            } else {
+              const targetDir = path.join(distDir, entry.path.replace(/^\/+/, ''));
+              fs.mkdirSync(targetDir, { recursive: true });
+              fs.writeFileSync(path.join(targetDir, 'index.html'), pageHtml, 'utf-8');
+            }
+          }
+
+          // Generate fresh sitemap.xml, rss.xml, and robots.txt in dist/
+          fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(origin, now), 'utf-8');
+          fs.writeFileSync(path.join(distDir, 'rss.xml'), buildRssFeedXml(origin, now), 'utf-8');
+          const robotsTxt = [
+            'User-agent: *',
+            'Allow: /',
+            'Disallow: /api/',
+            '',
+            `Sitemap: ${origin}/sitemap.xml`,
+            '',
+          ].join('\n');
+          fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf-8');
         },
       },
     ],

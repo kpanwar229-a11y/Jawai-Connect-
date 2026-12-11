@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 import { TOURISM_GUIDES, getGuideBySlug } from '../data/guides';
+import { getPublishedArticles } from '../data/articles';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getRouteSeoData } from '../data/seoRoutes';
 import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
@@ -216,6 +217,42 @@ export function GuidePage({
               </div>
             </section>
           )}
+
+          {/* Related Travel Articles (Internal Topic-Cluster Linking) */}
+          {(() => {
+            const matchingArticles = getPublishedArticles().filter(
+              (a) => a.relatedGuideSlug === guide.slug
+            );
+            if (matchingArticles.length === 0) return null;
+            return (
+              <section className="mt-10 pt-8 border-t border-[#DDD6C9] space-y-4">
+                <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+                  {lang === 'hi' ? 'संबंधित यात्रा लेख' : 'Related Travel Articles'}
+                </h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {matchingArticles.map((art) => (
+                    <a
+                      key={art.slug}
+                      href={`/articles/${art.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/articles/${art.slug}`);
+                      }}
+                      className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 hover:border-[#1C3B2E] transition-colors block space-y-1.5"
+                    >
+                      <p className="text-xs text-[#1C3B2E] font-medium">
+                        {art.topic} · {art.readingTime}
+                      </p>
+                      <h3 className="font-serif text-base font-medium text-[#1A1D1B]">
+                        {art.title}
+                      </h3>
+                      <p className="text-xs text-[#4C524E] line-clamp-2">{art.excerpt}</p>
+                    </a>
+                  ))}
+                </div>
+              </section>
+            );
+          })()}
 
           {/* Previous / Next Chapter Pagination */}
           <nav

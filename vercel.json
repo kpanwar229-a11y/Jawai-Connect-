@@ -1,9 +1,23 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    },
+    {
       "source": "/sitemap.xml",
       "headers": [
         { "key": "Content-Type", "value": "application/xml; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     },
@@ -15,6 +29,12 @@
       ]
     },
     {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" }
+      ]
+    },
+    {
       "source": "/googlec91edd28dac1f558.html",
       "headers": [
         { "key": "Content-Type", "value": "text/html; charset=utf-8" }
@@ -23,8 +43,14 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/|sitemap\\.xml|robots\\.txt|google[a-zA-Z0-9_-]+\\.html).*)",
+      "source": "/((?!api/|assets/|src/|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|google[a-zA-Z0-9_-]+\\.html).*)",
       "destination": "/index.html"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/weekly-publish",
+      "schedule": "0 3 * * 1"
     }
   ]
 }

@@ -5,10 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 import {
-  SITE_NAME,
-  buildAbsoluteUrl,
-  getRouteSeoData,
-  getSitemapEntries,
+  buildRssFeedXml,
+  buildSeoHeadHtml,
+  buildSitemapXml,
 } from './src/data/seoRoutes.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -583,25 +582,8 @@ function getGeminiClient(): GoogleGenAI | null {
   });
 }
 
-function escapeHtmlAttr(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
 function resolveSiteOrigin(req: express.Request): string {
-  const envUrl = process.env.APP_URL?.trim();
+  const envUrl = (process.env.SITE_URL || process.env.APP_URL || '').trim();
   if (envUrl && envUrl !== 'MY_APP_URL') {
     try {
       const parsed = new URL(envUrl);
@@ -629,51 +611,13 @@ function getGoogleVerificationToken(): string | undefined {
   return undefined;
 }
 
-function buildSeoHeadHtml(pathname: string, origin: string, lang: 'en' | 'hi' = 'en'): string {
-  const seo = getRouteSeoData(pathname, origin, lang);
-  const canonicalUrl = buildAbsoluteUrl(origin, seo.canonicalPath);
-  const imageUrl = buildAbsoluteUrl(origin, seo.ogImage);
-  const primaryLocale = seo.lang === 'hi' ? 'hi_IN' : 'en_IN';
-  const altLocale = seo.lang === 'hi' ? 'en_IN' : 'hi_IN';
-  const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
-  const gscToken = getGoogleVerificationToken();
-
-  const tags = [
-    `<title>${escapeHtmlAttr(seo.title)}</title>`,
-    `<meta name="description" content="${escapeHtmlAttr(seo.description)}" />`,
-    `<meta name="keywords" content="${escapeHtmlAttr(seo.keywords)}" />`,
-    `<meta name="robots" content="${escapeHtmlAttr(seo.robots)}" />`,
-    ...(gscToken
-      ? [`<meta name="google-site-verification" content="${escapeHtmlAttr(gscToken)}" />`]
-      : []),
-    `<link rel="canonical" href="${escapeHtmlAttr(canonicalUrl)}" />`,
-    `<meta property="og:type" content="${escapeHtmlAttr(seo.ogType)}" />`,
-    `<meta property="og:site_name" content="${escapeHtmlAttr(SITE_NAME)}" />`,
-    `<meta property="og:locale" content="${primaryLocale}" />`,
-    `<meta property="og:locale:alternate" content="${altLocale}" />`,
-    `<meta property="og:title" content="${escapeHtmlAttr(seo.title)}" />`,
-    `<meta property="og:description" content="${escapeHtmlAttr(seo.description)}" />`,
-    `<meta property="og:url" content="${escapeHtmlAttr(canonicalUrl)}" />`,
-    `<meta property="og:image" content="${escapeHtmlAttr(imageUrl)}" />`,
-    `<meta property="og:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
-    `<meta name="twitter:title" content="${escapeHtmlAttr(seo.title)}" />`,
-    `<meta name="twitter:description" content="${escapeHtmlAttr(seo.description)}" />`,
-    `<meta name="twitter:image" content="${escapeHtmlAttr(imageUrl)}" />`,
-    `<meta name="twitter:image:alt" content="${escapeHtmlAttr(seo.ogImageAlt)}" />`,
-    `<script id="jawai-dynamic-jsonld" type="application/ld+json">${safeJsonLd}</script>`,
-  ];
-
-  return tags.join('\n    ');
-}
-
 function injectSeoIntoHtml(
   html: string,
   pathname: string,
   origin: string,
   lang: 'en' | 'hi' = 'en'
 ): string {
-  const seoHead = buildSeoHeadHtml(pathname, origin, lang);
+  const seoHead = buildSeoHeadHtml(pathname, origin, lang, getGoogleVerificationToken());
   const updatedHtml = html.replace(
     /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,
     `<!-- SEO_HEAD_START -->\n    ${seoHead}\n    <!-- SEO_HEAD_END -->`
@@ -710,19 +654,16 @@ async function createServer() {
 
   app.get('/sitemap.xml', (req, res) => {
     const origin = resolveSiteOrigin(req);
-    const today = new Date().toISOString().split('T')[0];
-    const entries = getSitemapEntries();
-
-    const urlBlocks = entries
-      .map((entry) => {
-        const loc = escapeXml(buildAbsoluteUrl(origin, entry.path));
-        return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
-      })
-      .join('\n');
-
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlBlocks}\n</urlset>\n`;
-
+    const xml = buildSitemapXml(origin);
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(xml);
+  });
+
+  app.get('/rss.xml', (req, res) => {
+    const origin = resolveSiteOrigin(req);
+    const xml = buildRssFeedXml(origin);
+    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(xml);
   });

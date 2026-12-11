@@ -11,7 +11,7 @@ import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/
 import { EXPLORE_CATEGORIES } from '../data/categories';
 import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
 import { JAWAI_VILLAGES } from '../data/villages';
-import { TRAVEL_ARTICLES } from '../data/articles';
+import { getPublishedArticles } from '../data/articles';
 import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { searchLocationsNominatim } from '../services/osm/nominatim';
 import { CategoryIcon } from '../components/CategoryIcon';
@@ -248,6 +248,8 @@ export function HomePage({
                   <img
                     src={GENERIC_LANDSCAPE_IMAGES.damHero}
                     alt="Generic sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan"
+                    fetchPriority="high"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -580,19 +582,21 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {TRAVEL_ARTICLES.map((article) => (
-            <article
-              key={article.slug}
-              className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
-            >
-              <div className="space-y-2.5">
-                <div className="text-xs text-[#4C524E]">
-                  <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
-                  <span>{article.publishedLabel}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
-                  <span>{article.readingTime}</span>
-                </div>
+          {getPublishedArticles()
+            .slice(0, 4)
+            .map((article) => (
+              <article
+                key={article.slug}
+                className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
+              >
+                <div className="space-y-2.5">
+                  <div className="text-xs text-[#4C524E]">
+                    <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
+                    <span className="mx-1.5" aria-hidden="true">·</span>
+                    <time dateTime={article.publishedAt}>{article.publishedLabel}</time>
+                    <span className="mx-1.5" aria-hidden="true">·</span>
+                    <span>{article.readingTime}</span>
+                  </div>
                 <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
                   <a
                     href={`/articles/${article.slug}`}

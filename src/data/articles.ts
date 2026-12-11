@@ -1,7 +1,103 @@
 import type { ArticleData } from '../types/osm';
 import { GENERIC_LANDSCAPE_IMAGES } from './guides';
 
-export const TRAVEL_ARTICLES: ArticleData[] = [
+/**
+ * Complete editorial library for JAWAI CONNECT:
+ * - Published articles (publishedAt <= today) appear immediately across the site,
+ *   sitemap.xml, and rss.xml.
+ * - Scheduled weekly Monday editions automatically unlock every week without manual work.
+ * All articles are strictly factual, non-commercial, and original.
+ */
+export const ALL_ARTICLES: ArticleData[] = [
+  {
+    slug: 'jawai-2-day-itinerary-guide',
+    title: '2-Day Jawai Travel Itinerary: Dam, Granite Hills & Rural Villages',
+    seoTitle: '2-Day Jawai Travel Itinerary & Route Plan | JAWAI CONNECT',
+    seoDescription:
+      'Plan a realistic 2-day Jawai, Rajasthan itinerary covering Jawai Dam sunrise viewpoints, Bera granite hills, rural village roads, and calm daylight transfers.',
+    topic: 'Itinerary Planning',
+    readingTime: '5 min read',
+    publishedLabel: 'Weekly Edition · Dec 2026',
+    publishedAt: '2026-12-07',
+    updatedAt: '2026-12-10',
+    keywords: [
+      'Jawai 2 day itinerary',
+      'Jawai trip plan',
+      'Jawai Dam sightseeing',
+      'Bera Rajasthan travel plan',
+    ],
+    relatedGuideSlug: 'jawai-dam-travel-guide',
+    isWeeklyEdition: true,
+    excerpt:
+      'A calm, practical two-day pacing plan for first-time visitors arriving via Udaipur, Jodhpur, or Falna Junction—built around sunrise and dusk light.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Generic sunrise landscape over Jawai Dam reservoir and eastern granite ridges.',
+    body: [
+      {
+        paragraphs: [
+          'Two full nights give first-time travelers enough time to experience Jawai without rushing between villages. Because Jawai is spread across quiet rural clusters around Jawai Bandh, Bera, Sena, Perwa, and Bisalpur, planning arrivals during daylight makes countryside navigation much smoother.',
+        ],
+      },
+      {
+        heading: 'Day 1: Arrival, Village Orientation & Sunset Hills',
+        paragraphs: [
+          'Aim to arrive by early afternoon via Falna Junction, Jawai Bandh station, or National Highway 62 through Sumerpur. Use the afternoon to settle in, check nearby landmarks on the Live Map, and rest during peak sun hours.',
+          'Late afternoon—roughly 90 minutes before sunset—is when the granite hills cool down and light softens across the valley. A guided countryside drive or quiet sunset stop overlooking rocky domes introduces the landscape at its calmest.',
+        ],
+      },
+      {
+        heading: 'Day 2: Jawai Dam Sunrise, Birdlife & Rural Rhythm',
+        paragraphs: [
+          'Start shortly after dawn along the Jawai Dam embankment and rocky shoreline viewpoints. Morning reflections on the water are clearest before midday breezes pick up, and winter months bring flocks of migratory cranes, geese, and wading birds.',
+          'Midday is best spent resting or taking a short drive to Sumerpur for supplies or toward Ranakpur if continuing south. Wrap up the evening with a second dusk outing along quiet boulder ridges before departing the following morning.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-vs-ranthambore-comparison',
+    title: 'Jawai vs Fenced National Parks: How This Open Granite Landscape Differs',
+    seoTitle: 'Jawai vs National Parks in Rajasthan | JAWAI CONNECT',
+    seoDescription:
+      'Compare Jawai’s shared granite countryside in Pali district with gated national parks like Ranthambore and Sariska before planning your Rajasthan wildlife trip.',
+    topic: 'Wildlife & Geography',
+    readingTime: '5 min read',
+    publishedLabel: 'Weekly Edition · Nov 2026',
+    publishedAt: '2026-11-30',
+    updatedAt: '2026-12-10',
+    keywords: [
+      'Jawai vs Ranthambore',
+      'Jawai Leopard Conservation Reserve',
+      'Rajasthan wildlife comparison',
+      'Jawai safari difference',
+    ],
+    relatedGuideSlug: 'leopard-safari-guide',
+    isWeeklyEdition: true,
+    excerpt:
+      'Understanding why Jawai has no fixed park gates, how local Rabari villages share the granite hills with wildlife, and what expectations to bring.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Generic morning landscape of open granite domes and dry scrub hills in Jawai.',
+    body: [
+      {
+        paragraphs: [
+          'Travelers planning a Rajasthan wildlife journey often compare Jawai with famous tiger reserves such as Ranthambore or Sariska. While both offer memorable nature travel, the landscape structure and visitor experience are fundamentally different.',
+        ],
+      },
+      {
+        heading: 'Open Living Countryside vs Gated Core Zones',
+        paragraphs: [
+          'Traditional national parks are enclosed by strict boundary gates, numbered safari zones, and centralized entry rosters. Jawai, by contrast, is a mosaic of conservation reserve land, granite hillocks, reservoir shoreline, and living pastoral villages.',
+          'Rather than dense deciduous forest canopy, Jawai offers open rocky terrain with wide views across boulders, acacia scrub, and water—creating distinct opportunities for observing birdlife, marsh crocodiles, and shy hillside wildlife.',
+        ],
+      },
+      {
+        heading: 'Setting Realistic Expectations',
+        paragraphs: [
+          'Wild animals move freely across granite caves and surrounding plains, so sightings are never guaranteed. Visitors who enjoy slow landscape photography, rural heritage, and birdwatching appreciate Jawai regardless of what appears on any single drive.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'granite-hills-and-coexistence',
     title: 'Granite Monoliths and Quiet Coexistence in Southern Pali',
@@ -11,6 +107,10 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
     topic: 'Landscape & Culture',
     readingTime: '5 min read',
     publishedLabel: 'Field Notes',
+    publishedAt: '2026-11-16',
+    updatedAt: '2026-12-10',
+    keywords: ['Jawai granite hills', 'Bera coexistence', 'Rabari heritage Pali', 'Aravalli rocks'],
+    relatedGuideSlug: 'about-jawai',
     excerpt:
       'Why Jawai feels so different from Rajasthan’s fort cities—and how weathered granite domes, pastoral herds, and wildlife share the same horizon.',
     image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
@@ -40,6 +140,15 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
     topic: 'Nature & Birdlife',
     readingTime: '4 min read',
     publishedLabel: 'Seasonal Essay',
+    publishedAt: '2026-11-09',
+    updatedAt: '2026-12-10',
+    keywords: [
+      'Jawai Dam birds',
+      'Jawai birdwatching',
+      'migratory birds Rajasthan',
+      'Jawai winter travel',
+    ],
+    relatedGuideSlug: 'best-time-to-visit',
     excerpt:
       'Between November and February, the calm shallow bays of Jawai Dam host visiting cranes, geese, and wading birds alongside resident kingfishers.',
     image: GENERIC_LANDSCAPE_IMAGES.damHero,
@@ -69,6 +178,15 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
     topic: 'Itinerary Planning',
     readingTime: '4 min read',
     publishedLabel: 'Route Journal',
+    publishedAt: '2026-11-02',
+    updatedAt: '2026-12-10',
+    keywords: [
+      'Udaipur to Jawai distance',
+      'Jodhpur to Jawai road trip',
+      'Ranakpur to Jawai Dam',
+      'Rajasthan road itinerary',
+    ],
+    relatedGuideSlug: 'how-to-reach',
     excerpt:
       'How Jawai fits naturally between Rajasthan’s Lakes City and the Blue City, turning a long transit day into a restful countryside pause.',
     image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
@@ -97,6 +215,10 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
     topic: 'Transparent Travel',
     readingTime: '3 min read',
     publishedLabel: 'Directory Note',
+    publishedAt: '2026-10-26',
+    updatedAt: '2026-12-10',
+    keywords: ['OpenStreetMap Jawai', 'transparent tourism directory', 'Pali rural map'],
+    relatedGuideSlug: 'nearby-villages',
     excerpt:
       'Why an open-data directory displays only verified map tags—and how local businesses and travelers can help keep Jawai’s map accurate.',
     body: [
@@ -114,8 +236,368 @@ export const TRAVEL_ARTICLES: ArticleData[] = [
       },
     ],
   },
+
+  // ---------------------------------------------------------------------------
+  // AUTOMATIC WEEKLY MONDAY EDITIONS (Unlock automatically on publishedAt date)
+  // ---------------------------------------------------------------------------
+  {
+    slug: 'jawai-packing-checklist-by-season',
+    title: 'Jawai Packing Checklist by Season: Winter Drives, Summer Sun & Monsoon Gear',
+    seoTitle: 'Jawai Packing List by Season | JAWAI CONNECT',
+    seoDescription:
+      'What to pack for Jawai, Rajasthan in winter, summer, and monsoon—layered clothing for open dawn drives, muted wildlife colors, optics, and rural essentials.',
+    topic: 'Travel Preparation',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Dec 2026',
+    publishedAt: '2026-12-14',
+    keywords: ['Jawai packing list', 'what to wear Jawai safari', 'Jawai winter clothes'],
+    relatedGuideSlug: 'best-time-to-visit',
+    isWeeklyEdition: true,
+    excerpt:
+      'Open-vehicle dawn drives in Pali district can feel surprisingly chilly in December and intensely bright by midday. Here is a practical season-by-season packing checklist.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Generic dusk view across the Jawai valley and surrounding granite hills.',
+    body: [
+      {
+        paragraphs: [
+          'Temperature swings between sunrise and afternoon in southern Rajasthan catch many visitors off guard. Packing light layers rather than a single heavy coat makes early morning drives and warm midday breaks equally comfortable.',
+        ],
+      },
+      {
+        heading: 'Winter Essentials (November to February)',
+        paragraphs: [
+          'Pre-dawn wind chill in an open 4x4 vehicle drops quickly between late November and early February. Pack a thermal base layer, fleece or windproof jacket, warm beanie or scarf, and neutral-colored cotton shirts underneath so you can peel off layers once the sun rises over the dam.',
+          'Sturdy closed-toe walking shoes with grip help when stepping onto uneven rocky terrain near viewpoints.',
+        ],
+      },
+      {
+        heading: 'Year-Round Countryside Gear',
+        paragraphs: [
+          'Choose muted earthy colors—olive, beige, khaki, grey, or brown—to blend calmly into the dry scrub landscape. Bring polarized sunglasses, SPF sunblock, a reusable water bottle, a dust cloth for cameras or phones, and a compact pair of 8x42 binoculars for Jawai Dam birdlife.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rabari-pastoral-heritage-village-etiquette',
+    title: 'Rabari Pastoral Heritage and Respectful Village Etiquette in Jawai',
+    seoTitle: 'Rabari Culture & Village Etiquette in Jawai | JAWAI CONNECT',
+    seoDescription:
+      'Learn about the pastoral Rabari communities around Bera, Sena, and Jawai Bandh, and simple etiquette guidelines for respectful countryside travel.',
+    topic: 'Culture & Heritage',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Dec 2026',
+    publishedAt: '2026-12-21',
+    keywords: ['Rabari tribe Jawai', 'Bera village culture', 'Jawai cultural etiquette'],
+    relatedGuideSlug: 'about-jawai',
+    isWeeklyEdition: true,
+    excerpt:
+      'Behind Jawai’s famous granite scenery is a centuries-old pastoral culture built on quiet stewardship of herds, water, and hillside shrines.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Generic countryside track and weathered granite hills in Pali district.',
+    body: [
+      {
+        paragraphs: [
+          'Across the plains surrounding Jawai Dam and Bera, traditional Rabari herdsmen remain a visible thread of local life—often recognizable by bright crimson turbans, white attire, and calm familiarity with every rocky ridge and seasonal stream.',
+        ],
+      },
+      {
+        heading: 'Visiting Villages With Courtesy',
+        paragraphs: [
+          'Rural lanes around Sena, Perwa, Bisalpur, and Bera are everyday homes and workplaces, not open-air studios. Slow vehicles down when passing livestock herds to avoid kicking up dust, and always ask clearly before photographing local residents or entering village shrines.',
+          'Supporting local tea stalls, craftspeople, and authorized local guides ensures tourism benefits the communities who protect Jawai’s shared landscape.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-railway-stations-guide-falna-jawai-bandh',
+    title: 'Train Travel to Jawai: Comparing Falna, Jawai Bandh, and Mori Bera Stations',
+    seoTitle: 'Nearest Railway Stations to Jawai Dam | JAWAI CONNECT',
+    seoDescription:
+      'Compare Falna Junction (FA), Jawai Bandh (JWB), and Mori Bera (MOI) railway stations for reaching Jawai Dam and Bera smoothly by train.',
+    topic: 'Transit & Routes',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Dec 2026',
+    publishedAt: '2026-12-28',
+    keywords: [
+      'Jawai Bandh railway station',
+      'Falna to Jawai Dam distance',
+      'Mori Bera railway station',
+      'train to Jawai Rajasthan',
+    ],
+    relatedGuideSlug: 'how-to-reach',
+    isWeeklyEdition: true,
+    excerpt:
+      'Which railway station makes the most sense for your train from Mumbai, Delhi, Ahmedabad, or Jaipur—and how far each stop sits from Jawai Dam and Bera.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Generic morning panorama of the Jawai Bandh reservoir region.',
+    body: [
+      {
+        paragraphs: [
+          'Rail connectivity along the Western Railway Delhi–Jaipur–Ahmedabad–Mumbai trunk route makes Jawai surprisingly accessible without a flight. Choosing the right station depends on your train’s scheduled halts and which village you are heading toward.',
+        ],
+      },
+      {
+        heading: 'Falna Junction (FA) vs Local Stops (JWB & MOI)',
+        paragraphs: [
+          'Falna Junction sits roughly 20–30 km northeast of Jawai Dam and handles the highest frequency of superfast and express trains, with easier road transport availability around the station.',
+          'Jawai Bandh (JWB) sits just minutes from the dam embankment, while Mori Bera (MOI) is closest to Bera village—both are smaller stations with selective train halts. Always check current Indian Railways timetables and arrange daytime station pickup in advance.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-wildlife-photography-light-guide',
+    title: 'Field Photography in Jawai: Working With Granite Light and Low-Impact Ethics',
+    seoTitle: 'Jawai Photography Tips & Wildlife Ethics | JAWAI CONNECT',
+    seoDescription:
+      'Practical photography tips for Jawai’s granite hills and Jawai Dam—golden hour angles, dust protection, quiet shutter habits, and ethical wildlife distance.',
+    topic: 'Photography & Nature',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Jan 2027',
+    publishedAt: '2027-01-04',
+    keywords: ['Jawai photography tips', 'Jawai leopard photography', 'Jawai Dam sunrise photo'],
+    relatedGuideSlug: 'leopard-safari-guide',
+    isWeeklyEdition: true,
+    excerpt:
+      'Jawai’s dramatic contrast between pale weathered granite, dark shadows, and golden morning mist rewards patience and ethical framing.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Generic dawn light across Jawai’s sculpted Aravalli boulders.',
+    body: [
+      {
+        paragraphs: [
+          'Unlike forested reserves where foliage blocks clean backgrounds, Jawai offers sculptural rock silhouettes and expansive skies. Environmental wide-angle compositions showing wildlife or birds inside the vast granite landscape often tell a far richer story than tight cropped frames.',
+        ],
+      },
+      {
+        heading: 'Practical Camera Habits on Rural Drives',
+        paragraphs: [
+          'Keep lenses covered in a simple cloth bag between stops to guard against fine country dust. Use silent shutter mode where available, disable AF assist beams and flashes completely, and carry a beanbag to steady telephoto lenses on vehicle rails.',
+          'Above all, never ask a driver to move closer to resting animals or block rocky paths for a better angle—respectful distance yields calmer, more natural photographs.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'marsh-crocodiles-jawai-dam-ecology',
+    title: 'Marsh Crocodiles and Freshwater Ecology of the Jawai Reservoir',
+    seoTitle: 'Jawai Dam Crocodiles & Reservoir Ecology | JAWAI CONNECT',
+    seoDescription:
+      'Explore how Jawai Dam’s granite shoreline supports basking mugger crocodiles, fish populations, and winter waterfowl—plus essential waterside safety tips.',
+    topic: 'Nature & Wildlife',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Jan 2027',
+    publishedAt: '2027-01-11',
+    keywords: ['Jawai Dam crocodiles', 'mugger crocodile Rajasthan', 'Jawai reservoir wildlife'],
+    relatedGuideSlug: 'jawai-dam-travel-guide',
+    isWeeklyEdition: true,
+    excerpt:
+      'Sun-warmed boulders along the quieter coves of Jawai Dam shelter one of western Rajasthan’s most visible freshwater reptile populations.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Generic morning light over rocky inlets of the Jawai reservoir.',
+    body: [
+      {
+        paragraphs: [
+          'Completed in 1957 to supply drinking water and irrigation across Pali and Jodhpur, Jawai Dam inadvertently created a thriving perennial wetland in semi-arid Rajasthan. Its shallow rocky bays provide basking ledges for mugger (marsh) crocodiles alongside rich aquatic birdlife.',
+        ],
+      },
+      {
+        heading: 'Safe Shoreline Observation',
+        paragraphs: [
+          'On cool winter mornings, crocodiles frequently haul out onto sunlit granite shelves to regulate body temperature. Observe strictly from elevated, dry rock vantage points using binoculars—never wade into the reservoir, throw stones, or approach the water’s edge closely.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'day-trips-from-jawai-ranakpur-kumbhalgarh',
+    title: 'Day Trips From Jawai: Ranakpur Jain Temples and Kumbhalgarh Fort',
+    seoTitle: 'Day Trips From Jawai – Ranakpur & Kumbhalgarh | JAWAI CONNECT',
+    seoDescription:
+      'Extend your Jawai trip with scenic Aravalli day excursions to the marble Jain temples of Ranakpur (~45 km) and Kumbhalgarh Fort (~80 km).',
+    topic: 'Regional Excursions',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Jan 2027',
+    publishedAt: '2027-01-18',
+    keywords: ['Ranakpur from Jawai', 'Kumbhalgarh from Jawai', 'places to visit near Jawai'],
+    relatedGuideSlug: 'nearby-villages',
+    isWeeklyEdition: true,
+    excerpt:
+      'How to pair Jawai’s quiet granite countryside with two of southern Rajasthan’s finest architectural landmarks along the Aravalli range.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Generic twilight view toward the Aravalli foothills east of Jawai.',
+    body: [
+      {
+        paragraphs: [
+          'Jawai’s location at the western foot of the Aravalli hills puts major heritage monuments within comfortable daytime driving distance. Travelers staying three or more nights often reserve one midday loop for architecture and mountain scenery.',
+        ],
+      },
+      {
+        heading: 'Ranakpur (~45 km) and Kumbhalgarh (~80 km)',
+        paragraphs: [
+          'Driving east past Bijapur and Sadri leads into wooded Aravalli valleys home to the 15th-century Chaumukha Jain Temple at Ranakpur, famed for its intricately carved marble pillars. Check current temple visitor entry timings and dress guidelines before setting out.',
+          'Continuing further up the winding ghats reaches Kumbhalgarh Fort, a UNESCO World Heritage hill fort encircled by massive stone ramparts. Start early so you return down the hill roads into Jawai well before dusk.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'monsoon-in-jawai-greenery-and-road-safety',
+    title: 'Monsoon in Jawai: Green Granite Hills, Rising Waters & Practical Safety',
+    seoTitle: 'Monsoon in Jawai – Weather & Travel Tips | JAWAI CONNECT',
+    seoDescription:
+      'What Jawai, Rajasthan looks like during July to September monsoon rains, how the reservoir refills, and road safety precautions for rural tracks.',
+    topic: 'Seasonal Planning',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Jan 2027',
+    publishedAt: '2027-01-25',
+    keywords: ['Jawai in monsoon', 'Jawai Dam water level', 'Jawai July August September'],
+    relatedGuideSlug: 'best-time-to-visit',
+    isWeeklyEdition: true,
+    excerpt:
+      'Summer heat gives way to emerald hills and seasonal streams between July and September—here is what changes on the ground during monsoon.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Generic regional view of Jawai Dam waters framed by hills.',
+    body: [
+      {
+        paragraphs: [
+          'Monsoon transforms southern Pali district dramatically. Within weeks of the first July showers, dry ochre scrub turns vibrant green, seasonal rivulets feed the Jawai River, and dramatic cloud decks build over the granite domes.',
+        ],
+      },
+      {
+        heading: 'Navigating Monsoon Conditions Safely',
+        paragraphs: [
+          'While highways like NH 62 remain well paved, unpaved countryside tracks around Bera and Sena can turn muddy after heavy rainfall, and low-lying causeways may flood temporarily. Always verify local weather advisories and road accessibility before setting out on off-road excursions.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'family-and-senior-travel-guide-jawai',
+    title: 'Planning a Comfortable Family or Senior-Friendly Trip to Jawai',
+    seoTitle: 'Family & Senior Travel Guide to Jawai | JAWAI CONNECT',
+    seoDescription:
+      'Practical tips for visiting Jawai, Rajasthan with kids or older travelers: road comfort, nearest pharmacies in Sumerpur, pacing, and gentle viewpoints.',
+    topic: 'Visitor Planning',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Feb 2027',
+    publishedAt: '2027-02-01',
+    keywords: ['Jawai family trip', 'Jawai with kids', 'Jawai medical facilities Sumerpur'],
+    relatedGuideSlug: 'travel-safety-tips',
+    isWeeklyEdition: true,
+    excerpt:
+      'How to balance bumpy granite tracks, midday rest, and essential nearby town services in Sumerpur and Falna for multi-generational trips.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Generic serene dusk countryside scenery in the Jawai region.',
+    body: [
+      {
+        paragraphs: [
+          'Jawai’s slow rural pace appeals strongly to families and multi-generational groups looking to escape crowded city sightseeing. A few thoughtful adjustments make the journey smooth for both young children and senior travelers.',
+        ],
+      },
+      {
+        heading: 'Comfort, Health & Pacing Notes',
+        paragraphs: [
+          'Keep in mind that rugged 4x4 hill drives involve uneven rocky tracks; travelers with back or joint sensitivity should confirm smoother valley or dam-shoreline routes directly with local drivers. Carry personal prescription medicines from home—full pharmacies, ATMs, and clinics are located in Sumerpur (~10 km from Jawai Dam) and Falna.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'stargazing-and-night-skies-in-jawai',
+    title: 'Clear Skies After Sunset: Stargazing in the Rural Jawai Valley',
+    seoTitle: 'Stargazing & Night Skies in Jawai | JAWAI CONNECT',
+    seoDescription:
+      'Why Jawai’s low light pollution and dry winter air create crisp stargazing conditions across Pali district, and safe ways to enjoy the night sky.',
+    topic: 'Nature & Landscapes',
+    readingTime: '3 min read',
+    publishedLabel: 'Weekly Edition · Feb 2027',
+    publishedAt: '2027-02-08',
+    keywords: ['Jawai stargazing', 'Jawai night sky', 'dark skies Rajasthan'],
+    relatedGuideSlug: 'travel-safety-tips',
+    isWeeklyEdition: true,
+    excerpt:
+      'Far from large metropolitan glow, clear winter nights around Bera, Sena, and Perwa reveal bright constellations over dark granite silhouettes.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Generic twilight sky settling over the granite ridges of Jawai.',
+    body: [
+      {
+        paragraphs: [
+          'Once sunset fades behind the western plains, Jawai’s rural stillness becomes one of its most memorable qualities. Between October and March, dry desert air and low ambient city lighting reveal crisp starfields right from safe village courtyards and camp clearings.',
+        ],
+      },
+      {
+        heading: 'Safe Night-Sky Enjoyment',
+        paragraphs: [
+          'Always enjoy stargazing within lit, secure stay grounds rather than walking out onto unlit rocky slopes or open scrubland after dark. Use a dim red-light mode on phones so your eyes adapt naturally to the stars without disturbing wildlife or neighbors.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'local-food-traditions-sumerpur-pali',
+    title: 'Local Marwari & Rajasthani Food Traditions Around Sumerpur and Pali',
+    seoTitle: 'Local Food Around Jawai, Sumerpur & Pali | JAWAI CONNECT',
+    seoDescription:
+      'Discover traditional Marwari and seasonal Rajasthani dishes found around Sumerpur, Falna, and Pali near Jawai Dam, plus practical dining tips.',
+    topic: 'Food & Culture',
+    readingTime: '4 min read',
+    publishedLabel: 'Weekly Edition · Feb 2027',
+    publishedAt: '2027-02-15',
+    keywords: ['Jawai local food', 'Sumerpur restaurants', 'Marwari cuisine Pali Rajasthan'],
+    relatedGuideSlug: 'nearby-villages',
+    isWeeklyEdition: true,
+    excerpt:
+      'From bajra roti and ker sangri to highway dhabas along NH 62 in Sumerpur, a simple overview of regional Marwari flavors near Jawai.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Generic countryside road leading through Pali district near Jawai.',
+    body: [
+      {
+        paragraphs: [
+          'Southern Pali sits in the historic Marwar–Godwar belt of Rajasthan, where home-style cooking revolves around hearty millets, seasonal desert vegetables, lentils, and fresh dairy from local pastoral herds.',
+        ],
+      },
+      {
+        heading: 'Dining Options Around Jawai',
+        paragraphs: [
+          'Outside rural stays, the widest cluster of local eateries, sweet shops, and highway restaurants sits in Sumerpur along NH 62 and near Falna Junction. Use the Restaurants category on the JAWAI CONNECT Live Map to see publicly listed dining spots near your route and confirm operating hours before late evening travel.',
+        ],
+      },
+    ],
+  },
 ];
 
-export function getArticleBySlug(slug: string): ArticleData | undefined {
-  return TRAVEL_ARTICLES.find((a) => a.slug === slug);
+function getIsoDateString(now: Date): string {
+  return now.toISOString().split('T')[0];
+}
+
+/**
+ * Returns all articles whose publishedAt date has arrived (sorted newest first).
+ * Weekly Monday editions automatically become visible on their scheduled date.
+ */
+export function getPublishedArticles(now: Date = new Date()): ArticleData[] {
+  const today = getIsoDateString(now);
+  return ALL_ARTICLES.filter((a) => a.publishedAt <= today).sort((a, b) =>
+    b.publishedAt.localeCompare(a.publishedAt)
+  );
+}
+
+/**
+ * Returns upcoming scheduled weekly articles (for editorial schedule transparency).
+ */
+export function getUpcomingWeeklyArticles(now: Date = new Date()): ArticleData[] {
+  const today = getIsoDateString(now);
+  return ALL_ARTICLES.filter((a) => a.publishedAt > today).sort((a, b) =>
+    a.publishedAt.localeCompare(b.publishedAt)
+  );
+}
+
+/**
+ * Backward-compatible export of currently published articles.
+ */
+export const TRAVEL_ARTICLES: ArticleData[] = getPublishedArticles();
+
+export function getArticleBySlug(slug: string, now: Date = new Date()): ArticleData | undefined {
+  return getPublishedArticles(now).find((a) => a.slug === slug);
 }

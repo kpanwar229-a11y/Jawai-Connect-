@@ -89,6 +89,7 @@ export interface GuidePageData {
     label: string;
     value: string;
   }[];
+  updatedAt?: string;
 }
 
 export interface ArticleData {
@@ -99,6 +100,11 @@ export interface ArticleData {
   topic: string;
   readingTime: string;
   publishedLabel: string;
+  publishedAt: string;
+  updatedAt?: string;
+  keywords?: string[];
+  relatedGuideSlug?: string;
+  isWeeklyEdition?: boolean;
   excerpt: string;
   image?: string;
   imageCaption?: string;
