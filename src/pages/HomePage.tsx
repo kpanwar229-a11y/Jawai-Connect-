@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
@@ -31,9 +31,12 @@ import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { InquiryBox } from '../components/InquiryBox';
 import { PWAInstallButton } from '../components/PWAInstallButton';
-import { MapExplorer } from '../components/map/MapExplorer';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+
+const LazyMapExplorer = lazy(() =>
+  import('../components/map/MapExplorer').then((m) => ({ default: m.MapExplorer }))
+);
 
 interface HomePageProps {
   area: SearchArea;
@@ -68,12 +71,41 @@ export function HomePage({
   const [heroSearching, setHeroSearching] = useState(false);
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroKeywordFilter, setHeroKeywordFilter] = useState('');
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapSectionRef = useRef<HTMLElement | null>(null);
 
   useSeo(getRouteSeoData('/', window.location.origin, lang));
+
+  useEffect(() => {
+    if (triggerNearMeCounter > 0) {
+      setShouldLoadMap(true);
+    }
+  }, [triggerNearMeCounter]);
+
+  useEffect(() => {
+    if (shouldLoadMap) return;
+    const target = mapSectionRef.current;
+    if (!target || typeof IntersectionObserver === 'undefined') {
+      setShouldLoadMap(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '450px 0px' }
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [shouldLoadMap]);
 
   const handleHeroSearchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setHeroError(null);
+    setShouldLoadMap(true);
     const trimmed = heroQuery.trim();
 
     onCategoryChange(heroCategory);
@@ -485,9 +517,10 @@ export function HomePage({
         <PWAInstallButton variant="banner" />
       </section>
 
-      {/* 3. INTERACTIVE LIVE MAP PREVIEW */}
+      {/* 3. INTERACTIVE LIVE MAP PREVIEW (Lazy-loaded on scroll/search for fast FCP/LCP) */}
       <section
         id="live-map-preview"
+        ref={mapSectionRef}
         aria-labelledby="live-map-preview-heading"
         className="border-y border-[#DDD6C9] bg-[#EFEAE0]/50 py-14 lg:py-16"
       >
@@ -509,18 +542,43 @@ export function HomePage({
             </p>
           </div>
 
-          <MapExplorer
-            area={area}
-            activeCategory={activeCategory}
-            initialKeyword={heroKeywordFilter}
-            onAreaChange={onAreaChange}
-            onCategoryChange={onCategoryChange}
-            onReportCorrection={onReportCorrection}
-            onClaimProperty={onClaimProperty}
-            onOpenFullMap={() => onNavigate('/map')}
-            mode="preview"
-            triggerNearMeCounter={triggerNearMeCounter}
-          />
+          {shouldLoadMap ? (
+            <Suspense
+              fallback={
+                <div className="min-h-[520px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex items-center justify-center text-sm text-[#4C524E]">
+                  {lang === 'hi' ? 'जवाई लाइव मैप लोड हो रहा है…' : 'Loading Jawai Live Map…'}
+                </div>
+              }
+            >
+              <LazyMapExplorer
+                area={area}
+                activeCategory={activeCategory}
+                initialKeyword={heroKeywordFilter}
+                onAreaChange={onAreaChange}
+                onCategoryChange={onCategoryChange}
+                onReportCorrection={onReportCorrection}
+                onClaimProperty={onClaimProperty}
+                onOpenFullMap={() => onNavigate('/map')}
+                mode="preview"
+                triggerNearMeCounter={triggerNearMeCounter}
+              />
+            </Suspense>
+          ) : (
+            <div className="min-h-[520px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex flex-col items-center justify-center gap-3 p-6 text-center">
+              <p className="text-sm text-[#4C524E]">
+                {lang === 'hi'
+                  ? 'जवाई बांध और बेरा का लाइव मैप देखने के लिए नीचे स्क्रॉल करें या बटन दबाएं।'
+                  : 'Interactive Jawai Dam & Bera OpenStreetMap loads automatically as you scroll.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setShouldLoadMap(true)}
+                className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
+              >
+                {lang === 'hi' ? 'लाइव मैप अभी खोलें' : 'Load Live Map Now'}
+              </button>
+            </div>
+          )}
         </div>
       </section>
 

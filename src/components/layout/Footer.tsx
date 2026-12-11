@@ -30,7 +30,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               className="inline-flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-[#FDFCF9]"
             >
               <img
-                src="/logo.png"
+                src="/logo-64.png"
                 alt="JAWAI CONNECT logo"
                 width={32}
                 height={32}

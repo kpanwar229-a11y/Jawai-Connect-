@@ -1,22 +1,45 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
 import { JAWAI_DAM_CENTER } from './services/osm/overpass';
 import { JAWAI_VILLAGES } from './data/villages';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
-import { LiveMapPage } from './pages/LiveMapPage';
-import { GuidePage } from './pages/GuidePage';
-import { ArticlesPage } from './pages/ArticlesPage';
-import { GalleryPage } from './pages/GalleryPage';
-import { ExploreHubPage } from './pages/ExploreHubPage';
-import { ListPropertyPage } from './pages/ListPropertyPage';
 import type { ExploreTabId } from './data/exploreData';
-import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
-import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
 import { LanguageProvider } from './context/LanguageContext';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
+
+const LiveMapPage = lazy(() =>
+  import('./pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage }))
+);
+const GuidePage = lazy(() =>
+  import('./pages/GuidePage').then((m) => ({ default: m.GuidePage }))
+);
+const ArticlesPage = lazy(() =>
+  import('./pages/ArticlesPage').then((m) => ({ default: m.ArticlesPage }))
+);
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
+const ExploreHubPage = lazy(() =>
+  import('./pages/ExploreHubPage').then((m) => ({ default: m.ExploreHubPage }))
+);
+const ListPropertyPage = lazy(() =>
+  import('./pages/ListPropertyPage').then((m) => ({ default: m.ListPropertyPage }))
+);
+const ContactCorrectionPage = lazy(() =>
+  import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.AboutPage }))
+);
+const PrivacyPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPage }))
+);
+const DisclaimerPage = lazy(() =>
+  import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage }))
+);
 
 const VALID_EXPLORE_TABS: ExploreTabId[] = [
   'planner',
@@ -317,7 +340,20 @@ function AppContent() {
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1A1D1B]">
       <Header currentPath={currentPath} onNavigate={navigate} />
-      <div className="flex-1">{renderPage()}</div>
+      <div className="flex-1">
+        <Suspense
+          fallback={
+            <div
+              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-sm text-[#4C524E]"
+              aria-live="polite"
+            >
+              Loading JAWAI CONNECT…
+            </div>
+          }
+        >
+          {renderPage()}
+        </Suspense>
+      </div>
       <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
       <OfflineIndicator />
       <FloatingHelpWidget

@@ -41,7 +41,7 @@ export default defineConfig(() => {
           'favicon.ico',
           'favicon-48.png',
           'apple-touch-icon.png',
-          'logo.png',
+          'logo-64.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
@@ -82,8 +82,8 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['**/assets/aistudio/**', '**/gallery-images/**'],
+          globPatterns: ['index.html', 'assets/*.{js,css}', 'favicon.ico', 'logo-64.png', 'pwa-192x192.png'],
+          globIgnores: ['**/assets/aistudio/**', '**/gallery-images/**', '**/src/assets/**'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [
@@ -120,12 +120,12 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /\/gallery-images\/.*\.jpg$/i,
+              urlPattern: /\/(gallery-images|src\/assets\/images)\/.*\.jpg$/i,
               handler: 'CacheFirst',
               options: {
-                cacheName: 'jawai-gallery-images',
+                cacheName: 'jawai-images-cache',
                 expiration: {
-                  maxEntries: 30,
+                  maxEntries: 40,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: { statuses: [0, 200] },

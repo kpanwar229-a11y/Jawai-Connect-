@@ -1,7 +1,7 @@
 import type { GuidePageData } from '../types/osm';
 
 export const GENERIC_LANDSCAPE_IMAGES = {
-  damHero: '/src/assets/images/jawai_dam_hero_1796904789304.jpg',
+  damHero: '/hero-jawai-dam.jpg',
   graniteHills: '/src/assets/images/jawai_granite_hills_1796904786675.jpg',
   countrysideDusk: '/src/assets/images/jawai_countryside_dusk_1796904786751.jpg',
 };

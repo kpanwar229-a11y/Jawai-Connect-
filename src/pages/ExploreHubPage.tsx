@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Binoculars,
   Calculator,
@@ -15,14 +15,32 @@ import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
-import { TripPlanner, type PlannerStyle } from '../components/explore/TripPlanner';
-import { BudgetEstimator } from '../components/explore/BudgetEstimator';
-import { SeasonCalendar } from '../components/explore/SeasonCalendar';
-import { TrainFinder } from '../components/explore/TrainFinder';
-import { LiveWeatherPanel } from '../components/explore/LiveWeatherPanel';
-import { WildlifeSpotter } from '../components/explore/WildlifeSpotter';
-import { JawaiQuiz } from '../components/explore/JawaiQuiz';
-import { RoadTripExplorer } from '../components/explore/RoadTripExplorer';
+import type { PlannerStyle } from '../components/explore/TripPlanner';
+
+const TripPlanner = lazy(() =>
+  import('../components/explore/TripPlanner').then((m) => ({ default: m.TripPlanner }))
+);
+const BudgetEstimator = lazy(() =>
+  import('../components/explore/BudgetEstimator').then((m) => ({ default: m.BudgetEstimator }))
+);
+const SeasonCalendar = lazy(() =>
+  import('../components/explore/SeasonCalendar').then((m) => ({ default: m.SeasonCalendar }))
+);
+const TrainFinder = lazy(() =>
+  import('../components/explore/TrainFinder').then((m) => ({ default: m.TrainFinder }))
+);
+const LiveWeatherPanel = lazy(() =>
+  import('../components/explore/LiveWeatherPanel').then((m) => ({ default: m.LiveWeatherPanel }))
+);
+const WildlifeSpotter = lazy(() =>
+  import('../components/explore/WildlifeSpotter').then((m) => ({ default: m.WildlifeSpotter }))
+);
+const JawaiQuiz = lazy(() =>
+  import('../components/explore/JawaiQuiz').then((m) => ({ default: m.JawaiQuiz }))
+);
+const RoadTripExplorer = lazy(() =>
+  import('../components/explore/RoadTripExplorer').then((m) => ({ default: m.RoadTripExplorer }))
+);
 
 interface ExploreHubPageProps {
   initialTab?: ExploreTabId;
@@ -154,25 +172,33 @@ export function ExploreHubPage({
 
       {/* Active Tool Stage */}
       <div>
-        {activeTab === 'planner' && (
-          <TripPlanner initialStyle={plannerStyle} onNavigate={onNavigate} />
-        )}
-        {activeTab === 'budget' && <BudgetEstimator onOpenHelp={onOpenHelp} />}
-        {activeTab === 'calendar' && (
-          <SeasonCalendar
-            onJumpToPlanner={() => {
-              handleSelectTab('planner');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-        )}
-        {activeTab === 'trains' && <TrainFinder onNavigate={onNavigate} />}
-        {activeTab === 'weather' && <LiveWeatherPanel />}
-        {activeTab === 'wildlife' && <WildlifeSpotter />}
-        {activeTab === 'quiz' && (
-          <JawaiQuiz onApplyStyleToPlanner={handleApplyStyleToPlanner} />
-        )}
-        {activeTab === 'routes' && <RoadTripExplorer onNavigate={onNavigate} />}
+        <Suspense
+          fallback={
+            <div className="min-h-[320px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex items-center justify-center text-sm text-[#4C524E]">
+              {isHi ? 'टूल लोड हो रहा है…' : 'Loading tool…'}
+            </div>
+          }
+        >
+          {activeTab === 'planner' && (
+            <TripPlanner initialStyle={plannerStyle} onNavigate={onNavigate} />
+          )}
+          {activeTab === 'budget' && <BudgetEstimator onOpenHelp={onOpenHelp} />}
+          {activeTab === 'calendar' && (
+            <SeasonCalendar
+              onJumpToPlanner={() => {
+                handleSelectTab('planner');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+            />
+          )}
+          {activeTab === 'trains' && <TrainFinder onNavigate={onNavigate} />}
+          {activeTab === 'weather' && <LiveWeatherPanel />}
+          {activeTab === 'wildlife' && <WildlifeSpotter />}
+          {activeTab === 'quiz' && (
+            <JawaiQuiz onApplyStyleToPlanner={handleApplyStyleToPlanner} />
+          )}
+          {activeTab === 'routes' && <RoadTripExplorer onNavigate={onNavigate} />}
+        </Suspense>
       </div>
 
       {/* Bottom Inquiry Box */}

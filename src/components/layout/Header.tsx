@@ -48,7 +48,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           className="inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
         >
           <img
-            src="/logo.png"
+            src="/logo-64.png"
             alt=""
             width={30}
             height={30}
