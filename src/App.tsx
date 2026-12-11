@@ -15,8 +15,19 @@ import type { ExploreTabId } from './data/exploreData';
 import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
 import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
 import { LanguageProvider } from './context/LanguageContext';
+import { OfflineIndicator } from './components/OfflineIndicator';
+import { FloatingHelpWidget } from './components/FloatingHelpWidget';
 
-const VALID_EXPLORE_TABS: ExploreTabId[] = ['planner', 'weather', 'wildlife', 'quiz', 'routes'];
+const VALID_EXPLORE_TABS: ExploreTabId[] = [
+  'planner',
+  'budget',
+  'calendar',
+  'trains',
+  'weather',
+  'wildlife',
+  'quiz',
+  'routes',
+];
 
 const VALID_CATEGORIES: PlaceCategory[] = [
   'all',
@@ -71,6 +82,7 @@ function AppContent() {
   const [nearMeCounter, setNearMeCounter] = useState(0);
   const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
   const [claimedPlace, setClaimedPlace] = useState<OsmPlace | null>(null);
+  const [helpOpen, setHelpOpen] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -236,7 +248,13 @@ function AppContent() {
     }
 
     if (currentPath === '/explore') {
-      return <ExploreHubPage initialTab={exploreTab} onNavigate={navigate} />;
+      return (
+        <ExploreHubPage
+          initialTab={exploreTab}
+          onNavigate={navigate}
+          onOpenHelp={() => setHelpOpen(true)}
+        />
+      );
     }
 
     if (currentPath === '/list-property') {
@@ -301,6 +319,13 @@ function AppContent() {
       <Header currentPath={currentPath} onNavigate={navigate} />
       <div className="flex-1">{renderPage()}</div>
       <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
+      <OfflineIndicator />
+      <FloatingHelpWidget
+        isOpen={helpOpen}
+        onOpen={() => setHelpOpen(true)}
+        onClose={() => setHelpOpen(false)}
+        currentPath={currentPath}
+      />
     </div>
   );
 }

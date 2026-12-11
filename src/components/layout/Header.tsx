@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { PWAInstallButton } from '../PWAInstallButton';
 
 interface HeaderProps {
   currentPath: string;
@@ -158,7 +159,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               </a>
             );
           })}
-          <div className="pt-2">
+          <div className="pt-2 space-y-2">
             <button
               type="button"
               onClick={() => {
@@ -169,6 +170,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             >
               {t.nav.openLiveMap}
             </button>
+            <PWAInstallButton
+              variant="drawer"
+              onAfterAction={() => setMobileOpen(false)}
+            />
           </div>
         </nav>
       )}

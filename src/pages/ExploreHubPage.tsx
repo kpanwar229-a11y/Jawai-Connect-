@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
-import { Binoculars, Calendar, CloudSun, HelpCircle, Route } from 'lucide-react';
+import {
+  Binoculars,
+  Calculator,
+  Calendar,
+  CalendarDays,
+  CloudSun,
+  HelpCircle,
+  Route,
+  Train,
+} from 'lucide-react';
 import type { ExploreTabId } from '../data/exploreData';
 import { getRouteSeoData } from '../data/seoRoutes';
 import { useSeo } from '../hooks/useSeo';
@@ -7,6 +16,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
 import { TripPlanner, type PlannerStyle } from '../components/explore/TripPlanner';
+import { BudgetEstimator } from '../components/explore/BudgetEstimator';
+import { SeasonCalendar } from '../components/explore/SeasonCalendar';
+import { TrainFinder } from '../components/explore/TrainFinder';
 import { LiveWeatherPanel } from '../components/explore/LiveWeatherPanel';
 import { WildlifeSpotter } from '../components/explore/WildlifeSpotter';
 import { JawaiQuiz } from '../components/explore/JawaiQuiz';
@@ -15,11 +27,25 @@ import { RoadTripExplorer } from '../components/explore/RoadTripExplorer';
 interface ExploreHubPageProps {
   initialTab?: ExploreTabId;
   onNavigate: (path: string) => void;
+  onOpenHelp?: () => void;
 }
 
-const VALID_TABS: ExploreTabId[] = ['planner', 'weather', 'wildlife', 'quiz', 'routes'];
+const VALID_TABS: ExploreTabId[] = [
+  'planner',
+  'budget',
+  'calendar',
+  'trains',
+  'weather',
+  'wildlife',
+  'quiz',
+  'routes',
+];
 
-export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHubPageProps) {
+export function ExploreHubPage({
+  initialTab = 'planner',
+  onNavigate,
+  onOpenHelp,
+}: ExploreHubPageProps) {
   const { lang, t } = useLanguage();
   const isHi = lang === 'hi';
 
@@ -57,6 +83,9 @@ export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHu
     icon: typeof Calendar;
   }[] = [
     { id: 'planner', labelEn: 'Trip Planner', labelHi: 'ट्रिप प्लानर', icon: Calendar },
+    { id: 'budget', labelEn: 'Budget Estimator', labelHi: 'बजट कैलकुलेटर', icon: Calculator },
+    { id: 'calendar', labelEn: 'Season Calendar', labelHi: 'सीज़न कैलेंडर', icon: CalendarDays },
+    { id: 'trains', labelEn: 'Train Finder', labelHi: 'ट्रेन गाइड', icon: Train },
     { id: 'weather', labelEn: 'Live Weather', labelHi: 'लाइव मौसम', icon: CloudSun },
     { id: 'wildlife', labelEn: 'Wildlife Spotter', labelHi: 'वाइल्डलाइफ स्पॉटर', icon: Binoculars },
     { id: 'quiz', labelEn: 'Jawai Quiz', labelHi: 'जवाई क्विज़', icon: HelpCircle },
@@ -78,8 +107,8 @@ export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHu
         <div className="max-w-3xl space-y-2.5">
           <p className="text-xs font-medium text-[#1C3B2E]">
             {isHi
-              ? 'इंटरैक्टिव जवाई टूलकिट · निःशुल्क यात्रा साथी'
-              : 'Interactive Jawai Toolkit · Free Travel Companion'}
+              ? '8 इंटरैक्टिव जवाई टूल्स · निःशुल्क यात्रा साथी'
+              : '8 Interactive Jawai Tools · Free Travel Companion'}
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
             {isHi
@@ -88,13 +117,13 @@ export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHu
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
             {isHi
-              ? 'कस्टम दिन-वार ट्रिप प्लानर, जवाई बांध का लाइव मौसम व गोल्डन आवर, 12 वन्यजीवों की चेकलिस्ट, मज़ेदार जवाई क्विज़ और प्रमुख शहरों से रोड-ट्रिप रूट्स — सब एक ही जगह।'
-              : 'Build a custom day-by-day itinerary, check live Jawai Dam weather & golden hour, track 12 local wildlife & bird species, play the Jawai quiz, and explore scenic road-trip corridors.'}
+              ? 'कस्टम दिन-वार ट्रिप प्लानर, ₹ बजट कैलकुलेटर, 12-महीने का सीज़न कैलेंडर, फालना व जवाई बांध ट्रेन गाइड, लाइव मौसम, 12 वन्यजीवों की चेकलिस्ट, जवाई क्विज़ और रोड-ट्रिप रूट्स — सब एक ही जगह।'
+              : 'Build a custom day-by-day itinerary, estimate your INR trip budget, inspect the 12-month leopard & bird season calendar, find trains to Falna & Jawai Bandh, check live weather, track 12 wildlife species, and explore scenic road routes.'}
           </p>
         </div>
       </div>
 
-      {/* 5-Tab Interactive Switcher */}
+      {/* 8-Tab Interactive Switcher */}
       <div
         role="tablist"
         aria-label={isHi ? 'जवाई इंटरैक्टिव टूल्स' : 'Interactive Jawai tools'}
@@ -128,6 +157,16 @@ export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHu
         {activeTab === 'planner' && (
           <TripPlanner initialStyle={plannerStyle} onNavigate={onNavigate} />
         )}
+        {activeTab === 'budget' && <BudgetEstimator onOpenHelp={onOpenHelp} />}
+        {activeTab === 'calendar' && (
+          <SeasonCalendar
+            onJumpToPlanner={() => {
+              handleSelectTab('planner');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+        {activeTab === 'trains' && <TrainFinder onNavigate={onNavigate} />}
         {activeTab === 'weather' && <LiveWeatherPanel />}
         {activeTab === 'wildlife' && <WildlifeSpotter />}
         {activeTab === 'quiz' && (

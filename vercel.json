@@ -22,10 +22,17 @@
       ]
     },
     {
-      "source": "/(logo|apple-touch-icon|favicon-48).png",
+      "source": "/(logo|apple-touch-icon|favicon-48|pwa-192x192|pwa-512x512|pwa-maskable-512x512).png",
       "headers": [
         { "key": "Content-Type", "value": "image/png" },
         { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/(sw|registerSW).js",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
       ]
     },
     {
@@ -77,7 +84,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|logo\\.png|apple-touch-icon\\.png|favicon-48\\.png|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|google[a-zA-Z0-9_-]+\\.html).*)",
+      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|logo\\.png|apple-touch-icon\\.png|favicon-48\\.png|pwa-.*\\.png|sw\\.js|registerSW\\.js|workbox-.*\\.js|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|google[a-zA-Z0-9_-]+\\.html).*)",
       "destination": "/index.html"
     }
   ],

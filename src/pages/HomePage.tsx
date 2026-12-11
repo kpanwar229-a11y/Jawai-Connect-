@@ -4,7 +4,9 @@ import {
   BadgeCheck,
   Binoculars,
   Building2,
+  Calculator,
   Calendar,
+  CalendarDays,
   Check,
   ChevronDown,
   CloudSun,
@@ -15,6 +17,7 @@ import {
   Phone,
   Route,
   Search,
+  Train,
 } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
@@ -27,6 +30,7 @@ import { searchLocationsNominatim } from '../services/osm/nominatim';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { InquiryBox } from '../components/InquiryBox';
+import { PWAInstallButton } from '../components/PWAInstallButton';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
@@ -345,25 +349,25 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 2B. INTERACTIVE JAWAI TOOLKIT (Planner, Weather, Wildlife, Quiz, Routes) */}
+      {/* 2B. INTERACTIVE JAWAI TOOLKIT (8 Free Tools + Offline PWA Install Banner) */}
       <section
         aria-labelledby="interactive-toolkit-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16 space-y-6"
       >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-[#1C3B2E]">
               {lang === 'hi'
-                ? 'निःशुल्क इंटरैक्टिव यात्रा टूल्स'
-                : 'Free Interactive Travel Tools'}
+                ? '8 निःशुल्क इंटरैक्टिव यात्रा टूल्स'
+                : '8 Free Interactive Travel Tools'}
             </p>
             <h2
               id="interactive-toolkit-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
             >
               {lang === 'hi'
-                ? 'जवाई ट्रिप प्लान करें, लाइव मौसम और क्विज़ आज़माएं'
-                : 'Plan, Track Wildlife & Explore Jawai'}
+                ? 'जवाई ट्रिप, बजट, सीज़न कैलेंडर और ट्रेन तुरंत प्लान करें'
+                : 'Plan Your Trip, Budget, Season & Trains to Jawai'}
             </h2>
           </div>
           <a
@@ -374,12 +378,12 @@ export function HomePage({
             }}
             className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
-            <span>{lang === 'hi' ? 'सभी 5 टूल्स खोलें' : 'Open all 5 tools'}</span>
+            <span>{lang === 'hi' ? 'सभी 8 टूल्स खोलें' : 'Open all 8 tools'}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
               tab: 'planner',
@@ -388,6 +392,30 @@ export function HomePage({
               titleHi: 'ट्रिप प्लानर',
               descEn: 'Custom 1–4 day Jawai itinerary, packing checklist & WhatsApp share.',
               descHi: '1 से 4 दिन का कस्टम प्लान, पैकिंग लिस्ट और WhatsApp शेयर।',
+            },
+            {
+              tab: 'budget',
+              icon: Calculator,
+              titleEn: 'Budget Estimator',
+              titleHi: 'बजट कैलकुलेटर',
+              descEn: 'Estimate total INR stay, gypsy safari & travel cost range in seconds.',
+              descHi: 'ठहरने, जिप्सी सफारी और यात्रा का अनुमानित ₹ खर्च तुरंत जानें।',
+            },
+            {
+              tab: 'calendar',
+              icon: CalendarDays,
+              titleEn: '12-Month Calendar',
+              titleHi: '12-महीने का कैलेंडर',
+              descEn: 'Month-by-month leopard sightings, migratory birds, dam water & weather.',
+              descHi: 'जनवरी से दिसंबर तक लेपर्ड साइटिंग, पक्षी, मौसम और पैकिंग गाइड।',
+            },
+            {
+              tab: 'trains',
+              icon: Train,
+              titleEn: 'Train Finder',
+              titleHi: 'ट्रेन और स्टेशन गाइड',
+              descEn: 'Best station (Falna / Jawai Bandh / Mori Bera) & trains from 6 major cities.',
+              descHi: 'दिल्ली, मुंबई, अहमदाबाद, जयपुर से सबसे पास के स्टेशन और ट्रेनें।',
             },
             {
               tab: 'weather',
@@ -452,6 +480,9 @@ export function HomePage({
             );
           })}
         </div>
+
+        {/* Offline-Ready Mobile App Install Banner */}
+        <PWAInstallButton variant="banner" />
       </section>
 
       {/* 3. INTERACTIVE LIVE MAP PREVIEW */}

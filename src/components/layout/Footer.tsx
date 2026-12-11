@@ -3,6 +3,7 @@ import { JAWAI_VILLAGES } from '../../data/villages';
 import { JAWAI_HASHTAGS } from '../../data/seoRoutes';
 import type { VillageArea } from '../../types/osm';
 import { useLanguage } from '../../context/LanguageContext';
+import { PWAInstallButton } from '../PWAInstallButton';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -203,6 +204,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             >
               {lang === 'en' ? 'हिन्दी में देखें' : 'View in English'}
             </button>
+            <PWAInstallButton variant="footer" />
           </div>
           <p>
             {t.footer.osmCreditPrefix}{' '}

@@ -1,0 +1,339 @@
+import { useState } from 'react';
+import { ArrowRight, Info, MapPin, Train } from 'lucide-react';
+import { useLanguage } from '../../context/LanguageContext';
+
+interface TrainCorridor {
+  id: string;
+  cityEn: string;
+  cityHi: string;
+  bestStationEn: string;
+  bestStationHi: string;
+  stationCode: string;
+  altStationEn: string;
+  altStationHi: string;
+  trainTimeEn: string;
+  trainTimeHi: string;
+  roadToDamKm: number;
+  cabTimeEn: string;
+  cabTimeHi: string;
+  corridorTrains: string[];
+  tipEn: string;
+  tipHi: string;
+  mapQuery: string;
+}
+
+const TRAIN_CORRIDORS: TrainCorridor[] = [
+  {
+    id: 'delhi',
+    cityEn: 'Delhi NCR',
+    cityHi: 'दिल्ली NCR',
+    bestStationEn: 'Falna Junction',
+    bestStationHi: 'फालना जंक्शन',
+    stationCode: 'FA',
+    altStationEn: 'Jawai Bandh (JWB) on select mail/express trains',
+    altStationHi: 'जवाई बांध (JWB) — चुनिंदा एक्सप्रेस ट्रेनों से',
+    trainTimeEn: '9.5 – 12.5 hrs overnight',
+    trainTimeHi: '9.5 – 12.5 घंटे (रात की ट्रेन)',
+    roadToDamKm: 23,
+    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
+    corridorTrains: [
+      'Ashram Express (12916)',
+      'Swarna Jayanti Rajdhani / Delhi–Ahmedabad Corridor Expresses',
+      'Yoga Express (19032) — stops at Falna & Jawai Bandh',
+    ],
+    tipEn: 'Overnight trains from Old Delhi / Delhi Cantt reach Falna early morning—ideal for checking in before afternoon safari.',
+    tipHi: 'दिल्ली से रात की ट्रेन सुबह फालना पहुंचाती है — दोपहर की सफारी से पहले चेक-इन के लिए परफेक्ट।',
+    mapQuery: '/map?village=falna',
+  },
+  {
+    id: 'mumbai',
+    cityEn: 'Mumbai',
+    cityHi: 'मुंबई',
+    bestStationEn: 'Falna Junction',
+    bestStationHi: 'फालना जंक्शन',
+    stationCode: 'FA',
+    altStationEn: 'Jawai Bandh (JWB) via Aravali / Ranakpur Express',
+    altStationHi: 'जवाई बांध (JWB) — अरावली / रणकपुर एक्सप्रेस से',
+    trainTimeEn: '12 – 14.5 hrs overnight',
+    trainTimeHi: '12 – 14.5 घंटे (रात की ट्रेन)',
+    roadToDamKm: 23,
+    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
+    corridorTrains: [
+      'Ranakpur Express (14708) — stops at Jawai Bandh & Falna',
+      'Surya Nagari Express (12480) — stops at Falna',
+      'Aravali Express (14702) — stops at Jawai Bandh & Falna',
+    ],
+    tipEn: 'Bandra Terminus (BDTS) and Dadar offer direct overnight sleepers & AC coaches right into Falna and Jawai Bandh.',
+    tipHi: 'बांद्रा टर्मिनस (BDTS) और दादर से फालना और जवाई बांध के लिए सीधी ओवरनाइट ट्रेनें मिलती हैं।',
+    mapQuery: '/map?village=jawai-bandh',
+  },
+  {
+    id: 'ahmedabad',
+    cityEn: 'Ahmedabad',
+    cityHi: 'अहमदाबाद',
+    bestStationEn: 'Jawai Bandh / Falna',
+    bestStationHi: 'जवाई बांध / फालना',
+    stationCode: 'JWB / FA',
+    altStationEn: 'Mori Bera (MOI) for Bera village stays on local passenger trains',
+    altStationHi: 'मोरी बेरा (MOI) — बेरा गांव के सबसे नज़दीक',
+    trainTimeEn: '4.5 – 6 hrs',
+    trainTimeHi: '4.5 – 6 घंटे',
+    roadToDamKm: 6,
+    cabTimeEn: '10–15 min from JWB (30 min from Falna)',
+    cabTimeHi: 'जवाई बांध स्टेशन से 10–15 मिनट (फालना से 30 मिनट)',
+    corridorTrains: [
+      'Ahmedabad–Jodhpur Vande Bharat / Express corridor (via Falna)',
+      'Ranakpur Express (14708)',
+      'Aravali Express (14702) & Yoga Express (19032)',
+    ],
+    tipEn: 'Ahmedabad has the highest daily train frequency into Pali district—easy weekend getaway without driving.',
+    tipHi: 'अहमदाबाद से सबसे अधिक दैनिक ट्रेनें चलती हैं — बिना ड्राइविंग के शानदार वीकेंड ट्रिप।',
+    mapQuery: '/map?village=jawai-bandh',
+  },
+  {
+    id: 'jaipur',
+    cityEn: 'Jaipur',
+    cityHi: 'जयपुर',
+    bestStationEn: 'Falna Junction',
+    bestStationHi: 'फालना जंक्शन',
+    stationCode: 'FA',
+    altStationEn: 'Jawai Bandh (JWB) via Aravali & Yoga Express',
+    altStationHi: 'जवाई बांध (JWB) — अरावली और योगा एक्सप्रेस से',
+    trainTimeEn: '5 – 6.5 hrs',
+    trainTimeHi: '5 – 6.5 घंटे',
+    roadToDamKm: 23,
+    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
+    corridorTrains: [
+      'Ashram Express (12916)',
+      'Aravali Express (14702)',
+      'Jaipur–Ahmedabad / Sabarmati corridor trains via Ajmer & Marwar Jn',
+    ],
+    tipEn: 'Daytime trains via Ajmer & Marwar Junction make a comfortable half-day rail trip straight to Falna.',
+    tipHi: 'अजमेर और मारवाड़ जंक्शन के रास्ते दिन की ट्रेनें आरामदायक सफर देती हैं।',
+    mapQuery: '/map?village=falna',
+  },
+  {
+    id: 'jodhpur',
+    cityEn: 'Jodhpur',
+    cityHi: 'जोधपुर',
+    bestStationEn: 'Jawai Bandh / Falna',
+    bestStationHi: 'जवाई बांध / फालना',
+    stationCode: 'JWB / FA',
+    altStationEn: 'Mori Bera (MOI) on local Marwar–Abu Road trains',
+    altStationHi: 'मोरी बेरा (MOI) — मारवाड़–आबू रोड लोकल ट्रेन से',
+    trainTimeEn: '2.5 – 3.5 hrs',
+    trainTimeHi: '2.5 – 3.5 घंटे',
+    roadToDamKm: 6,
+    cabTimeEn: '10–15 min from Jawai Bandh station',
+    cabTimeHi: 'जवाई बांध स्टेशन से 10–15 मिनट',
+    corridorTrains: [
+      'Ranakpur Express (14707)',
+      'Surya Nagari Express (12479) — stops at Falna',
+      'Jodhpur–Sabarmati Vande Bharat / Expresses',
+    ],
+    tipEn: 'Very short rail hop via Pali Marwar and Marwar Junction; morning trains let you arrive before lunch.',
+    tipHi: 'पाली मारवाड़ और मारवाड़ जंक्शन होकर छोटा और सस्ता रेल सफर।',
+    mapQuery: '/map?village=jawai-bandh',
+  },
+  {
+    id: 'surat_vadodara',
+    cityEn: 'Surat / Vadodara',
+    cityHi: 'सूरत / वडोदरा',
+    bestStationEn: 'Falna Junction',
+    bestStationHi: 'फालना जंक्शन',
+    stationCode: 'FA',
+    altStationEn: 'Jawai Bandh (JWB) via Ranakpur & Aravali Express',
+    altStationHi: 'जवाई बांध (JWB) — रणकपुर व अरावली एक्सप्रेस से',
+    trainTimeEn: '7.5 – 10 hrs overnight',
+    trainTimeHi: '7.5 – 10 घंटे (रात की ट्रेन)',
+    roadToDamKm: 23,
+    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
+    corridorTrains: [
+      'Ranakpur Express (14708)',
+      'Surya Nagari Express (12480)',
+      'Bandra–Bhagat Ki Kothi / Bikaner corridor trains via Falna',
+    ],
+    tipEn: 'South Gujarat travelers can board late evening trains and wake up directly in the Aravalli foothills.',
+    tipHi: 'दक्षिण गुजरात से रात में ट्रेन पकड़कर सीधे सुबह अरावली की वादियों में पहुंचें।',
+    mapQuery: '/map?village=falna',
+  },
+];
+
+interface TrainFinderProps {
+  onNavigate: (path: string) => void;
+}
+
+export function TrainFinder({ onNavigate }: TrainFinderProps) {
+  const { lang } = useLanguage();
+  const isHi = lang === 'hi';
+  const [selectedId, setSelectedId] = useState<string>('delhi');
+
+  const corridor = TRAIN_CORRIDORS.find((c) => c.id === selectedId) ?? TRAIN_CORRIDORS[0];
+
+  return (
+    <div className="space-y-6">
+      <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 sm:p-6 space-y-5">
+        <div className="space-y-1">
+          <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+            <Train className="w-4 h-4" aria-hidden="true" />
+            <span>{isHi ? 'रेलवे स्टेशन व ट्रेन गाइड' : 'Railway Station & Train Finder'}</span>
+          </div>
+          <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]">
+            {isHi ? 'ट्रेन से जवाई कैसे पहुंचें?' : 'Reach Jawai by Train — Pick Your City'}
+          </h2>
+        </div>
+
+        {/* City Selector */}
+        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Starting city">
+          {TRAIN_CORRIDORS.map((c) => {
+            const active = c.id === selectedId;
+            return (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedId(c.id)}
+                className={`h-11 px-4 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                    : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] hover:border-[#1C3B2E]'
+                }`}
+              >
+                {isHi ? c.cityHi : c.cityEn}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Selected Route Details */}
+        <div className="pt-4 border-t border-[#DDD6C9] grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-xl border border-[#1C3B2E]/25 bg-[#E8EFEA]/60 p-5 space-y-2">
+              <p className="text-xs font-semibold text-[#1C3B2E]">
+                {isHi ? 'सबसे उपयुक्त रेलवे स्टेशन' : 'Recommended Railway Station'}
+              </p>
+              <p className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                {isHi ? corridor.bestStationHi : corridor.bestStationEn}{' '}
+                <span className="font-mono text-base text-[#1C3B2E]">({corridor.stationCode})</span>
+              </p>
+              <p className="text-xs text-[#4C524E] leading-relaxed">
+                {isHi ? 'वैकल्पिक स्टेशन:' : 'Alternative:'}{' '}
+                {isHi ? corridor.altStationHi : corridor.altStationEn}
+              </p>
+            </div>
+
+            <dl className="grid grid-cols-2 gap-3 text-xs">
+              <div className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE]/70 p-3.5">
+                <dt className="text-[#4C524E]">{isHi ? 'ट्रेन यात्रा समय' : 'Typical Train Time'}</dt>
+                <dd className="font-semibold text-[#1A1D1B] mt-1">
+                  {isHi ? corridor.trainTimeHi : corridor.trainTimeEn}
+                </dd>
+              </div>
+              <div className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE]/70 p-3.5">
+                <dt className="text-[#4C524E]">{isHi ? 'स्टेशन से जवाई बांध' : 'Station to Jawai Dam'}</dt>
+                <dd className="font-semibold text-[#1A1D1B] mt-1 tabular-nums">
+                  ~{corridor.roadToDamKm} km · {isHi ? corridor.cabTimeHi : corridor.cabTimeEn}
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 p-5 space-y-3">
+              <h3 className="text-xs font-semibold text-[#1C3B2E]">
+                {isHi ? 'इस रूट की प्रमुख ट्रेनें' : 'Major Corridor Trains Serving This Route'}
+              </h3>
+              <ul className="space-y-2 text-sm text-[#1A1D1B]">
+                {corridor.corridorTrains.map((train) => (
+                  <li key={train} className="flex items-start gap-2">
+                    <Train className="w-4 h-4 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{train}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="text-xs text-[#4C524E] pt-2 border-t border-[#DDD6C9] leading-relaxed">
+                <strong className="text-[#1A1D1B]">{isHi ? 'यात्रा टिप:' : 'Local Tip:'}</strong>{' '}
+                {isHi ? corridor.tipHi : corridor.tipEn}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate(corridor.mapQuery)}
+                className="h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isHi ? 'स्टेशन एरिया लाइव मैप पर देखें' : 'View Station Belt on Live Map'}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+
+              <p className="text-[11px] text-[#4C524E] inline-flex items-center gap-1">
+                <Info className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
+                <span>
+                  {isHi
+                    ? 'बुकिंग से पहले IRCTC पर ताज़ा ट्रेन समय जांचें।'
+                    : 'Always verify live schedules & halts on IRCTC before booking.'}
+                </span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Quick 3-Station Comparison Strip */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[
+          {
+            code: 'JWB',
+            nameEn: 'Jawai Bandh Station',
+            nameHi: 'जवाई बांध स्टेशन',
+            distEn: '6 km from Jawai Dam · 10 km from Bera',
+            distHi: 'जवाई बांध से 6 किमी · बेरा से 10 किमी',
+            noteEn: 'Closest station to the dam embankment; served by select express & passenger trains.',
+            noteHi: 'बांध के सबसे नज़दीक स्टेशन; चुनिंदा एक्सप्रेस व पैसेंजर ट्रेनों का ठहराव।',
+          },
+          {
+            code: 'FA',
+            nameEn: 'Falna Junction',
+            nameHi: 'फालना जंक्शन',
+            distEn: '23 km from Jawai Dam · 32 km from Bera',
+            distHi: 'जवाई बांध से 23 किमी · बेरा से 32 किमी',
+            noteEn: 'Main express railway hub with frequent Delhi, Mumbai, Ahmedabad & Jaipur trains plus easy taxis.',
+            noteHi: 'प्रमुख एक्सप्रेस हब — दिल्ली, मुंबई, अहमदाबाद व जयपुर से सीधी ट्रेनें और आसान टैक्सी।',
+          },
+          {
+            code: 'MOI',
+            nameEn: 'Mori Bera Station',
+            nameHi: 'मोरी बेरा स्टेशन',
+            distEn: '6 km from Bera village · 15 km from Dam',
+            distHi: 'बेरा गांव से 6 किमी · बांध से 15 किमी',
+            noteEn: 'Closest small rail stop to Bera leopard hills; arrange hotel pickup in advance.',
+            noteHi: 'बेरा की पहाड़ियों के सबसे पास छोटा स्टेशन; पहले से होटल पिकअप तय कर लें।',
+          },
+        ].map((st) => (
+          <div
+            key={st.code}
+            className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 space-y-1.5"
+          >
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-mono font-semibold text-[#1C3B2E]">{st.code}</span>
+              <span className="text-[#4C524E]">{isHi ? st.distHi : st.distEn}</span>
+            </div>
+            <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+              {isHi ? st.nameHi : st.nameEn}
+            </h3>
+            <p className="text-xs text-[#4C524E] leading-relaxed">
+              {isHi ? st.noteHi : st.noteEn}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}

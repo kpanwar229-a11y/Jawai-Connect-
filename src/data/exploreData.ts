@@ -1,4 +1,12 @@
-export type ExploreTabId = 'planner' | 'weather' | 'wildlife' | 'quiz' | 'routes';
+export type ExploreTabId =
+  | 'planner'
+  | 'budget'
+  | 'calendar'
+  | 'trains'
+  | 'weather'
+  | 'wildlife'
+  | 'quiz'
+  | 'routes';
 
 export type WildlifeCategory = 'all' | 'mammals_reptiles' | 'migratory_birds' | 'resident_birds';
 

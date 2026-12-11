@@ -409,16 +409,16 @@ export function getRouteSeoData(
     };
   }
 
-  // 2C. Interactive Jawai Trip Planner, Weather, Wildlife Spotter, Quiz & Routes
+  // 2C. Interactive Jawai Trip Planner, Budget Estimator, Season Calendar, Train Finder, Weather, Wildlife, Quiz & Routes
   if (normalized === '/explore') {
     const title =
       lang === 'hi'
-        ? 'फ्री जवाई ट्रिप प्लानर, लाइव मौसम, वाइल्डलाइफ और मज़ेदार क्विज़'
-        : 'Free Jawai Trip Planner, Live Weather, Wildlife & Fun Quiz';
+        ? 'फ्री जवाई ट्रिप प्लानर, बजट कैलकुलेटर, सीज़न कैलेंडर व ट्रेन गाइड'
+        : 'Free Jawai Trip Planner, Budget Calculator, Season Calendar & Train Finder';
     const description =
       lang === 'hi'
-        ? 'सेकंडों में अपना 1–4 दिन का जवाई ट्रिप प्लान बनाएं! जवाई बांध का लाइव मौसम व गोल्डन आवर देखें, 12 वन्यजीवों की लिस्ट भरें और जवाई क्विज़ खेलें।'
-        : 'Build your 1–4 day Jawai itinerary in seconds! Check live Jawai Dam weather & golden hour, track 12 wildlife species, play the Jawai quiz & road routes.';
+        ? '1–4 दिन का जवाई ट्रिप प्लान, ₹ बजट अनुमान, 12-महीने का लेपर्ड सीज़न कैलेंडर, फालना/जवाई बांध ट्रेन गाइड, लाइव मौसम व वाइल्डलाइफ स्पॉटर — सब बिल्कुल फ्री।'
+        : 'Plan your Jawai trip in 1 min! 1–4 day itinerary builder, INR budget calculator, 12-month leopard season calendar, Falna/Jawai Bandh train finder & live weather.';
 
     return {
       title,
@@ -428,7 +428,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai trip planner, Jawai itinerary, Jawai Dam live weather, Jawai wildlife checklist, Jawai quiz, Udaipur to Jawai road trip, Jodhpur to Jawai route, जवाई ट्रिप प्लानर, जवाई मौसम',
+        'Jawai trip planner, Jawai trip cost budget calculator, best time to visit Jawai month by month, Falna to Jawai train, Jawai Bandh railway station, Jawai Dam live weather, Jawai wildlife checklist, जवाई ट्रिप प्लानर, जवाई बजट',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -1062,8 +1062,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     `;
   } else if (normalized === '/explore') {
     innerHtml = `
-      <h1>Plan Your Jawai Journey – Interactive Trip Planner, Live Weather &amp; Wildlife Spotter</h1>
-      <p>Customize a 1 to 4 day Jawai itinerary from Udaipur, Jodhpur, Ahmedabad, Jaipur, Mumbai, or Delhi, inspect live Jawai Dam weather and golden hour times, track 12 local wildlife and bird species, take the 10-question Jawai quiz, and explore scenic road-trip stopovers via Ranakpur and Falna.</p>
+      <h1>Plan Your Jawai Journey – Trip Planner, Budget Estimator, 12-Month Calendar &amp; Train Finder</h1>
+      <p>Customize a 1 to 4 day Jawai itinerary, calculate realistic INR stay and leopard safari budgets, check the January–December Jawai season calendar, find the best railway stations (Falna FA, Jawai Bandh JWB, Mori Bera MOI) from Delhi, Mumbai, Ahmedabad, Jaipur, Jodhpur, and Surat, inspect live Jawai Dam weather, track 12 local wildlife and bird species, take the Jawai quiz, and explore road-trip routes.</p>
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `
