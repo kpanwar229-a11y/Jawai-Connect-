@@ -9,9 +9,13 @@ import { LiveMapPage } from './pages/LiveMapPage';
 import { GuidePage } from './pages/GuidePage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { GalleryPage } from './pages/GalleryPage';
+import { ExploreHubPage } from './pages/ExploreHubPage';
+import type { ExploreTabId } from './data/exploreData';
 import { ContactCorrectionPage } from './pages/ContactCorrectionPage';
 import { AboutPage, DisclaimerPage, PrivacyPage } from './pages/LegalPages';
 import { LanguageProvider } from './context/LanguageContext';
+
+const VALID_EXPLORE_TABS: ExploreTabId[] = ['planner', 'weather', 'wildlife', 'quiz', 'routes'];
 
 const VALID_CATEGORIES: PlaceCategory[] = [
   'all',
@@ -58,12 +62,22 @@ function AppContent() {
     const params = new URLSearchParams(window.location.search);
     return (params.get('q') || '').trim().slice(0, 80);
   });
+  const [exploreTab, setExploreTab] = useState<ExploreTabId>(() => {
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab') as ExploreTabId | null;
+    return tab && VALID_EXPLORE_TABS.includes(tab) ? tab : 'planner';
+  });
   const [nearMeCounter, setNearMeCounter] = useState(0);
   const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
 
   useEffect(() => {
     const handlePopState = () => {
       setCurrentPath(normalizePath(window.location.pathname));
+      const params = new URLSearchParams(window.location.search);
+      const tab = params.get('tab') as ExploreTabId | null;
+      if (tab && VALID_EXPLORE_TABS.includes(tab)) {
+        setExploreTab(tab);
+      }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -93,6 +107,12 @@ function AppContent() {
       if (cat && VALID_CATEGORIES.includes(cat)) {
         setActiveCategory(cat);
       }
+      const tab = params.get('tab') as ExploreTabId | null;
+      if (tab && VALID_EXPLORE_TABS.includes(tab)) {
+        setExploreTab(tab);
+      }
+    } else if (normalized === '/explore') {
+      setExploreTab('planner');
     }
 
     if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
@@ -201,6 +221,10 @@ function AppContent() {
 
     if (currentPath === '/gallery') {
       return <GalleryPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/explore') {
+      return <ExploreHubPage initialTab={exploreTab} onNavigate={navigate} />;
     }
 
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {

@@ -77,6 +77,7 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#JawaiRajasthan', path: '/guide/best-time-to-visit' },
   { tag: '#JawaiTourism', path: '/articles' },
   { tag: '#JawaiGallery', path: '/gallery' },
+  { tag: '#JawaiTripPlanner', path: '/explore' },
   { tag: '#PaliRajasthan', path: '/guide/nearby-villages' },
   { tag: '#JawaiConnect', path: '/' },
 ];
@@ -401,6 +402,56 @@ export function getRouteSeoData(
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Jawai Gallery', path: '/gallery' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2C. Interactive Jawai Trip Planner, Weather, Wildlife Spotter, Quiz & Routes
+  if (normalized === '/explore') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई ट्रिप प्लानर, लाइव मौसम, वाइल्डलाइफ स्पॉटर व क्विज़ | JAWAI CONNECT'
+        : 'Jawai Trip Planner, Live Weather, Wildlife Spotter & Quiz | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? '1 से 4 दिन का कस्टम जवाई ट्रिप प्लान बनाएं, जवाई बांध का लाइव मौसम व गोल्डन आवर देखें, 12 वन्यजीवों की चेकलिस्ट भरें और जवाई क्विज़ खेलें।'
+        : 'Build a custom 1–4 day Jawai itinerary, check live Jawai Dam weather & golden hour, track 12 wildlife & bird species, play the Jawai quiz, and explore road-trip routes.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/explore',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai trip planner, Jawai itinerary, Jawai Dam live weather, Jawai wildlife checklist, Jawai quiz, Udaipur to Jawai road trip, Jodhpur to Jawai route, जवाई ट्रिप प्लानर, जवाई मौसम',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'WebApplication',
+            name: 'JAWAI CONNECT Interactive Trip Planner & Toolkit',
+            url: `${cleanOrigin}/explore`,
+            applicationCategory: 'TravelApplication',
+            operatingSystem: 'All',
+            inLanguage,
+            description,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+            publisher: { '@id': `${cleanOrigin}/#organization` },
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Plan & Explore Jawai', path: '/explore' },
           ]),
         ],
       },
@@ -754,6 +805,7 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/', lastmod: latestArticleDate, changefreq: 'weekly', priority: '1.0' },
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
     { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
   ];
 
   for (const guide of TOURISM_GUIDES) {
@@ -915,6 +967,7 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/">Home</a>',
     '<a href="/map">Live Map</a>',
     '<a href="/gallery">Gallery</a>',
+    '<a href="/explore">Trip Planner</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/about">About</a>',
@@ -961,6 +1014,11 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <h1>Experience Jawai in Frames – Photo Gallery</h1>
       <p>Browse ${JAWAI_GALLERY_PHOTOS.length} original, copyright-free visuals of Jawai Dam, Bera leopard granite hills, migratory birds, Rabari pastoral heritage, and Rajasthan starry nights.</p>
       <ul>${galleryItems}</ul>
+    `;
+  } else if (normalized === '/explore') {
+    innerHtml = `
+      <h1>Plan Your Jawai Journey – Interactive Trip Planner, Live Weather &amp; Wildlife Spotter</h1>
+      <p>Customize a 1 to 4 day Jawai itinerary from Udaipur, Jodhpur, Ahmedabad, Jaipur, Mumbai, or Delhi, inspect live Jawai Dam weather and golden hour times, track 12 local wildlife and bird species, take the 10-question Jawai quiz, and explore scenic road-trip stopovers via Ranakpur and Falna.</p>
     `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);

@@ -15,6 +15,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     { label: t.nav.home, path: '/' },
     { label: t.nav.liveMap, path: '/map' },
     { label: t.nav.gallery, path: '/gallery' },
+    { label: t.nav.planTrip, path: '/explore' },
     { label: t.nav.travelGuide, path: '/guide/about-jawai' },
     { label: t.nav.articles, path: '/articles' },
     { label: t.nav.contact, path: '/contact' },
@@ -24,6 +25,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     if (path === '/') return currentPath === '/';
     if (path.startsWith('/guide')) return currentPath.startsWith('/guide');
     if (path.startsWith('/articles')) return currentPath.startsWith('/articles');
+    if (path === '/explore') return currentPath === '/explore';
     return currentPath === path;
   };
 
@@ -52,10 +54,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <span>JAWAI CONNECT</span>
         </a>
 
-        {/* Zone 2: 6 clean single-line text links */}
+        {/* Zone 2: Clean single-line text links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-medium text-[#4C524E]"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#4C524E]"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);
@@ -113,7 +115,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => onNavigate('/map')}
-            className="hidden md:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t.nav.exploreMap}
           </button>
@@ -123,7 +125,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] cursor-pointer"
+            className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -134,7 +136,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#DDD6C9] bg-[#FDFCF9] px-4 py-4 space-y-1"
+          className="lg:hidden border-t border-[#DDD6C9] bg-[#FDFCF9] px-4 py-4 space-y-1"
         >
           {navLinks.map((link) => {
             const active = isActive(link.path);

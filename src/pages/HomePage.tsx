@@ -1,10 +1,15 @@
 import { useState } from 'react';
 import {
   ArrowRight,
+  Binoculars,
+  Calendar,
   ChevronDown,
+  CloudSun,
   Compass,
+  HelpCircle,
   LocateFixed,
   MapPin,
+  Route,
   Search,
 } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
@@ -329,6 +334,115 @@ export function HomePage({
                   </p>
                 </div>
               </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 2B. INTERACTIVE JAWAI TOOLKIT (Planner, Weather, Wildlife, Quiz, Routes) */}
+      <section
+        aria-labelledby="interactive-toolkit-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+          <div>
+            <p className="text-xs font-medium text-[#1C3B2E]">
+              {lang === 'hi'
+                ? 'निःशुल्क इंटरैक्टिव यात्रा टूल्स'
+                : 'Free Interactive Travel Tools'}
+            </p>
+            <h2
+              id="interactive-toolkit-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              {lang === 'hi'
+                ? 'जवाई ट्रिप प्लान करें, लाइव मौसम और क्विज़ आज़माएं'
+                : 'Plan, Track Wildlife & Explore Jawai'}
+            </h2>
+          </div>
+          <a
+            href="/explore"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/explore');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
+          >
+            <span>{lang === 'hi' ? 'सभी 5 टूल्स खोलें' : 'Open all 5 tools'}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          {[
+            {
+              tab: 'planner',
+              icon: Calendar,
+              titleEn: 'Trip Planner',
+              titleHi: 'ट्रिप प्लानर',
+              descEn: 'Custom 1–4 day Jawai itinerary, packing checklist & WhatsApp share.',
+              descHi: '1 से 4 दिन का कस्टम प्लान, पैकिंग लिस्ट और WhatsApp शेयर।',
+            },
+            {
+              tab: 'weather',
+              icon: CloudSun,
+              titleEn: 'Live Weather',
+              titleHi: 'लाइव मौसम',
+              descEn: 'Real-time Jawai Dam temperature, golden hour & 7-day forecast.',
+              descHi: 'जवाई बांध का अभी का मौसम, सूर्योदय-सूर्यास्त व 7-दिन पूर्वानुमान।',
+            },
+            {
+              tab: 'wildlife',
+              icon: Binoculars,
+              titleEn: 'Wildlife Spotter',
+              titleHi: 'वाइल्डलाइफ स्पॉटर',
+              descEn: '12 Jawai animals & migratory birds with interactive spotting log.',
+              descHi: 'लेपर्ड, मगरमच्छ व प्रवासी पक्षियों की इंटरैक्टिव चेकलिस्ट।',
+            },
+            {
+              tab: 'quiz',
+              icon: HelpCircle,
+              titleEn: 'Jawai Quiz',
+              titleHi: 'जवाई क्विज़',
+              descEn: '10-question Jawai challenge & 5-step trip style matcher.',
+              descHi: '10 सवालों का जवाई चैलेंज और ट्रिप स्टाइल टेस्ट।',
+            },
+            {
+              tab: 'routes',
+              icon: Route,
+              titleEn: 'Road-Trip Routes',
+              titleHi: 'रोड-ट्रिप रूट्स',
+              descEn: 'Udaipur, Jodhpur, Mount Abu, Ahmedabad & Falna route timelines.',
+              descHi: 'उदयपुर, जोधपुर, माउंट आबू, अहमदाबाद व फालना से रास्ते।',
+            },
+          ].map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <a
+                key={tool.tab}
+                href={`/explore?tab=${tool.tab}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(`/explore?tab=${tool.tab}`);
+                }}
+                className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-3">
+                  <div className="w-10 h-10 rounded-lg bg-[#E8EFEA] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center transition-colors">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                    {lang === 'hi' ? tool.titleHi : tool.titleEn}
+                  </h3>
+                  <p className="text-xs text-[#4C524E] leading-relaxed">
+                    {lang === 'hi' ? tool.descHi : tool.descEn}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
+                  <span>{lang === 'hi' ? 'खोलें' : 'Explore'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </a>
             );
           })}
         </div>

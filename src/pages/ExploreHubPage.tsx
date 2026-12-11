@@ -1,0 +1,145 @@
+import { useEffect, useState } from 'react';
+import { Binoculars, Calendar, CloudSun, HelpCircle, Route } from 'lucide-react';
+import type { ExploreTabId } from '../data/exploreData';
+import { getRouteSeoData } from '../data/seoRoutes';
+import { useSeo } from '../hooks/useSeo';
+import { useLanguage } from '../context/LanguageContext';
+import { Breadcrumbs } from '../components/Breadcrumbs';
+import { InquiryBox } from '../components/InquiryBox';
+import { TripPlanner, type PlannerStyle } from '../components/explore/TripPlanner';
+import { LiveWeatherPanel } from '../components/explore/LiveWeatherPanel';
+import { WildlifeSpotter } from '../components/explore/WildlifeSpotter';
+import { JawaiQuiz } from '../components/explore/JawaiQuiz';
+import { RoadTripExplorer } from '../components/explore/RoadTripExplorer';
+
+interface ExploreHubPageProps {
+  initialTab?: ExploreTabId;
+  onNavigate: (path: string) => void;
+}
+
+const VALID_TABS: ExploreTabId[] = ['planner', 'weather', 'wildlife', 'quiz', 'routes'];
+
+export function ExploreHubPage({ initialTab = 'planner', onNavigate }: ExploreHubPageProps) {
+  const { lang, t } = useLanguage();
+  const isHi = lang === 'hi';
+
+  const [activeTab, setActiveTab] = useState<ExploreTabId>(
+    VALID_TABS.includes(initialTab) ? initialTab : 'planner'
+  );
+  const [plannerStyle, setPlannerStyle] = useState<PlannerStyle>('wildlife');
+
+  useSeo(getRouteSeoData('/explore', window.location.origin, lang));
+
+  useEffect(() => {
+    if (VALID_TABS.includes(initialTab)) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
+
+  const handleSelectTab = (tab: ExploreTabId) => {
+    setActiveTab(tab);
+    const nextUrl = tab === 'planner' ? '/explore' : `/explore?tab=${tab}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState({}, '', nextUrl);
+    }
+  };
+
+  const handleApplyStyleToPlanner = (style: PlannerStyle) => {
+    setPlannerStyle(style);
+    handleSelectTab('planner');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const tabItems: {
+    id: ExploreTabId;
+    labelEn: string;
+    labelHi: string;
+    icon: typeof Calendar;
+  }[] = [
+    { id: 'planner', labelEn: 'Trip Planner', labelHi: 'ट्रिप प्लानर', icon: Calendar },
+    { id: 'weather', labelEn: 'Live Weather', labelHi: 'लाइव मौसम', icon: CloudSun },
+    { id: 'wildlife', labelEn: 'Wildlife Spotter', labelHi: 'वाइल्डलाइफ स्पॉटर', icon: Binoculars },
+    { id: 'quiz', labelEn: 'Jawai Quiz', labelHi: 'जवाई क्विज़', icon: HelpCircle },
+    { id: 'routes', labelEn: 'Road-Trip Routes', labelHi: 'रोड-ट्रिप रूट्स', icon: Route },
+  ];
+
+  return (
+    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14 space-y-10">
+      {/* Header */}
+      <div className="space-y-4">
+        <Breadcrumbs
+          items={[
+            { label: t.nav.home, path: '/' },
+            { label: isHi ? 'जवाई ट्रिप प्लानर व टूल्स' : 'Plan & Explore Jawai' },
+          ]}
+          onNavigate={onNavigate}
+        />
+
+        <div className="max-w-3xl space-y-2.5">
+          <p className="text-xs font-medium text-[#1C3B2E]">
+            {isHi
+              ? 'इंटरैक्टिव जवाई टूलकिट · निःशुल्क यात्रा साथी'
+              : 'Interactive Jawai Toolkit · Free Travel Companion'}
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
+            {isHi
+              ? 'अपनी जवाई यात्रा की पूरी योजना बनाएं'
+              : 'Plan Your Jawai Journey, Step by Step'}
+          </h1>
+          <p className="text-base text-[#4C524E] leading-relaxed">
+            {isHi
+              ? 'कस्टम दिन-वार ट्रिप प्लानर, जवाई बांध का लाइव मौसम व गोल्डन आवर, 12 वन्यजीवों की चेकलिस्ट, मज़ेदार जवाई क्विज़ और प्रमुख शहरों से रोड-ट्रिप रूट्स — सब एक ही जगह।'
+              : 'Build a custom day-by-day itinerary, check live Jawai Dam weather & golden hour, track 12 local wildlife & bird species, play the Jawai quiz, and explore scenic road-trip corridors.'}
+          </p>
+        </div>
+      </div>
+
+      {/* 5-Tab Interactive Switcher */}
+      <div
+        role="tablist"
+        aria-label={isHi ? 'जवाई इंटरैक्टिव टूल्स' : 'Interactive Jawai tools'}
+        className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#DDD6C9]"
+      >
+        {tabItems.map((tab) => {
+          const Icon = tab.icon;
+          const active = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => handleSelectTab(tab.id)}
+              className={`h-11 px-4 rounded-xl text-sm font-medium inline-flex items-center gap-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                active
+                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                  : 'border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] hover:border-[#1C3B2E] hover:text-[#1A1D1B]'
+              }`}
+            >
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{isHi ? tab.labelHi : tab.labelEn}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Tool Stage */}
+      <div>
+        {activeTab === 'planner' && (
+          <TripPlanner initialStyle={plannerStyle} onNavigate={onNavigate} />
+        )}
+        {activeTab === 'weather' && <LiveWeatherPanel />}
+        {activeTab === 'wildlife' && <WildlifeSpotter />}
+        {activeTab === 'quiz' && (
+          <JawaiQuiz onApplyStyleToPlanner={handleApplyStyleToPlanner} />
+        )}
+        {activeTab === 'routes' && <RoadTripExplorer onNavigate={onNavigate} />}
+      </div>
+
+      {/* Bottom Inquiry Box */}
+      <div className="pt-6 border-t border-[#DDD6C9]">
+        <InquiryBox id="explore-inquiry" compact />
+      </div>
+    </main>
+  );
+}
