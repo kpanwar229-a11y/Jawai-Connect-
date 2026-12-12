@@ -82,6 +82,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
   // Admin moderation busy state
   const [moderatingId, setModeratingId] = useState<string | null>(null);
   const [adminStatusFilter, setAdminStatusFilter] = useState<'all' | ReviewStatus>('pending');
+  const [adminError, setAdminError] = useState<string | null>(null);
 
   useEffect(() => {
     if (user?.displayName && !authorName) {
@@ -125,15 +126,20 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
       return;
     }
     setLoadingAdmin(true);
+    setAdminError(null);
     try {
       const all = await fetchAllReviewsForAdmin();
       setAdminReviews(all);
     } catch {
-      // Handled via ErrorBoundary / console
+      setAdminError(
+        isHi
+          ? 'एडमिन क्यू लोड नहीं हो सकी। कृपया दोबारा लॉग-इन करें या पेज रिफ्रेश करें।'
+          : 'Could not load admin moderation queue. Please refresh or sign in again.'
+      );
     } finally {
       setLoadingAdmin(false);
     }
-  }, [authReady, isAdmin]);
+  }, [authReady, isAdmin, isHi]);
 
   useEffect(() => {
     void loadApprovedWall();
@@ -220,9 +226,16 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
 
   const handleModerate = async (reviewId: string, nextStatus: ReviewStatus) => {
     setModeratingId(reviewId);
+    setAdminError(null);
     try {
       await moderateTravelerReview(reviewId, nextStatus);
       await Promise.all([loadAdminQueue(), loadApprovedWall(), loadUserSubmissions()]);
+    } catch {
+      setAdminError(
+        isHi
+          ? 'स्टेटस अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।'
+          : 'Could not update review status. Please try again.'
+      );
     } finally {
       setModeratingId(null);
     }
@@ -230,9 +243,16 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
 
   const handleDelete = async (reviewId: string) => {
     setModeratingId(reviewId);
+    setAdminError(null);
     try {
       await deleteTravelerReview(reviewId);
       await Promise.all([loadAdminQueue(), loadApprovedWall(), loadUserSubmissions()]);
+    } catch {
+      setAdminError(
+        isHi
+          ? 'प्रविष्टि हटाई नहीं जा सकी। कृपया पुनः प्रयास करें।'
+          : 'Could not delete submission. Please try again.'
+      );
     } finally {
       setModeratingId(null);
     }
@@ -953,6 +973,15 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
               ))}
             </div>
           </div>
+
+          {adminError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-[#8C3B2B]/30 bg-[#FDF3F0] px-4 py-3 text-xs text-[#7A3E2D]"
+            >
+              {adminError}
+            </div>
+          )}
 
           {loadingAdmin ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-10 text-center">

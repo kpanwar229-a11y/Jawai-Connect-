@@ -4,7 +4,9 @@ import {
   Check,
   Clock,
   Droplets,
+  Loader2,
   LogIn,
+  LogOut,
   Moon,
   ShieldCheck,
   Sun,
@@ -51,7 +53,7 @@ interface LiveSkyConditions {
 export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
   const { lang, t } = useLanguage();
   const isHi = lang === 'hi';
-  const { user, isAdmin, signInWithGoogle } = useAuth();
+  const { user, authReady, isAdmin, authBusy, authError, signInWithGoogle, signOutUser } = useAuth();
 
   useSeo(getRouteSeoData('/dam-status', window.location.origin, lang));
 
@@ -316,38 +318,88 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
             </h2>
           </div>
 
-          {isAdmin ? (
-            <button
-              type="button"
-              onClick={() => {
-                setSaveMessage(null);
-                setSaveError(null);
-                setAdminOpen((prev) => !prev);
-              }}
-              className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 whitespace-nowrap self-start sm:self-auto cursor-pointer"
-            >
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {adminOpen
-                  ? isHi
-                    ? 'एडमिन पैनल बंद करें'
-                    : 'Close Admin Update'
-                  : isHi
-                    ? 'एडमिन: जलस्तर अपडेट करें'
-                    : 'Admin: Update Dam Gauge'}
+          {!authReady ? (
+            <span className="text-xs text-[#4C524E] inline-flex items-center gap-1.5">
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+              <span>{isHi ? 'जाँच हो रही है…' : 'Checking…'}</span>
+            </span>
+          ) : isAdmin ? (
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => {
+                  setSaveMessage(null);
+                  setSaveError(null);
+                  setAdminOpen((prev) => !prev);
+                }}
+                className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>
+                  {adminOpen
+                    ? isHi
+                      ? 'एडमिन पैनल बंद करें'
+                      : 'Close Admin Update'
+                    : isHi
+                      ? 'एडमिन: जलस्तर अपडेट करें'
+                      : 'Admin: Update Dam Gauge'}
+                </span>
+              </button>
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={() => void signOutUser()}
+                className="h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] text-xs font-medium hover:border-[#1C3B2E] hover:text-[#1A1D1B] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isHi ? 'लॉग-आउट' : 'Sign Out'}</span>
+              </button>
+            </div>
+          ) : user ? (
+            <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+              <span className="text-xs text-[#4C524E]">
+                {isHi
+                  ? `${user.displayName || 'यूज़र'} (सामान्य खाता)`
+                  : `${user.displayName || 'User'} (Non-admin)`}
               </span>
-            </button>
-          ) : !user ? (
+              <button
+                type="button"
+                disabled={authBusy}
+                onClick={async () => {
+                  await signOutUser();
+                  await signInWithGoogle();
+                }}
+                className="h-9 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              >
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{isHi ? 'एडमिन खाता बदलें' : 'Switch to Admin Account'}</span>
+              </button>
+            </div>
+          ) : (
             <button
               type="button"
+              disabled={authBusy}
               onClick={() => void signInWithGoogle()}
-              className="h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] text-xs font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto cursor-pointer"
+              className="h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] text-xs font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] disabled:opacity-60 inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto cursor-pointer"
             >
-              <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+              {authBusy ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
               <span>{isHi ? 'एडमिन लॉगिन' : 'Admin Sign-In'}</span>
             </button>
-          ) : null}
+          )}
         </div>
+
+        {authError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-[#8C3B2B]/30 bg-[#FDF3F0] px-4 py-3 text-xs text-[#7A3E2D] leading-relaxed"
+          >
+            {authError}
+          </div>
+        )}
 
         {saveMessage && (
           <div className="rounded-xl border border-[#1C3B2E]/30 bg-[#E8EFEA] px-4 py-3 text-sm text-[#1C3B2E] flex items-center gap-2">

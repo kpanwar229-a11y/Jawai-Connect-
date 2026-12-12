@@ -187,8 +187,8 @@ export default defineConfig(() => {
               `<!-- SEO_HEAD_START -->\n    ${seoHead}\n    <!-- SEO_HEAD_END -->`
             );
             pageHtml = pageHtml.replace(
-              '<div id="root"></div>',
-              `<div id="root">${preRenderBody}</div>`
+              '<!-- PRERENDER_NOSCRIPT -->',
+              `<noscript><style>.jc-boot{display:none!important}</style>${preRenderBody}</noscript>`
             );
 
             if (entry.path === '/') {
