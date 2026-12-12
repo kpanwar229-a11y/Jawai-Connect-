@@ -11,6 +11,7 @@ import { AuthProvider } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
+import { NativeAdBanner } from './components/NativeAdBanner';
 
 const LiveMapPage = lazy(() =>
   import('./pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage }))
@@ -378,6 +379,7 @@ function AppContent() {
           {renderPage()}
         </Suspense>
       </div>
+      <NativeAdBanner />
       <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
       <OfflineIndicator />
       <FloatingHelpWidget

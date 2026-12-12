@@ -15,6 +15,7 @@ import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import type { PlannerStyle } from '../components/explore/TripPlanner';
 
 const TripPlanner = lazy(() =>
@@ -200,6 +201,8 @@ export function ExploreHubPage({
           {activeTab === 'routes' && <RoadTripExplorer onNavigate={onNavigate} />}
         </Suspense>
       </div>
+
+      <AdsterraBannerSlot variant="responsive-leaderboard" />
 
       {/* Bottom Inquiry Box */}
       <div className="pt-6 border-t border-[#DDD6C9]">

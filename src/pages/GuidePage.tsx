@@ -8,6 +8,7 @@ import { getRouteSeoData } from '../data/seoRoutes';
 import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -117,6 +118,8 @@ export function GuidePage({
               <span>{t.guideSection.openLiveMapHere}</span>
             </button>
           </div>
+
+          <AdsterraBannerSlot variant="skyscraper-160x300" className="hidden lg:flex" />
         </aside>
 
         {/* Main Editorial Article Column */}
@@ -186,6 +189,10 @@ export function GuidePage({
                 )}
               </section>
             ))}
+          </div>
+
+          <div className="mt-10">
+            <AdsterraBannerSlot variant="rect-300x250" />
           </div>
 
           {/* Interactive Village Directory inside Nearby Villages Guide */}

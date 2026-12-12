@@ -35,6 +35,7 @@ import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { InquiryBox } from '../components/InquiryBox';
 import { PWAInstallButton } from '../components/PWAInstallButton';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -660,6 +661,11 @@ export function HomePage({
         </div>
       </section>
 
+      {/* Clean Empty-Space Responsive Banner (320x50 mobile / 468x60 desktop) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+        <AdsterraBannerSlot variant="responsive-leaderboard" />
+      </div>
+
       {/* 4. EXPLORE JAWAI TOURISM GUIDE */}
       <section
         aria-labelledby="tourism-guide-heading"
@@ -1043,6 +1049,11 @@ export function HomePage({
             ))}
           </div>
         </section>
+
+        {/* Clean Empty-Space Medium Rectangle Banner (300x250) */}
+        <div className="mt-12">
+          <AdsterraBannerSlot variant="rect-300x250" />
+        </div>
 
         {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (Partner Showcase + Sample Preview) */}
         <section

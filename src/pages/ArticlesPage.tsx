@@ -10,6 +10,7 @@ import { getLocalizedGuide } from '../data/guidesHi';
 import { getRouteSeoData } from '../data/seoRoutes';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -108,24 +109,34 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             />
           )}
 
-          <div className="mt-9 max-w-2xl space-y-8">
-            {article.body.map((block, idx) => (
-              <section key={idx} className="space-y-4">
-                {block.heading && (
-                  <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                    {block.heading}
-                  </h2>
-                )}
-                {block.paragraphs.map((p, pIdx) => (
-                  <p
-                    key={pIdx}
-                    className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.8]"
-                  >
-                    {p}
-                  </p>
-                ))}
-              </section>
-            ))}
+          <div className="mt-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-9 max-w-2xl space-y-8">
+              {article.body.map((block, idx) => (
+                <section key={idx} className="space-y-4">
+                  {block.heading && (
+                    <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                      {block.heading}
+                    </h2>
+                  )}
+                  {block.paragraphs.map((p, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.8]"
+                    >
+                      {p}
+                    </p>
+                  ))}
+                </section>
+              ))}
+            </div>
+
+            <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-24 justify-end">
+              <AdsterraBannerSlot variant="skyscraper-160x300" />
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <AdsterraBannerSlot variant="responsive-leaderboard" />
           </div>
 
           {/* Contextual Internal Topic-Cluster Links (Guide + Live Map) */}
@@ -201,6 +212,10 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             ))}
           </div>
         </section>
+
+        <div className="mt-10">
+          <AdsterraBannerSlot variant="rect-300x250" />
+        </div>
       </main>
     );
   }
@@ -256,6 +271,10 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             </p>
           )}
         </div>
+      </div>
+
+      <div className="mb-8">
+        <AdsterraBannerSlot variant="responsive-leaderboard" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -12,6 +12,7 @@ import {
   Square,
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -182,6 +183,8 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
           ))}
         </div>
       </section>
+
+      <AdsterraBannerSlot variant="responsive-leaderboard" />
 
       {/* 2. Nearest ATM, Petrol Pump & Hospital Hubs */}
       <section aria-labelledby="hubs-heading" className="border-t border-[#DDD6C9] pt-12 space-y-6">

@@ -9,6 +9,7 @@ import {
   Route,
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -264,6 +265,8 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
           })}
         </div>
       </section>
+
+      <AdsterraBannerSlot variant="responsive-leaderboard" />
 
       {/* Ready 1-Day Circuit Plans */}
       <section aria-labelledby="circuits-heading" className="border-t border-[#DDD6C9] pt-12 space-y-7">
