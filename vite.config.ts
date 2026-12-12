@@ -36,6 +36,7 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'auto',
+        filename: 'pwa-sw.js',
         manifestFilename: 'manifest.webmanifest',
         includeAssets: [
           'favicon.ico',
@@ -83,11 +84,12 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['index.html', 'assets/*.{js,css}', 'favicon.ico', 'logo-64.png', 'pwa-192x192.png'],
-          globIgnores: ['**/assets/aistudio/**', '**/gallery-images/**', '**/src/assets/**'],
+          globIgnores: ['**/assets/aistudio/**', '**/gallery-images/**', '**/src/assets/**', '**/sw.js'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [
             /^\/api\//,
+            /^\/sw\.js$/,
             /^\/sitemap\.xml$/,
             /^\/rss\.xml$/,
             /^\/robots\.txt$/,

@@ -42,7 +42,7 @@
       ]
     },
     {
-      "source": "/(sw|registerSW).js",
+      "source": "/(sw|pwa-sw|registerSW).js",
       "headers": [
         { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
         { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
@@ -97,7 +97,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|hero-jawai-dam\\.jpg|logo\\.png|logo-64\\.png|apple-touch-icon\\.png|favicon-48\\.png|pwa-.*\\.png|sw\\.js|registerSW\\.js|workbox-.*\\.js|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|google[a-zA-Z0-9_-]+\\.html).*)",
+      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|hero-jawai-dam\\.jpg|logo\\.png|logo-64\\.png|apple-touch-icon\\.png|favicon-48\\.png|pwa-.*\\.png|sw\\.js|pwa-sw\\.js|registerSW\\.js|workbox-.*\\.js|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|google[a-zA-Z0-9_-]+\\.html).*)",
       "destination": "/index.html"
     }
   ],
