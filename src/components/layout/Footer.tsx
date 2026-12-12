@@ -163,6 +163,33 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/dam-status"
+                  onClick={(e) => handleLink(e, '/dam-status')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.damStatus}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/trip-pass"
+                  onClick={(e) => handleLink(e, '/trip-pass')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.tripPass}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/rabari-heritage"
+                  onClick={(e) => handleLink(e, '/rabari-heritage')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.rabariHeritage}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/day-trips"
                   onClick={(e) => handleLink(e, '/day-trips')}
                   className="hover:text-[#FDFCF9] hover:underline transition-colors"

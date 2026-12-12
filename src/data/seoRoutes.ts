@@ -716,6 +716,137 @@ export function getRouteSeoData(
     };
   }
 
+  // 2h. Jawai Dam Water Level Tracker & Live Safari Clock (/dam-status)
+  if (normalized === '/dam-status') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई बांध आज का जलस्तर (फीट), 13 फाटक स्थिति और लाइव सफारी घड़ी | JAWAI CONNECT'
+        : 'Jawai Dam Water Level Today (ft & MCFT), 13 Gates Status & Safari Clock | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'जवाई बांध का ताज़ा जलस्तर (61.25 फीट गेज), 13 स्पिलवे फाटक बोर्ड, 1957 से फाटक खुलने का इतिहास, और आज की सुबह-शाम सफारी व गोल्डन आवर समय देखें।'
+        : 'Check Jawai Dam water level gauge (61.25 ft / 7,327.5 MCFT), 13 spillway gates monitor, historical flood gate archive (1957–2023), and live Jawai safari golden hour & moon phase clock.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/dam-status',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai Dam water level today, Jawai Bandh gauge feet, Jawai Dam gates open news, Jawai safari timing today, Jawai golden hour clock, जवाई बांध आज का जलस्तर, जवाई बांध फाटक',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'WebPage',
+            name: 'Jawai Dam Water Level & Live Safari Clock',
+            description,
+            url: `${cleanOrigin}/dam-status`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Dam Water Level & Safari Clock', path: '/dam-status' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2i. Shareable Jawai Safari Trip Pass Maker & 5-Zone Stay Comparator (/trip-pass)
+  if (normalized === '/trip-pass') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई सफारी ट्रिप पास PNG मेकर और 5-ज़ोन स्टे तुलना (बेरा बनाम पेरवा, सेना) | JAWAI CONNECT'
+        : 'Jawai Safari Trip Pass PNG Maker & Where to Stay Zone Comparator | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'इंस्टाग्राम व पिनटेरेस्ट के लिए अपना जवाई सफारी ट्रिप पास PNG बनाएं और बेरा, पेरवा, सेना, बीसलपुर व सुमेरपुर ज़ोन की लेपर्ड स्पॉटिंग और बजट तुलना करें।'
+        : 'Create a free vintage Jawai Safari Trip Pass PNG for Instagram Stories or Pinterest, and compare where to stay across Bera, Perwa, Sena, Bisalpur, and Jawai Bandh / Sumerpur.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/trip-pass',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai safari trip pass, where to stay in Jawai, Bera vs Perwa vs Sena Jawai, Jawai luxury camps vs budget hotels, Jawai Pinterest itinerary card, जवाई कहां रुकें',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'WebPage',
+            name: 'Jawai Safari Trip Pass Maker & Stay Zone Comparator',
+            description,
+            url: `${cleanOrigin}/trip-pass`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Trip Pass & Zone Comparator', path: '/trip-pass' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2j. Rabari Coexistence Heritage & Marwari Voice Phrasebook (/rabari-heritage)
+  if (normalized === '/rabari-heritage') {
+    const title =
+      lang === 'hi'
+        ? 'रबारी (राइका) सह-अस्तित्व विरासत और बोलता मारवाड़ी शब्दकोश | JAWAI CONNECT'
+        : 'Rabari (Raika) Coexistence Heritage & Spoken Marwari Phrasebook | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'जानें जवाई में रबारी (राइका) पशुपालक और तेंदुए सदियों से शांति से कैसे साथ रहते हैं, और 14 बोलने वाले मारवाड़ी व गोड़वाड़ी वाक्यों के साथ स्थानीय लोगों से संवाद करें।'
+        : 'Explore the true story of peaceful coexistence between Rabari (Raika) herders and Jawai leopards, plus an interactive tap-to-listen Marwari & Godwari voice phrasebook for travelers.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/rabari-heritage',
+      ogType: 'article',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Rabari tribe Jawai, Raika herders leopard coexistence, Bera Rabari culture, Marwari phrases for travelers, Godwari voice phrasebook Rajasthan, रबारी समाज जवाई, मारवाड़ी शब्दकोश',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'Article',
+            headline: 'Rabari (Raika) Heritage & Leopard Coexistence in Jawai',
+            description,
+            inLanguage,
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': `${cleanOrigin}/rabari-heritage`,
+            },
+            author: { '@id': `${cleanOrigin}/#organization` },
+            publisher: { '@id': `${cleanOrigin}/#organization` },
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Rabari Heritage & Marwari Voice', path: '/rabari-heritage' },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
     const rawSlug = normalized.startsWith('/guide/')
@@ -1064,6 +1195,9 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
     { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/dam-status', lastmod: safeToday, changefreq: 'daily', priority: '0.95' },
+    { path: '/trip-pass', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/rabari-heritage', lastmod: safeToday, changefreq: 'monthly', priority: '0.9' },
     { path: '/day-trips', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/essentials', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
     { path: '/reviews', lastmod: safeToday, changefreq: 'daily', priority: '0.85' },
@@ -1230,6 +1364,9 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/map">Live Map</a>',
     '<a href="/gallery">Gallery</a>',
     '<a href="/explore">Trip Planner</a>',
+    '<a href="/dam-status">Dam Water Level</a>',
+    '<a href="/trip-pass">Trip Pass &amp; Zones</a>',
+    '<a href="/rabari-heritage">Rabari Heritage</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/list-property">List Your Property</a>',
@@ -1287,6 +1424,21 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     innerHtml = `
       <h1>List Your Jawai Hotel, Resort, Leopard Camp or Safari Free – 0% Commission</h1>
       <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries with zero commission.</p>
+    `;
+  } else if (normalized === '/dam-status') {
+    innerHtml = `
+      <h1>Jawai Dam Water Level Today (61.25 ft Gauge), 13 Spillway Gates &amp; Live Safari Clock</h1>
+      <p>Monitor Jawai Dam reservoir gauge (max 61.25 ft / 7,327.5 MCFT), 13 spillway gates board, historical gate opening records from 1957 to 2023, and today’s morning/evening safari golden hour, twilight, and moon phase calendar in Pali, Rajasthan.</p>
+    `;
+  } else if (normalized === '/trip-pass') {
+    innerHtml = `
+      <h1>Jawai Safari Trip Pass PNG Maker &amp; 5-Zone Stay Comparator (Bera vs Perwa vs Sena)</h1>
+      <p>Generate a free vintage Jawai Safari Trip Pass PNG for Instagram Stories and Pinterest, and compare where to stay across Bera, Perwa, Sena, Bisalpur, and Jawai Bandh / Sumerpur by leopard hill proximity, budget band, and rail access.</p>
+    `;
+  } else if (normalized === '/rabari-heritage') {
+    innerHtml = `
+      <h1>Rabari (Raika) Heritage, Leopard Coexistence &amp; Spoken Marwari Voice Phrasebook</h1>
+      <p>Read four archival chapters on the centuries-old peaceful coexistence between Rabari pastoralists and Jawai’s granite-hill leopards, and practice 14 tap-to-listen Marwari and Godwari traveler greetings with native audio playback.</p>
     `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);

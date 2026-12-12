@@ -40,6 +40,15 @@ const EssentialsPage = lazy(() =>
 const ReviewsPage = lazy(() =>
   import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage }))
 );
+const DamStatusPage = lazy(() =>
+  import('./pages/DamStatusPage').then((m) => ({ default: m.DamStatusPage }))
+);
+const TripPassPage = lazy(() =>
+  import('./pages/TripPassPage').then((m) => ({ default: m.TripPassPage }))
+);
+const RabariHeritagePage = lazy(() =>
+  import('./pages/RabariHeritagePage').then((m) => ({ default: m.RabariHeritagePage }))
+);
 const ContactCorrectionPage = lazy(() =>
   import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
 );
@@ -313,6 +322,18 @@ function AppContent() {
 
     if (currentPath === '/reviews') {
       return <ReviewsPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/dam-status') {
+      return <DamStatusPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/trip-pass') {
+      return <TripPassPage onNavigate={navigate} onOpenMapFocus={handleOpenMapFocus} />;
+    }
+
+    if (currentPath === '/rabari-heritage') {
+      return <RabariHeritagePage onNavigate={navigate} />;
     }
 
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {

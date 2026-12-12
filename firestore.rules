@@ -140,6 +140,49 @@ service cloud.firestore {
         data.createdAt is timestamp;
     }
 
+    function isValidInflowStatus(status) {
+      return status in ['dry-season', 'steady', 'rising', 'gates-open'];
+    }
+
+    function isValidDamStatus(data) {
+      return data.keys().hasAll([
+        'currentFeet',
+        'gatesOpen',
+        'inflowStatus',
+        'rainfallNote',
+        'sourceLabel',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'currentFeet',
+        'gatesOpen',
+        'inflowStatus',
+        'rainfallNote',
+        'sourceLabel',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      (data.currentFeet is number) &&
+      data.currentFeet >= 0 &&
+      data.currentFeet <= 62 &&
+      data.gatesOpen is int &&
+      data.gatesOpen >= 0 &&
+      data.gatesOpen <= 13 &&
+      data.inflowStatus is string &&
+      isValidInflowStatus(data.inflowStatus) &&
+      data.rainfallNote is string &&
+      data.rainfallNote.size() <= 280 &&
+      data.sourceLabel is string &&
+      data.sourceLabel.size() >= 2 &&
+      data.sourceLabel.size() <= 80 &&
+      data.updatedByUid is string &&
+      data.updatedByUid.size() >= 6 &&
+      data.updatedByUid.size() <= 128 &&
+      data.updatedByUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.updatedAt is timestamp;
+    }
+
     match /reviews/{reviewId} {
       allow get: if isValidId(reviewId) && (
         existing().status == 'approved' ||
@@ -207,12 +250,42 @@ service cloud.firestore {
         isAdmin()
       );
       allow list: if isAdmin();
-      allow create: if isAdmin() &&
+      allow create: if isVerifiedUser() &&
         isValidId(adminUid) &&
         isValidAdminRecord(incoming(), adminUid) &&
-        incoming().createdAt == request.time;
+        incoming().createdAt == request.time &&
+        isAdmin();
       allow update: if false;
-      allow delete: if isAdmin() && isValidId(adminUid);
+      allow delete: if isVerifiedUser() && isValidId(adminUid) && isAdmin();
+    }
+
+    match /dam_status/{statusId} {
+      allow get: if isValidId(statusId) && statusId == 'latest';
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(statusId) &&
+        statusId == 'latest' &&
+        isValidDamStatus(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(statusId) &&
+        statusId == 'latest' &&
+        isValidDamStatus(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'currentFeet',
+          'gatesOpen',
+          'inflowStatus',
+          'rainfallNote',
+          'sourceLabel',
+          'updatedByUid',
+          'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
     }
   }
 }

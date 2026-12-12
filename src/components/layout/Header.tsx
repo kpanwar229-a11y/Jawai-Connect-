@@ -32,6 +32,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     if (path === '/day-trips') return currentPath === '/day-trips';
     if (path === '/essentials') return currentPath === '/essentials';
     if (path === '/reviews') return currentPath === '/reviews';
+    if (path === '/dam-status') return currentPath === '/dam-status';
+    if (path === '/trip-pass') return currentPath === '/trip-pass';
+    if (path === '/rabari-heritage') return currentPath === '/rabari-heritage';
     return currentPath === path;
   };
 
@@ -164,6 +167,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           })}
           <div className="pt-2 mt-2 border-t border-[#EFEAE0] space-y-1">
             {[
+              { label: t.footer.damStatus, path: '/dam-status' },
+              { label: t.footer.tripPass, path: '/trip-pass' },
+              { label: t.footer.rabariHeritage, path: '/rabari-heritage' },
               { label: t.footer.dayTrips, path: '/day-trips' },
               { label: t.footer.essentials, path: '/essentials' },
               { label: t.footer.reviews, path: '/reviews' },

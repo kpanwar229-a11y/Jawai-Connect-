@@ -23,3 +23,6 @@
 10. **Unverified Admin Email Spoof**: Token has admin email string but `email_verified: false`.
 11. **Pending Queue Scraping**: Unauthenticated user attempts `list` on `/reviews` without `status == 'approved'` filter.
 12. **Self-Assigned Admin Escalation**: Regular user attempts to create `/admins/{ownUid}` with `{ role: "admin" }`.
+13. **Unauthorized Dam Gauge Tampering**: Non-admin authenticated user attempts to update `/dam_status/latest` with fake `currentFeet: 61.25` and `gatesOpen: 13`.
+14. **Out-of-Range Dam Value Poisoning**: Even an admin attempts to write `currentFeet: 999` or `gatesOpen: 50` or a shadow field `alertBanner: "<script>"` to `/dam_status/latest`.
+15. **Arbitrary Dam Status Doc Creation**: Write attempted to `/dam_status/arbitrary_id` instead of `/dam_status/latest`.

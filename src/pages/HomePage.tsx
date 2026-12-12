@@ -12,6 +12,7 @@ import {
   ChevronDown,
   CloudSun,
   Compass,
+  Droplets,
   HelpCircle,
   LocateFixed,
   MapPin,
@@ -19,7 +20,9 @@ import {
   Phone,
   Route,
   Search,
+  Ticket,
   Train,
+  Volume2,
 } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
@@ -519,8 +522,44 @@ export function HomePage({
         </div>
 
         {/* Dedicated Jawai Field Guides & Community Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
           {[
+            {
+              path: '/dam-status',
+              icon: Droplets,
+              kickerEn: '61.25 ft Gauge · 13 Gates · Live Clock',
+              kickerHi: '61.25 फीट गेज · 13 फाटक · सफारी घड़ी',
+              titleEn: 'Dam Water Level & Safari Clock',
+              titleHi: 'जवाई बांध जलस्तर व लाइव सफारी घड़ी',
+              descEn:
+                'Track Jawai Dam water gauge (ft & MCFT), 13 spillway gates, historical flood years (1957–2023), plus today’s safari golden hour & moon phase.',
+              descHi:
+                'जवाई बांध का जलस्तर, 13 फाटकों की स्थिति, 1957 से इतिहास, और आज की सुबह-शाम सफारी व गोल्डन आवर घड़ी देखें।',
+            },
+            {
+              path: '/trip-pass',
+              icon: Ticket,
+              kickerEn: 'PNG Story Maker · 5-Zone Table',
+              kickerHi: 'PNG कार्ड मेकर · 5-ज़ोन तुलना',
+              titleEn: 'Trip Pass Maker & Zone Compare',
+              titleHi: 'सफारी ट्रिप पास व स्टे ज़ोन तुलना',
+              descEn:
+                'Create a vintage Jawai Safari Trip Pass PNG for Instagram/Pinterest, and compare Bera, Perwa, Sena, Bisalpur & Sumerpur side by side.',
+              descHi:
+                'इंस्टाग्राम व पिनटेरेस्ट के लिए जवाई सफारी ट्रिप पास PNG बनाएं और बेरा, पेरवा, सेना, बीसलपुर व सुमेरपुर की तुलना करें।',
+            },
+            {
+              path: '/rabari-heritage',
+              icon: Volume2,
+              kickerEn: 'Coexistence Archive · Marwari Audio',
+              kickerHi: 'सह-अस्तित्व विरासत · मारवाड़ी ऑडियो',
+              titleEn: 'Rabari Heritage & Marwari Voice',
+              titleHi: 'रबारी संस्कृति व बोलता मारवाड़ी शब्दकोश',
+              descEn:
+                'Discover why leopards and Rabari herders share Jawai’s hills peacefully, plus 14 tap-to-listen Marwari phrases for warm local greetings.',
+              descHi:
+                'जानें जवाई में तेंदुए और रबारी समाज का अनोखा सह-अस्तित्व, साथ ही 14 मारवाड़ी वाक्य सुनकर स्थानीय अंदाज़ में बोलें।',
+            },
             {
               path: '/day-trips',
               icon: Compass,
