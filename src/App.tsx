@@ -7,6 +7,8 @@ import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { AuthProvider } from './context/AuthContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
 
@@ -27,6 +29,15 @@ const ExploreHubPage = lazy(() =>
 );
 const ListPropertyPage = lazy(() =>
   import('./pages/ListPropertyPage').then((m) => ({ default: m.ListPropertyPage }))
+);
+const DayTripsPage = lazy(() =>
+  import('./pages/DayTripsPage').then((m) => ({ default: m.DayTripsPage }))
+);
+const EssentialsPage = lazy(() =>
+  import('./pages/EssentialsPage').then((m) => ({ default: m.EssentialsPage }))
+);
+const ReviewsPage = lazy(() =>
+  import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage }))
 );
 const ContactCorrectionPage = lazy(() =>
   import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
@@ -291,6 +302,18 @@ function AppContent() {
       );
     }
 
+    if (currentPath === '/day-trips') {
+      return <DayTripsPage onNavigate={navigate} onOpenMapFocus={handleOpenMapFocus} />;
+    }
+
+    if (currentPath === '/essentials') {
+      return <EssentialsPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/reviews') {
+      return <ReviewsPage onNavigate={navigate} />;
+    }
+
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {
       const slug = currentPath.startsWith('/articles/')
         ? currentPath.slice('/articles/'.length)
@@ -369,8 +392,12 @@ function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <LanguageProvider>
+          <AppContent />
+        </LanguageProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 }

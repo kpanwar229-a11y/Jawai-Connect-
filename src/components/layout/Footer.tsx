@@ -163,6 +163,33 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/day-trips"
+                  onClick={(e) => handleLink(e, '/day-trips')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.dayTrips}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/essentials"
+                  onClick={(e) => handleLink(e, '/essentials')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.essentials}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/reviews"
+                  onClick={(e) => handleLink(e, '/reviews')}
+                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                >
+                  {t.footer.reviews}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/articles"
                   onClick={(e) => handleLink(e, '/articles')}
                   className="hover:text-[#FDFCF9] hover:underline transition-colors"

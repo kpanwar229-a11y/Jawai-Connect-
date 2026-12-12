@@ -590,6 +590,132 @@ export function getRouteSeoData(
     };
   }
 
+  // 2E. Nearby Day-Trips & Temple Circuit Page
+  if (normalized === '/day-trips') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई के पास रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी व परशुराम महादेव | JAWAI CONNECT'
+        : 'Ranakpur Temple, Kumbhalgarh Fort & Nearby Day-Trips From Jawai | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'जवाई बांध और बेरा से रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी माता, कांबेश्वर महादेव, परशुराम महादेव और नारलाई की दूरी, दर्शन समय व 1-दिन के रूट।'
+        : 'Plan 1-day trips from Jawai Dam & Bera to Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar Mahadev, Parshuram Mahadev & Narlai village.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/day-trips',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Ranakpur Jain Temple from Jawai, Kumbhalgarh Fort from Jawai, Devgiri temple Bera, Kambeshwar Mahadev Pali, Parshuram Mahadev temple, Narlai village Jawai, places near Jawai Dam, रणकपुर मंदिर, कुंभलगढ़ किला',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'CollectionPage',
+            name: 'Nearby Day-Trips & Temple Circuits From Jawai',
+            description,
+            url: `${cleanOrigin}/day-trips`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Nearby Day-Trips & Temples', path: '/day-trips' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2F. Travel Essentials & Wildlife Photography Guide
+  if (normalized === '/essentials') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई यात्रा आवश्यक जानकारी: एटीएम, पेट्रोल पंप, पैकिंग लिस्ट व फ़ोटोग्राफ़ी गाइड'
+        : 'Jawai Travel Essentials: Fuel, ATMs, Packing List & Leopard Photography Guide';
+    const description =
+      lang === 'hi'
+        ? 'जवाई बांध व बेरा के नज़दीकी पेट्रोल पंप, एटीएम, अस्पताल (सुमेरपुर/फालना), आपातकालीन नंबर, मौसम के अनुसार पैकिंग चेकलिस्ट और वाइल्डलाइफ़ कैमरा सेटिंग्स।'
+        : 'Nearest ATMs, petrol pumps & hospitals near Jawai Dam and Bera (Sumerpur/Falna), emergency helplines, seasonal safari packing checklist & camera lens settings.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/essentials',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai packing list, Jawai leopard photography tips, nearest ATM petrol pump Jawai Dam, Sumerpur hospital Falna ATM, Jawai emergency helpline, wildlife lens Jawai safari, जवाई पैकिंग लिस्ट, जवाई फोटोग्राफी',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'WebPage',
+            name: 'Jawai Travel Essentials & Wildlife Photography Guide',
+            description,
+            url: `${cleanOrigin}/essentials`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Travel Essentials & Photo Guide', path: '/essentials' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2G. Traveler Reviews & Real Photo Wall
+  if (normalized === '/reviews') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई यात्री अनुभव, सफारी टिप्स और असली फ़ोटो वॉल | JAWAI CONNECT'
+        : 'Jawai Traveler Reviews, Safari Tips & Real Photo Wall | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'जवाई बांध और बेरा लेपर्ड सफारी घूमकर आए यात्रियों के एडमिन-सत्यापित अनुभव, उपयोगी सफारी सुझाव और वास्तविक तस्वीरें देखें व साझा करें।'
+        : 'Read admin-approved traveler stories, genuine Jawai leopard safari tips, and real visitor photos from Jawai Dam and Bera, or share your own trip experience.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/reviews',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai traveler reviews, Bera leopard safari experience, Jawai real visitor photos, Jawai safari tips, Jawai Dam reviews Rajasthan, जवाई यात्री अनुभव',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'CollectionPage',
+            name: 'Jawai Traveler Reviews & Photo Wall',
+            description,
+            url: `${cleanOrigin}/reviews`,
+            inLanguage,
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Traveler Reviews & Photos', path: '/reviews' },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
     const rawSlug = normalized.startsWith('/guide/')
@@ -938,6 +1064,9 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
     { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/day-trips', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    { path: '/essentials', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
+    { path: '/reviews', lastmod: safeToday, changefreq: 'daily', priority: '0.85' },
     { path: '/list-property', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
   ];
 

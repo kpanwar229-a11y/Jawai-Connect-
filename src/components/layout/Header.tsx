@@ -29,6 +29,9 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     if (path.startsWith('/articles')) return currentPath.startsWith('/articles');
     if (path === '/explore') return currentPath === '/explore';
     if (path === '/list-property') return currentPath === '/list-property';
+    if (path === '/day-trips') return currentPath === '/day-trips';
+    if (path === '/essentials') return currentPath === '/essentials';
+    if (path === '/reviews') return currentPath === '/reviews';
     return currentPath === path;
   };
 
@@ -159,6 +162,30 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
               </a>
             );
           })}
+          <div className="pt-2 mt-2 border-t border-[#EFEAE0] space-y-1">
+            {[
+              { label: t.footer.dayTrips, path: '/day-trips' },
+              { label: t.footer.essentials, path: '/essentials' },
+              { label: t.footer.reviews, path: '/reviews' },
+            ].map((extra) => {
+              const active = isActive(extra.path);
+              return (
+                <a
+                  key={extra.path}
+                  href={extra.path}
+                  onClick={(e) => handleLinkClick(e, extra.path)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    active
+                      ? 'bg-[#E8EFEA] text-[#1C3B2E]'
+                      : 'text-[#4C524E] hover:bg-[#F7F4EE] hover:text-[#1A1D1B]'
+                  }`}
+                >
+                  {extra.label}
+                </a>
+              );
+            })}
+          </div>
           <div className="pt-2 space-y-2">
             <button
               type="button"

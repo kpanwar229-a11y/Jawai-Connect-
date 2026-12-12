@@ -1,0 +1,147 @@
+{
+  "entities": {
+    "TravelerReview": {
+      "title": "Traveler Review & Photo Entry",
+      "description": "Public traveler experience, safari tip, and optional verified photo link for Jawai, subject to admin moderation before public display.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the authenticated traveler who submitted the review."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Public display name of the traveler."
+        },
+        "city": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Traveler home city or region."
+        },
+        "visitMonth": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "description": "Month and year of the Jawai trip, e.g., November 2026."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Experience rating from 1 to 5."
+        },
+        "spotTag": {
+          "type": "string",
+          "enum": [
+            "leopard-safari",
+            "jawai-dam",
+            "bera-hills",
+            "ranakpur-circuit",
+            "migratory-birds",
+            "village-culture"
+          ],
+          "description": "Primary Jawai highlight category for filtering."
+        },
+        "safariTip": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 240,
+          "description": "Concise actionable safari or travel tip for future Jawai visitors."
+        },
+        "story": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 1200,
+          "description": "Traveler review narrative."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(|https://[^\\s]+)$",
+          "description": "Optional HTTPS image URL for the photo wall (empty string if text-only)."
+        },
+        "photoCaption": {
+          "type": "string",
+          "maxLength": 140,
+          "description": "Optional short caption for the submitted photo."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "description": "Moderation state controlled by admin approval."
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional moderation note added by an admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the review was last updated or moderated."
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "city",
+        "visitMonth",
+        "rating",
+        "spotTag",
+        "safariTip",
+        "story",
+        "photoUrl",
+        "photoCaption",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "Admin Allowlist Record",
+      "description": "Marks a Firebase Auth UID as a JAWAI CONNECT moderator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/TravelerReview"
+      },
+      "description": "Traveler reviews and photo wall entries. Publicly readable only when status == 'approved'; moderated by admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Admin role documents used for RBAC moderation checks."
+    }
+  }
+}

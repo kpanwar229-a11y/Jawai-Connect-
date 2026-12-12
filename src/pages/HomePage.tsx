@@ -7,6 +7,7 @@ import {
   Calculator,
   Calendar,
   CalendarDays,
+  Camera,
   Check,
   ChevronDown,
   CloudSun,
@@ -14,6 +15,7 @@ import {
   HelpCircle,
   LocateFixed,
   MapPin,
+  MessageSquareText,
   Phone,
   Route,
   Search,
@@ -508,6 +510,80 @@ export function HomePage({
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
                   <span>{lang === 'hi' ? 'खोलें' : 'Explore'}</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        {/* Dedicated Jawai Field Guides & Community Strip */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          {[
+            {
+              path: '/day-trips',
+              icon: Compass,
+              kickerEn: 'Temple & Heritage Circuit',
+              kickerHi: 'मंदिर व विरासत सर्किट',
+              titleEn: 'Nearby Day-Trips & Temples',
+              titleHi: 'आसपास के मंदिर व 1-दिन ट्रिप्स',
+              descEn:
+                'Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar & Parshuram Mahadev with distances & 1-day loops.',
+              descHi:
+                'रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी माता, कांबेश्वर व परशुराम महादेव की दूरी, समय और 1-दिन के रूट।',
+            },
+            {
+              path: '/essentials',
+              icon: Camera,
+              kickerEn: 'Safety · Packing · Optics',
+              kickerHi: 'सुरक्षा · पैकिंग · कैमरा गाइड',
+              titleEn: 'Travel Essentials & Photo Guide',
+              titleHi: 'यात्रा आवश्यक व फ़ोटोग्राफ़ी गाइड',
+              descEn:
+                'Nearest ATMs, fuel pumps, hospitals (Sumerpur/Falna), emergency helplines, season packing checklist & camera settings.',
+              descHi:
+                'नज़दीकी एटीएम, पेट्रोल पंप, अस्पताल, हेल्पलाइन नंबर, मौसम पैकिंग चेकलिस्ट और लेपर्ड फ़ोटोग्राफ़ी टिप्स।',
+            },
+            {
+              path: '/reviews',
+              icon: MessageSquareText,
+              kickerEn: 'Admin-Verified Community',
+              kickerHi: 'एडमिन सत्यापित यात्री समुदाय',
+              titleEn: 'Traveler Reviews & Photo Wall',
+              titleHi: 'यात्री अनुभव और फ़ोटो वॉल',
+              descEn:
+                'Read authentic safari tips and photos from Jawai visitors, or sign in to submit your own story for admin approval.',
+              descHi:
+                'जवाई घूमकर लौटे यात्रियों के असली सफारी टिप्स और फ़ोटो पढ़ें, या अपना अनुभव एडमिन अनुमोदन के लिए भेजें।',
+            },
+          ].map((card) => {
+            const Icon = card.icon;
+            return (
+              <a
+                key={card.path}
+                href={card.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(card.path);
+                }}
+                className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 hover:border-[#1C3B2E] transition-colors flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-medium text-[#1C3B2E]">
+                      {lang === 'hi' ? card.kickerHi : card.kickerEn}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#1C3B2E] shrink-0" aria-hidden="true" />
+                  </div>
+                  <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                    {lang === 'hi' ? card.titleHi : card.titleEn}
+                  </h3>
+                  <p className="text-xs text-[#4C524E] leading-relaxed">
+                    {lang === 'hi' ? card.descHi : card.descEn}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
+                  <span>{lang === 'hi' ? 'गाइड खोलें' : 'Open Guide'}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>

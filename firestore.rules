@@ -1,0 +1,218 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'jawaiconnect@gmail.com' ||
+        request.auth.token.email == 'kpanwar229@gmail.com'
+      );
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerifiedUser() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSpotTag(tag) {
+      return tag in [
+        'leopard-safari',
+        'jawai-dam',
+        'bera-hills',
+        'ranakpur-circuit',
+        'migratory-birds',
+        'village-culture'
+      ];
+    }
+
+    function isValidReviewStatus(status) {
+      return status in ['pending', 'approved', 'rejected'];
+    }
+
+    function isValidPhotoUrl(url) {
+      return url is string &&
+        url.size() <= 500 &&
+        (url == '' || url.matches('^https://[^\\s]+$'));
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll([
+        'authorUid',
+        'authorName',
+        'city',
+        'visitMonth',
+        'rating',
+        'spotTag',
+        'safariTip',
+        'story',
+        'photoUrl',
+        'photoCaption',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'authorUid',
+        'authorName',
+        'city',
+        'visitMonth',
+        'rating',
+        'spotTag',
+        'safariTip',
+        'story',
+        'photoUrl',
+        'photoCaption',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.authorUid is string &&
+      data.authorUid.size() >= 6 &&
+      data.authorUid.size() <= 128 &&
+      data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.authorName is string &&
+      data.authorName.size() >= 2 &&
+      data.authorName.size() <= 60 &&
+      data.city is string &&
+      data.city.size() >= 2 &&
+      data.city.size() <= 60 &&
+      data.visitMonth is string &&
+      data.visitMonth.size() >= 3 &&
+      data.visitMonth.size() <= 32 &&
+      data.rating is int &&
+      data.rating >= 1 &&
+      data.rating <= 5 &&
+      data.spotTag is string &&
+      isValidSpotTag(data.spotTag) &&
+      data.safariTip is string &&
+      data.safariTip.size() >= 5 &&
+      data.safariTip.size() <= 240 &&
+      data.story is string &&
+      data.story.size() >= 15 &&
+      data.story.size() <= 1200 &&
+      isValidPhotoUrl(data.photoUrl) &&
+      data.photoCaption is string &&
+      data.photoCaption.size() <= 140 &&
+      data.status is string &&
+      isValidReviewStatus(data.status) &&
+      data.adminNote is string &&
+      data.adminNote.size() <= 200 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminRecord(data, adminUid) {
+      return data.keys().hasAll(['uid', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'role', 'createdAt']) &&
+        data.uid is string &&
+        data.uid == adminUid &&
+        isValidId(data.uid) &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId) && (
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().status == 'pending' && incoming().adminNote == '') ||
+          isAdmin()
+        );
+
+      allow update: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        isValidReview(incoming()) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+          ) ||
+          (
+            existing().status == 'pending' &&
+            existing().authorUid == request.auth.uid &&
+            incoming().status == 'pending' &&
+            incoming().adminNote == existing().adminNote &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName',
+              'city',
+              'visitMonth',
+              'rating',
+              'spotTag',
+              'safariTip',
+              'story',
+              'photoUrl',
+              'photoCaption',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(reviewId) &&
+        (
+          isAdmin() ||
+          (existing().authorUid == request.auth.uid && existing().status == 'pending')
+        );
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (
+        (isVerifiedUser() && request.auth.uid == adminUid) ||
+        isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create: if isAdmin() &&
+        isValidId(adminUid) &&
+        isValidAdminRecord(incoming(), adminUid) &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+  }
+}
