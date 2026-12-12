@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -321,6 +322,8 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
           ))}
         </div>
       </section>
+
+      <SponsoredPartnerCard />
 
       {/* Bottom Cross-Navigation Banner */}
       <section className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">

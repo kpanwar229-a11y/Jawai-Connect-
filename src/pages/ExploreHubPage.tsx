@@ -16,6 +16,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
 import type { PlannerStyle } from '../components/explore/TripPlanner';
 
 const TripPlanner = lazy(() =>
@@ -203,6 +204,8 @@ export function ExploreHubPage({
       </div>
 
       <AdsterraBannerSlot variant="responsive-leaderboard" />
+
+      <SponsoredPartnerCard />
 
       {/* Bottom Inquiry Box */}
       <div className="pt-6 border-t border-[#DDD6C9]">
