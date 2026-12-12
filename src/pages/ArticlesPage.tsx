@@ -131,7 +131,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             </div>
 
             <div className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-24 justify-end">
-              <AdsterraBannerSlot variant="skyscraper-160x300" />
+              <AdsterraBannerSlot variant="skyscraper-160x600" />
             </div>
           </div>
 

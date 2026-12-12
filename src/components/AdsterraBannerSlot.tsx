@@ -6,6 +6,7 @@ export type AdsterraBannerVariant =
   | 'banner-468x60'
   | 'rect-300x250'
   | 'skyscraper-160x300'
+  | 'skyscraper-160x600'
   | 'responsive-leaderboard';
 
 type ConcreteBannerVariant = Exclude<AdsterraBannerVariant, 'responsive-leaderboard'>;
@@ -51,6 +52,14 @@ const BANNER_CONFIGS: Record<ConcreteBannerVariant, BannerConfig> = {
     src: 'https://bauval.org/22/2b6610b638832801fff86dd0e580aeae',
     sizeClass: 'w-[160px] h-[300px]',
     title: 'Sponsored banner 160x300',
+  },
+  'skyscraper-160x600': {
+    key: '6317d23f23e461be51777b7d4b98f162',
+    width: 160,
+    height: 600,
+    src: 'https://bauval.org/22/6317d23f23e461be51777b7d4b98f162',
+    sizeClass: 'w-[160px] h-[600px]',
+    title: 'Sponsored banner 160x600',
   },
 };
 
