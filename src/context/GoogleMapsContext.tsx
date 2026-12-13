@@ -11,10 +11,11 @@ import {
   getGoogleMapsApiKey,
   isGoogleMapsApiKeyConfigured,
   isGoogleQuotaExhausted,
-  markGoogleQuotaExhausted,
 } from '../services/googlePlaces';
 import {
+  getGoogleBillingDayKey,
   getGoogleBillingMonthKey,
+  getGoogleGuardSnapshot,
   syncServerGoogleQuotaState,
 } from '../services/googleQuotaGuard';
 import { useLanguage } from './LanguageContext';
@@ -66,12 +67,22 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
     syncServerGoogleQuotaState();
 
     const onQuotaExceeded = () => {
-      markGoogleQuotaExhausted();
-      setQuotaExceeded(true);
+      setQuotaExceeded(isGoogleQuotaExhausted());
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        const stillExhausted = isGoogleQuotaExhausted();
+        setQuotaExceeded(stillExhausted);
+        if (!stillExhausted) {
+          syncServerGoogleQuotaState();
+        }
+      }
     };
     window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
       window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
@@ -83,7 +94,10 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
 
   const configured = isGoogleMapsApiKeyConfigured();
   const apiKey = getGoogleMapsApiKey();
+  const guardSnapshot = getGoogleGuardSnapshot();
+  const isDailyOnly = !guardSnapshot.exhausted && guardSnapshot.dailyExhausted;
   const activeMonth = getGoogleBillingMonthKey();
+  const activeDay = getGoogleBillingDayKey();
 
   const quotaBanner = quotaExceeded ? (
     <div
@@ -92,8 +106,34 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
     >
       <span>
         {lang === 'hi' ? (
+          isDailyOnly ? (
+            <>
+              आज ({activeDay}) की निःशुल्क Google Maps दैनिक सीमा (30 सर्च/दिन) पूरी हो गई है — अब खोज 100% निःशुल्क OpenStreetMap पर चल रही है और कल स्वतः फिर से शुरू होगी।{' '}
+              <a
+                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-semibold text-amber-950 hover:text-amber-800"
+              >
+                maps developer site
+              </a>
+            </>
+          ) : (
+            <>
+              इस महीने ({activeMonth}) का निःशुल्क Google Maps कोटा पूरा हो गया है — Google Maps स्वतः बंद कर दिया गया है और साइट 100% निःशुल्क OpenStreetMap पर चल रही है (अगले महीने स्वतः शुरू होगा)।{' '}
+              <a
+                href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline font-semibold text-amber-950 hover:text-amber-800"
+              >
+                maps developer site
+              </a>
+            </>
+          )
+        ) : isDailyOnly ? (
           <>
-            इस महीने ({activeMonth}) का निःशुल्क Google Maps कोटा पूरा हो गया है — Google Maps स्वतः बंद कर दिया गया है और साइट 100% निःशुल्क OpenStreetMap पर चल रही है।{' '}
+            Daily free Google Maps limit reached ({activeDay}) — search has automatically switched to 100% free OpenStreetMap and will resume tomorrow. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"
@@ -101,11 +141,12 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
               className="underline font-semibold text-amber-950 hover:text-amber-800"
             >
               maps developer site
-            </a>
+            </a>{' '}
+            for details.
           </>
         ) : (
           <>
-            Google Maps Platform free monthly quota reached ({activeMonth}) — Google Maps has been automatically paused and search is running on 100% free OpenStreetMap. If you are the app owner, visit{' '}
+            Google Maps Platform free monthly quota reached ({activeMonth}) — Google Maps has been automatically paused and search is running on 100% free OpenStreetMap until next month. If you are the app owner, visit{' '}
             <a
               href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
               target="_blank"

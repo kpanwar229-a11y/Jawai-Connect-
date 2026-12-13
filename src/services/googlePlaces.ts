@@ -382,7 +382,7 @@ export async function fetchGooglePlacesNearby(
     };
 
     // Call 1: Nearby Search (New) for lodging, resorts, camps, restaurants & attractions
-    if (consumeGoogleQuota('nearbySearches')) {
+    if (consumeGoogleQuota('placesSearch')) {
       try {
         const nearbyRes = await Place.searchNearby({
           fields: SEARCH_FIELDS,
@@ -413,7 +413,7 @@ export async function fetchGooglePlacesNearby(
     }
 
     // Call 2: Text Search (New) ONLY when Call 1 found fewer than 12 places (cuts monthly API usage in half)
-    if (!isGoogleShutoffActive() && mergedById.size < 12 && consumeGoogleQuota('textSearches')) {
+    if (!isGoogleShutoffActive() && mergedById.size < 12 && consumeGoogleQuota('placesSearch')) {
       try {
         const textRes = await Place.searchByText({
           textQuery: `hotel resort leopard camp safari near ${shortArea} Jawai Rajasthan`,
@@ -653,7 +653,7 @@ export async function fetchGooglePlaceDetails(
           requestedLanguage: language,
           requestedRegion: 'IN',
         });
-      } else if (consumeGoogleQuota('textSearches')) {
+      } else if (consumeGoogleQuota('placesSearch')) {
         // Resolve OSM place to its Google Place ID via bounded Text Search (New)
         const query = `${place.name} ${place.address || 'Jawai Rajasthan'}`.trim();
         const searchRes = await Place.searchByText({

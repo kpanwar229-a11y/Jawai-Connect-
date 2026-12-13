@@ -1,90 +1,118 @@
 /**
- * Zero-Bill Monthly Circuit Breaker for Google Maps Platform.
+ * Zero-Bill Daily + Monthly Circuit Breaker for Google Maps Platform.
  *
- * Guarantees that once the monthly free quota ceiling is approached or Google returns
- * any quota / billing / auth limit error, Google Maps automatically shuts off for the
- * remainder of the current Pacific billing month and the app seamlessly runs on 100%
- * free OpenStreetMap until the 1st of the next month.
+ * Enforces strict free-tier caps:
+ * - Google Map loads: 320 / day · 9,800 / month
+ * - Places Search (Nearby / Text combined): 30 / day · 800 / month
+ * - Place Details (View Info): 30 / day · 800 / month
+ *
+ * Behavior:
+ * - If any daily cap is reached: Google Maps pauses for the rest of the day and all
+ *   searches run 100% on free OpenStreetMap; automatically resumes the next day.
+ * - If any monthly cap is reached (or Google returns a quota/billing/auth error):
+ *   Google Maps pauses for the rest of the Pacific billing month (`YYYY-MM`) and
+ *   automatically resumes on the 1st of the next month.
  */
 
-export type GoogleQuotaSku = 'mapLoads' | 'nearbySearches' | 'textSearches' | 'placeDetails';
+export type GoogleQuotaSku = 'mapLoads' | 'placesSearch' | 'placeDetails';
 
 export type ShutoffReason =
-  | 'api_quota'
+  | 'daily_cap'
   | 'monthly_cap'
+  | 'api_quota'
   | 'billing_disabled'
   | 'server_lock'
   | 'env_disabled'
   | null;
 
-interface MonthlyGuardState {
-  month: string; // YYYY-MM in America/Los_Angeles (Google Maps billing reset timezone)
-  exhausted: boolean;
+interface QuotaGuardState {
+  month: string; // YYYY-MM in America/Los_Angeles
+  day: string; // YYYY-MM-DD in America/Los_Angeles
+  exhausted: boolean; // Locked for the full month
+  dailyExhausted: boolean; // Locked for today only (auto-resets tomorrow)
   reason: ShutoffReason;
   trippedAt?: number;
-  counts: Record<GoogleQuotaSku, number>;
+  counts: Record<GoogleQuotaSku, number>; // Monthly counts
+  dailyCounts: Record<GoogleQuotaSku, number>; // Daily counts
 }
 
-const STORAGE_KEY = 'jawai_gmp_monthly_guard_v1';
+const STORAGE_KEY = 'jawai_gmp_quota_guard_v3';
 
-// Conservative safety limits set strictly BELOW Google Maps Platform's monthly free caps
-// (Dynamic Maps: 10,000/mo free; Places Enterprise / Atmosphere SKUs: 1,000/mo free)
-// so billing never crosses ₹0 even with concurrent visitors.
 export const MONTHLY_FREE_CAPS: Record<GoogleQuotaSku, number> = {
-  mapLoads: 8000,
-  nearbySearches: 800,
-  textSearches: 800,
+  mapLoads: 9800,
+  placesSearch: 800,
   placeDetails: 800,
 };
 
-// Per-browser-session anti-abuse limits so one visitor or bot cannot drain the free monthly quota.
+export const DAILY_FREE_CAPS: Record<GoogleQuotaSku, number> = {
+  mapLoads: 320,
+  placesSearch: 30,
+  placeDetails: 30,
+};
+
+// Per-browser-session anti-abuse limits so one visitor or bot cannot exhaust the day's quota.
 const SESSION_CAPS: Record<GoogleQuotaSku, number> = {
-  mapLoads: 15,
-  nearbySearches: 20,
-  textSearches: 20,
-  placeDetails: 25,
+  mapLoads: 20,
+  placesSearch: 15,
+  placeDetails: 15,
 };
 
 const sessionCounts: Record<GoogleQuotaSku, number> = {
   mapLoads: 0,
-  nearbySearches: 0,
-  textSearches: 0,
+  placesSearch: 0,
   placeDetails: 0,
 };
 
-let serverSyncStarted = false;
+let serverSyncDayKey = '';
 
-/**
- * Returns the active Google billing month (`YYYY-MM`) in Pacific Time (`America/Los_Angeles`),
- * which is when Google Maps Platform resets free monthly quotas (1st of month, 00:00 PT).
- */
-export function getGoogleBillingMonthKey(now: Date = new Date()): string {
+function getPacificDateParts(now: Date = new Date()): { month: string; day: string } {
   try {
     const parts = new Intl.DateTimeFormat('en-CA', {
       timeZone: 'America/Los_Angeles',
       year: 'numeric',
       month: '2-digit',
+      day: '2-digit',
     }).formatToParts(now);
     const year = parts.find((p) => p.type === 'year')?.value;
     const month = parts.find((p) => p.type === 'month')?.value;
-    if (year && month) return `${year}-${month}`;
+    const day = parts.find((p) => p.type === 'day')?.value;
+    if (year && month && day) {
+      return { month: `${year}-${month}`, day: `${year}-${month}-${day}` };
+    }
   } catch {
-    // Fallback to UTC YYYY-MM
+    // Fallback to UTC
   }
-  return `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  const y = now.getUTCFullYear();
+  const m = String(now.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(now.getUTCDate()).padStart(2, '0');
+  return { month: `${y}-${m}`, day: `${y}-${m}-${d}` };
 }
 
-function createFreshState(month: string): MonthlyGuardState {
+export function getGoogleBillingMonthKey(now: Date = new Date()): string {
+  return getPacificDateParts(now).month;
+}
+
+export function getGoogleBillingDayKey(now: Date = new Date()): string {
+  return getPacificDateParts(now).day;
+}
+
+function createZeroCounts(): Record<GoogleQuotaSku, number> {
+  return {
+    mapLoads: 0,
+    placesSearch: 0,
+    placeDetails: 0,
+  };
+}
+
+function createFreshState(month: string, day: string): QuotaGuardState {
   return {
     month,
+    day,
     exhausted: false,
+    dailyExhausted: false,
     reason: null,
-    counts: {
-      mapLoads: 0,
-      nearbySearches: 0,
-      textSearches: 0,
-      placeDetails: 0,
-    },
+    counts: createZeroCounts(),
+    dailyCounts: createZeroCounts(),
   };
 }
 
@@ -92,11 +120,11 @@ function isEnvKillSwitchEnabled(): boolean {
   return String(import.meta.env.VITE_DISABLE_GOOGLE_MAPS || '').trim().toLowerCase() === 'true';
 }
 
-function loadState(): MonthlyGuardState {
-  const currentMonth = getGoogleBillingMonthKey();
+function loadState(): QuotaGuardState {
+  const { month, day } = getPacificDateParts();
   if (isEnvKillSwitchEnabled()) {
     return {
-      ...createFreshState(currentMonth),
+      ...createFreshState(month, day),
       exhausted: true,
       reason: 'env_disabled',
     };
@@ -104,32 +132,55 @@ function loadState(): MonthlyGuardState {
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return createFreshState(currentMonth);
-    const parsed = JSON.parse(raw) as Partial<MonthlyGuardState>;
-    // Auto-reset cleanly on the 1st of every new billing month!
-    if (!parsed || parsed.month !== currentMonth) {
-      const fresh = createFreshState(currentMonth);
+    if (!raw) return createFreshState(month, day);
+    const parsed = JSON.parse(raw) as Partial<QuotaGuardState>;
+
+    // Auto-reset everything on the 1st of a new billing month
+    if (!parsed || parsed.month !== month) {
+      const fresh = createFreshState(month, day);
       saveState(fresh);
       return fresh;
     }
-    return {
-      month: currentMonth,
-      exhausted: Boolean(parsed.exhausted),
-      reason: parsed.reason ?? null,
+
+    const sameDay = parsed.day === day;
+    const monthlyExhausted = Boolean(parsed.exhausted);
+    const dailyExhausted = sameDay ? Boolean(parsed.dailyExhausted) : false;
+
+    const restored: QuotaGuardState = {
+      month,
+      day,
+      exhausted: monthlyExhausted,
+      dailyExhausted,
+      reason: monthlyExhausted
+        ? (parsed.reason ?? 'monthly_cap')
+        : dailyExhausted
+          ? 'daily_cap'
+          : null,
       trippedAt: typeof parsed.trippedAt === 'number' ? parsed.trippedAt : undefined,
       counts: {
         mapLoads: Number(parsed.counts?.mapLoads) || 0,
-        nearbySearches: Number(parsed.counts?.nearbySearches) || 0,
-        textSearches: Number(parsed.counts?.textSearches) || 0,
+        placesSearch: Number(parsed.counts?.placesSearch) || 0,
         placeDetails: Number(parsed.counts?.placeDetails) || 0,
       },
+      dailyCounts: sameDay
+        ? {
+            mapLoads: Number(parsed.dailyCounts?.mapLoads) || 0,
+            placesSearch: Number(parsed.dailyCounts?.placesSearch) || 0,
+            placeDetails: Number(parsed.dailyCounts?.placeDetails) || 0,
+          }
+        : createZeroCounts(),
     };
+
+    if (!sameDay) {
+      saveState(restored);
+    }
+    return restored;
   } catch {
-    return createFreshState(currentMonth);
+    return createFreshState(month, day);
   }
 }
 
-function saveState(state: MonthlyGuardState): void {
+function saveState(state: QuotaGuardState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
@@ -137,36 +188,102 @@ function saveState(state: MonthlyGuardState): void {
   }
 }
 
-let activeState: MonthlyGuardState = loadState();
+let activeState: QuotaGuardState = loadState();
 
-function ensureCurrentMonth(): MonthlyGuardState {
-  const currentMonth = getGoogleBillingMonthKey();
+function ensureCurrentPeriod(): QuotaGuardState {
+  const { month, day } = getPacificDateParts();
   if (isEnvKillSwitchEnabled()) {
     activeState = {
-      ...createFreshState(currentMonth),
+      ...createFreshState(month, day),
       exhausted: true,
       reason: 'env_disabled',
     };
     return activeState;
   }
-  if (activeState.month !== currentMonth) {
-    activeState = createFreshState(currentMonth);
+
+  // New billing month -> full automatic reset
+  if (activeState.month !== month) {
+    activeState = createFreshState(month, day);
+    sessionCounts.mapLoads = 0;
+    sessionCounts.placesSearch = 0;
+    sessionCounts.placeDetails = 0;
+    serverSyncDayKey = '';
+    saveState(activeState);
+    return activeState;
+  }
+
+  // New day -> auto-reset daily counters & daily lock (monthly lock still respected if active)
+  if (activeState.day !== day) {
+    activeState.day = day;
+    activeState.dailyCounts = createZeroCounts();
+    activeState.dailyExhausted = false;
+    if (!activeState.exhausted && activeState.reason === 'daily_cap') {
+      activeState.reason = null;
+    }
+    sessionCounts.mapLoads = 0;
+    sessionCounts.placesSearch = 0;
+    sessionCounts.placeDetails = 0;
+    serverSyncDayKey = '';
     saveState(activeState);
   }
+
   return activeState;
 }
 
 export function isGoogleShutoffActive(): boolean {
-  const state = ensureCurrentMonth();
-  return state.exhausted;
+  const state = ensureCurrentPeriod();
+  return state.exhausted || state.dailyExhausted;
 }
 
-export function getGoogleGuardSnapshot(): Readonly<MonthlyGuardState> {
-  return ensureCurrentMonth();
+export function getGoogleGuardSnapshot(): Readonly<QuotaGuardState> {
+  return ensureCurrentPeriod();
+}
+
+function applyServerQuotaResponse(data: {
+  exhausted?: boolean;
+  dailyExhausted?: boolean;
+  reason?: ShutoffReason;
+  counts?: Partial<Record<GoogleQuotaSku, number>>;
+  dailyCounts?: Partial<Record<GoogleQuotaSku, number>>;
+}): void {
+  const state = ensureCurrentPeriod();
+  if (data.counts) {
+    state.counts.mapLoads = Math.max(state.counts.mapLoads, Number(data.counts.mapLoads) || 0);
+    state.counts.placesSearch = Math.max(
+      state.counts.placesSearch,
+      Number(data.counts.placesSearch) || 0
+    );
+    state.counts.placeDetails = Math.max(
+      state.counts.placeDetails,
+      Number(data.counts.placeDetails) || 0
+    );
+  }
+  if (data.dailyCounts) {
+    state.dailyCounts.mapLoads = Math.max(
+      state.dailyCounts.mapLoads,
+      Number(data.dailyCounts.mapLoads) || 0
+    );
+    state.dailyCounts.placesSearch = Math.max(
+      state.dailyCounts.placesSearch,
+      Number(data.dailyCounts.placesSearch) || 0
+    );
+    state.dailyCounts.placeDetails = Math.max(
+      state.dailyCounts.placeDetails,
+      Number(data.dailyCounts.placeDetails) || 0
+    );
+  }
+
+  if (data.exhausted && !state.exhausted) {
+    tripMonthlyGoogleShutoff(data.reason || 'server_lock', false);
+  } else if (data.dailyExhausted && !state.dailyExhausted && !state.exhausted) {
+    tripDailyGoogleShutoff(false);
+  } else {
+    saveState(state);
+  }
 }
 
 function notifyServerQuotaEvent(payload: {
-  action: 'consume' | 'trip';
+  action: 'consume' | 'trip' | 'trip_daily';
   sku?: GoogleQuotaSku;
   reason?: ShutoffReason;
 }): void {
@@ -180,36 +297,44 @@ function notifyServerQuotaEvent(payload: {
     .then(async (res) => {
       if (!res.ok) return;
       const data = (await res.json()) as {
-        month?: string;
         exhausted?: boolean;
+        dailyExhausted?: boolean;
         reason?: ShutoffReason;
         counts?: Partial<Record<GoogleQuotaSku, number>>;
+        dailyCounts?: Partial<Record<GoogleQuotaSku, number>>;
       };
-      const state = ensureCurrentMonth();
-      if (data.counts) {
-        state.counts.mapLoads = Math.max(state.counts.mapLoads, Number(data.counts.mapLoads) || 0);
-        state.counts.nearbySearches = Math.max(
-          state.counts.nearbySearches,
-          Number(data.counts.nearbySearches) || 0
-        );
-        state.counts.textSearches = Math.max(
-          state.counts.textSearches,
-          Number(data.counts.textSearches) || 0
-        );
-        state.counts.placeDetails = Math.max(
-          state.counts.placeDetails,
-          Number(data.counts.placeDetails) || 0
-        );
-      }
-      if (data.exhausted && !state.exhausted) {
-        tripMonthlyGoogleShutoff(data.reason || 'server_lock', false);
-      } else {
-        saveState(state);
-      }
+      applyServerQuotaResponse(data);
     })
     .catch(() => {
       // Never break user flow if optional server quota sync is unreachable
     });
+}
+
+/**
+ * Shuts off Google Maps for the remainder of TODAY (`YYYY-MM-DD`).
+ * Automatically resumes tomorrow while still respecting monthly limits.
+ */
+export function tripDailyGoogleShutoff(reportToServer = true): void {
+  const state = ensureCurrentPeriod();
+  const wasLocked = state.exhausted || state.dailyExhausted;
+  state.dailyExhausted = true;
+  if (!state.exhausted) {
+    state.reason = 'daily_cap';
+  }
+  state.trippedAt = state.trippedAt || Date.now();
+  saveState(state);
+
+  if (reportToServer) {
+    notifyServerQuotaEvent({ action: 'trip_daily', reason: 'daily_cap' });
+  }
+
+  if (!wasLocked && typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent('gmp-quota-exceeded', {
+        detail: { reason: 'daily_cap', day: state.day, month: state.month },
+      })
+    );
+  }
 }
 
 /**
@@ -220,10 +345,10 @@ export function tripMonthlyGoogleShutoff(
   reason: ShutoffReason = 'api_quota',
   reportToServer = true
 ): void {
-  const state = ensureCurrentMonth();
-  const wasExhausted = state.exhausted;
+  const state = ensureCurrentPeriod();
+  const wasLocked = state.exhausted || state.dailyExhausted;
   state.exhausted = true;
-  state.reason = state.reason || reason;
+  state.reason = state.reason && state.reason !== 'daily_cap' ? state.reason : reason;
   state.trippedAt = state.trippedAt || Date.now();
   saveState(state);
 
@@ -231,7 +356,7 @@ export function tripMonthlyGoogleShutoff(
     notifyServerQuotaEvent({ action: 'trip', reason });
   }
 
-  if (!wasExhausted && typeof window !== 'undefined') {
+  if (!wasLocked && typeof window !== 'undefined') {
     window.dispatchEvent(
       new CustomEvent('gmp-quota-exceeded', {
         detail: { reason: state.reason, month: state.month },
@@ -241,18 +366,21 @@ export function tripMonthlyGoogleShutoff(
 }
 
 /**
- * Checks whether a Google Maps Platform call for `sku` is safely within free monthly
- * and per-session limits.
+ * Checks whether a Google Maps Platform call for `sku` is safely within daily, monthly,
+ * and per-session free-tier limits.
  */
 export function canConsumeGoogleQuota(sku: GoogleQuotaSku): boolean {
-  const state = ensureCurrentMonth();
-  if (state.exhausted) return false;
+  const state = ensureCurrentPeriod();
+  if (state.exhausted || state.dailyExhausted) return false;
   if (state.counts[sku] >= MONTHLY_FREE_CAPS[sku]) {
     tripMonthlyGoogleShutoff('monthly_cap', true);
     return false;
   }
+  if (state.dailyCounts[sku] >= DAILY_FREE_CAPS[sku]) {
+    tripDailyGoogleShutoff(true);
+    return false;
+  }
   if (sessionCounts[sku] >= SESSION_CAPS[sku]) {
-    // Per-session throttle only — prevents one heavy visitor from burning everyone's free quota
     return false;
   }
   return true;
@@ -260,19 +388,21 @@ export function canConsumeGoogleQuota(sku: GoogleQuotaSku): boolean {
 
 /**
  * Atomically checks and consumes 1 quota unit for `sku` before making a Google Maps request.
- * Returns `false` if monthly free cap or per-session cap is reached (caller must skip Google
- * and use free OpenStreetMap instead).
+ * Returns `false` if daily, monthly, or session cap is reached (caller skips Google and uses OSM).
  */
 export function consumeGoogleQuota(sku: GoogleQuotaSku): boolean {
   if (!canConsumeGoogleQuota(sku)) return false;
 
-  const state = ensureCurrentMonth();
+  const state = ensureCurrentPeriod();
   state.counts[sku] += 1;
+  state.dailyCounts[sku] += 1;
   sessionCounts[sku] += 1;
   saveState(state);
 
   if (state.counts[sku] >= MONTHLY_FREE_CAPS[sku]) {
     tripMonthlyGoogleShutoff('monthly_cap', true);
+  } else if (state.dailyCounts[sku] >= DAILY_FREE_CAPS[sku]) {
+    tripDailyGoogleShutoff(true);
   } else {
     notifyServerQuotaEvent({ action: 'consume', sku });
   }
@@ -281,44 +411,29 @@ export function consumeGoogleQuota(sku: GoogleQuotaSku): boolean {
 }
 
 /**
- * Syncs with shared backend `/api/maps-quota` once on app boot so that if ANY visitor
- * already tripped the monthly free quota cap, this browser immediately stays on free
- * OpenStreetMap without making a single Google Maps request.
+ * Syncs with shared backend `/api/maps-quota` once per day so that if ANY visitor
+ * already tripped the daily or monthly free quota cap, this browser immediately stays
+ * on free OpenStreetMap without making a single Google Maps request.
  */
 export function syncServerGoogleQuotaState(): void {
-  if (serverSyncStarted || typeof window === 'undefined' || typeof fetch !== 'function') return;
-  serverSyncStarted = true;
+  if (typeof window === 'undefined' || typeof fetch !== 'function') return;
+  const today = getGoogleBillingDayKey();
+  if (serverSyncDayKey === today) return;
+  serverSyncDayKey = today;
 
   void fetch('/api/maps-quota', { method: 'GET', headers: { Accept: 'application/json' } })
     .then(async (res) => {
       if (!res.ok) return;
       const data = (await res.json()) as {
         exhausted?: boolean;
+        dailyExhausted?: boolean;
         reason?: ShutoffReason;
         counts?: Partial<Record<GoogleQuotaSku, number>>;
+        dailyCounts?: Partial<Record<GoogleQuotaSku, number>>;
       };
-      const state = ensureCurrentMonth();
-      if (data.counts) {
-        state.counts.mapLoads = Math.max(state.counts.mapLoads, Number(data.counts.mapLoads) || 0);
-        state.counts.nearbySearches = Math.max(
-          state.counts.nearbySearches,
-          Number(data.counts.nearbySearches) || 0
-        );
-        state.counts.textSearches = Math.max(
-          state.counts.textSearches,
-          Number(data.counts.textSearches) || 0
-        );
-        state.counts.placeDetails = Math.max(
-          state.counts.placeDetails,
-          Number(data.counts.placeDetails) || 0
-        );
-        saveState(state);
-      }
-      if (data.exhausted) {
-        tripMonthlyGoogleShutoff(data.reason || 'server_lock', false);
-      }
+      applyServerQuotaResponse(data);
     })
     .catch(() => {
-      // Ignore network issues; local monthly guard still enforces caps
+      // Ignore network issues; local guard still enforces daily & monthly caps
     });
 }
