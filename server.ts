@@ -12,6 +12,7 @@ import {
 } from './src/data/seoRoutes.ts';
 import inquiryHandler from './api/inquiry.ts';
 import mapsQuotaHandler from './api/maps-quota.ts';
+import jawaiChatHandler from './api/jawai-chat.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -742,6 +743,14 @@ async function createServer() {
       return;
     }
     await mapsQuotaHandler(req, res);
+  });
+
+  app.get('/api/jawai-chat', async (req, res) => {
+    await jawaiChatHandler(req, res);
+  });
+
+  app.post('/api/jawai-chat', async (req, res) => {
+    await jawaiChatHandler(req, res);
   });
 
   app.post('/api/place-info', async (req, res) => {

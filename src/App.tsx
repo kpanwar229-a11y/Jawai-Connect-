@@ -430,6 +430,7 @@ function AppContent() {
         onOpen={() => setHelpOpen(true)}
         onClose={() => setHelpOpen(false)}
         currentPath={currentPath}
+        onNavigate={navigate}
       />
     </div>
   );
