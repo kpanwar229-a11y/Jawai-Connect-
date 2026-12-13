@@ -118,6 +118,31 @@ export const JAWAI_CORE_KEYWORDS = [
   'map in travel',
   'live map weather',
   '10 km',
+  'where to see leopards in India',
+  'leopard safari Rajasthan',
+  'Bera leopard hills Rajasthan',
+  'Jawai leopard conservation reserve',
+  'Jawai vs Ranthambore',
+  'leopard safari near Udaipur',
+  'wildlife photography tour Rajasthan',
+  'Rabari tribe and leopards coexistence India',
+  'luxury tented camps Rajasthan',
+  'Jawai luxury leopard camp',
+  'SUJAN Jawai alternatives',
+  'best boutique resorts Bera Rajasthan',
+  'offbeat luxury places in Rajasthan',
+  'Udaipur to Jodhpur stopover',
+  'Jodhpur to Udaipur stopover',
+  'how to reach Jawai from Udaipur airport',
+  'Rajasthan 2 week itinerary off the beaten path',
+  'best time to visit Jawai for leopards',
+  'is Jawai open in monsoon',
+  'is Jawai safe for solo female travelers',
+  'private driver Udaipur to Jawai',
+  'flamingos and migratory birds Rajasthan',
+  'Jawai Dam birding guide',
+  'granite hills Rajasthan',
+  'rural Rajasthan village experience',
   'जवाई',
   'जवाई सफारी',
   'जवाई लेपर्ड',
@@ -142,6 +167,10 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#JawaiBandh', path: '/map?village=jawai-bandh' },
   { tag: '#JawaiLeopardSafari', path: '/guide/leopard-safari-guide' },
   { tag: '#BeraJawai', path: '/map?village=bera' },
+  { tag: '#JawaiVsRanthambore', path: '/articles/jawai-vs-ranthambore-leopard-safari-rajasthan' },
+  { tag: '#UdaipurToJodhpur', path: '/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary' },
+  { tag: '#LuxuryTentedCampsRajasthan', path: '/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays' },
+  { tag: '#OffbeatRajasthan', path: '/articles/international-travelers-guide-jawai-safety-weather-birding' },
   { tag: '#WhereToStayInJawai', path: '/trip-pass' },
   { tag: '#RabariHeritage', path: '/rabari-heritage' },
   { tag: '#JawaiHotels', path: '/guide/jawai-hotels-resorts-stay' },
@@ -231,6 +260,30 @@ export const HOME_FAQS: HomeFaqItem[] = [
     questionHi: 'जवाई में कहाँ रुकें — बेरा, पेरवा, सेणा, बिसलपुर या सुमेरपुर?',
     answerHi:
       'बेरा और पेरवा मुख्य लेपर्ड पहाड़ियों व लग्ज़री कैंप के सबसे पास हैं; सेणा शांत रबारी संस्कृति व रणकपुर मार्ग के लिए उत्तम है; बिसलपुर बांध व पक्षी-दर्शन के लिए श्रेष्ठ है; और जवाई बांध व सुमेरपुर (NH 62) बजट होटल, होमस्टे, एटीएम और रेलवे स्टेशन के लिए सबसे सुविधाजनक हैं।',
+  },
+  {
+    questionEn: 'Jawai vs Ranthambore — where is the best place to see leopards in India?',
+    answerEn:
+      'While Ranthambore is famed for Bengal tigers in fenced forest zones, Jawai and Bera Leopard Hills in Rajasthan are widely considered the best place to see wild leopards in India. Open granite boulder ridges, uncrowded private 4x4 safaris, and peaceful coexistence with the Rabari tribe make Jawai a top choice for wildlife photography tours in Rajasthan.',
+    questionHi: 'जवाई बनाम रणथंभौर — भारत में लेपर्ड सफारी के लिए कौन सा स्थान बेहतर है?',
+    answerHi:
+      'जहाँ रणथंभौर बाघों (टाइगर) के लिए प्रसिद्ध है, वहीं राजस्थान की जवाई और बेरा ग्रेनाइट पहाड़ियाँ खुले में तेंदुए (लेपर्ड) देखने और वाइल्डलाइफ फोटोग्राफी के लिए भारत के सर्वश्रेष्ठ स्थानों में गिनी जाती हैं।',
+  },
+  {
+    questionEn: 'Can I visit Jawai as a stopover between Udaipur and Jodhpur on a Rajasthan itinerary?',
+    answerEn:
+      'Yes—Jawai sits midway between Udaipur (145 km / ~3–3.5 hrs via Ranakpur Jain Temple) and Jodhpur (165 km / ~3–3.5 hrs via NH 62), making a 2-night leopard safari and luxury tented camp stopover the easiest off-the-beaten-path addition to a 2-week Rajasthan itinerary.',
+    questionHi: 'क्या उदयपुर से जोधपुर की यात्रा के बीच जवाई में रुकना आसान है?',
+    answerHi:
+      'हाँ — जवाई उदयपुर (रणकपुर होकर ~145 किमी / 3–3.5 घंटे) और जोधपुर (NH 62 होकर ~165 किमी / 3–3.5 घंटे) के ठीक बीच में स्थित है, जिससे 2 रात का सफारी स्टॉपओवर बेहद सुविधाजनक बन जाता है।',
+  },
+  {
+    questionEn: 'Is Jawai safe for international & solo female travelers, and is Jawai open in monsoon?',
+    answerEn:
+      'Yes. Rural communities around Bera, Perwa, and Sena are welcoming and calm, and stays arrange private airport/rail transfers and guided 4x4 drives. Unlike fenced tiger parks that shut during rains, Jawai stays open in monsoon (July–September), while November to February offers cool winter weather (6–28°C), high leopard visibility, and migratory flamingos at Jawai Dam.',
+    questionHi: 'क्या जवाई विदेशी व सोलो महिला यात्रियों के लिए सुरक्षित है, और क्या यह मानसून में खुला रहता है?',
+    answerHi:
+      'हाँ — बेरा, पेरवा और सेणा के ग्रामीण क्षेत्र सुरक्षित व शांत हैं, और कई टाइगर पार्कों के विपरीत जवाई मानसून (जुलाई–सितंबर) में भी खुला रहता है। नवंबर से फ़रवरी के बीच ठंडे मौसम में लेपर्ड और जवाई बांध पर प्रवासी फ्लेमिंगो दोनों देखे जा सकते हैं।',
   },
   {
     questionEn: 'Does JAWAI CONNECT process hotel or safari bookings?',
@@ -1695,11 +1748,11 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     ).join('');
 
     innerHtml = `
-      <h1>Discover Jawai – Jawai Leopard Safari, Jawai Safari Camp, Jawai Hotels &amp; Live Travel Map</h1>
-      <p>Interactive OpenStreetMap travel map, Rajasthan map, village map, and camping map for Jawai, Jawai Bandh, Jawai Dam, and Bera in Pali district. Discover Jawai safari zones, Jawai leopard granite hills, wildlife Jawai (crocodiles, flamingos &amp; migratory birds), Jawai camp stays, Jawai hotels and resorts, Jawai station (JWB) &amp; Falna rail corridors, places nearby within 10 km of your location, travel itinerary planner, and live map weather.</p>
+      <h1>Discover Jawai – Jawai Leopard Safari, Bera Leopard Hills, Luxury Camps &amp; Live Travel Map</h1>
+      <p>Interactive OpenStreetMap travel map, Rajasthan map, village map, and camping map for Jawai, Jawai Bandh, Jawai Dam, and Bera in Pali district. Plan where to see leopards in India, compare Jawai vs Ranthambore, build an off-the-beaten-path Udaipur to Jodhpur stopover itinerary, explore luxury tented camps in Rajasthan and boutique SUJAN Jawai alternatives, learn about Rabari tribe leopard coexistence, check winter flamingos and Jawai Dam birding, and find nearby resorts, local 4x4 Gypsy drivers, Jawai station (JWB), and live weather.</p>
       <h2>Explore Jawai Tourism Guide</h2><ul>${guidesList}</ul>
       <h2>Popular Villages Around Jawai Dam (Village Map)</h2><ul>${villagesList}</ul>
-      <h2>Weekly Jawai Travel Articles</h2><ul>${articlesList}</ul>
+      <h2>International &amp; Weekly Jawai Travel Articles</h2><ul>${articlesList}</ul>
       <h2>Frequently Asked Questions About Jawai</h2><dl>${faqList}</dl>
     `;
   } else if (normalized === '/map') {

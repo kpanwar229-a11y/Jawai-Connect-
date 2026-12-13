@@ -10,6 +10,209 @@ import { GENERIC_LANDSCAPE_IMAGES } from './guides';
  */
 export const ALL_ARTICLES: ArticleData[] = [
   {
+    slug: 'jawai-vs-ranthambore-leopard-safari-rajasthan',
+    title: 'Jawai vs Ranthambore: Where to See Leopards in India & Wildlife Safari Guide',
+    seoTitle: 'Jawai vs Ranthambore – Leopard Safari Rajasthan | JAWAI CONNECT',
+    seoDescription:
+      'Comparing Jawai (Bera) vs Ranthambore for international travelers: leopard sightings on granite hills, unfenced conservation, Rabari coexistence & photography.',
+    topic: 'International Wildlife Guide',
+    readingTime: '6 min read',
+    publishedLabel: 'Global Guide · Dec 2026',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    keywords: [
+      'Jawai vs Ranthambore',
+      'where to see leopards in India',
+      'leopard safari Rajasthan',
+      'Bera leopard hills Rajasthan',
+      'Jawai leopard conservation reserve',
+      'wildlife photography tour Rajasthan',
+      'leopard safari near Udaipur',
+      'Rabari tribe and leopards coexistence India',
+    ],
+    relatedGuideSlug: 'leopard-safari-guide',
+    excerpt:
+      'Planning a wildlife safari in Rajasthan from the UK, USA, Europe, or Australia? Compare Bera’s open granite leopard hills with Ranthambore’s tiger zones before you book.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Ancient granite boulder ridges in Bera and Jawai where wild leopards rest in open view.',
+    body: [
+      {
+        paragraphs: [
+          'For international wildlife travelers researching where to see leopards in India, two Rajasthan names come up most often: Ranthambore National Park and the Jawai–Bera granite hills. Although both offer remarkable big-cat encounters, the safari style, crowds, booking rules, and photography backdrops could not be more different.',
+        ],
+      },
+      {
+        heading: '1. Big Cats & Sightings: Leopards of Bera vs Tigers of Ranthambore',
+        paragraphs: [
+          'Ranthambore is globally famous for Bengal tigers roaming historic fort ruins and deciduous forest zones, though high tourist demand means strict zone lotteries and multi-vehicle sightings. Jawai Leopard Conservation Reserve (centered around Bera, Perwa, and Sena) has no tigers—instead, it shelters one of the highest-density free-ranging Indian leopard populations living across dramatic billion-year-old granite domes.',
+          'Because Jawai’s hills are open rock outcrops rather than dense thickets, wildlife photographers often capture clean, unobstructed portraits of leopards perched on granite ridges at sunrise and sunset.',
+        ],
+      },
+      {
+        heading: '2. Unfenced Coexistence With the Rabari Community',
+        paragraphs: [
+          'Unlike walled national parks with fixed government entry gates, Jawai is a living rural landscape. For generations, semi-nomadic Rabari (Raika) pastoralists have shared these hills peacefully with wild leopards, viewing the cats as guardians of local shrine caves. Exploring Jawai lets international visitors experience both wild big-cat tracking and authentic rural Marwar village culture in one stay.',
+        ],
+      },
+      {
+        heading: '3. Safari Flexibility, Crowds & Wildlife Photography',
+        paragraphs: [
+          'Ranthambore permits often sell out months ahead through online government quotas, and visitors must ride inside assigned zones. In Jawai, private 4x4 open Maruti Gypsy drives operate flexibly across hill corridors and Jawai Dam shorelines without rigid park-gate bottlenecks, making it easier to linger in golden-hour light for wildlife photography tours in Rajasthan.',
+          'Many travelers on a 2-week Rajasthan itinerary combine both: Ranthambore near Jaipur for tigers, and Jawai between Udaipur and Jodhpur for leopards, marsh crocodiles, striped hyenas, and winter migratory flamingos.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'udaipur-to-jodhpur-stopover-jawai-2-day-itinerary',
+    title: 'Udaipur to Jodhpur Stopover via Jawai: Off-the-Beaten-Path Rajasthan Itinerary',
+    seoTitle: 'Udaipur to Jodhpur Stopover via Jawai Guide | JAWAI CONNECT',
+    seoDescription:
+      'Add a 2-night Jawai leopard safari stopover between Udaipur and Jodhpur via Ranakpur Jain Temple. Airport drive times, private car tips & route plan.',
+    topic: 'Rajasthan Itinerary',
+    readingTime: '5 min read',
+    publishedLabel: 'Global Route · Dec 2026',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    keywords: [
+      'Udaipur to Jodhpur stopover',
+      'how to reach Jawai from Udaipur airport',
+      'Rajasthan 2 week itinerary off the beaten path',
+      'private driver Udaipur to Jawai',
+      'leopard safari near Udaipur',
+      'Jodhpur to Udaipur stopover',
+      'Ranakpur to Jawai road route',
+    ],
+    relatedGuideSlug: 'how-to-reach-jawai',
+    excerpt:
+      'Turn the 5-hour highway transfer between Udaipur and Jodhpur into the highlight of your Rajasthan trip with marble temples at Ranakpur and two nights in Bera’s leopard hills.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Scenic transition from the Aravalli hills near Udaipur into the granite-framed Jawai Dam basin.',
+    body: [
+      {
+        paragraphs: [
+          'Most classic 2-week Rajasthan itineraries connect Jaipur, Jodhpur, and Udaipur—and the road between Udaipur and Jodhpur passes right beside the granite hills of Jawai and Bera. Stopping here for two nights breaks up a long transit day with Rajasthan’s finest off-the-beaten-path wildlife experience.',
+        ],
+      },
+      {
+        heading: 'How to Reach Jawai From Udaipur Airport (UDR) or Jodhpur (JDH)',
+        paragraphs: [
+          'From Udaipur city or Maharana Pratap Airport (UDR), Jawai Dam and Bera are roughly 140–155 km (3 to 3.5 hours by private car with driver). Taking the scenic Aravalli road via Ranakpur lets you tour the intricately carved 15th-century Ranakpur Jain Temple for 90 minutes before continuing just 45–60 minutes down into the Jawai plains.',
+          'Traveling in reverse from Jodhpur (JDH) takes around 3 to 3.5 hours (160–170 km) via smooth NH 62 through Pali and Sumerpur. Express trains also connect Jaipur, Delhi, Mumbai, and Ahmedabad to Falna Junction (FA), roughly 30–40 minutes from most Bera and Perwa camps.',
+        ],
+      },
+      {
+        heading: 'Ideal 2-Night Jawai Stopover Schedule',
+        paragraphs: [
+          'Day 1: Depart Udaipur after breakfast, visit Ranakpur Jain Temple around midday, check into your camp or boutique stay near Bera/Perwa by 2:30 PM, and head out for your first golden-hour evening 4x4 leopard safari.',
+          'Day 2: Early sunrise granite-hill leopard drive (6:00–9:30 AM), relaxed countryside brunch, optional village heritage walk or rest, and an afternoon safari combining Jawai Dam’s crocodile banks and migratory bird wetlands.',
+          'Day 3: Optional dawn birding or temple viewpoint drive, then depart after breakfast with your private driver for a comfortable 3.5-hour ride north to Jodhpur’s Blue City.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'luxury-tented-camps-jawai-sujan-alternatives-boutique-stays',
+    title: 'Luxury Tented Camps in Jawai & Boutique Resort Alternatives in Bera, Rajasthan',
+    seoTitle: 'Luxury Tented Camps & Boutique Stays in Jawai | JAWAI CONNECT',
+    seoDescription:
+      'Independent guide to choosing luxury tented camps in Rajasthan, mid-luxury boutique alternatives to flagship Jawai camps, and eco-lodges around Bera & Perwa.',
+    topic: 'Luxury & Boutique Stays',
+    readingTime: '5 min read',
+    publishedLabel: 'Stay Guide · Dec 2026',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    keywords: [
+      'luxury tented camps Rajasthan',
+      'Jawai luxury leopard camp',
+      'SUJAN Jawai alternatives',
+      'best boutique resorts Bera Rajasthan',
+      'offbeat luxury places in Rajasthan',
+      'best leopard camp in Jawai',
+      'granite hills Rajasthan stays',
+    ],
+    relatedGuideSlug: 'jawai-safari-camps',
+    excerpt:
+      'From Relais & Châteaux canvas suites to intimate owner-hosted boutique granite lodges and farm stays—how to pick the right style of stay in Jawai without middlemen.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Quiet evening skies over the granite boulders and rural valley surrounding Bera and Perwa.',
+    body: [
+      {
+        paragraphs: [
+          'International travelers often first hear about Jawai through iconic luxury tented camps in Rajasthan such as SUJAN Jawai—yet the surrounding valleys of Bera, Perwa, Sena, and Bisalpur now host dozens of distinct boutique lodges, eco-camps, and heritage farm stays suited to a wide spectrum of budgets and travel styles.',
+        ],
+      },
+      {
+        heading: 'Three Distinct Tiers of Stays Around Jawai & Bera',
+        paragraphs: [
+          'Ultra-Luxury Tented Camps: Low-density canvas suites set on private rocky estates with all-inclusive farm-to-table dining, resident naturalists, and private customized 4x4 safari vehicles. Ideal for honeymoons, milestone trips, and travelers wanting seamless concierge service.',
+          'Boutique Mid-Luxury Lodges & SUJAN Jawai Alternatives: Intimate 6-to-15-room stone cottages and glamping tents in Bera, Perwa, and Sena offering panoramic boulder views, swimming pools, local Marwari hospitality, and private Gypsy safaris at significantly more accessible nightly rates.',
+          'Authentic Rural Homestays & Budget Bases: Family-run heritage havelis, countryside farm stays, and clean guesthouses near Jawai Bandh or Sumerpur—popular with independent backpackers and wildlife photographers who prefer hiring verified local 4x4 Gypsy drivers directly with zero commission.',
+        ],
+      },
+      {
+        heading: 'How to Compare Locations Before Booking Directly',
+        paragraphs: [
+          'Before emailing any camp or resort directly, check two things on the JAWAI CONNECT Live Map and 5-Zone Stay Comparator (/trip-pass): first, whether the property sits inside the quiet granite-hill belt (Bera, Perwa, Sena) or closer to the main highway (Sumerpur); second, whether morning and evening 4x4 safaris and meals are bundled or billed separately. JAWAI CONNECT does not take commissions or quote tariffs—you always confirm directly with the property.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'international-travelers-guide-jawai-safety-weather-birding',
+    title: 'Foreign Travelers Guide to Jawai: Solo Safety, Nov–Feb Weather & Flamingo Birding',
+    seoTitle: 'International Guide to Jawai: Safety, Weather & Birds | JAWAI CONNECT',
+    seoDescription:
+      'Essential Jawai Rajasthan tips for overseas visitors: solo female traveler safety, November–February weather, monsoon access, flamingos, ATMs & village etiquette.',
+    topic: 'International Planning',
+    readingTime: '6 min read',
+    publishedLabel: 'Global Essentials · Dec 2026',
+    publishedAt: '2026-12-13',
+    updatedAt: '2026-12-13',
+    keywords: [
+      'is Jawai safe for solo female travelers',
+      'Jawai weather November to February',
+      'is Jawai open in monsoon',
+      'flamingos and migratory birds Rajasthan',
+      'Jawai Dam birding guide',
+      'best time to visit Jawai for leopards',
+      'rural Rajasthan village experience',
+      'foreigner guide to Jawai Rajasthan',
+    ],
+    relatedGuideSlug: 'travel-safety-tips',
+    excerpt:
+      'Everything overseas visitors check before visiting rural Rajasthan: solo female travel safety, winter temperatures, monsoon availability, flamingo birdwatching, cash, and connectivity.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Winter morning reflections across Jawai Dam, a key wetland stopover for migratory birds in Rajasthan.',
+    body: [
+      {
+        paragraphs: [
+          'Unlike bustling tourist hubs, Jawai is a tranquil rural sanctuary in Pali district. That quiet charm is exactly why overseas travelers from Europe, North America, the UK, and Australia fall in love with it—and a few practical notes make first-time visits completely effortless.',
+        ],
+      },
+      {
+        heading: 'Is Jawai Safe for International & Solo Female Travelers?',
+        paragraphs: [
+          'Yes. Jawai’s village communities around Bera, Sena, and Perwa are famously warm, conservative, and respectful, and most stays are intimate, owner-managed properties where staff accompany guests on all safaris and village walks. As anywhere in rural India, pre-arrange your airport or railway pickup directly with your camp or a verified local driver, avoid walking alone outside property grounds after dark (leopards and rocky paths), and save emergency numbers offline using our Offline Pocket Card.',
+        ],
+      },
+      {
+        heading: 'Weather (Nov–Feb) & Is Jawai Open in Monsoon?',
+        paragraphs: [
+          'Peak international season runs from October through March. Between November and February, daytime temperatures sit comfortably around 22–28°C (72–82°F), while pre-dawn open-jeep safaris drop sharply to 6–12°C (43–54°F)—pack a windproof fleece, beanie, and light gloves for sunrise drives.',
+          'Is Jawai open in monsoon (July–September)? Yes! Unlike many Indian tiger parks that close completely during monsoon, Jawai’s hills remain accessible year-round. Monsoon turns the granite domes emerald green and fills Jawai Dam, though heavy rain spells can temporarily make dirt tracks muddy and leopards retreat higher onto sheltered rock ledges.',
+        ],
+      },
+      {
+        heading: 'Flamingos, Migratory Birds & Practical Connectivity Notes',
+        paragraphs: [
+          'From November to February, Jawai Dam transforms into a standout Rajasthan birding wetland attracting greater flamingos, bar-headed geese, sarus cranes, pelicans, painted storks, and ospreys alongside basking marsh crocodiles. Bring 8x42 or 10x42 binoculars and a 200–600mm telephoto lens if photography is a priority.',
+          'Cash, Cards & SIM Cards: Major luxury camps accept international credit cards, while smaller homestays and local village shops prefer Indian Rupees (INR) or UPI. Withdraw cash at ATMs in Udaipur, Jodhpur, Falna, or Sumerpur (~10 km from Jawai Dam). Airtel and Jio 4G/5G work well along highways and villages, with occasional dead zones behind deep granite valleys—download offline maps and our JAWAI CONNECT Offline Pocket Card before arriving.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'jawai-leopard-safari-price-timings-booking-guide',
     title: 'Jawai Leopard Safari Price, Timings, Booking & Family Safety Guide',
     seoTitle: 'Jawai Leopard Safari Price, Timings & Booking | JAWAI CONNECT',
