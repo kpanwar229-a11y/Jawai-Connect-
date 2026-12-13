@@ -10,7 +10,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { RABARI_HERITAGE_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
   MARWARI_PHRASEBOOK,
   RABARI_HERITAGE_CHAPTERS,
@@ -380,6 +380,27 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
           >
             {isHi ? 'अपना सफारी ट्रिप पास बनाएं' : 'Design Your Safari Trip Pass'}
           </button>
+        </div>
+        {/* Visible Bilingual FAQs matching FAQPage JSON-LD */}
+        <div className="pt-8 border-t border-[#DDD6C9] space-y-4">
+          <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            {isHi ? 'रबारी संस्कृति व भाषा से जुड़े प्रमुख सवाल' : 'Common Questions on Rabari Coexistence & Language'}
+          </h3>
+          <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+            {RABARI_HERITAGE_FAQS.map((faq) => (
+              <details key={faq.questionEn} className="group p-5">
+                <summary className="list-none flex items-center justify-between gap-4 cursor-pointer text-sm font-medium text-[#1A1D1B]">
+                  <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                  <span className="font-mono text-xs text-[#1C3B2E] shrink-0 group-open:rotate-45 transition-transform">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
+                  {isHi ? faq.answerHi : faq.answerEn}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </main>

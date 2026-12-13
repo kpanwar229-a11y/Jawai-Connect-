@@ -57,6 +57,18 @@ export const JAWAI_CORE_KEYWORDS = [
   'Jawai Bandh Leopard Conservation Reserve',
   'Jawai jungle safari',
   'Jawai leopard safari price',
+  'Jawai safari timings',
+  'Jawai safari booking',
+  'is Jawai safe for family',
+  'Jawai dam water level today',
+  'Jawai dam gate open news',
+  'where to stay in Jawai',
+  'Bera vs Perwa vs Sena Jawai',
+  'budget hotels near Jawai Dam',
+  'Jawai 2 day itinerary',
+  'Ranakpur from Jawai',
+  'Kumbhalgarh from Jawai',
+  'Rabari tribe Jawai',
   'Jawai Resorts',
   'best resorts in Jawai',
   'luxury camps in Jawai',
@@ -112,6 +124,9 @@ export const JAWAI_CORE_KEYWORDS = [
   'जवाई कैंप',
   'जवाई होटल',
   'जवाई बांध',
+  'जवाई बांध आज का जलस्तर',
+  'जवाई बांध फाटक',
+  'जवाई में कहाँ रुकें',
   'जवाई स्टेशन',
   'जवाई वाइल्डलाइफ',
   'जवाई राजस्थान',
@@ -123,9 +138,12 @@ export const JAWAI_CORE_KEYWORDS = [
 export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#Jawai', path: '/guide/about-jawai' },
   { tag: '#JawaiDam', path: '/guide/jawai-dam-travel-guide' },
+  { tag: '#JawaiDamWaterLevel', path: '/dam-status' },
   { tag: '#JawaiBandh', path: '/map?village=jawai-bandh' },
   { tag: '#JawaiLeopardSafari', path: '/guide/leopard-safari-guide' },
   { tag: '#BeraJawai', path: '/map?village=bera' },
+  { tag: '#WhereToStayInJawai', path: '/trip-pass' },
+  { tag: '#RabariHeritage', path: '/rabari-heritage' },
   { tag: '#JawaiHotels', path: '/guide/jawai-hotels-resorts-stay' },
   { tag: '#JawaiStay', path: '/guide/jawai-hotels-resorts-stay' },
   { tag: '#JawaiResorts', path: '/map?category=resorts' },
@@ -191,6 +209,30 @@ export const HOME_FAQS: HomeFaqItem[] = [
       'JAWAI CONNECT का लाइव राजस्थान ट्रैवल मैप खोलें और "मेरे पास" बटन दबाकर अपनी लाइव लोकेशन से 10 किमी, 25 किमी या 50 किमी के दायरे में गांव मैप, कैंपिंग मैप, नज़दीकी रेलवे स्टेशन (जवाई बांध, मोरी बेरा, फालना), लाइव मौसम और ट्रिप प्लानर देखें।',
   },
   {
+    questionEn: 'What are Jawai leopard safari timings, cost structure & is Jawai safe for families?',
+    answerEn:
+      'Jawai leopard safaris run twice daily in 3-hour windows: roughly 5:30–9:00 AM (morning) and 3:30–6:30 PM (evening), shifting slightly by season. Unlike fenced tiger parks, there is no single central ticket gate—camps bundle private 4x4 Gypsy safaris or budget travelers hire authorized local drivers directly. Jawai is safe for families and children when staying inside vehicles during sightings and respecting wildlife distance.',
+    questionHi: 'जवाई लेपर्ड सफारी का समय, खर्च और क्या यह परिवार के लिए सुरक्षित है?',
+    answerHi:
+      'जवाई लेपर्ड सफारी दिन में दो बार 3-3 घंटे चलती है: सुबह लगभग 5:30–9:00 बजे और शाम 3:30–6:30 बजे। यहाँ कोई एक केंद्रीय सरकारी गेट नहीं है—कैंप अपने पैकेज में 4x4 जिप्सी शामिल रखते हैं या बजट यात्री सीधे स्थानीय ऑपरेटर से जिप्सी बुक करते हैं। सफारी नियमों का पालन करने पर यह परिवार और बच्चों के लिए पूरी तरह सुरक्षित है।',
+  },
+  {
+    questionEn: 'How can I check Jawai Dam water level today and spillway gate opening status?',
+    answerEn:
+      'Open the JAWAI CONNECT Dam Status & Live Safari Clock page (/dam-status) to see the 61.25 ft (7,327.5 MCFT) reservoir water gauge, live 13-gate spillway board, historical gate-opening years since 1957, and today’s golden hour & moon phase.',
+    questionHi: 'जवाई बांध का आज का जलस्तर (फीट) और फाटक खुलने की जानकारी कैसे देखें?',
+    answerHi:
+      'JAWAI CONNECT के जवाई बांध जलस्तर पेज (/dam-status) पर 61.25 फीट (7,327.5 एमसीएफटी) क्षमता का गेज, 13 फाटकों का बोर्ड, 1957 से फाटक खुलने का इतिहास और आज का गोल्डन आवर व सफारी समय देखें।',
+  },
+  {
+    questionEn: 'Where should I stay in Jawai — Bera vs Perwa vs Sena vs Sumerpur?',
+    answerEn:
+      'Bera and Perwa sit closest to core granite leopard hills and luxury tented camps; Sena offers peaceful heritage villages near Ranakpur; Bisalpur is ideal for reservoir birdwatching; and Jawai Bandh / Sumerpur along NH 62 offer the most practical budget hotels, homestays, ATMs, and railway access.',
+    questionHi: 'जवाई में कहाँ रुकें — बेरा, पेरवा, सेणा, बिसलपुर या सुमेरपुर?',
+    answerHi:
+      'बेरा और पेरवा मुख्य लेपर्ड पहाड़ियों व लग्ज़री कैंप के सबसे पास हैं; सेणा शांत रबारी संस्कृति व रणकपुर मार्ग के लिए उत्तम है; बिसलपुर बांध व पक्षी-दर्शन के लिए श्रेष्ठ है; और जवाई बांध व सुमेरपुर (NH 62) बजट होटल, होमस्टे, एटीएम और रेलवे स्टेशन के लिए सबसे सुविधाजनक हैं।',
+  },
+  {
     questionEn: 'Does JAWAI CONNECT process hotel or safari bookings?',
     answerEn:
       'No. JAWAI CONNECT is an independent informational tourism directory powered by public OpenStreetMap data. We do not accept online payments, quote room tariffs, or guarantee availability—always confirm details directly with the establishment.',
@@ -199,6 +241,101 @@ export const HOME_FAQS: HomeFaqItem[] = [
       'नहीं। JAWAI CONNECT सार्वजनिक OpenStreetMap डेटा पर आधारित एक स्वतंत्र सूचनात्मक पर्यटन डायरेक्टरी है। हम ऑनलाइन भुगतान या बुकिंग नहीं लेते—कृपया जानकारी की पुष्टि सीधे संबंधित स्थान से करें।',
   },
 ];
+
+export const DAM_STATUS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'What is the full water level capacity of Jawai Dam in feet and MCFT?',
+    answerEn:
+      'Jawai Dam’s full reservoir level (FRL) is 61.25 feet, which corresponds to a total storage capacity of approximately 7,327.5 million cubic feet (MCFT).',
+    questionHi: 'जवाई बांध की पूर्ण भराव क्षमता कितने फीट और एमसीएफटी है?',
+    answerHi:
+      'जवाई बांध का पूर्ण जलस्तर (FRL) 61.25 फीट है, जिसमें लगभग 7,327.5 एमसीएफटी पानी की कुल भंडारण क्षमता है।',
+  },
+  {
+    questionEn: 'How many gates does Jawai Dam have and when do they open?',
+    answerEn:
+      'Jawai Dam has 13 steel spillway gates. Irrigation Department engineers open them during heavy July–September monsoon seasons when inflow from the Aravalli hills and Sai Dam feeder tunnel pushes the level close to 60–61.25 feet.',
+    questionHi: 'जवाई बांध में कितने फाटक हैं और वे कब खुलते हैं?',
+    answerHi:
+      'जवाई बांध में कुल 13 स्पिलवे फाटक हैं। जुलाई–सितंबर मानसून में अरावली कैचमेंट और सेई बांध सुरंग से लगातार पानी आने पर जब स्तर 60–61.25 फीट के करीब पहुँचता है, तब सिंचाई विभाग सुरक्षित निकासी के लिए फाटक खोलता है।',
+  },
+  {
+    questionEn: 'What are today’s Jawai leopard safari timings and best golden hour?',
+    answerEn:
+      'Morning safaris start around 30 minutes before sunrise and run for ~3 hours, while evening drives start ~2.5 hours before sunset. The live Safari Clock above updates automatically for Jawai Dam’s exact GPS coordinates (25.0938° N, 73.1518° E).',
+    questionHi: 'आज की जवाई लेपर्ड सफारी का समय और गोल्डन आवर क्या है?',
+    answerHi:
+      'सुबह की सफारी सूर्योदय से लगभग 30 मिनट पहले शुरू होकर ~3 घंटे चलती है, और शाम की सफारी सूर्यास्त से ~2.5 घंटे पहले शुरू होती है। ऊपर दी गई लाइव सफारी घड़ी जवाई बांध के सटीक जीपीएस के अनुसार प्रतिदिन अपडेट होती है।',
+  },
+];
+
+export const TRIP_PASS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'Which area is best to stay in Jawai: Bera, Perwa, Sena, Bisalpur, or Sumerpur?',
+    answerEn:
+      'Choose Bera for marquee luxury leopard camps right beside granite hills, Perwa for quieter photography drives, Sena for heritage village stays near Ranakpur, Bisalpur for dam birdwatching, and Jawai Bandh / Sumerpur for budget hotels and train access.',
+    questionHi: 'जवाई में रुकने के लिए सबसे अच्छा ज़ोन कौन सा है: बेरा, पेरवा, सेणा, बिसलपुर या सुमेरपुर?',
+    answerHi:
+      'लग्ज़री लेपर्ड कैंप के लिए बेरा, शांत वाइल्डलाइफ फ़ोटोग्राफ़ी के लिए पेरवा, ग्रामीण विरासत व रणकपुर मार्ग के लिए सेणा, बांध व पक्षियों के लिए बिसलपुर, और बजट होटल व रेलवे सुविधा के लिए जवाई बांध/सुमेरपुर सबसे बेहतर हैं।',
+  },
+  {
+    questionEn: 'Are there budget hotels and homestays near Jawai Dam?',
+    answerEn:
+      'Yes. Sumerpur (10 km from Jawai Dam on NH 62), Jawai Bandh village, and local homestays around Bera and Sena offer budget-friendly rooms with easy access to ATMs, fuel pumps, and 4x4 safari drivers.',
+    questionHi: 'क्या जवाई बांध के पास बजट होटल और होमस्टे उपलब्ध हैं?',
+    answerHi:
+      'हाँ। जवाई बांध से 10 किमी दूर सुमेरपुर (NH 62), जवाई बांध गाँव और बेरा-सेणा के स्थानीय होमस्टे बजट यात्रियों के लिए किफ़ायती कमरे, एटीएम और सफारी सुविधा प्रदान करते हैं।',
+  },
+  {
+    questionEn: 'Is the Jawai Safari Trip Pass PNG free to download and share?',
+    answerEn:
+      'Yes—you can customize your name, dates, stay zone, and highlights and download a crisp 1080×1920 Instagram Story or 1080×1350 Pinterest PNG card completely free, right in your browser.',
+    questionHi: 'क्या जवाई सफारी ट्रिप पास PNG डाउनलोड करना बिल्कुल मुफ़्त है?',
+    answerHi:
+      'हाँ — आप अपना नाम, तारीख, स्टे ज़ोन और हाइलाइट्स चुनकर इंस्टाग्राम स्टोरी (1080×1920) या पिनटेरेस्ट (1080×1350) के लिए हाई-रेज़ॉल्यूशन PNG कार्ड बिल्कुल मुफ़्त डाउनलोड कर सकते हैं।',
+  },
+];
+
+export const RABARI_HERITAGE_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'Why don’t leopards attack the Rabari (Raika) people in Jawai?',
+    answerEn:
+      'For centuries, Jawai’s Rabari herders have revered leopards as guardians of local hill shrines like Devgiri Mata and never retaliate when stray livestock is lost. This non-hostile tolerance created one of the world’s rarest peaceful human-leopard coexistence landscapes.',
+    questionHi: 'जवाई में तेंदुए रबारी (राइका) समाज के लोगों पर हमला क्यों नहीं करते?',
+    answerHi:
+      'सदियों से जवाई के रबारी पशुपालक तेंदुओं को देवगिरी माता जैसे पहाड़ी मंदिरों का रक्षक मानते आए हैं और कभी प्रतिशोध नहीं लेते। इसी सहिष्णुता ने दुनिया के सबसे दुर्लभ शांत मानव-लेपर्ड सह-अस्तित्व को जन्म दिया है।',
+  },
+  {
+    questionEn: 'What local language is spoken in Jawai, Bera, and Pali district?',
+    answerEn:
+      'Residents around Jawai speak Marwari (specifically the Godwari dialect) alongside Hindi. Greeting locals with "Khamma Ghani" (खम्मा घणी) or "Ram Ram Sa" (राम राम सा) is warmly welcomed.',
+    questionHi: 'जवाई, बेरा और पाली ज़िले में कौन सी स्थानीय भाषा बोली जाती है?',
+    answerHi:
+      'जवाई और पाली क्षेत्र में हिंदी के साथ मारवाड़ी (विशेष रूप से गोड़वाड़ी बोली) बोली जाती है। स्थानीय लोगों से "खम्मा घणी" या "राम राम सा" कहकर अभिवादन करना बहुत सम्मानजनक माना जाता है।',
+  },
+  {
+    questionEn: 'What village etiquette should tourists follow when visiting Rabari settlements?',
+    answerEn:
+      'Drive slowly past sheep and camel herds to avoid dust, ask permission before taking portraits of Rabari elders or women, dress modestly near hillside temples, and avoid playing loud music.',
+    questionHi: 'रबारी गाँवों में घूमते समय यात्रियों को किन बातों का ध्यान रखना चाहिए?',
+    answerHi:
+      'भेड़-बकरी व ऊँट के झुंड के पास गाड़ी धीमी चलाएँ, स्थानीय लोगों की फ़ोटो लेने से पहले अनुमति लें, पहाड़ी मंदिरों के पास शालीन वस्त्र पहनें और तेज़ संगीत न बजाएँ।',
+  },
+];
+
+function buildFaqPageNode(faqs: HomeFaqItem[], lang: 'en' | 'hi') {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: lang === 'hi' ? faq.questionHi : faq.questionEn,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: lang === 'hi' ? faq.answerHi : faq.answerEn,
+      },
+    })),
+  };
+}
 
 export function escapeHtml(value: string): string {
   return value
@@ -743,12 +880,20 @@ export function getRouteSeoData(
         '@graph': [
           orgNode,
           {
-            '@type': 'WebPage',
-            name: 'Jawai Dam Water Level & Live Safari Clock',
+            '@type': 'WebApplication',
+            name: 'Jawai Dam Water Level Gauge & Safari Clock',
+            applicationCategory: 'TravelApplication',
+            operatingSystem: 'All',
             description,
             url: `${cleanOrigin}/dam-status`,
             inLanguage,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
           },
+          buildFaqPageNode(DAM_STATUS_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Dam Water Level & Safari Clock', path: '/dam-status' },
@@ -785,12 +930,20 @@ export function getRouteSeoData(
         '@graph': [
           orgNode,
           {
-            '@type': 'WebPage',
+            '@type': 'WebApplication',
             name: 'Jawai Safari Trip Pass Maker & Stay Zone Comparator',
+            applicationCategory: 'TravelApplication',
+            operatingSystem: 'All',
             description,
             url: `${cleanOrigin}/trip-pass`,
             inLanguage,
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
           },
+          buildFaqPageNode(TRIP_PASS_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Trip Pass & Zone Comparator', path: '/trip-pass' },
@@ -838,6 +991,7 @@ export function getRouteSeoData(
             author: { '@id': `${cleanOrigin}/#organization` },
             publisher: { '@id': `${cleanOrigin}/#organization` },
           },
+          buildFaqPageNode(RABARI_HERITAGE_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Rabari Heritage & Marwari Voice', path: '/rabari-heritage' },
@@ -1426,19 +1580,31 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries with zero commission.</p>
     `;
   } else if (normalized === '/dam-status') {
+    const faqHtml = DAM_STATUS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Jawai Dam Water Level Today (61.25 ft Gauge), 13 Spillway Gates &amp; Live Safari Clock</h1>
       <p>Monitor Jawai Dam reservoir gauge (max 61.25 ft / 7,327.5 MCFT), 13 spillway gates board, historical gate opening records from 1957 to 2023, and today’s morning/evening safari golden hour, twilight, and moon phase calendar in Pali, Rajasthan.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/trip-pass') {
+    const faqHtml = TRIP_PASS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Jawai Safari Trip Pass PNG Maker &amp; 5-Zone Stay Comparator (Bera vs Perwa vs Sena)</h1>
       <p>Generate a free vintage Jawai Safari Trip Pass PNG for Instagram Stories and Pinterest, and compare where to stay across Bera, Perwa, Sena, Bisalpur, and Jawai Bandh / Sumerpur by leopard hill proximity, budget band, and rail access.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/rabari-heritage') {
+    const faqHtml = RABARI_HERITAGE_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Rabari (Raika) Heritage, Leopard Coexistence &amp; Spoken Marwari Voice Phrasebook</h1>
       <p>Read four archival chapters on the centuries-old peaceful coexistence between Rabari pastoralists and Jawai’s granite-hill leopards, and practice 14 tap-to-listen Marwari and Godwari traveler greetings with native audio playback.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);

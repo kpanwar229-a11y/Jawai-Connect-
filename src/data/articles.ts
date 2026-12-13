@@ -10,6 +10,195 @@ import { GENERIC_LANDSCAPE_IMAGES } from './guides';
  */
 export const ALL_ARTICLES: ArticleData[] = [
   {
+    slug: 'jawai-leopard-safari-price-timings-booking-guide',
+    title: 'Jawai Leopard Safari Price, Timings, Booking & Family Safety Guide',
+    seoTitle: 'Jawai Leopard Safari Price, Timings & Booking | JAWAI CONNECT',
+    seoDescription:
+      'Complete factual guide to Jawai leopard safari timings (morning & evening), typical local 4x4 Gypsy cost factors, how drives are booked, and family safety.',
+    topic: 'Safari Guide',
+    readingTime: '5 min read',
+    publishedLabel: 'Essential Guide · Dec 2026',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    keywords: [
+      'Jawai leopard safari price',
+      'Jawai safari timings',
+      'Jawai safari booking',
+      'Jawai safari cost per jeep',
+      'is Jawai safe for family',
+      'Bera leopard safari',
+    ],
+    relatedGuideSlug: 'leopard-safari-guide',
+    excerpt:
+      'Everything travelers ask before booking a Jawai leopard safari: seasonal sunrise/sunset timings, why Jawai has no single central gate, cost structure, and family safety.',
+    image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    imageCaption: 'Granite boulder ridges and open scrubland tracks in the Jawai leopard landscape.',
+    body: [
+      {
+        paragraphs: [
+          'Unlike fenced national parks with government online permit portals, Jawai operates across open conservation reserve hills and village landscapes around Bera, Sena, Perwa, and Bisalpur. Understanding how local 4x4 Gypsy safaris are scheduled and priced helps you plan transparently with zero middleman confusion.',
+        ],
+      },
+      {
+        heading: 'Morning & Evening Jawai Safari Timings',
+        paragraphs: [
+          'Safaris run in two daily three-hour windows tied closely to sunrise and dusk. In winter (October to March), morning drives typically depart around 6:00–6:30 AM and return by 9:30 AM, while evening drives run from roughly 3:30 PM to 6:30 PM. During warmer summer months (April to June), morning outings start earlier (around 5:30 AM) and afternoon drives shift later (4:00–7:00 PM).',
+          'You can check today’s exact sunrise, sunset, golden hour, and moon phase timings on the JAWAI CONNECT Live Dam & Safari Clock before setting out.',
+        ],
+      },
+      {
+        heading: 'How Jawai Leopard Safari Cost & Booking Work',
+        paragraphs: [
+          'There is no single fixed ticket counter for the entire Jawai valley. Most luxury leopard camps in Bera and Perwa bundle private 4x4 open-jeep drives directly into their stay packages, while travelers staying in budget hotels or homestays near Sumerpur, Jawai Bandh, or Bera hire authorized local 4x4 Gypsy drivers independently.',
+          'Always confirm total vehicle pricing, duration (usually 3 hours), pickup point, and whether morning tea or dam-viewpoint stops are included directly with your stay host or local operator before arrival.',
+        ],
+      },
+      {
+        heading: 'Is Jawai Leopard Safari Safe for Families & Kids?',
+        paragraphs: [
+          'Yes—Jawai is widely regarded as one of Rajasthan’s calmest wildlife destinations thanks to centuries of peaceful coexistence between Rabari pastoral communities and leopards. Follow simple rules: remain seated inside the safari vehicle during sightings, keep voices quiet, never use camera flash, and keep children supervised around rocky viewpoints and dam shorelines.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-dam-water-level-gates-monsoon-guide',
+    title: 'Jawai Dam Water Level Today (61.25 ft Gauge), 13 Gates & Overflow History',
+    seoTitle: 'Jawai Dam Water Level Today & 13 Gates Guide | JAWAI CONNECT',
+    seoDescription:
+      'Understand Jawai Dam’s 61.25 ft (7,327.5 MCFT) full gauge, 13 spillway gates, Sai Dam feeder inflow, and historic gate-opening years since 1957.',
+    topic: 'Jawai Dam & Hydrology',
+    readingTime: '4 min read',
+    publishedLabel: 'Live Reference · Dec 2026',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    keywords: [
+      'Jawai dam water level today',
+      'Jawai dam gate open news',
+      'Jawai bandh water level feet',
+      'Jawai dam capacity MCFT',
+      'जवाई बांध आज का जलस्तर',
+      'जवाई बांध फाटक',
+    ],
+    relatedGuideSlug: 'jawai-dam-travel-guide',
+    excerpt:
+      'Every monsoon, thousands across Pali, Jodhpur, and Sirohi search for Jawai Bandh gauge readings. Here is how the 61.25 ft scale, Sai Dam tunnel, and 13 gates work.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Expansive waters of Jawai Dam framed by weathered granite domes in Pali district.',
+    body: [
+      {
+        paragraphs: [
+          'Built between 1946 and 1957 across the Jawai River in Pali district, Jawai Dam is the largest reservoir in western Rajasthan and the primary drinking-water lifeline for Pali and Jodhpur. Its full reservoir level (FRL) stands at 61.25 feet, holding approximately 7,327.5 million cubic feet (MCFT) of water.',
+        ],
+      },
+      {
+        heading: 'How Water Reaches Jawai Dam & When Gates Open',
+        paragraphs: [
+          'During the July–September monsoon, Jawai Dam receives natural runoff from the Aravalli catchment as well as regulated diversion inflows from Sai Dam via an underground feeder tunnel. When the gauge climbs above 58–60 feet amid continuing catchment rain, Irrigation Department engineers open one or more of the 13 steel spillway gates to safely release surplus water downstream into the Jawai River.',
+          'Historically, memorable gate-opening years include 1973, 1990, 1992, 2006, 2016, 2017, 2022, and 2023—drawing huge crowds of regional visitors to watch white-water cascades beneath the granite hills.',
+        ],
+      },
+      {
+        heading: 'Checking Current Water Level & Safe Visiting Tips',
+        paragraphs: [
+          'Visit the dedicated JAWAI CONNECT Dam Status & Live Safari Clock page (/dam-status) to inspect the visual 61.25 ft reservoir gauge, 13-gate indicator board, and historical flood archive. Never cross barricaded causeways or step onto wet spillway rocks during active gate releases.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'where-to-stay-in-jawai-bera-perwa-sena-budget-hotels',
+    title: 'Where to Stay in Jawai: Bera vs Perwa vs Sena vs Budget Stays Near Jawai Dam',
+    seoTitle: 'Where to Stay in Jawai – Bera, Perwa, Sena & Budget | JAWAI CONNECT',
+    seoDescription:
+      'Honest comparison of where to stay in Jawai: Bera luxury leopard camps, Perwa quiet retreats, Sena heritage stays, Bisalpur birding, and budget hotels near Jawai Dam.',
+    topic: 'Stay & Zones',
+    readingTime: '5 min read',
+    publishedLabel: 'Zone Comparison · Dec 2026',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    keywords: [
+      'where to stay in Jawai',
+      'Bera vs Perwa vs Sena Jawai',
+      'best resorts in Jawai',
+      'budget hotels near Jawai Dam',
+      'homestay in Bera Jawai',
+      'luxury leopard camps in Jawai',
+    ],
+    relatedGuideSlug: 'jawai-hotels-resorts-stay',
+    excerpt:
+      'Choosing the right village in Jawai shapes your entire trip. Compare all five stay zones by leopard hill proximity, dam views, rail access, and budget comfort.',
+    image: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    imageCaption: 'Quiet rural stay landscape surrounded by granite domes near Bera and Sena.',
+    body: [
+      {
+        paragraphs: [
+          'First-time travelers often assume "Jawai" is a single town with one hotel strip. In reality, Jawai stays are spread across five distinct village zones around Jawai Dam—each offering a very different balance of luxury, silence, wildlife proximity, and budget.',
+        ],
+      },
+      {
+        heading: 'Bera & Perwa: Core Leopard Granite Country',
+        paragraphs: [
+          'Bera (~11 km from Jawai Dam) is the most famous leopard-safari hub, home to marquee tented camps and private hilltop retreats tucked directly among granite caves. Perwa (~14 km) offers equally dramatic boulders with noticeably fewer vehicles and calmer twilight horizons, making it a favorite for wildlife photographers and couples.',
+        ],
+      },
+      {
+        heading: 'Sena, Bisalpur & Budget-Friendly Jawai Bandh / Sumerpur',
+        paragraphs: [
+          'Sena (~9 km) blends heritage village charm, Rabari pastoral culture, and easy road connections toward Ranakpur. Bisalpur (~8 km) sits closest to serene dam coves for winter migratory birds and sunrise reflections.',
+          'For value-conscious travelers, solo road-trippers, or train passengers, Jawai Bandh and Sumerpur (along NH 62, ~10 km from the dam) provide practical budget hotels, homestays, ATMs, fuel stations, and local Marwari restaurants—while still keeping you 15–25 minutes from safari pickup points. Compare all five zones side by side on our Trip Pass & Zone Comparator page or explore verified OpenStreetMap listings on our Live Map.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide',
+    title: 'How to Reach Jawai by Road: Distance & Routes From Ahmedabad, Udaipur, Jodhpur & Mount Abu',
+    seoTitle: 'Ahmedabad, Udaipur & Mount Abu to Jawai Distance | JAWAI CONNECT',
+    seoDescription:
+      'Exact driving distances, highway routes (NH 62 & NH 27), travel times, and train options to reach Jawai Dam and Bera from Ahmedabad, Udaipur, Jodhpur, and Mount Abu.',
+    topic: 'Routes & Transit',
+    readingTime: '4 min read',
+    publishedLabel: 'Road Guide · Dec 2026',
+    publishedAt: '2026-12-12',
+    updatedAt: '2026-12-12',
+    keywords: [
+      'Ahmedabad to Jawai distance',
+      'Udaipur to Jawai distance',
+      'Mount Abu to Jawai distance',
+      'Jodhpur to Jawai road trip',
+      'nearest railway station to Jawai',
+      'how to reach Jawai Dam',
+    ],
+    relatedGuideSlug: 'how-to-reach',
+    excerpt:
+      'Highway distances, realistic drive times, scenic Ranakpur detours, and direct train hubs from western India’s four biggest weekend gateways to Jawai.',
+    image: GENERIC_LANDSCAPE_IMAGES.damHero,
+    imageCaption: 'Approach road toward the granite plains and Jawai reservoir in Pali district.',
+    body: [
+      {
+        paragraphs: [
+          'Sitting right beside National Highway 62 and the Western Railway Delhi–Ahmedabad–Mumbai mainline, Jawai is one of Rajasthan’s easiest weekend escapes by car or overnight train.',
+        ],
+      },
+      {
+        heading: 'Driving Distances & Recommended Highway Routes',
+        paragraphs: [
+          'From Mount Abu (~105 km, 2.5 hrs): Descend via Abu Road and Sirohi onto NH 62 north toward Sumerpur and Jawai Bandh—an effortless morning transfer combining hills with wildlife.',
+          'From Udaipur (~145 km, 3–3.5 hrs): Drive via Gogunda, Pindwara, and Sirohi for fast four-lane highways, or take the scenic forested Aravalli detour via Ranakpur Jain Temple and Sadri during daylight hours.',
+          'From Jodhpur (~165 km, 3–3.5 hrs): Follow NH 62 south past Pali and Sanderao directly to Sumerpur and Jawai Bandh on smooth tarmac.',
+          'From Ahmedabad (~265 km, 4.5–5.5 hrs): Drive north via Mehsana, Palanpur, Abu Road, and Sirohi along NH 27/NH 62—making Jawai a popular 2-night self-drive trip from Gujarat.',
+        ],
+      },
+      {
+        heading: 'Rail & Airport Connections',
+        paragraphs: [
+          'If arriving by train, Falna Junction (FA, ~25 km) has the widest express connectivity, while Jawai Bandh (JWB) and Mori Bera (MOI) sit right inside the valley. The nearest airports are Udaipur (UDR) and Jodhpur (JDH). Always plan the final rural village stretch into Bera or Perwa before nightfall.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'jawai-2-day-itinerary-guide',
     title: '2-Day Jawai Travel Itinerary: Dam, Granite Hills & Rural Villages',
     seoTitle: '2-Day Jawai Travel Itinerary & Route Plan | JAWAI CONNECT',

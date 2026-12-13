@@ -19,7 +19,7 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { DAM_STATUS_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
   JAWAI_DAM_SPECS,
   JAWAI_GATE_HISTORY,
@@ -902,6 +902,27 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
           >
             {isHi ? 'रबारी विरासत व मारवाड़ी शब्दकोश' : 'Rabari Heritage & Marwari Phrasebook'}
           </button>
+        </div>
+        {/* Visible Bilingual FAQs matching FAQPage JSON-LD */}
+        <div className="pt-8 border-t border-[#DDD6C9] space-y-4">
+          <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
+            {isHi ? 'जवाई बांध व सफारी से जुड़े प्रमुख सवाल' : 'Frequently Asked Questions'}
+          </h3>
+          <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+            {DAM_STATUS_FAQS.map((faq) => (
+              <details key={faq.questionEn} className="group p-5">
+                <summary className="list-none flex items-center justify-between gap-4 cursor-pointer text-sm font-medium text-[#1A1D1B]">
+                  <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                  <span className="font-mono text-xs text-[#1C3B2E] shrink-0 group-open:rotate-45 transition-transform">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
+                  {isHi ? faq.answerHi : faq.answerEn}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </main>
