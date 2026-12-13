@@ -1,7 +1,7 @@
-import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guides';
-import { getPublishedArticles, getArticleBySlug } from './articles';
-import { JAWAI_VILLAGES } from './villages';
-import { JAWAI_GALLERY_PHOTOS } from './gallery';
+import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guides.ts';
+import { getPublishedArticles, getArticleBySlug } from './articles.ts';
+import { JAWAI_VILLAGES } from './villages.ts';
+import { JAWAI_GALLERY_PHOTOS } from './gallery.ts';
 
 export interface RouteSeoData {
   title: string;
