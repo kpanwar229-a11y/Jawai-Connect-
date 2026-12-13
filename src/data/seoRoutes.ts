@@ -36,6 +36,10 @@ export const DEFAULT_LOGO_IMAGE = '/logo.png';
 export const DEFAULT_OG_IMAGE = '/og-image.jpg';
 export const DEFAULT_OG_IMAGE_ALT =
   'JAWAI CONNECT logo over sunrise view of Jawai Dam and granite hills in Pali, Rajasthan';
+export const SOCIAL_LINKS = {
+  instagram: 'https://www.instagram.com/jawaiconnect?fqnt=MXU3eGRyYW04NGRkOA==',
+  facebook: 'https://www.facebook.com/share/14un8sqgvbQ/',
+} as const;
 
 export const JAWAI_CORE_KEYWORDS = [
   'Jawai',
@@ -490,6 +494,7 @@ function buildOrganizationNode(origin: string) {
       '@type': 'AdministrativeArea',
       name: 'Jawai, Pali District, Rajasthan, India',
     },
+    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook],
   };
 }
 

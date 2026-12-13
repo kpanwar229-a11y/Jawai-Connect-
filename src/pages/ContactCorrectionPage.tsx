@@ -11,7 +11,7 @@ import {
 } from '../services/inquiryDelivery';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { getRouteSeoData, SOCIAL_LINKS } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
 
@@ -391,6 +391,37 @@ export function ContactCorrectionPage({
                 ? 'कृपया ध्यान दें कि JAWAI CONNECT कमरों की उपलब्धता नहीं जाँचता, सफ़ारी शुल्क तय नहीं करता और न ही ऑनलाइन बुकिंग लेता है। हमेशा होटल और स्थानीय संचालकों से सीधे उनके आधिकारिक फ़ोन या वेबसाइट पर संपर्क करें।'
                 : 'Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.'}
             </p>
+          </div>
+
+          <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-3">
+            <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+              {lang === 'hi' ? 'सोशल मीडिया पर जुड़ें' : 'Follow JAWAI CONNECT'}
+            </h2>
+            <p className="text-sm text-[#4C524E] leading-relaxed">
+              {lang === 'hi'
+                ? 'जवाई बांध के ताज़ा अपडेट, लेपर्ड सफ़ारी गाइड और ग्रामीण झलकियों के लिए हमारे आधिकारिक Instagram और Facebook पेज से जुड़ें।'
+                : 'Follow our official Instagram and Facebook pages for Jawai Dam updates, Bera wildlife stories, and seasonal travel notes.'}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+              >
+                <span>Instagram (@jawaiconnect)</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+              >
+                <span>Facebook</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </aside>
       </div>
