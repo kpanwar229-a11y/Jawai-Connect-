@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, Check, CheckSquare, Compass, Copy, Share2, Square } from 'lucide-react';
+import { Calendar, Check, CheckSquare, Compass, Copy, Link2, Share2, Square } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 export type PlannerOrigin = 'udaipur' | 'jodhpur' | 'ahmedabad' | 'jaipur' | 'mumbai' | 'delhi';
@@ -263,15 +263,32 @@ function generateItinerary(
   return plans;
 }
 
+const VALID_ORIGINS: PlannerOrigin[] = ['udaipur', 'jodhpur', 'ahmedabad', 'jaipur', 'mumbai', 'delhi'];
+const VALID_SEASONS: PlannerSeason[] = ['winter', 'monsoon', 'summer'];
+const VALID_STYLES: PlannerStyle[] = ['wildlife', 'scenic', 'photo', 'culture'];
+
 export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlannerProps) {
   const { lang } = useLanguage();
   const isHi = lang === 'hi';
 
-  const [origin, setOrigin] = useState<PlannerOrigin>('udaipur');
-  const [days, setDays] = useState<number>(2);
-  const [season, setSeason] = useState<PlannerSeason>('winter');
-  const [style, setStyle] = useState<PlannerStyle>(initialStyle);
+  const [origin, setOrigin] = useState<PlannerOrigin>(() => {
+    const p = new URLSearchParams(window.location.search).get('from') as PlannerOrigin | null;
+    return p && VALID_ORIGINS.includes(p) ? p : 'udaipur';
+  });
+  const [days, setDays] = useState<number>(() => {
+    const d = Number(new URLSearchParams(window.location.search).get('days'));
+    return d >= 1 && d <= 4 ? Math.round(d) : 2;
+  });
+  const [season, setSeason] = useState<PlannerSeason>(() => {
+    const s = new URLSearchParams(window.location.search).get('season') as PlannerSeason | null;
+    return s && VALID_SEASONS.includes(s) ? s : 'winter';
+  });
+  const [style, setStyle] = useState<PlannerStyle>(() => {
+    const st = new URLSearchParams(window.location.search).get('style') as PlannerStyle | null;
+    return st && VALID_STYLES.includes(st) ? st : initialStyle;
+  });
   const [copied, setCopied] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
 
   const [checkedPacking, setCheckedPacking] = useState<string[]>(() => {
     try {
@@ -287,7 +304,10 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
   });
 
   useEffect(() => {
-    setStyle(initialStyle);
+    const urlStyle = new URLSearchParams(window.location.search).get('style');
+    if (!urlStyle) {
+      setStyle(initialStyle);
+    }
   }, [initialStyle]);
 
   useEffect(() => {
@@ -297,6 +317,21 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
       // Ignore storage failures
     }
   }, [checkedPacking]);
+
+  const shareableGroupUrl = useMemo(() => {
+    const params = new URLSearchParams({
+      tab: 'planner',
+      from: origin,
+      days: String(days),
+      season,
+      style,
+    });
+    const base =
+      typeof window !== 'undefined' && window.location.origin
+        ? window.location.origin
+        : 'https://jawaiconnect.vercel.app';
+    return `${base}/explore?${params.toString()}`;
+  }, [origin, days, season, style]);
 
   const itinerary = useMemo(
     () => generateItinerary(days, origin, season, style),
@@ -329,7 +364,11 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
       }
       lines.push('');
     }
-    lines.push('Plan yours free: https://jawaiconnect.vercel.app/explore');
+    lines.push(
+      isHi
+        ? `इस लाइव ग्रुप प्लान को खोलें व बदलें: ${shareableGroupUrl}`
+        : `Open & tweak this exact group trip plan: ${shareableGroupUrl}`
+    );
     return lines.join('\n');
   };
 
@@ -338,6 +377,20 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
       await navigator.clipboard.writeText(buildShareText());
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // Clipboard unavailable
+    }
+  };
+
+  const handleCopyGroupLink = async () => {
+    try {
+      if (window.location.pathname === '/explore') {
+        const nextRelative = `/explore?tab=planner&from=${origin}&days=${days}&season=${season}&style=${style}`;
+        window.history.replaceState({}, '', nextRelative);
+      }
+      await navigator.clipboard.writeText(shareableGroupUrl);
+      setCopiedLink(true);
+      setTimeout(() => setCopiedLink(false), 2500);
     } catch {
       // Clipboard unavailable
     }
@@ -356,16 +409,32 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
             </h2>
             <p className="text-sm text-[#4C524E] mt-1">
               {isHi
-                ? 'शहर, दिन, मौसम और पसंद चुनें — तुरंत घंटे-दर-घंटे यात्रा योजना पाएं।'
-                : 'Choose your starting city, days, season, and travel style for a realistic day-by-day plan.'}
+                ? 'शहर, दिन, मौसम और पसंद चुनें — तुरंत घंटे-दर-घंटे यात्रा योजना पाएं और ग्रुप लिंक शेयर करें।'
+                : 'Choose your starting city, days, season, and travel style—then share a live group link with friends on WhatsApp.'}
             </p>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={handleCopyGroupLink}
+              className="h-10 px-3.5 rounded-lg border border-[#1C3B2E]/35 bg-[#E8EFEA] text-sm font-medium text-[#1C3B2E] hover:bg-[#DCE7E0] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              {copiedLink ? <Check className="w-4 h-4 text-[#1C3B2E]" /> : <Link2 className="w-4 h-4" />}
+              <span>
+                {copiedLink
+                  ? isHi
+                    ? 'लिंक कॉपी हुआ'
+                    : 'Link Copied'
+                  : isHi
+                    ? 'ग्रुप लिंक कॉपी करें'
+                    : 'Copy Group Link'}
+              </span>
+            </button>
             <button
               type="button"
               onClick={handleCopy}
-              className="h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm font-medium text-[#1A1D1B] hover:border-[#1C3B2E] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="h-10 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm font-medium text-[#1A1D1B] hover:border-[#1C3B2E] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               {copied ? <Check className="w-4 h-4 text-[#1C3B2E]" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? (isHi ? 'कॉपी हो गया' : 'Copied') : isHi ? 'प्लान कॉपी करें' : 'Copy Plan'}</span>
@@ -377,7 +446,7 @@ export function TripPlanner({ initialStyle = 'wildlife', onNavigate }: TripPlann
               className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 whitespace-nowrap"
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
-              <span>WhatsApp</span>
+              <span>{isHi ? 'व्हाट्सऐप ग्रुप' : 'WhatsApp Group'}</span>
             </a>
           </div>
         </div>

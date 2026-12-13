@@ -12,10 +12,12 @@ interface MinimalResponse {
 }
 
 interface ValidatedInquiry {
-  type: 'visitor' | 'property_listing';
+  type: 'visitor' | 'property_listing' | 'correction';
   name: string;
   city: string;
   mobile: string;
+  email?: string;
+  requestType?: string;
   query: string;
   lang: 'en' | 'hi';
   propertyName?: string;
@@ -30,10 +32,22 @@ interface ValidatedInquiry {
 const DEFAULT_INQUIRY_RECIPIENT = 'jawaiconnect@gmail.com';
 const RATE_WINDOW_MS = 15 * 60 * 1000;
 const RATE_MAX_REQUESTS = 8;
+const MAX_RATE_LIMIT_ENTRIES = 500;
 const ipHits = new Map<string, { count: number; resetAt: number }>();
 
 function checkInquiryRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (ipHits.size >= MAX_RATE_LIMIT_ENTRIES) {
+    for (const [key, value] of ipHits.entries()) {
+      if (now > value.resetAt) {
+        ipHits.delete(key);
+      }
+    }
+    if (ipHits.size >= MAX_RATE_LIMIT_ENTRIES) {
+      const oldestKey = ipHits.keys().next().value;
+      if (oldestKey !== undefined) ipHits.delete(oldestKey);
+    }
+  }
   const entry = ipHits.get(ip);
   if (!entry || now > entry.resetAt) {
     ipHits.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -162,6 +176,56 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
     return { subject, text: textLines.join('\n'), html, submittedAt };
   }
 
+  if (inquiry.type === 'correction') {
+    const reqKind = inquiry.requestType || 'Map Correction';
+    const placeTitle = inquiry.propertyName || 'General Inquiry';
+    const subject = `[JAWAI CONNECT CORRECTION] ${placeTitle} (${reqKind}) - ${referenceId}`;
+
+    const textLines = [
+      'New Map Correction / Removal Request - JAWAI CONNECT',
+      '----------------------------------------------------',
+      `Reference ID : ${referenceId}`,
+      `Request Type : ${reqKind}`,
+      `Place Name   : ${placeTitle}`,
+      `Contact Name : ${inquiry.name}`,
+      `Contact Email: ${inquiry.email || 'Not specified'}`,
+      ...(inquiry.osmUrl ? [`OSM Reference: ${inquiry.osmUrl}`] : []),
+      `Submitted At : ${submittedAt} IST`,
+      '',
+      'Details:',
+      inquiry.query,
+    ];
+
+    const osmRow = inquiry.osmUrl
+      ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>OSM Link</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.osmUrl)}</td></tr>`
+      : '';
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 620px; color: #1A1D1B; border: 1px solid #DDD6C9; border-radius: 12px; overflow: hidden;">
+        <div style="background: #1C3B2E; color: #FDFCF9; padding: 18px 22px;">
+          <h2 style="margin: 0; font-size: 18px;">Map Correction / Removal Request</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; opacity: 0.85;">JAWAI CONNECT · Ref ${escapeHtml(referenceId)}</p>
+        </div>
+        <div style="padding: 20px 22px; background: #FDFCF9;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 6px 0; color: #4C524E; width: 130px;"><strong>Request Type</strong></td><td style="padding: 6px 0;">${escapeHtml(reqKind)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Place Name</strong></td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(placeTitle)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Name</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.name)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Email</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.email || '')}</td></tr>
+            ${osmRow}
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Time (IST)</strong></td><td style="padding: 6px 0;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+          <div style="margin-top: 16px; padding: 14px; background: #F7F4EE; border: 1px solid #DDD6C9; border-radius: 8px;">
+            <p style="margin: 0 0 6px; font-size: 12px; font-weight: bold; color: #1C3B2E;">Correction Details</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(inquiry.query)}</p>
+          </div>
+        </div>
+      </div>
+    `.trim();
+
+    return { subject, text: textLines.join('\n'), html, submittedAt };
+  }
+
   const subject = `[JAWAI CONNECT] New Inquiry from ${inquiry.name} (${inquiry.city}) - ${referenceId}`;
 
   const text = [
@@ -277,12 +341,15 @@ async function deliverInquiryEmail(
             request_type:
               inquiry.type === 'property_listing'
                 ? planLabel(inquiry.listingPlan)
-                : 'Visitor Inquiry',
+                : inquiry.type === 'correction'
+                  ? inquiry.requestType || 'Map Correction'
+                  : 'Visitor Inquiry',
             property_name: inquiry.propertyName || undefined,
             property_category: inquiry.propertyType || undefined,
             name: inquiry.name,
-            city: inquiry.locationArea || inquiry.city,
-            mobile: inquiry.mobile,
+            email: inquiry.email || undefined,
+            city: inquiry.locationArea || inquiry.city || undefined,
+            mobile: inquiry.mobile || undefined,
             website_or_social: inquiry.websiteOrSocial || undefined,
             osm_url: inquiry.osmUrl || undefined,
             message: inquiry.query,
@@ -346,13 +413,19 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     return;
   }
 
-  const type: 'visitor' | 'property_listing' =
-    rawBody.type === 'property_listing' ? 'property_listing' : 'visitor';
+  const type: 'visitor' | 'property_listing' | 'correction' =
+    rawBody.type === 'property_listing'
+      ? 'property_listing'
+      : rawBody.type === 'correction'
+        ? 'correction'
+        : 'visitor';
   const lang: 'en' | 'hi' = rawBody.lang === 'hi' ? 'hi' : 'en';
   const name = cleanSingleLine(rawBody.name, 80);
   const locationArea = cleanSingleLine(rawBody.locationArea, 80);
   const city = cleanSingleLine(rawBody.city, 80) || locationArea;
   const mobile = cleanSingleLine(rawBody.mobile, 24);
+  const email = cleanSingleLine(rawBody.email, 120);
+  const requestType = cleanSingleLine(rawBody.requestType, 60);
   const query = cleanMultiLine(rawBody.query, 1500);
   const propertyName = cleanSingleLine(rawBody.propertyName, 120);
   const propertyType = cleanSingleLine(rawBody.propertyType, 60);
@@ -381,25 +454,38 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     });
     return;
   }
-  if (city.length < 2) {
-    res.status(400).json({
-      ok: false,
-      error:
-        lang === 'hi'
-          ? 'कृपया अपने गांव या शहर का नाम लिखें।'
-          : 'Please enter your village or city.',
-    });
-    return;
-  }
-  if (mobileDigits.length < 10 || mobileDigits.length > 15 || !/^[0-9+\-\s()]+$/.test(mobile)) {
-    res.status(400).json({
-      ok: false,
-      error:
-        lang === 'hi'
-          ? 'कृपया सही मोबाइल या व्हाट्सएप नंबर लिखें।'
-          : 'Please enter a valid mobile or WhatsApp number.',
-    });
-    return;
+  if (type === 'correction') {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      res.status(400).json({
+        ok: false,
+        error:
+          lang === 'hi'
+            ? 'कृपया सही ईमेल पता लिखें।'
+            : 'Please enter a valid email address.',
+      });
+      return;
+    }
+  } else {
+    if (city.length < 2) {
+      res.status(400).json({
+        ok: false,
+        error:
+          lang === 'hi'
+            ? 'कृपया अपने गांव या शहर का नाम लिखें।'
+            : 'Please enter your village or city.',
+      });
+      return;
+    }
+    if (mobileDigits.length < 10 || mobileDigits.length > 15 || !/^[0-9+\-\s()]+$/.test(mobile)) {
+      res.status(400).json({
+        ok: false,
+        error:
+          lang === 'hi'
+            ? 'कृपया सही मोबाइल या व्हाट्सएप नंबर लिखें।'
+            : 'Please enter a valid mobile or WhatsApp number.',
+      });
+      return;
+    }
   }
   if (query.length < 8) {
     res.status(400).json({
@@ -412,7 +498,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     return;
   }
 
-  const prefix = type === 'property_listing' ? 'JP' : 'JC';
+  const prefix = type === 'property_listing' ? 'JP' : type === 'correction' ? 'CR' : 'JC';
   const referenceId = `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
   const delivery = await deliverInquiryEmail(
     {
@@ -420,6 +506,8 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       name,
       city,
       mobile,
+      email: email || undefined,
+      requestType: requestType || undefined,
       query,
       lang,
       propertyName: propertyName || undefined,

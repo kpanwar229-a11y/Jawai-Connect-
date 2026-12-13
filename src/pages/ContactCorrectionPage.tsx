@@ -1,10 +1,14 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ExternalLink } from 'lucide-react';
+import { CheckCircle2, ExternalLink, Mail } from 'lucide-react';
 import type { OsmPlace } from '../types/osm';
 import {
   submitCorrectionRequest,
   type CorrectionRequestRecord,
 } from '../services/firebase/architecture';
+import {
+  buildInquiryMailtoHref,
+  submitInquiryWithFallback,
+} from '../services/inquiryDelivery';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -34,6 +38,8 @@ export function ContactCorrectionPage({
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<CorrectionRequestRecord | null>(null);
+  const [emailDelivered, setEmailDelivered] = useState(false);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
 
   useSeo(getRouteSeoData('/contact', window.location.origin, lang));
 
@@ -87,14 +93,32 @@ export function ContactCorrectionPage({
 
     setSubmitting(true);
     try {
+      const cleanPlaceName =
+        placeName.trim() || (lang === 'hi' ? 'सामान्य पूछताछ' : 'General Inquiry');
       const record = await submitCorrectionRequest({
         requestType,
-        placeName: placeName.trim() || (lang === 'hi' ? 'सामान्य पूछताछ' : 'General Inquiry'),
+        placeName: cleanPlaceName,
         osmReference: osmReference.trim() || undefined,
         contactName: contactName.trim(),
         contactEmail: contactEmail.trim(),
         details: details.trim(),
       });
+
+      const inquiryPayload = {
+        type: 'correction' as const,
+        name: contactName.trim(),
+        email: contactEmail.trim(),
+        propertyName: cleanPlaceName,
+        requestType: requestTypeLabel(requestType),
+        osmUrl: osmReference.trim() || undefined,
+        query: details.trim(),
+        lang,
+      };
+      const delivery = await submitInquiryWithFallback(inquiryPayload);
+      setEmailDelivered(delivery.ok);
+      setFallbackMailto(
+        delivery.mailtoHref || buildInquiryMailtoHref(inquiryPayload, record.id)
+      );
       setSubmittedRecord(record);
       onClearPrefill();
     } catch {
@@ -165,10 +189,28 @@ export function ContactCorrectionPage({
                   ? 'चूँकि लाइव मैप के सभी स्थान सीधे OpenStreetMap से आते हैं, इसलिए OpenStreetMap.org पर मूल रिकॉर्ड अपडेट करना JAWAI CONNECT और अन्य सभी ओपन-मैप सेवाओं में बदलाव दिखने का सबसे तेज़ तरीका है।'
                   : 'Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.'}
               </p>
+              {!emailDelivered && fallbackMailto && (
+                <div className="rounded-lg border border-[#D6A461]/60 bg-[#F7F4EE] p-3.5 space-y-2">
+                  <p className="text-xs text-[#4C524E] leading-relaxed">
+                    {lang === 'hi'
+                      ? 'यदि आप सीधे ईमेल से भी तुरंत सूचना भेजना चाहते हैं, तो नीचे बटन पर क्लिक करें:'
+                      : 'Automatic mail delivery was busy. You can also send this correction straight to our team via your email app:'}
+                  </p>
+                  <a
+                    href={fallbackMailto}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] hover:underline"
+                  >
+                    <Mail className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{lang === 'hi' ? 'ईमेल ऐप से भेजें' : 'Send via Email App'}</span>
+                  </a>
+                </div>
+              )}
               <button
                 type="button"
                 onClick={() => {
                   setSubmittedRecord(null);
+                  setEmailDelivered(false);
+                  setFallbackMailto(null);
                   setPlaceName('');
                   setOsmReference('');
                   setDetails('');

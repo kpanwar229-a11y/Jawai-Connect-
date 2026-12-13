@@ -1,10 +1,12 @@
 export const OFFICIAL_INQUIRY_EMAIL = 'jawaiconnect@gmail.com';
 
 export interface InquirySubmissionPayload {
-  type?: 'visitor' | 'property_listing';
+  type?: 'visitor' | 'property_listing' | 'correction';
   name: string;
-  city: string;
-  mobile: string;
+  city?: string;
+  mobile?: string;
+  email?: string;
+  requestType?: string;
   query: string;
   lang: 'en' | 'hi';
   company?: string;
@@ -30,8 +32,8 @@ function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
   return 'Free Directory Listing';
 }
 
-function createReferenceId(type?: 'visitor' | 'property_listing'): string {
-  const prefix = type === 'property_listing' ? 'JP' : 'JC';
+function createReferenceId(type?: 'visitor' | 'property_listing' | 'correction'): string {
+  const prefix = type === 'property_listing' ? 'JP' : type === 'correction' ? 'CR' : 'JC';
   return `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 }
 
@@ -39,10 +41,15 @@ function formatSubject(payload: InquirySubmissionPayload, referenceId: string): 
   if (payload.type === 'property_listing') {
     const tag = payload.listingPlan === 'claim' ? 'PROPERTY CLAIM' : 'HOTEL PARTNER';
     const propTitle = payload.propertyName || payload.name;
-    const areaTitle = payload.locationArea || payload.city;
+    const areaTitle = payload.locationArea || payload.city || 'Jawai';
     return `[JAWAI CONNECT ${tag}] ${propTitle} (${areaTitle}) - ${referenceId}`;
   }
-  return `[JAWAI CONNECT] New Inquiry from ${payload.name} (${payload.city}) - ${referenceId}`;
+  if (payload.type === 'correction') {
+    const placeTitle = payload.propertyName || 'General Inquiry';
+    const kind = payload.requestType || 'Map Correction';
+    return `[JAWAI CONNECT CORRECTION] ${placeTitle} (${kind}) - ${referenceId}`;
+  }
+  return `[JAWAI CONNECT] New Inquiry from ${payload.name} (${payload.city || ''}) - ${referenceId}`;
 }
 
 export function buildInquiryMailtoHref(
@@ -59,24 +66,36 @@ export function buildInquiryMailtoHref(
           `Request Type: ${planLabel(payload.listingPlan)}`,
           `Property Name: ${payload.propertyName || ''}`,
           `Category: ${payload.propertyType || ''}`,
-          `Village / Area: ${payload.locationArea || payload.city}`,
+          `Village / Area: ${payload.locationArea || payload.city || ''}`,
           `Owner / Manager: ${payload.name}`,
-          `Mobile / WhatsApp: ${payload.mobile}`,
+          `Mobile / WhatsApp: ${payload.mobile || ''}`,
           ...(payload.websiteOrSocial ? [`Website / Social: ${payload.websiteOrSocial}`] : []),
           ...(payload.osmUrl ? [`OSM Link: ${payload.osmUrl}`] : []),
           '',
           'Property Details:',
           payload.query,
         ]
-      : [
-          `Reference ID: ${ref}`,
-          `Name: ${payload.name}`,
-          `City: ${payload.city}`,
-          `Mobile: ${payload.mobile}`,
-          '',
-          'Query:',
-          payload.query,
-        ];
+      : payload.type === 'correction'
+        ? [
+            `Reference ID: ${ref}`,
+            `Request Type: ${payload.requestType || 'Map Correction'}`,
+            `Place Name: ${payload.propertyName || 'General Inquiry'}`,
+            `Name: ${payload.name}`,
+            `Email: ${payload.email || ''}`,
+            ...(payload.osmUrl ? [`OSM Reference: ${payload.osmUrl}`] : []),
+            '',
+            'Details:',
+            payload.query,
+          ]
+        : [
+            `Reference ID: ${ref}`,
+            `Name: ${payload.name}`,
+            `City: ${payload.city || ''}`,
+            `Mobile: ${payload.mobile || ''}`,
+            '',
+            'Query:',
+            payload.query,
+          ];
 
   return `mailto:${OFFICIAL_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     lines.join('\n')
@@ -120,25 +139,39 @@ async function sendViaBrowserFormSubmit(
           Request_Type: planLabel(payload.listingPlan),
           Property_Name: payload.propertyName || '',
           Category: payload.propertyType || '',
-          Village_Area: payload.locationArea || payload.city,
+          Village_Area: payload.locationArea || payload.city || '',
           Owner_Manager: payload.name,
-          Mobile_WhatsApp: payload.mobile,
+          Mobile_WhatsApp: payload.mobile || '',
           ...(payload.websiteOrSocial ? { Website_Social: payload.websiteOrSocial } : {}),
           ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
           Details: payload.query,
           Submitted_IST: submittedAt,
         }
-      : {
-          _subject: subject,
-          _template: 'table',
-          _captcha: 'false',
-          Reference_ID: referenceId,
-          Name: payload.name,
-          City: payload.city,
-          Mobile: payload.mobile,
-          Query: payload.query,
-          Submitted_IST: submittedAt,
-        };
+      : payload.type === 'correction'
+        ? {
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            Reference_ID: referenceId,
+            Request_Type: payload.requestType || 'Map Correction',
+            Place_Name: payload.propertyName || 'General Inquiry',
+            Name: payload.name,
+            Email: payload.email || '',
+            ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
+            Details: payload.query,
+            Submitted_IST: submittedAt,
+          }
+        : {
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            Reference_ID: referenceId,
+            Name: payload.name,
+            City: payload.city || '',
+            Mobile: payload.mobile || '',
+            Query: payload.query,
+            Submitted_IST: submittedAt,
+          };
 
   try {
     const res = await fetchJsonWithTimeout(

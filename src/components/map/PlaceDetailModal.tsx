@@ -60,6 +60,7 @@ export function PlaceDetailModal({
     setActiveTab(initialTab === 'website' && place.website ? 'website' : 'info');
     setIframeLoaded(false);
     setCopiedCoords(false);
+    setReloadNonce(0);
   }, [place, initialTab]);
 
   useEffect(() => {

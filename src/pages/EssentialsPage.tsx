@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { OfflinePocketCardGenerator } from '../components/OfflinePocketCardGenerator';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -139,6 +140,9 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
           </div>
         </div>
       </section>
+
+      {/* 0. 1-Tap No-Network Offline Jawai Pocket Card */}
+      <OfflinePocketCardGenerator />
 
       {/* 1. Emergency Helplines Grid */}
       <section aria-labelledby="emergency-heading" className="space-y-6">

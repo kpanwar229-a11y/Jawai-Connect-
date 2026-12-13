@@ -35,6 +35,8 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
 
   useEffect(() => {
     if (lightboxIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxIndex(null);
@@ -49,7 +51,10 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
       }
     };
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [lightboxIndex, filteredPhotos.length]);
 
   const handleCategoryChange = (cat: GalleryCategory) => {

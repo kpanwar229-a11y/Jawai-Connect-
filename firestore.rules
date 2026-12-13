@@ -184,6 +184,151 @@ service cloud.firestore {
       data.updatedAt is timestamp;
     }
 
+    function isValidSightingZone(zone) {
+      return zone in ['bera', 'perwa', 'sena', 'kambeshwar', 'devgiri', 'dam-banks'];
+    }
+
+    function isValidSightingSpecies(species) {
+      return species in ['leopard', 'crocodile', 'migratory-birds', 'hyena', 'sloth-bear-other'];
+    }
+
+    function isValidSighting(data) {
+      return data.keys().hasAll([
+        'authorUid',
+        'reporterName',
+        'reporterRole',
+        'zone',
+        'species',
+        'session',
+        'sightingDate',
+        'count',
+        'note',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'authorUid',
+        'reporterName',
+        'reporterRole',
+        'zone',
+        'species',
+        'session',
+        'sightingDate',
+        'count',
+        'note',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.authorUid is string &&
+      data.authorUid.size() >= 6 &&
+      data.authorUid.size() <= 128 &&
+      data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.reporterName is string &&
+      data.reporterName.size() >= 2 &&
+      data.reporterName.size() <= 60 &&
+      data.reporterRole in ['traveler', 'local-guide', 'camp-host'] &&
+      data.zone is string &&
+      isValidSightingZone(data.zone) &&
+      data.species is string &&
+      isValidSightingSpecies(data.species) &&
+      data.session in ['morning', 'evening'] &&
+      data.sightingDate is string &&
+      data.sightingDate.size() == 10 &&
+      data.sightingDate.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+      data.count is int &&
+      data.count >= 1 &&
+      data.count <= 20 &&
+      data.note is string &&
+      data.note.size() >= 10 &&
+      data.note.size() <= 320 &&
+      data.status is string &&
+      isValidReviewStatus(data.status) &&
+      data.adminNote is string &&
+      data.adminNote.size() <= 200 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidGuideZone(zone) {
+      return zone in ['bera', 'perwa', 'sena', 'jawai-bandh', 'sumerpur', 'falna'];
+    }
+
+    function isValidGuideRole(roleType) {
+      return roleType in ['gypsy-driver', 'thar-driver', 'bolero-driver', 'village-naturalist'];
+    }
+
+    function isValidLocalGuide(data) {
+      return data.keys().hasAll([
+        'authorUid',
+        'fullName',
+        'villageZone',
+        'roleType',
+        'vehicleModel',
+        'experienceYears',
+        'languages',
+        'businessPhone',
+        'whatsappEnabled',
+        'bio',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'authorUid',
+        'fullName',
+        'villageZone',
+        'roleType',
+        'vehicleModel',
+        'experienceYears',
+        'languages',
+        'businessPhone',
+        'whatsappEnabled',
+        'bio',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.authorUid is string &&
+      data.authorUid.size() >= 6 &&
+      data.authorUid.size() <= 128 &&
+      data.authorUid.matches('^[a-zA-Z0-9_\\-]+$') &&
+      data.fullName is string &&
+      data.fullName.size() >= 2 &&
+      data.fullName.size() <= 60 &&
+      data.villageZone is string &&
+      isValidGuideZone(data.villageZone) &&
+      data.roleType is string &&
+      isValidGuideRole(data.roleType) &&
+      data.vehicleModel is string &&
+      data.vehicleModel.size() >= 2 &&
+      data.vehicleModel.size() <= 60 &&
+      data.experienceYears is int &&
+      data.experienceYears >= 0 &&
+      data.experienceYears <= 50 &&
+      data.languages is string &&
+      data.languages.size() >= 2 &&
+      data.languages.size() <= 80 &&
+      data.businessPhone is string &&
+      data.businessPhone.size() == 10 &&
+      data.businessPhone.matches('^[6-9][0-9]{9}$') &&
+      data.whatsappEnabled is bool &&
+      data.bio is string &&
+      data.bio.size() >= 15 &&
+      data.bio.size() <= 360 &&
+      data.status is string &&
+      isValidReviewStatus(data.status) &&
+      data.adminNote is string &&
+      data.adminNote.size() <= 200 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
     match /reviews/{reviewId} {
       allow get: if isValidId(reviewId) && (
         isBootstrappedAdmin() ||
@@ -290,6 +435,131 @@ service cloud.firestore {
         ]) &&
         isAdmin();
       allow delete: if false;
+    }
+
+    match /sightings/{sightingId} {
+      allow get: if isValidId(sightingId) && (
+        isBootstrappedAdmin() ||
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if isBootstrappedAdmin() ||
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(sightingId) &&
+        isValidSighting(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().status == 'pending' && incoming().adminNote == '') ||
+          isAdmin()
+        );
+
+      allow update: if isVerifiedUser() &&
+        isValidId(sightingId) &&
+        isValidSighting(incoming()) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+          ) ||
+          (
+            existing().status == 'pending' &&
+            existing().authorUid == request.auth.uid &&
+            incoming().status == 'pending' &&
+            incoming().adminNote == existing().adminNote &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'reporterName',
+              'reporterRole',
+              'zone',
+              'species',
+              'session',
+              'sightingDate',
+              'count',
+              'note',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(sightingId) &&
+        (
+          isAdmin() ||
+          (existing().authorUid == request.auth.uid && existing().status == 'pending')
+        );
+    }
+
+    match /local_guides/{guideId} {
+      allow get: if isValidId(guideId) && (
+        isBootstrappedAdmin() ||
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+
+      allow list: if isBootstrappedAdmin() ||
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin();
+
+      allow create: if isVerifiedUser() &&
+        isValidId(guideId) &&
+        isValidLocalGuide(incoming()) &&
+        incoming().authorUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (
+          (incoming().status == 'pending' && incoming().adminNote == '') ||
+          isAdmin()
+        );
+
+      allow update: if isVerifiedUser() &&
+        isValidId(guideId) &&
+        isValidLocalGuide(incoming()) &&
+        incoming().authorUid == existing().authorUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+          ) ||
+          (
+            existing().status == 'pending' &&
+            existing().authorUid == request.auth.uid &&
+            incoming().status == 'pending' &&
+            incoming().adminNote == existing().adminNote &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName',
+              'villageZone',
+              'roleType',
+              'vehicleModel',
+              'experienceYears',
+              'languages',
+              'businessPhone',
+              'whatsappEnabled',
+              'bio',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(guideId) &&
+        (
+          isAdmin() ||
+          (existing().authorUid == request.auth.uid && existing().status == 'pending')
+        );
     }
   }
 }

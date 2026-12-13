@@ -35,6 +35,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
     if (path === '/dam-status') return currentPath === '/dam-status';
     if (path === '/trip-pass') return currentPath === '/trip-pass';
     if (path === '/rabari-heritage') return currentPath === '/rabari-heritage';
+    if (path === '/sightings') return currentPath === '/sightings';
+    if (path === '/drivers') return currentPath === '/drivers';
     return currentPath === path;
   };
 
@@ -168,6 +170,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <div className="pt-2 mt-2 border-t border-[#EFEAE0] space-y-1">
             {[
               { label: t.footer.damStatus, path: '/dam-status' },
+              { label: t.footer.sightings, path: '/sightings' },
+              { label: t.footer.localDrivers, path: '/drivers' },
               { label: t.footer.tripPass, path: '/trip-pass' },
               { label: t.footer.rabariHeritage, path: '/rabari-heritage' },
               { label: t.footer.dayTrips, path: '/day-trips' },

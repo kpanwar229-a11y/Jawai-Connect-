@@ -8,6 +8,7 @@ import {
   Calendar,
   CalendarDays,
   Camera,
+  Car,
   Check,
   ChevronDown,
   CloudSun,
@@ -595,6 +596,30 @@ export function HomePage({
                 'Read authentic safari tips and photos from Jawai visitors, or sign in to submit your own story for admin approval.',
               descHi:
                 'जवाई घूमकर लौटे यात्रियों के असली सफारी टिप्स और फ़ोटो पढ़ें, या अपना अनुभव एडमिन अनुमोदन के लिए भेजें।',
+            },
+            {
+              path: '/sightings',
+              icon: Binoculars,
+              kickerEn: 'Zone-Only · Wildlife Safe',
+              kickerHi: 'ज़ोन-वार · सुरक्षित वन्यजीव लॉग',
+              titleEn: 'Zone-Wise Wildlife Sightings',
+              titleHi: 'जवाई वाइल्डलाइफ साइटिंग्स बोर्ड',
+              descEn:
+                'Check recent verified leopard, crocodile & bird sightings across Bera, Perwa, Sena, Devgiri & Jawai Dam with zero GPS den exposure.',
+              descHi:
+                'बेरा, पेरवा, सेणा, देवगिरी और जवाई बांध ज़ोन में हालिया सत्यापित लेपर्ड, मगरमच्छ व पक्षी साइटिंग्स देखें।',
+            },
+            {
+              path: '/drivers',
+              icon: Car,
+              kickerEn: '0% Commission · Direct Call',
+              kickerHi: '0% कमीशन · सीधा संपर्क',
+              titleEn: 'Local 4x4 Gypsy Drivers & Guides',
+              titleHi: 'स्थानीय 4x4 जिप्सी ड्राइवर व गाइड',
+              descEn:
+                'Call or WhatsApp verified local Bera, Sena, Jawai Bandh & Falna Gypsy drivers directly without middlemen or booking fees.',
+              descHi:
+                'बेरा, सेणा, जवाई बांध और फालना के स्थानीय 4x4 जिप्सी ड्राइवरों व ग्राम गाइड से सीधे कॉल/व्हाट्सऐप पर जुड़ें।',
             },
           ].map((card) => {
             const Icon = card.icon;

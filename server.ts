@@ -72,13 +72,42 @@ interface PlaceInfoResponse {
 
 const infoCache = new Map<string, { timestamp: number; data: PlaceInfoResponse }>();
 const CACHE_TTL_MS = 30 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 250;
+
+function setInfoCache(key: string, value: { timestamp: number; data: PlaceInfoResponse }): void {
+  const now = Date.now();
+  if (infoCache.size >= MAX_CACHE_ENTRIES) {
+    for (const [k, v] of infoCache.entries()) {
+      if (now - v.timestamp >= CACHE_TTL_MS) {
+        infoCache.delete(k);
+      }
+    }
+    if (infoCache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = infoCache.keys().next().value;
+      if (oldestKey !== undefined) infoCache.delete(oldestKey);
+    }
+  }
+  infoCache.set(key, value);
+}
 
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 const RATE_LIMIT_MAX = 40;
+const MAX_RATE_LIMIT_ENTRIES = 500;
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
+  if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+    for (const [key, value] of rateLimitMap.entries()) {
+      if (now > value.resetAt) {
+        rateLimitMap.delete(key);
+      }
+    }
+    if (rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+      const oldestKey = rateLimitMap.keys().next().value;
+      if (oldestKey !== undefined) rateLimitMap.delete(oldestKey);
+    }
+  }
   const entry = rateLimitMap.get(ip);
   if (!entry || now > entry.resetAt) {
     rateLimitMap.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
@@ -809,7 +838,7 @@ async function createServer() {
     // 2. Enrich with Gemini Google Search Grounding when available
     const ai = getGeminiClient();
     if (!ai) {
-      infoCache.set(cacheKey, { timestamp: Date.now(), data: baseResponse });
+      setInfoCache(cacheKey, { timestamp: Date.now(), data: baseResponse });
       res.json(baseResponse);
       return;
     }
@@ -899,7 +928,7 @@ STRICT RULES:
         webSearchStatus: 'ok',
       };
 
-      infoCache.set(cacheKey, { timestamp: Date.now(), data: enriched });
+      setInfoCache(cacheKey, { timestamp: Date.now(), data: enriched });
       res.json(enriched);
     } catch (err) {
       const msg = err instanceof Error ? err.message : '';
@@ -909,7 +938,7 @@ STRICT RULES:
         webSearchStatus: isQuota ? 'quota_exceeded' : 'unavailable',
       };
       // Cache open-data fallback briefly (5 minutes) so user still gets fast responses
-      infoCache.set(cacheKey, {
+      setInfoCache(cacheKey, {
         timestamp: Date.now() - (CACHE_TTL_MS - 5 * 60 * 1000),
         data: gracefulResult,
       });

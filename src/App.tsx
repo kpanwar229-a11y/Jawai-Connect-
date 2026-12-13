@@ -49,6 +49,12 @@ const TripPassPage = lazy(() =>
 const RabariHeritagePage = lazy(() =>
   import('./pages/RabariHeritagePage').then((m) => ({ default: m.RabariHeritagePage }))
 );
+const SightingsPage = lazy(() =>
+  import('./pages/SightingsPage').then((m) => ({ default: m.SightingsPage }))
+);
+const LocalDriversPage = lazy(() =>
+  import('./pages/LocalDriversPage').then((m) => ({ default: m.LocalDriversPage }))
+);
 const ContactCorrectionPage = lazy(() =>
   import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
 );
@@ -85,7 +91,8 @@ const VALID_CATEGORIES: PlaceCategory[] = [
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
-  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const collapsed = pathname.replace(/\/{2,}/g, '/');
+  return collapsed.length > 1 && collapsed.endsWith('/') ? collapsed.slice(0, -1) : collapsed;
 }
 
 function AppContent() {
@@ -115,7 +122,7 @@ function AppContent() {
     const cat = params.get('category') as PlaceCategory | null;
     return cat && VALID_CATEGORIES.includes(cat) ? cat : 'all';
   });
-  const [mapInitialKeyword] = useState<string>(() => {
+  const [mapInitialKeyword, setMapInitialKeyword] = useState<string>(() => {
     const params = new URLSearchParams(window.location.search);
     return (params.get('q') || '').trim().slice(0, 80);
   });
@@ -129,57 +136,63 @@ function AppContent() {
   const [claimedPlace, setClaimedPlace] = useState<OsmPlace | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
 
+  const syncQueryParams = useCallback((search: string, normalizedPath: string) => {
+    const params = new URLSearchParams(search);
+    const villageSlug = params.get('village');
+    if (villageSlug) {
+      const matched = JAWAI_VILLAGES.find((v) => v.slug === villageSlug);
+      if (matched) {
+        setMapArea({
+          label: `${matched.name}, ${matched.district}`,
+          lat: matched.lat,
+          lng: matched.lng,
+          zoom: matched.zoom,
+          radiusMeters: 25000,
+        });
+      }
+    }
+    const cat = params.get('category') as PlaceCategory | null;
+    if (cat && VALID_CATEGORIES.includes(cat)) {
+      setActiveCategory(cat);
+    }
+    if (normalizedPath === '/map') {
+      const q = (params.get('q') || '').trim().slice(0, 80);
+      setMapInitialKeyword(q);
+    }
+    const tab = params.get('tab') as ExploreTabId | null;
+    if (tab && VALID_EXPLORE_TABS.includes(tab)) {
+      setExploreTab(tab);
+    } else if (normalizedPath === '/explore') {
+      setExploreTab('planner');
+    }
+  }, []);
+
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
-      const params = new URLSearchParams(window.location.search);
-      const tab = params.get('tab') as ExploreTabId | null;
-      if (tab && VALID_EXPLORE_TABS.includes(tab)) {
-        setExploreTab(tab);
-      }
+      const nextPath = normalizePath(window.location.pathname);
+      setCurrentPath(nextPath);
+      syncQueryParams(window.location.search, nextPath);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
-  }, []);
+  }, [syncQueryParams]);
 
-  const navigate = useCallback((targetPath: string) => {
-    const [rawPathname, rawSearch] = targetPath.split('?');
-    const normalized = normalizePath(rawPathname);
-    const fullUrl = rawSearch ? `${normalized}?${rawSearch}` : normalized;
+  const navigate = useCallback(
+    (targetPath: string) => {
+      const [rawPathname, rawSearch] = targetPath.split('?');
+      const normalized = normalizePath(rawPathname);
+      const fullUrl = rawSearch ? `${normalized}?${rawSearch}` : normalized;
 
-    if (rawSearch) {
-      const params = new URLSearchParams(rawSearch);
-      const villageSlug = params.get('village');
-      if (villageSlug) {
-        const matched = JAWAI_VILLAGES.find((v) => v.slug === villageSlug);
-        if (matched) {
-          setMapArea({
-            label: `${matched.name}, ${matched.district}`,
-            lat: matched.lat,
-            lng: matched.lng,
-            zoom: matched.zoom,
-            radiusMeters: 25000,
-          });
-        }
-      }
-      const cat = params.get('category') as PlaceCategory | null;
-      if (cat && VALID_CATEGORIES.includes(cat)) {
-        setActiveCategory(cat);
-      }
-      const tab = params.get('tab') as ExploreTabId | null;
-      if (tab && VALID_EXPLORE_TABS.includes(tab)) {
-        setExploreTab(tab);
-      }
-    } else if (normalized === '/explore') {
-      setExploreTab('planner');
-    }
+      syncQueryParams(rawSearch ? `?${rawSearch}` : '', normalized);
 
-    if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
-      window.history.pushState({}, '', fullUrl);
-    }
-    setCurrentPath(normalized);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+      if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
+        window.history.pushState({}, '', fullUrl);
+      }
+      setCurrentPath(normalized);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [syncQueryParams]
+  );
 
   const handleExploreCategory = useCallback(
     (category: PlaceCategory) => {
@@ -334,6 +347,14 @@ function AppContent() {
 
     if (currentPath === '/rabari-heritage') {
       return <RabariHeritagePage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/sightings') {
+      return <SightingsPage onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/drivers') {
+      return <LocalDriversPage onNavigate={navigate} />;
     }
 
     if (currentPath === '/articles' || currentPath.startsWith('/articles/')) {

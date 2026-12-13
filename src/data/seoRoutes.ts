@@ -323,6 +323,60 @@ export const RABARI_HERITAGE_FAQS: HomeFaqItem[] = [
   },
 ];
 
+export const SIGHTINGS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'Why does JAWAI CONNECT only show hill zones instead of exact leopard GPS locations?',
+    answerEn:
+      'Publishing exact den or rock coordinates attracts too many safari vehicles to one hill and stresses mothers with cubs. Sharing only broad hill zones (Bera, Perwa, Sena, Kambeshwar, Devgiri, Jawai Dam) helps travelers plan responsibly while keeping Jawai’s wildlife safe.',
+    questionHi: 'JAWAI CONNECT पर सटीक लेपर्ड GPS लोकेशन की जगह केवल पहाड़ी ज़ोन क्यों दिखाए जाते हैं?',
+    answerHi:
+      'सटीक गुफा या चट्टान का GPS देने से एक ही स्थान पर ज़्यादा गाड़ियाँ जमा हो जाती हैं, जिससे तेंदुओं और शावकों को तनाव होता है। केवल बड़े ज़ोन (बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी, बांध किनारा) दिखाने से वन्यजीव सुरक्षित रहते हैं।',
+  },
+  {
+    questionEn: 'Are Jawai leopard sightings better in the morning or evening safari?',
+    answerEn:
+      'Both sessions are productive: winter mornings (6:00–9:00 AM) often catch leopards basking on sunlit granite boulders, while evenings (3:30–6:30 PM) bring movement across hill ledges and dramatic golden-hour silhouettes.',
+    questionHi: 'जवाई में लेपर्ड साइटिंग सुबह की सफारी में ज़्यादा होती है या शाम को?',
+    answerHi:
+      'दोनों समय अच्छे रहते हैं: सर्दियों की सुबह (6:00–9:00 बजे) तेंदुए धूप सेंकते हुए चट्टानों पर दिखते हैं, जबकि शाम (3:30–6:30 बजे) पहाड़ी रास्तों पर सक्रियता और गोल्डन-आवर के शानदार दृश्य मिलते हैं।',
+  },
+  {
+    questionEn: 'Who can post a sighting on the Jawai Wildlife Sightings Board?',
+    answerEn:
+      'Any traveler, wildlife photographer, local Gypsy driver, or camp host can sign in with Google and submit a recent zone-wise observation. Entries are reviewed briefly by our admin to prevent spam before appearing publicly.',
+    questionHi: 'जवाई वाइल्डलाइफ साइटिंग्स बोर्ड पर कौन रिपोर्ट दर्ज कर सकता है?',
+    answerHi:
+      'कोई भी यात्री, फ़ोटोग्राफ़र, स्थानीय जिप्सी ड्राइवर या कैंप होस्ट Google से साइन इन करके हालिया ज़ोन-वार साइटिंग भेज सकता है। स्पैम रोकने के लिए एडमिन जाँच के बाद यह लाइव होती है।',
+  },
+];
+
+export const DRIVERS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'Does JAWAI CONNECT charge any commission or booking fee for local Gypsy drivers?',
+    answerEn:
+      'No—0% commission always. You call or message the local driver or village naturalist directly on WhatsApp and agree on timings, pickup location, and fair local rates with no middlemen.',
+    questionHi: 'क्या JAWAI CONNECT स्थानीय जिप्सी ड्राइवरों से कोई कमीशन या बुकिंग शुल्क लेता है?',
+    answerHi:
+      'नहीं — यह हमेशा 0% कमीशन है। आप सीधे ड्राइवर या ग्राम गाइड को कॉल या व्हाट्सऐप करके समय, पिकअप और किराया बिना किसी बिचौलिए के तय करते हैं।',
+  },
+  {
+    questionEn: 'Can I book a private 4x4 Gypsy safari if I am staying in Sumerpur or a budget hotel?',
+    answerEn:
+      'Yes. Travelers staying at budget hotels in Sumerpur, Jawai Bandh, or local homestays regularly hire local 4x4 Gypsy drivers from Bera, Sena, or Jawai Bandh directly for morning and evening 3-hour safari drives.',
+    questionHi: 'क्या सुमेरपुर या बजट होटल में रुकने वाले यात्री भी निजी 4x4 जिप्सी सफारी बुक कर सकते हैं?',
+    answerHi:
+      'हाँ। सुमेरपुर, जवाई बांध या स्थानीय होमस्टे में ठहरने वाले यात्री बेरा, सेणा या जवाई बांध के स्थानीय 4x4 जिप्सी ड्राइवरों से सीधे सुबह और शाम की 3-घंटे की सफारी बुक कर सकते हैं।',
+  },
+  {
+    questionEn: 'How can a local Jawai Gypsy driver or naturalist register on this directory?',
+    answerEn:
+      'Sign in with Google on this page, fill in your village base, vehicle model, languages spoken, and mobile number, and submit free. Once verified by our admin, your direct Call & WhatsApp card appears publicly.',
+    questionHi: 'स्थानीय जवाई जिप्सी ड्राइवर या ग्राम गाइड इस डायरेक्टरी में कैसे जुड़ सकते हैं?',
+    answerHi:
+      'इसी पेज पर Google से साइन इन करके अपना गाँव, वाहन मॉडल, भाषाएँ और मोबाइल नंबर भरें और मुफ़्त सबमिट करें। एडमिन सत्यापन के बाद आपका सीधा कॉल और व्हाट्सऐप कार्ड लाइव हो जाएगा।',
+  },
+];
+
 function buildFaqPageNode(faqs: HomeFaqItem[], lang: 'en' | 'hi') {
   return {
     '@type': 'FAQPage',
@@ -853,6 +907,92 @@ export function getRouteSeoData(
     };
   }
 
+  // 2g-1. Zone-Wise Wildlife Sightings Board (/sightings)
+  if (normalized === '/sightings') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई लेपर्ड व वाइल्डलाइफ साइटिंग्स बोर्ड (बेरा, पेरवा, सेणा ज़ोन) | JAWAI CONNECT'
+        : 'Jawai Leopard & Wildlife Sightings Board by Hill Zone (Bera, Perwa, Sena) | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी और जवाई बांध किनारों पर हालिया सत्यापित लेपर्ड, मगरमच्छ व प्रवासी पक्षी साइटिंग्स देखें — वन्यजीव सुरक्षा हेतु केवल ज़ोन-वार लॉग।'
+        : 'Explore admin-verified zone-wise Jawai leopard, crocodile, and bird sightings across Bera, Perwa, Sena, Kambeshwar, Devgiri, and Jawai Dam—ethical hill-zone reporting with zero exact GPS.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/sightings',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai leopard sightings today, Bera leopard sighting report, Jawai safari wildlife log, Perwa Sena leopard zone, Jawai crocodile bird sightings, जवाई लेपर्ड साइटिंग',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'CollectionPage',
+            name: 'Jawai Zone-Wise Wildlife Sightings Board',
+            description,
+            url: `${cleanOrigin}/sightings`,
+            inLanguage,
+          },
+          buildFaqPageNode(SIGHTINGS_FAQS, lang),
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Wildlife Sightings Board', path: '/sightings' },
+          ]),
+        ],
+      },
+    };
+  }
+
+  // 2g-2. Verified Local Gypsy Drivers & Village Guides (/drivers)
+  if (normalized === '/drivers') {
+    const title =
+      lang === 'hi'
+        ? 'जवाई स्थानीय 4x4 जिप्सी ड्राइवर व गाइड डायरेक्टरी (0% कमीशन) | JAWAI CONNECT'
+        : 'Verified Local Jawai 4x4 Gypsy Drivers & Village Guides (0% Commission) | JAWAI CONNECT';
+    const description =
+      lang === 'hi'
+        ? 'बेरा, पेरवा, सेणा, जवाई बांध, सुमेरपुर और फालना स्टेशन के स्थानीय 4x4 जिप्सी ड्राइवर व नेचुरलिस्ट गाइड से सीधे कॉल/व्हाट्सऐप करें — 0% कमीशन।'
+        : 'Contact local 4x4 Gypsy safari drivers, Thar operators, and village naturalists directly in Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna with 0% commission.';
+
+    return {
+      title,
+      description,
+      canonicalPath: '/drivers',
+      ogType: 'website',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      keywords:
+        'Jawai gypsy driver contact number, Bera jeep safari direct booking, local safari guide Jawai, 4x4 Gypsy Jawai Bandh, Falna to Jawai safari cab, जवाई जिप्सी ड्राइवर',
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1',
+      lang,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'CollectionPage',
+            name: 'Verified Local Jawai Gypsy Drivers & Village Guides Directory',
+            description,
+            url: `${cleanOrigin}/drivers`,
+            inLanguage,
+          },
+          buildFaqPageNode(DRIVERS_FAQS, lang),
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Local Gypsy Drivers & Guides', path: '/drivers' },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 2h. Jawai Dam Water Level Tracker & Live Safari Clock (/dam-status)
   if (normalized === '/dam-status') {
     const title =
@@ -1355,6 +1495,8 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/day-trips', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/essentials', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
     { path: '/reviews', lastmod: safeToday, changefreq: 'daily', priority: '0.85' },
+    { path: '/sightings', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
+    { path: '/drivers', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/list-property', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
   ];
 
@@ -1524,6 +1666,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/day-trips">Day Trips &amp; Temples</a>',
     '<a href="/essentials">Travel Essentials</a>',
     '<a href="/reviews">Traveler Reviews</a>',
+    '<a href="/sightings">Wildlife Sightings</a>',
+    '<a href="/drivers">Local Gypsy Drivers</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/list-property">List Your Property</a>',
@@ -1607,6 +1751,24 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     innerHtml = `
       <h1>Rabari (Raika) Heritage, Leopard Coexistence &amp; Spoken Marwari Voice Phrasebook</h1>
       <p>Read four archival chapters on the centuries-old peaceful coexistence between Rabari pastoralists and Jawai’s granite-hill leopards, and practice 14 tap-to-listen Marwari and Godwari traveler greetings with native audio playback.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
+    `;
+  } else if (normalized === '/sightings') {
+    const faqHtml = SIGHTINGS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
+    innerHtml = `
+      <h1>Jawai Leopard &amp; Wildlife Sightings Board by Hill Zone (Bera, Perwa, Sena)</h1>
+      <p>View admin-verified zone-wise Jawai wildlife sightings across Bera granite hills, Perwa ridge, Sena hills, Kambeshwar, Devgiri hill, and Jawai Dam banks—with zero exact GPS coordinates to protect leopards and cubs.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
+    `;
+  } else if (normalized === '/drivers') {
+    const faqHtml = DRIVERS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
+    innerHtml = `
+      <h1>Verified Local 4x4 Gypsy Drivers &amp; Village Guides in Jawai (0% Commission)</h1>
+      <p>Connect directly by phone or WhatsApp with local 4x4 Gypsy drivers, Thar operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna—zero commission, no middlemen.</p>
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized.startsWith('/guide/')) {
