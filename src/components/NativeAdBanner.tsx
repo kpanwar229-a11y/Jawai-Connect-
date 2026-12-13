@@ -44,14 +44,21 @@ export function NativeAdBanner() {
     const observer = new MutationObserver(checkHasContent);
     observer.observe(container, { childList: true, subtree: true });
 
-    if (!document.querySelector(`script[${AD_SCRIPT_ATTR}="${AD_CONTAINER_ID}"]`)) {
+    const existing = document.querySelector<HTMLScriptElement>(
+      `script[${AD_SCRIPT_ATTR}="${AD_CONTAINER_ID}"]`
+    );
+    // Re-inject cleanly if no script exists or previous load failed without rendering
+    if (!existing) {
       const script = document.createElement('script');
       script.async = true;
-      script.setAttribute('fetchpriority', 'high');
       script.setAttribute('data-cfasync', 'false');
       script.setAttribute(AD_SCRIPT_ATTR, AD_CONTAINER_ID);
       script.src = AD_SCRIPT_SRC;
-      wrapper.appendChild(script);
+      script.onerror = () => {
+        script.remove();
+      };
+      // Insert immediately before the container to match Adsterra's official embed order
+      wrapper.insertBefore(script, container);
     }
 
     return () => {
@@ -70,7 +77,7 @@ export function NativeAdBanner() {
     >
       <div
         ref={wrapperRef}
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 overflow-hidden relative z-0 space-y-4"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-0 space-y-4"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#6B706B]">
@@ -94,7 +101,7 @@ export function NativeAdBanner() {
         <div
           ref={containerRef}
           id={AD_CONTAINER_ID}
-          className={hasAd ? 'w-full pt-1' : 'w-full min-h-[1px]'}
+          className={hasAd ? 'w-full pt-1' : 'w-full min-h-[80px]'}
         />
       </div>
     </aside>
