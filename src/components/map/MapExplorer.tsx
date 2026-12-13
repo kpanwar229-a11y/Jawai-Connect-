@@ -22,9 +22,15 @@ import { searchLocationsNominatim } from '../../services/osm/nominatim';
 import { EXPLORE_CATEGORIES } from '../../data/categories';
 import { JAWAI_VILLAGES } from '../../data/villages';
 import { JawaiLeafletMap } from './JawaiLeafletMap';
+import { JawaiGoogleMap } from './JawaiGoogleMap';
 import { PlaceCard } from './PlaceCard';
 import { PlaceDetailModal } from './PlaceDetailModal';
 import { useLanguage } from '../../context/LanguageContext';
+import { useGoogleMaps } from '../../context/GoogleMapsContext';
+import {
+  fetchGooglePlacesNearby,
+  mergeOsmAndGooglePlaces,
+} from '../../services/googlePlaces';
 
 interface MapExplorerProps {
   area: SearchArea;
@@ -45,6 +51,8 @@ const RADIUS_OPTIONS = [
   { label: '40 km', meters: 40000 },
 ];
 
+const OSM_SPARSE_THRESHOLD = 15;
+
 export function MapExplorer({
   area,
   activeCategory,
@@ -58,13 +66,24 @@ export function MapExplorer({
   triggerNearMeCounter = 0,
 }: MapExplorerProps) {
   const { lang, t } = useLanguage();
+  const {
+    isConfigured: isGoogleConfigured,
+    placesLib,
+    quotaExceeded,
+    requestGoogleMapsLoad,
+  } = useGoogleMaps();
+  const [manualGoogleRequestedKey, setManualGoogleRequestedKey] = useState<string | null>(null);
   const [places, setPlaces] = useState<OsmPlace[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [loadingGoogle, setLoadingGoogle] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fromCache, setFromCache] = useState(false);
-  const [dataSource, setDataSource] = useState<'overpass' | 'nominatim' | 'hybrid'>('overpass');
+  const [dataSource, setDataSource] = useState<
+    'overpass' | 'nominatim' | 'hybrid' | 'osm_google' | 'google'
+  >('overpass');
   const [isDemoMode, setIsDemoMode] = useState(false);
+  const [googleEnrichedKey, setGoogleEnrichedKey] = useState<string | null>(null);
 
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [detailPlace, setDetailPlace] = useState<OsmPlace | null>(null);
@@ -93,10 +112,56 @@ export function MapExplorer({
 
   const abortRef = useRef<AbortController | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const placesLibRef = useRef<google.maps.PlacesLibrary | null>(placesLib);
+  placesLibRef.current = placesLib;
+  const quotaExceededRef = useRef<boolean>(quotaExceeded);
+  quotaExceededRef.current = quotaExceeded;
+  const autoEnrichedAreaKeyRef = useRef<string | null>(null);
+
+  const currentAreaKey = `${area.lat.toFixed(3)}_${area.lng.toFixed(3)}_${area.radiusMeters}_${lang}`;
 
   useEffect(() => {
     setKeyword(initialKeyword);
   }, [initialKeyword]);
+
+  const enrichWithGooglePlaces = useCallback(
+    async (
+      target: SearchArea,
+      baseOsmPlaces: OsmPlace[],
+      areaKey: string,
+      forceRefresh = false
+    ): Promise<OsmPlace[]> => {
+      const lib = placesLibRef.current;
+      if (!lib || quotaExceededRef.current) return baseOsmPlaces;
+
+      setLoadingGoogle(true);
+      try {
+        const googlePlaces = await fetchGooglePlacesNearby(lib, {
+          lat: target.lat,
+          lng: target.lng,
+          radiusMeters: target.radiusMeters,
+          areaLabel: target.label,
+          lang,
+          forceRefresh,
+        });
+        autoEnrichedAreaKeyRef.current = areaKey;
+        setGoogleEnrichedKey(areaKey);
+
+        if (googlePlaces.length === 0) {
+          return baseOsmPlaces;
+        }
+        const merged = mergeOsmAndGooglePlaces(baseOsmPlaces, googlePlaces);
+        setPlaces(merged);
+        setError(null);
+        setIsDemoMode(false);
+        setDataSource(baseOsmPlaces.length > 0 ? 'osm_google' : 'google');
+        return merged;
+      } finally {
+        setLoadingGoogle(false);
+      }
+    },
+    [lang]
+  );
 
   const loadPlaces = useCallback(
     async (target: SearchArea, forceRefresh = false) => {
@@ -104,12 +169,22 @@ export function MapExplorer({
       const controller = new AbortController();
       abortRef.current = controller;
 
+      const areaKey = `${target.lat.toFixed(3)}_${target.lng.toFixed(3)}_${target.radiusMeters}_${lang}`;
+      if (forceRefresh) {
+        autoEnrichedAreaKeyRef.current = null;
+        setGoogleEnrichedKey(null);
+      }
+
       setLoading(true);
       setLoadingMore(false);
+      setLoadingGoogle(false);
       setError(null);
       setIsDemoMode(false);
       setPannedCenter(null);
       setPlaces([]);
+
+      let osmPlaces: OsmPlace[] = [];
+      let osmFailedError: string | null = null;
 
       try {
         const result = await fetchOverpassPlaces(
@@ -130,26 +205,51 @@ export function MapExplorer({
           }
         );
         if (controller.signal.aborted) return;
-        setPlaces(result.places);
+        osmPlaces = result.places.map((p) => ({ ...p, source: p.source || 'osm' }));
+        setPlaces(osmPlaces);
         setFromCache(result.fromCache);
         setDataSource(result.source);
         setSelectedPlaceId(null);
       } catch (err) {
         if (controller.signal.aborted) return;
-        const msg =
+        osmFailedError =
           err instanceof Error
             ? err.message
             : 'Unable to load OpenStreetMap listings right now.';
-        setError(msg);
-        setPlaces([]);
       } finally {
         if (!controller.signal.aborted) {
           setLoading(false);
           setLoadingMore(false);
         }
       }
+
+      if (controller.signal.aborted) return;
+
+      // Automatically enrich with Google Maps Places API (New) whenever OpenStreetMap
+      // returns sparse results (< 15 named places, e.g. rural Bijapur/Bera) or failed.
+      const namedOsmCount = osmPlaces.filter((p) => !p.isUnnamed).length;
+      if (
+        (namedOsmCount < OSM_SPARSE_THRESHOLD || osmFailedError !== null) &&
+        isGoogleConfigured &&
+        !quotaExceededRef.current
+      ) {
+        if (placesLibRef.current) {
+          const merged = await enrichWithGooglePlaces(target, osmPlaces, areaKey, forceRefresh);
+          if (controller.signal.aborted) return;
+          if (merged.length === 0 && osmFailedError) {
+            setError(osmFailedError);
+            setPlaces([]);
+          }
+        } else {
+          // Lazily load Google Maps SDK ONLY when OSM actually needed help
+          requestGoogleMapsLoad();
+        }
+      } else if (osmFailedError && osmPlaces.length === 0) {
+        setError(osmFailedError);
+        setPlaces([]);
+      }
     },
-    []
+    [enrichWithGooglePlaces, isGoogleConfigured, lang, requestGoogleMapsLoad]
   );
 
   useEffect(() => {
@@ -158,6 +258,35 @@ export function MapExplorer({
       abortRef.current?.abort();
     };
   }, [area, loadPlaces]);
+
+  // Once the lazily-loaded Google Places library becomes ready, run the pending enrichment pass.
+  useEffect(() => {
+    if (!placesLib || quotaExceeded || loading || loadingMore || loadingGoogle || isDemoMode) {
+      return;
+    }
+    if (autoEnrichedAreaKeyRef.current === currentAreaKey) {
+      return;
+    }
+    const namedOsmCount = places.filter((p) => !p.isUnnamed).length;
+    const manualRequested = manualGoogleRequestedKey === currentAreaKey;
+    if (manualRequested || namedOsmCount < OSM_SPARSE_THRESHOLD || (error && places.length === 0)) {
+      if (manualRequested) setManualGoogleRequestedKey(null);
+      void enrichWithGooglePlaces(area, places, currentAreaKey, false);
+    }
+  }, [
+    placesLib,
+    quotaExceeded,
+    loading,
+    loadingMore,
+    loadingGoogle,
+    isDemoMode,
+    currentAreaKey,
+    manualGoogleRequestedKey,
+    places,
+    error,
+    area,
+    enrichWithGooglePlaces,
+  ]);
 
   // Close Nominatim dropdown on outside click
   useEffect(() => {
@@ -201,19 +330,22 @@ export function MapExplorer({
           // Show all nearby stays, resorts, safari areas, and restaurants immediately
           onCategoryChange('all');
 
-          onAreaChange({
-            label: lang === 'hi' ? 'आपके स्थान के पास' : 'Near Your Location',
-            lat,
-            lng,
-            zoom: 12,
-            radiusMeters: 25000,
-          });
-
-          if (distToJawai > 120) {
+          if (distToJawai <= 100) {
+            onAreaChange({
+              label: lang === 'hi' ? 'जवाई में आपके पास' : 'Near Your Location (Jawai)',
+              lat,
+              lng,
+              zoom: 12,
+              radiusMeters: 25000,
+            });
+          } else {
+            // Keep the map focused strictly on Jawai instead of showing hotels in far-away cities
+            onAreaChange(JAWAI_DAM_CENTER);
+            const kmText = Math.round(distToJawai).toLocaleString('en-IN');
             setGeoNotice(
               lang === 'hi'
-                ? `मैप आपके वर्तमान स्थान (जवाई बांध से ${Math.round(distToJawai)} किमी दूर) पर 25 किमी दायरे के साथ केंद्रित है।`
-                : `Centered on your current coordinates (${Math.round(distToJawai)} km from Jawai Dam) with a 25 km search radius. Use "Reset to Jawai Dam" anytime to return.`
+                ? `आप अभी जवाई, राजस्थान से लगभग ${kmText} किमी दूर हैं। JAWAI CONNECT केवल जवाई के लिए है, इसलिए यहाँ जवाई बांध और बेरा के होटल, रिसॉर्ट, लेपर्ड कैंप व सफ़ारी स्थान दिखाए जा रहे हैं। (जवाई के 100 किमी दायरे में पहुँचने पर यह बटन आपकी लाइव लोकेशन दिखाएगा।)`
+                : `You are currently ~${kmText} km from Jawai, Rajasthan. Because JAWAI CONNECT is dedicated exclusively to Jawai, we are showing hotels, resorts, leopard camps & safari spots around Jawai Dam & Bera instead. (Once within 100 km of Jawai, Near Me uses your live GPS.)`
             );
           }
         },
@@ -345,9 +477,24 @@ export function MapExplorer({
     setSelectedPlaceId(null);
   };
 
+  // Respect Google Maps ToS: if Google Maps quota is reached and we fall back to Leaflet,
+  // strictly exclude Google-only listings so Google Places data is never plotted on Leaflet.
+  const visibleBasePlaces = useMemo(() => {
+    if (!quotaExceeded) return places;
+    return places.filter((p) => p.source !== 'google');
+  }, [places, quotaExceeded]);
+
+  const hasGooglePlaces = useMemo(
+    () =>
+      !quotaExceeded &&
+      isGoogleConfigured &&
+      visibleBasePlaces.some((p) => p.source === 'google' || p.source === 'hybrid'),
+    [visibleBasePlaces, quotaExceeded, isGoogleConfigured]
+  );
+
   const categoryCounts = useMemo(() => {
     const counts: Record<PlaceCategory, number> = {
-      all: places.length,
+      all: visibleBasePlaces.length,
       hotels: 0,
       resorts: 0,
       safari: 0,
@@ -355,17 +502,17 @@ export function MapExplorer({
       restaurants: 0,
       tourist_places: 0,
     };
-    for (const place of places) {
+    for (const place of visibleBasePlaces) {
       for (const cat of place.matchingCategories) {
         counts[cat] += 1;
       }
     }
     return counts;
-  }, [places]);
+  }, [visibleBasePlaces]);
 
   const filteredPlaces = useMemo(() => {
     const q = keyword.trim().toLowerCase();
-    return places.filter((place) => {
+    return visibleBasePlaces.filter((place) => {
       const matchesCat =
         activeCategory === 'all' || place.matchingCategories.includes(activeCategory);
       if (!matchesCat) return false;
@@ -373,10 +520,11 @@ export function MapExplorer({
       return (
         place.name.toLowerCase().includes(q) ||
         place.osmTagLabel.toLowerCase().includes(q) ||
-        (place.address?.toLowerCase().includes(q) ?? false)
+        (place.address?.toLowerCase().includes(q) ?? false) ||
+        (place.editorialSummary?.toLowerCase().includes(q) ?? false)
       );
     });
-  }, [places, activeCategory, keyword]);
+  }, [visibleBasePlaces, activeCategory, keyword]);
 
   const handleSelectPlace = (place: OsmPlace) => {
     setSelectedPlaceId(place.id);
@@ -658,34 +806,62 @@ export function MapExplorer({
                       : t.mapExplorer.placesShown
                   }`}
             </span>
-            {loadingMore && (
+            {(loadingMore || loadingGoogle) && (
               <>
                 <span aria-hidden="true">·</span>
                 <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
                   <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
-                  {t.mapExplorer.checkingMore}
+                  {loadingGoogle
+                    ? lang === 'hi'
+                      ? 'Google Maps से और होटल व कैंप लाए जा रहे हैं...'
+                      : 'Loading more stays & camps from Google Maps...'
+                    : t.mapExplorer.checkingMore}
                 </span>
               </>
             )}
-            {!loading && !loadingMore && !isDemoMode && places.length > 0 && (
+            {!loading && !loadingMore && !loadingGoogle && !isDemoMode && visibleBasePlaces.length > 0 && (
               <>
                 <span aria-hidden="true">·</span>
                 <span>
-                  {fromCache
-                    ? lang === 'hi'
-                      ? 'कैश्ड OSM'
-                      : 'Cached OSM'
-                    : dataSource === 'nominatim'
-                      ? 'OpenStreetMap Nominatim'
-                      : lang === 'hi'
-                        ? 'लाइव OpenStreetMap'
-                        : 'OpenStreetMap Live'}
+                  {dataSource === 'osm_google'
+                    ? 'OpenStreetMap + Google Maps'
+                    : dataSource === 'google'
+                      ? 'Google Maps'
+                      : fromCache
+                        ? lang === 'hi'
+                          ? 'कैश्ड OSM'
+                          : 'Cached OSM'
+                        : dataSource === 'nominatim'
+                          ? 'OpenStreetMap Nominatim'
+                          : lang === 'hi'
+                            ? 'लाइव OpenStreetMap'
+                            : 'OpenStreetMap Live'}
                 </span>
               </>
             )}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {isGoogleConfigured &&
+              !quotaExceeded &&
+              !loading &&
+              !loadingGoogle &&
+              googleEnrichedKey !== currentAreaKey && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (placesLib) {
+                      void enrichWithGooglePlaces(area, visibleBasePlaces, currentAreaKey, false);
+                    } else {
+                      setManualGoogleRequestedKey(currentAreaKey);
+                      requestGoogleMapsLoad();
+                    }
+                  }}
+                  className="px-2.5 py-1 rounded-md border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] hover:bg-[#DCE7E0] text-xs font-medium whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  {lang === 'hi' ? '+ Google Maps से और जोड़ें' : '+ Load More from Google Maps'}
+                </button>
+              )}
             {onOpenFullMap && (
               <button
                 type="button"
@@ -698,11 +874,11 @@ export function MapExplorer({
             <button
               type="button"
               onClick={() => loadPlaces(area, true)}
-              disabled={loading || loadingMore}
+              disabled={loading || loadingMore || loadingGoogle}
               className="inline-flex items-center gap-1 text-[#4C524E] hover:text-[#1C3B2E] disabled:opacity-50 whitespace-nowrap cursor-pointer"
             >
               <RefreshCw
-                className={`w-3.5 h-3.5 ${loading || loadingMore ? 'animate-spin' : ''}`}
+                className={`w-3.5 h-3.5 ${loading || loadingMore || loadingGoogle ? 'animate-spin' : ''}`}
               />
               {t.mapExplorer.refresh}
             </button>
@@ -789,21 +965,39 @@ export function MapExplorer({
             </div>
           )}
 
-          <JawaiLeafletMap
-            centerArea={area}
-            places={filteredPlaces}
-            selectedPlaceId={selectedPlaceId}
-            onSelectPlace={(place) => setSelectedPlaceId(place.id)}
-            onOpenDetails={(place, tab = 'info') => {
-              setDetailTab(tab);
-              setDetailPlace(place);
-            }}
-            onViewportMoved={handleViewportMoved}
-            onReportCorrection={onReportCorrection}
-            userLocation={userLocation}
-            heightClass={mapHeight}
-            isVisible={mobileTab === 'map'}
-          />
+          {hasGooglePlaces ? (
+            <JawaiGoogleMap
+              centerArea={area}
+              places={filteredPlaces}
+              selectedPlaceId={selectedPlaceId}
+              onSelectPlace={(place) => setSelectedPlaceId(place.id)}
+              onClearSelection={() => setSelectedPlaceId(null)}
+              onOpenDetails={(place, tab = 'info') => {
+                setDetailTab(tab);
+                setDetailPlace(place);
+              }}
+              onViewportMoved={handleViewportMoved}
+              onReportCorrection={onReportCorrection}
+              userLocation={userLocation}
+              heightClass={mapHeight}
+            />
+          ) : (
+            <JawaiLeafletMap
+              centerArea={area}
+              places={filteredPlaces}
+              selectedPlaceId={selectedPlaceId}
+              onSelectPlace={(place) => setSelectedPlaceId(place.id)}
+              onOpenDetails={(place, tab = 'info') => {
+                setDetailTab(tab);
+                setDetailPlace(place);
+              }}
+              onViewportMoved={handleViewportMoved}
+              onReportCorrection={onReportCorrection}
+              userLocation={userLocation}
+              heightClass={mapHeight}
+              isVisible={mobileTab === 'map'}
+            />
+          )}
         </div>
 
         {/* Results List Column */}
@@ -918,7 +1112,7 @@ export function MapExplorer({
       {/* In-Site Website Preview / Place Details Modal */}
       <PlaceDetailModal
         place={detailPlace}
-        allPlaces={places}
+        allPlaces={visibleBasePlaces}
         initialTab={detailTab}
         onClose={() => setDetailPlace(null)}
         onSelectAnotherPlace={(other) => {
@@ -930,7 +1124,7 @@ export function MapExplorer({
         onClaimProperty={onClaimProperty}
       />
 
-      {/* Mandatory OpenStreetMap Attribution & Non-Booking Disclosure */}
+      {/* Mandatory OpenStreetMap & Google Maps Platform Attribution */}
       <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/60 px-4 py-3 text-xs text-[#4C524E] leading-relaxed flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <p>
           {t.mapExplorer.attributionPrefix}{' '}
@@ -941,7 +1135,20 @@ export function MapExplorer({
             className="text-[#1C3B2E] font-medium underline"
           >
             OpenStreetMap
-          </a>{' '}
+          </a>
+          {isGoogleConfigured && (
+            <>
+              {' & '}
+              <a
+                href="https://cloud.google.com/maps-platform/terms?utm_campaign=gmp_mcp_codeassist_v1_aistudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1C3B2E] font-medium underline"
+              >
+                Google Maps Platform
+              </a>
+            </>
+          )}{' '}
           {t.mapExplorer.attributionSuffix}
         </p>
       </div>

@@ -7,6 +7,8 @@ export type PlaceCategory =
   | 'restaurants'
   | 'tourist_places';
 
+export type PlaceDataSource = 'osm' | 'google' | 'hybrid';
+
 export interface OsmPlace {
   id: string;
   osmType: 'node' | 'way' | 'relation';
@@ -25,13 +27,56 @@ export interface OsmPlace {
   email?: string;
   website?: string;
   openingHours?: string;
+  weekdayHours?: string[];
   description?: string;
+  editorialSummary?: string;
   operator?: string;
   cuisine?: string;
   internetAccess?: string;
   wheelchair?: string;
   osmUrl: string;
   isDemo?: boolean;
+  source?: PlaceDataSource;
+  googlePlaceId?: string;
+  googleMapsUri?: string;
+  rating?: number;
+  userRatingCount?: number;
+  businessStatus?: string;
+  googleTypes?: string[];
+}
+
+export interface GooglePlacePhotoItem {
+  uri: string;
+  authorName?: string;
+  authorUri?: string;
+}
+
+export interface GooglePlaceReviewItem {
+  authorName: string;
+  authorUri?: string;
+  rating?: number;
+  relativeTime?: string;
+  text: string;
+}
+
+export interface GooglePlaceRichDetails {
+  placeId: string;
+  displayName?: string;
+  formattedAddress?: string;
+  nationalPhoneNumber?: string;
+  internationalPhoneNumber?: string;
+  websiteUri?: string;
+  googleMapsUri?: string;
+  rating?: number;
+  userRatingCount?: number;
+  businessStatus?: string;
+  primaryTypeDisplayName?: string;
+  editorialSummary?: string;
+  weekdayDescriptions?: string[];
+  isOpenNow?: boolean;
+  amenities: string[];
+  photos: GooglePlacePhotoItem[];
+  reviews: GooglePlaceReviewItem[];
 }
 
 export interface NominatimLocation {

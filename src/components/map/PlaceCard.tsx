@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock, ExternalLink, Globe, Info, MapPin, Phone } from 'lucide-react';
+import { BadgeCheck, Clock, ExternalLink, Globe, Info, MapPin, Phone, Star } from 'lucide-react';
 import type { OsmPlace } from '../../types/osm';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
@@ -20,9 +20,21 @@ export function PlaceCard({
   onReportCorrection,
   onClaimProperty,
 }: PlaceCardProps) {
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const isClaimableBusiness =
     !place.isDemo && place.primaryCategory !== 'tourist_places';
+
+  const sourceLabel = place.isDemo
+    ? 'Demo'
+    : place.source === 'google'
+      ? 'Google Maps'
+      : place.source === 'hybrid'
+        ? 'OSM + Google'
+        : 'OpenStreetMap';
+
+  const externalUrl = place.googleMapsUri || place.osmUrl;
+  const externalLabel =
+    place.source === 'google' ? 'Google Maps' : t.placeCard.osm;
 
   return (
     <article
@@ -35,7 +47,7 @@ export function PlaceCard({
       <div className="flex items-start gap-3.5">
         <button
           type="button"
-          onClick={() => onOpenDetails(place, place.website ? 'website' : 'info')}
+          onClick={() => onOpenDetails(place, 'info')}
           aria-label={`${t.placeCard.viewInfo}: ${place.name}`}
           className="shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C3B2E] rounded-xl"
         >
@@ -56,18 +68,39 @@ export function PlaceCard({
               </>
             )}
             <span aria-hidden="true">·</span>
-            <span>{place.isDemo ? 'Demo' : 'OpenStreetMap'}</span>
+            <span>{sourceLabel}</span>
           </div>
 
           <h3 className="mt-1 font-serif text-lg font-medium text-[#1A1D1B] leading-snug">
             <button
               type="button"
-              onClick={() => onOpenDetails(place, place.website ? 'website' : 'info')}
+              onClick={() => onOpenDetails(place, 'info')}
               className="text-left hover:text-[#1C3B2E] transition-colors cursor-pointer focus-visible:outline-none focus-visible:underline"
             >
               {place.name}
             </button>
           </h3>
+
+          {typeof place.rating === 'number' && (
+            <div className="mt-1 flex items-center gap-1.5 text-xs">
+              <span className="inline-flex items-center gap-1 font-semibold text-[#1A1D1B] tabular-nums">
+                <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
+                {place.rating.toFixed(1)}
+              </span>
+              {typeof place.userRatingCount === 'number' && place.userRatingCount > 0 && (
+                <span className="text-[#4C524E] tabular-nums">
+                  ({place.userRatingCount.toLocaleString('en-IN')}{' '}
+                  {lang === 'hi' ? 'समीक्षाएँ' : 'reviews'})
+                </span>
+              )}
+            </div>
+          )}
+
+          {place.editorialSummary && (
+            <p className="mt-1.5 text-xs text-[#4C524E] leading-relaxed line-clamp-2">
+              {place.editorialSummary}
+            </p>
+          )}
 
           {place.isDemo && (
             <p className="mt-1 text-xs font-medium text-[#7A3E2D]">
@@ -174,12 +207,12 @@ export function PlaceCard({
                 </button>
               )}
               <a
-                href={place.osmUrl}
+                href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 hover:text-[#1C3B2E] transition-colors whitespace-nowrap"
               >
-                {t.placeCard.osm}
+                {externalLabel}
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
               <button

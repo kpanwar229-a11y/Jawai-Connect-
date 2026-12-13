@@ -30,7 +30,7 @@ export const TRANSLATIONS = {
       allCategories: 'All Categories',
       searchBtn: 'Search Jawai',
       searching: 'Searching...',
-      findNearMe: 'Find Hotels Near Me',
+      findNearMe: 'Find Jawai Stays Near Me',
       footnote:
         'Informational directory sourced from public OpenStreetMap records · No booking fees, no invented ratings, and no scraped hotel photos.',
       heroCaptionCoords: '25.0938° N, 73.1518° E · Jawai Reservoir Basin',
@@ -285,7 +285,7 @@ export const TRANSLATIONS = {
       allCategories: 'सभी श्रेणियां',
       searchBtn: 'जवाई खोजें',
       searching: 'खोज रहे हैं...',
-      findNearMe: 'मेरे पास होटल खोजें',
+      findNearMe: 'जवाई के पास होटल खोजें',
       footnote:
         'OpenStreetMap के सार्वजनिक डेटा पर आधारित सूचना निर्देशिका · कोई बुकिंग शुल्क, नकली रेटिंग या कॉपी की गई होटल फ़ोटो नहीं।',
       heroCaptionCoords: '25.0938° उ, 73.1518° पू · जवाई जलाशय क्षेत्र',

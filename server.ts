@@ -11,6 +11,7 @@ import {
   buildSitemapXml,
 } from './src/data/seoRoutes.ts';
 import inquiryHandler from './api/inquiry.ts';
+import mapsQuotaHandler from './api/maps-quota.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -728,6 +729,19 @@ async function createServer() {
 
   app.post('/api/inquiry', async (req, res) => {
     await inquiryHandler(req, res);
+  });
+
+  app.get('/api/maps-quota', async (req, res) => {
+    await mapsQuotaHandler(req, res);
+  });
+
+  app.post('/api/maps-quota', async (req, res) => {
+    const clientIp = req.ip || 'unknown';
+    if (!checkRateLimit(clientIp)) {
+      res.status(429).json({ error: 'Too many quota sync requests.' });
+      return;
+    }
+    await mapsQuotaHandler(req, res);
   });
 
   app.post('/api/place-info', async (req, res) => {

@@ -188,10 +188,28 @@ export function PrivacyPage({ onNavigate }: LegalPageProps) {
 
           <section className="space-y-2.5">
             <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-              2. Third-Party OpenStreetMap Services
+              2. Third-Party Map Services (OpenStreetMap &amp; Google Maps Platform)
             </h2>
             <p>
-              Loading map tiles, searching place names, and discovering nearby listings sends direct requests from your browser to public OpenStreetMap tile servers, Nominatim, and Overpass API endpoints. Those services are governed by the OpenStreetMap Foundation privacy policy.
+              Loading map tiles, searching place names, and discovering nearby listings sends direct requests from your browser to public OpenStreetMap services (tile servers, Nominatim, Overpass API) and, when enriching sparse rural areas or place details, to Google Maps Platform (Maps JavaScript API &amp; Places API). By using Google Maps features on this site, you are bound by the{' '}
+              <a
+                href="https://maps.google.com/help/terms_maps/?utm_campaign=gmp_mcp_codeassist_v1_aistudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1C3B2E] font-medium underline"
+              >
+                Google Maps/Google Earth Additional Terms of Service
+              </a>{' '}
+              and the{' '}
+              <a
+                href="https://policies.google.com/privacy?utm_campaign=gmp_mcp_codeassist_v1_aistudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#1C3B2E] font-medium underline"
+              >
+                Google Privacy Policy
+              </a>
+              . OpenStreetMap requests are governed by the OpenStreetMap Foundation privacy policy.
             </p>
           </section>
 

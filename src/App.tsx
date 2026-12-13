@@ -8,6 +8,7 @@ import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
+import { GoogleMapsProvider } from './context/GoogleMapsContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
@@ -439,7 +440,9 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <LanguageProvider>
-          <AppContent />
+          <GoogleMapsProvider>
+            <AppContent />
+          </GoogleMapsProvider>
         </LanguageProvider>
       </AuthProvider>
     </ErrorBoundary>

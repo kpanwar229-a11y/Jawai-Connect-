@@ -309,7 +309,7 @@ function buildOverpassQuery(lat: number, lng: number, radiusMeters: number): str
   nwr["office"="guide"](around:${safeRadius},${lat},${lng});
   nwr["boundary"="protected_area"](around:${safeRadius},${lat},${lng});
   nwr["waterway"="dam"](around:${safeRadius},${lat},${lng});
-  nwr["name"~"hotel|resort|safari|leopard|camp|lodge|retreat|homestay",i](around:${safeRadius},${lat},${lng});
+  nwr["name"~"hotel|resort|safari|leopard|camp|lodge|retreat|homestay|haveli|niwas|villa|palace|farmstay|farm stay|tent|wilderness|dhaba|castle|cottage",i](around:${safeRadius},${lat},${lng});
 );
 out center tags 250;
 `.trim();

@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   BookOpen,
   Check,
+  CheckCircle2,
   Clock,
   Compass,
   Copy,
@@ -12,17 +13,21 @@ import {
   Loader2,
   Mail,
   MapPin,
+  MessageCircle,
   Navigation,
   Phone,
   RefreshCw,
+  Star,
   X,
 } from 'lucide-react';
-import type { OsmPlace } from '../../types/osm';
+import type { GooglePlaceRichDetails, OsmPlace } from '../../types/osm';
 import { CATEGORY_MAP } from '../../data/categories';
 import { calculateDistanceKm } from '../../services/osm/overpass';
 import { fetchRichPlaceInfo, type RichPlaceInfo } from '../../services/placeInfo';
+import { fetchGooglePlaceDetails } from '../../services/googlePlaces';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useGoogleMaps } from '../../context/GoogleMapsContext';
 
 interface PlaceDetailModalProps {
   place: OsmPlace | null;
@@ -33,6 +38,25 @@ interface PlaceDetailModalProps {
   onFocusOnMap: (place: OsmPlace) => void;
   onReportCorrection: (place: OsmPlace) => void;
   onClaimProperty?: (place: OsmPlace) => void;
+}
+
+function buildIndianWhatsAppUrl(phone?: string, placeName?: string): string | null {
+  if (!phone) return null;
+  const digits = phone.replace(/\D/g, '');
+  let normalized = '';
+  if (digits.length === 10 && /^[6-9]/.test(digits)) {
+    normalized = `91${digits}`;
+  } else if (digits.length === 12 && digits.startsWith('91') && /^91[6-9]/.test(digits)) {
+    normalized = digits;
+  } else if (digits.length === 11 && digits.startsWith('0') && /^0[6-9]/.test(digits)) {
+    normalized = `91${digits.slice(1)}`;
+  } else {
+    return null;
+  }
+  const msg = encodeURIComponent(
+    `Hello ${placeName || ''}, I found your listing on JAWAI CONNECT and would like more details.`
+  );
+  return `https://wa.me/${normalized}?text=${msg}`;
 }
 
 export function PlaceDetailModal({
@@ -46,12 +70,15 @@ export function PlaceDetailModal({
   onClaimProperty,
 }: PlaceDetailModalProps) {
   const { lang, t } = useLanguage();
+  const { isConfigured, placesLib, quotaExceeded, requestGoogleMapsLoad } = useGoogleMaps();
   const [activeTab, setActiveTab] = useState<'website' | 'info'>(initialTab);
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [copiedCoords, setCopiedCoords] = useState(false);
 
   const [richInfo, setRichInfo] = useState<RichPlaceInfo | null>(null);
+  const [googleDetails, setGoogleDetails] = useState<GooglePlaceRichDetails | null>(null);
   const [loadingInfo, setLoadingInfo] = useState(false);
+  const [loadingGoogleDetails, setLoadingGoogleDetails] = useState(false);
   const [infoError, setInfoError] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
 
@@ -63,6 +90,7 @@ export function PlaceDetailModal({
     setReloadNonce(0);
   }, [place, initialTab]);
 
+  // 1. Fetch open-data + grounded summary (/api/place-info)
   useEffect(() => {
     if (!place) return;
     if (place.isDemo) {
@@ -103,6 +131,49 @@ export function PlaceDetailModal({
     return () => controller.abort();
   }, [place, reloadNonce, lang]);
 
+  // 2. Fetch rich Google Places details (rating, hours, amenities, phone, website, photos, reviews)
+  useEffect(() => {
+    if (!place || place.isDemo || quotaExceeded) {
+      setGoogleDetails(null);
+      setLoadingGoogleDetails(false);
+      return;
+    }
+
+    if (!placesLib) {
+      if (isConfigured) {
+        requestGoogleMapsLoad();
+      }
+      setGoogleDetails(null);
+      setLoadingGoogleDetails(false);
+      return;
+    }
+
+    let cancelled = false;
+    setLoadingGoogleDetails(true);
+    setGoogleDetails(null);
+
+    fetchGooglePlaceDetails(placesLib, place, lang, reloadNonce > 0)
+      .then((details) => {
+        if (!cancelled) {
+          setGoogleDetails(details);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setGoogleDetails(null);
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingGoogleDetails(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [place, placesLib, isConfigured, quotaExceeded, requestGoogleMapsLoad, lang, reloadNonce]);
+
   useEffect(() => {
     if (!place) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -131,20 +202,64 @@ export function PlaceDetailModal({
 
   if (!place) return null;
 
+  const isHi = lang === 'hi';
   const categoryMeta = CATEGORY_MAP[place.primaryCategory];
-  const resolvedWebsite = place.website || richInfo?.officialWebsite;
-  const resolvedPhone = place.phone || richInfo?.publicPhone;
-  const resolvedAddress = place.address || richInfo?.publicAddress;
+  const resolvedWebsite =
+    googleDetails?.websiteUri || place.website || richInfo?.officialWebsite;
+  const resolvedPhone =
+    googleDetails?.nationalPhoneNumber ||
+    googleDetails?.internationalPhoneNumber ||
+    place.phone ||
+    richInfo?.publicPhone;
+  const resolvedAddress =
+    googleDetails?.formattedAddress || place.address || richInfo?.publicAddress;
+  const resolvedWeekdayHours =
+    googleDetails?.weekdayDescriptions || place.weekdayHours || [];
   const resolvedTimings =
     place.openingHours || richInfo?.timings || richInfo?.osmExtra?.openingHours;
   const resolvedEmail = place.email || richInfo?.osmExtra?.email;
   const resolvedOperator = place.operator || richInfo?.osmExtra?.operator;
   const resolvedCuisine = place.cuisine || richInfo?.osmExtra?.cuisine;
+  const resolvedRating = googleDetails?.rating ?? place.rating;
+  const resolvedReviewCount = googleDetails?.userRatingCount ?? place.userRatingCount;
+  const resolvedBusinessStatus = googleDetails?.businessStatus ?? place.businessStatus;
+  const resolvedEditorial = googleDetails?.editorialSummary || place.editorialSummary;
+  const resolvedGoogleMapsUrl = googleDetails?.googleMapsUri || place.googleMapsUri;
 
-  const osmDirectionsUrl = `https://www.openstreetmap.org/directions?to=${place.lat.toFixed(6)},${place.lng.toFixed(6)}`;
-  const webSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(
-    `${place.name} ${resolvedAddress || 'Jawai Rajasthan'}`
-  )}`;
+  const whatsappUrl = buildIndianWhatsAppUrl(resolvedPhone, place.name);
+  const directionsUrl = resolvedGoogleMapsUrl
+    ? `https://www.google.com/maps/dir/?api=1&destination=${place.lat.toFixed(6)},${place.lng.toFixed(6)}`
+    : `https://www.openstreetmap.org/directions?to=${place.lat.toFixed(6)},${place.lng.toFixed(6)}`;
+
+  const sourceDisplayLabel = place.isDemo
+    ? 'Demo'
+    : googleDetails || place.source === 'hybrid'
+      ? place.source === 'google'
+        ? 'Google Maps'
+        : 'OpenStreetMap + Google Maps'
+      : place.source === 'google'
+        ? 'Google Maps'
+        : 'OpenStreetMap';
+
+  // Combine real amenities from Google Places + OSM extra tags
+  const combinedAmenities = Array.from(
+    new Set([
+      ...(googleDetails?.amenities || []),
+      ...(richInfo?.osmExtra?.rooms
+        ? [isHi ? `कमरे: ${richInfo.osmExtra.rooms}` : `Rooms: ${richInfo.osmExtra.rooms}`]
+        : []),
+      ...(richInfo?.osmExtra?.internetAccess
+        ? [
+            isHi
+              ? `इंटरनेट: ${richInfo.osmExtra.internetAccess}`
+              : `Internet: ${richInfo.osmExtra.internetAccess}`,
+          ]
+        : []),
+      ...(richInfo?.osmExtra?.wheelchair === 'yes'
+        ? [isHi ? 'व्हीलचेयर सुलभ' : 'Wheelchair accessible']
+        : []),
+    ])
+  );
 
   const handleCopyCoords = async () => {
     try {
@@ -155,6 +270,8 @@ export function PlaceDetailModal({
       // Clipboard unavailable
     }
   };
+
+  const isAnyLoading = loadingInfo || loadingGoogleDetails;
 
   return (
     <div
@@ -174,7 +291,9 @@ export function PlaceDetailModal({
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#4C524E]">
                 <span className="font-medium text-[#1C3B2E]">
-                  {t.categories.items[place.primaryCategory]?.shortLabel ?? place.osmTagLabel}
+                  {googleDetails?.primaryTypeDisplayName ||
+                    t.categories.items[place.primaryCategory]?.shortLabel ||
+                    place.osmTagLabel}
                 </span>
                 {typeof place.distanceKm === 'number' && (
                   <>
@@ -185,7 +304,7 @@ export function PlaceDetailModal({
                   </>
                 )}
                 <span aria-hidden="true">·</span>
-                <span>{place.isDemo ? 'Demo' : 'OpenStreetMap'}</span>
+                <span>{sourceDisplayLabel}</span>
               </div>
               <h2
                 id="place-detail-title"
@@ -193,6 +312,42 @@ export function PlaceDetailModal({
               >
                 {place.name}
               </h2>
+
+              {/* Rating & Live Status Strip */}
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                {typeof resolvedRating === 'number' && (
+                  <span className="inline-flex items-center gap-1 font-semibold text-[#1A1D1B] tabular-nums">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" aria-hidden="true" />
+                    <span>{resolvedRating.toFixed(1)}</span>
+                    {typeof resolvedReviewCount === 'number' && resolvedReviewCount > 0 && (
+                      <span className="font-normal text-[#4C524E]">
+                        ({resolvedReviewCount.toLocaleString('en-IN')}{' '}
+                        {isHi ? 'समीक्षाएँ' : 'reviews'})
+                      </span>
+                    )}
+                  </span>
+                )}
+                {typeof googleDetails?.isOpenNow === 'boolean' && (
+                  <span
+                    className={`font-medium ${
+                      googleDetails.isOpenNow ? 'text-[#1C3B2E]' : 'text-[#7A3E2D]'
+                    }`}
+                  >
+                    {googleDetails.isOpenNow
+                      ? isHi
+                        ? '• अभी खुला है'
+                        : '• Open Now'
+                      : isHi
+                        ? '• अभी बंद है'
+                        : '• Closed Now'}
+                  </span>
+                )}
+                {resolvedBusinessStatus === 'CLOSED_TEMPORARILY' && (
+                  <span className="font-medium text-[#7A3E2D]">
+                    {isHi ? '• अस्थायी रूप से बंद' : '• Temporarily Closed'}
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -206,7 +361,7 @@ export function PlaceDetailModal({
           </button>
         </div>
 
-        {/* Mode Switcher Bar (appears whenever a website exists in OSM or live lookup) */}
+        {/* Mode Switcher Bar (appears whenever a website exists) */}
         {resolvedWebsite && (
           <div className="px-4 sm:px-6 py-2.5 border-b border-[#DDD6C9] bg-[#FDFCF9] flex flex-wrap items-center justify-between gap-3 shrink-0">
             <div
@@ -294,7 +449,7 @@ export function PlaceDetailModal({
             <div className="p-5 sm:p-7 space-y-6">
               {place.isDemo && (
                 <div className="rounded-xl border border-[#7A3E2D]/30 bg-[#FAF1ED] p-4 text-xs text-[#7A3E2D]">
-                  {lang === 'hi' ? (
+                  {isHi ? (
                     <>
                       <strong>डेमो नमूना प्रविष्टि:</strong> यह केवल एक भौगोलिक प्रीव्यू है, लाइव बिज़नेस रिकॉर्ड नहीं।
                     </>
@@ -306,13 +461,102 @@ export function PlaceDetailModal({
                 </div>
               )}
 
-              {/* Live Researched Place Summary */}
+              {/* Quick Direct Actions Right on Site */}
+              {!place.isDemo && (
+                <div className="flex flex-wrap items-center gap-2">
+                  {resolvedPhone && (
+                    <a
+                      href={`tel:${resolvedPhone.replace(/\s+/g, '')}`}
+                      className="px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                    >
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{isHi ? `कॉल करें: ${resolvedPhone}` : `Call ${resolvedPhone}`}</span>
+                    </a>
+                  )}
+                  {whatsappUrl && (
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3.5 py-2 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-xs font-medium hover:bg-[#DCE7E0] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>WhatsApp</span>
+                    </a>
+                  )}
+                  {resolvedWebsite && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIframeLoaded(false);
+                        setActiveTab('website');
+                      }}
+                      className="px-3.5 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      <Globe className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
+                      <span>{t.placeModal.previewInside}</span>
+                    </button>
+                  )}
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
+                  >
+                    <Navigation className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
+                    <span>{isHi ? 'रास्ता देखें (Directions)' : 'Get Directions'}</span>
+                  </a>
+                </div>
+              )}
+
+              {/* Place Photos Gallery (with mandatory Google Places author attribution) */}
+              {googleDetails && googleDetails.photos.length > 0 && (
+                <section className="space-y-2.5">
+                  <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                    {isHi ? 'स्थान की तस्वीरें' : 'Place Photos'}
+                  </h3>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    {googleDetails.photos.map((photo, idx) => (
+                      <figure
+                        key={photo.uri}
+                        className="rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#F7F4EE]"
+                      >
+                        <img
+                          src={photo.uri}
+                          alt={`${place.name} photo ${idx + 1}`}
+                          loading="lazy"
+                          className="w-full h-36 sm:h-40 object-cover"
+                        />
+                        {photo.authorName && (
+                          <figcaption className="px-2.5 py-1.5 text-[11px] text-[#4C524E] truncate bg-[#FDFCF9] border-t border-[#EFEAE0]">
+                            {isHi ? 'फ़ोटो: ' : 'Photo: '}
+                            {photo.authorUri ? (
+                              <a
+                                href={photo.authorUri}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[#1C3B2E] hover:underline"
+                              >
+                                {photo.authorName}
+                              </a>
+                            ) : (
+                              <span>{photo.authorName}</span>
+                            )}
+                          </figcaption>
+                        )}
+                      </figure>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {/* Detailed About & Overview */}
               <section className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
                     {t.placeModal.aboutPrefix} {place.name}
                   </h3>
-                  {!place.isDemo && !loadingInfo && (
+                  {!place.isDemo && !isAnyLoading && (
                     <button
                       type="button"
                       onClick={() => setReloadNonce((n) => n + 1)}
@@ -324,7 +568,7 @@ export function PlaceDetailModal({
                   )}
                 </div>
 
-                {loadingInfo ? (
+                {isAnyLoading && !resolvedEditorial && !richInfo ? (
                   <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] p-5 space-y-3">
                     <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
                       <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -340,28 +584,57 @@ export function PlaceDetailModal({
                   </div>
                 ) : (
                   <div className="space-y-4">
+                    {resolvedEditorial && (
+                      <p className="text-sm sm:text-[15px] font-medium text-[#1A1D1B] leading-[1.75] rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] px-4 py-3.5">
+                        {resolvedEditorial}
+                      </p>
+                    )}
+
                     <p className="text-sm sm:text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
                       {richInfo?.overview ||
                         place.description ||
-                        (lang === 'hi'
-                          ? `${place.name} को OpenStreetMap पर ${
+                        (isHi
+                          ? `${place.name} जवाई क्षेत्र में ${
                               t.categories.items[place.primaryCategory]?.shortLabel ??
                               place.osmTagLabel
-                            } (${place.rawOsmTag}) श्रेणी के अंतर्गत${
-                              resolvedAddress ? ` ${resolvedAddress} में` : ''
-                            } सूचीबद्ध किया गया है। ${
+                            } श्रेणी के अंतर्गत${
+                              resolvedAddress ? ` (${resolvedAddress})` : ''
+                            } सूचीबद्ध है। ${
                               t.categories.items[place.primaryCategory]?.description ??
                               categoryMeta.description
                             }`
-                          : `${place.name} is listed on OpenStreetMap under ${place.osmTagLabel} (${place.rawOsmTag})${
-                              resolvedAddress ? ` in ${resolvedAddress}` : ''
+                          : `${place.name} is listed under ${place.osmTagLabel}${
+                              resolvedAddress ? ` at ${resolvedAddress}` : ''
                             }. ${categoryMeta.description}`)}
                     </p>
 
-                    {infoError && (
+                    {infoError && !googleDetails && (
                       <p className="text-xs text-[#7A3E2D] bg-[#FAF1ED] border border-[#7A3E2D]/20 rounded-lg px-3.5 py-2.5">
                         {infoError}
                       </p>
+                    )}
+
+                    {/* Amenities & Property Features */}
+                    {combinedAmenities.length > 0 && (
+                      <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5 space-y-3">
+                        <h4 className="text-xs font-semibold text-[#1C3B2E] tracking-wide">
+                          {isHi ? 'सुविधाएँ और विशेषताएँ' : 'Amenities & Features'}
+                        </h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                          {combinedAmenities.map((amenity) => (
+                            <div
+                              key={amenity}
+                              className="flex items-center gap-2 text-xs text-[#1A1D1B] bg-[#F7F4EE] border border-[#EFEAE0] rounded-lg px-3 py-2"
+                            >
+                              <CheckCircle2
+                                className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>{amenity}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     )}
 
                     {/* Highlights */}
@@ -375,6 +648,90 @@ export function PlaceDetailModal({
                             <li key={idx}>{item}</li>
                           ))}
                         </ul>
+                      </div>
+                    )}
+
+                    {/* Weekly Opening Hours */}
+                    {resolvedWeekdayHours.length > 0 && (
+                      <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5 space-y-2.5">
+                        <div className="flex items-center gap-2 text-xs font-semibold text-[#1C3B2E]">
+                          <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>{isHi ? 'साप्ताहिक खुलने का समय' : 'Weekly Opening Hours'}</span>
+                        </div>
+                        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#1A1D1B]/90">
+                          {resolvedWeekdayHours.map((dayLine) => (
+                            <li
+                              key={dayLine}
+                              className="px-3 py-1.5 rounded-md bg-[#F7F4EE] border border-[#EFEAE0]"
+                            >
+                              {dayLine}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+
+                    {/* Guest Reviews right inside JAWAI CONNECT */}
+                    {googleDetails && googleDetails.reviews.length > 0 && (
+                      <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 p-4 sm:p-5 space-y-3">
+                        <div className="flex items-center justify-between gap-2">
+                          <h4 className="text-xs font-semibold text-[#1C3B2E] tracking-wide">
+                            {isHi ? 'यात्रियों की समीक्षाएँ (Guest Reviews)' : 'Recent Guest Reviews'}
+                          </h4>
+                          {resolvedGoogleMapsUrl && (
+                            <a
+                              href={resolvedGoogleMapsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs text-[#1C3B2E] hover:underline inline-flex items-center gap-1"
+                            >
+                              <span>{isHi ? 'सभी समीक्षाएँ देखें' : 'All on Google Maps'}</span>
+                              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                        <div className="space-y-3">
+                          {googleDetails.reviews.map((rev, idx) => (
+                            <article
+                              key={`${rev.authorName}-${idx}`}
+                              className="rounded-lg border border-[#DDD6C9]/80 bg-[#FDFCF9] p-3.5 space-y-1.5"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div className="flex items-center gap-2">
+                                  {rev.authorUri ? (
+                                    <a
+                                      href={rev.authorUri}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="font-semibold text-[#1A1D1B] hover:text-[#1C3B2E] hover:underline"
+                                    >
+                                      {rev.authorName}
+                                    </a>
+                                  ) : (
+                                    <span className="font-semibold text-[#1A1D1B]">
+                                      {rev.authorName}
+                                    </span>
+                                  )}
+                                  {typeof rev.rating === 'number' && (
+                                    <span className="inline-flex items-center gap-0.5 text-amber-600 font-semibold tabular-nums">
+                                      <Star
+                                        className="w-3 h-3 fill-amber-500 text-amber-500"
+                                        aria-hidden="true"
+                                      />
+                                      {rev.rating.toFixed(1)}
+                                    </span>
+                                  )}
+                                </div>
+                                {rev.relativeTime && (
+                                  <span className="text-[#4C524E]">{rev.relativeTime}</span>
+                                )}
+                              </div>
+                              <p className="text-xs sm:text-sm text-[#1A1D1B]/85 leading-relaxed">
+                                {rev.text}
+                              </p>
+                            </article>
+                          ))}
+                        </div>
                       </div>
                     )}
 
@@ -418,7 +775,7 @@ export function PlaceDetailModal({
                             >
                               <dt className="text-[#4C524E] truncate">{item.label}</dt>
                               <dd className="font-mono font-medium text-[#1A1D1B] tabular-nums shrink-0">
-                                {item.distanceKm.toFixed(1)} {lang === 'hi' ? 'किमी' : 'km'}
+                                {item.distanceKm.toFixed(1)} {isHi ? 'किमी' : 'km'}
                               </dd>
                             </div>
                           ))}
@@ -457,10 +814,9 @@ export function PlaceDetailModal({
                   <div>
                     <dt className="text-xs font-medium text-[#4C524E]">{t.placeModal.category}</dt>
                     <dd className="text-[#1A1D1B] font-medium mt-0.5">
-                      {t.categories.items[place.primaryCategory]?.shortLabel ?? place.osmTagLabel}
-                      <span className="ml-2 font-mono text-[11px] font-normal text-[#4C524E]">
-                        ({place.rawOsmTag})
-                      </span>
+                      {googleDetails?.primaryTypeDisplayName ||
+                        t.categories.items[place.primaryCategory]?.shortLabel ||
+                        place.osmTagLabel}
                     </dd>
                   </div>
 
@@ -563,7 +919,7 @@ export function PlaceDetailModal({
                     </div>
                   )}
 
-                  {resolvedTimings && (
+                  {resolvedTimings && resolvedWeekdayHours.length === 0 && (
                     <div className="sm:col-span-2">
                       <dt className="text-xs font-medium text-[#4C524E]">{t.placeModal.timings}</dt>
                       <dd className="text-[#1A1D1B] mt-0.5 flex items-start gap-1.5">
@@ -606,12 +962,21 @@ export function PlaceDetailModal({
                         onClick={() => onSelectAnotherPlace(other)}
                         className="text-left rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] hover:border-[#1C3B2E] px-3.5 py-2.5 transition-colors cursor-pointer"
                       >
-                        <p className="text-xs text-[#4C524E]">
-                          {t.categories.items[other.primaryCategory]?.shortLabel ?? other.osmTagLabel}{' '}
-                          ·{' '}
-                          <span className="tabular-nums">
-                            {dist.toFixed(1)} {lang === 'hi' ? 'किमी' : 'km'}
+                        <p className="text-xs text-[#4C524E] flex items-center justify-between gap-2">
+                          <span>
+                            {t.categories.items[other.primaryCategory]?.shortLabel ??
+                              other.osmTagLabel}{' '}
+                            ·{' '}
+                            <span className="tabular-nums">
+                              {dist.toFixed(1)} {isHi ? 'किमी' : 'km'}
+                            </span>
                           </span>
+                          {typeof other.rating === 'number' && (
+                            <span className="inline-flex items-center gap-0.5 font-medium text-[#1A1D1B] tabular-nums">
+                              <Star className="w-3 h-3 fill-amber-500 text-amber-500" aria-hidden="true" />
+                              {other.rating.toFixed(1)}
+                            </span>
+                          )}
                         </p>
                         <p className="text-sm font-medium text-[#1A1D1B] truncate mt-0.5">
                           {other.name}
@@ -623,13 +988,26 @@ export function PlaceDetailModal({
               )}
 
               {/* Grounded Public Sources */}
-              {richInfo && richInfo.sources.length > 0 && (
+              {((richInfo && richInfo.sources.length > 0) || resolvedGoogleMapsUrl) && (
                 <section className="space-y-2">
                   <h4 className="text-xs font-semibold text-[#4C524E]">
                     {t.placeModal.sourcesTitle}
                   </h4>
                   <ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
-                    {richInfo.sources.map((src) => (
+                    {resolvedGoogleMapsUrl && (
+                      <li>
+                        <a
+                          href={resolvedGoogleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-[#1C3B2E] hover:underline"
+                        >
+                          <span>Google Maps Listing</span>
+                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        </a>
+                      </li>
+                    )}
+                    {richInfo?.sources.map((src) => (
                       <li key={src.url}>
                         <a
                           href={src.url}
@@ -646,7 +1024,7 @@ export function PlaceDetailModal({
                 </section>
               )}
 
-              {/* Action Buttons */}
+              {/* Footer Action Buttons */}
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <button
                   type="button"
@@ -661,35 +1039,38 @@ export function PlaceDetailModal({
                 </button>
 
                 <a
-                  href={osmDirectionsUrl}
+                  href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="px-4 py-2.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <Navigation className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                  <span>{t.placeModal.directionsOsm}</span>
+                  <span>{isHi ? 'नेविगेशन / रास्ता' : 'Directions'}</span>
                 </a>
 
-                <a
-                  href={webSearchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-4 py-2.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
-                >
-                  <Globe className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                  <span>{t.placeModal.moreOnWeb}</span>
-                  <ExternalLink className="w-3 h-3 text-[#4C524E]" aria-hidden="true" />
-                </a>
+                {place.source !== 'google' && (
+                  <a
+                    href={place.osmUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2.5 rounded-lg text-xs font-medium text-[#1C3B2E] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>{t.placeModal.osmEntry}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
 
-                <a
-                  href={place.osmUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2.5 rounded-lg text-xs font-medium text-[#1C3B2E] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
-                >
-                  <span>{t.placeModal.osmEntry}</span>
-                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                </a>
+                {resolvedGoogleMapsUrl && (
+                  <a
+                    href={resolvedGoogleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2.5 rounded-lg text-xs font-medium text-[#1C3B2E] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>{isHi ? 'Google Maps पर देखें' : 'View on Google Maps'}</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </div>
           )}
