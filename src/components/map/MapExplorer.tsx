@@ -51,7 +51,19 @@ const RADIUS_OPTIONS = [
   { label: '40 km', meters: 40000 },
 ];
 
-const OSM_SPARSE_THRESHOLD = 15;
+const OSM_TOTAL_THRESHOLD = 35;
+const OSM_STAYS_SAFARI_THRESHOLD = 20;
+
+function needsGoogleEnrichment(list: OsmPlace[]): boolean {
+  const named = list.filter((p) => !p.isUnnamed);
+  if (named.length < OSM_TOTAL_THRESHOLD) return true;
+  const staysAndSafari = named.filter((p) =>
+    p.matchingCategories.some(
+      (c) => c === 'hotels' || c === 'resorts' || c === 'camping' || c === 'safari'
+    )
+  ).length;
+  return staysAndSafari < OSM_STAYS_SAFARI_THRESHOLD;
+}
 
 export function MapExplorer({
   area,
@@ -226,10 +238,9 @@ export function MapExplorer({
       if (controller.signal.aborted) return;
 
       // Automatically enrich with Google Maps Places API (New) whenever OpenStreetMap
-      // returns sparse results (< 15 named places, e.g. rural Bijapur/Bera) or failed.
-      const namedOsmCount = osmPlaces.filter((p) => !p.isUnnamed).length;
+      // has sparse stays/camps/safaris (< 20) or sparse total places (< 35), or failed.
       if (
-        (namedOsmCount < OSM_SPARSE_THRESHOLD || osmFailedError !== null) &&
+        (needsGoogleEnrichment(osmPlaces) || osmFailedError !== null) &&
         isGoogleConfigured &&
         !quotaExceededRef.current
       ) {
@@ -241,7 +252,7 @@ export function MapExplorer({
             setPlaces([]);
           }
         } else {
-          // Lazily load Google Maps SDK ONLY when OSM actually needed help
+          // Lazily load Google Maps SDK ONLY when OSM needs additional stays/places
           requestGoogleMapsLoad();
         }
       } else if (osmFailedError && osmPlaces.length === 0) {
@@ -267,9 +278,8 @@ export function MapExplorer({
     if (autoEnrichedAreaKeyRef.current === currentAreaKey) {
       return;
     }
-    const namedOsmCount = places.filter((p) => !p.isUnnamed).length;
     const manualRequested = manualGoogleRequestedKey === currentAreaKey;
-    if (manualRequested || namedOsmCount < OSM_SPARSE_THRESHOLD || (error && places.length === 0)) {
+    if (manualRequested || needsGoogleEnrichment(places) || (error && places.length === 0)) {
       if (manualRequested) setManualGoogleRequestedKey(null);
       void enrichWithGooglePlaces(area, places, currentAreaKey, false);
     }

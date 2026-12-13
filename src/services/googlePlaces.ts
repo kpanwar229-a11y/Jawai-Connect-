@@ -40,7 +40,7 @@ export function markGoogleQuotaExhausted(): void {
   tripMonthlyGoogleShutoff('api_quota', true);
 }
 
-function inspectAndHandleApiError(err: unknown, requestKey?: string): 'quota' | 'fatal' | 'other' {
+function inspectAndHandleApiError(err: unknown, requestKey?: string): 'quota' | 'field_or_perm' | 'fatal' | 'other' {
   const msg = err instanceof Error ? err.message : String(err || '');
   const status =
     typeof err === 'object' && err !== null && 'status' in err
@@ -53,27 +53,23 @@ function inspectAndHandleApiError(err: unknown, requestKey?: string): 'quota' | 
   const combined = `${msg} ${status} ${code}`;
 
   if (
-    /429|RESOURCE_EXHAUSTED|OVER_QUERY_LIMIT|OverQuotaMapError|QuotaExceededError|BillingNotEnabled|billing|quota/i.test(
+    /429|RESOURCE_EXHAUSTED|OVER_QUERY_LIMIT|OverQuotaMapError|QuotaExceededError|quota/i.test(
       combined
     )
   ) {
-    tripMonthlyGoogleShutoff(
-      /BillingNotEnabled|billing/i.test(combined) ? 'billing_disabled' : 'api_quota',
-      true
-    );
+    tripMonthlyGoogleShutoff('api_quota', true);
     if (requestKey) latchedFailedKeys.add(requestKey);
     return 'quota';
   }
 
-  if (/403|PERMISSION_DENIED|REQUEST_DENIED|ApiNotActivated|RefererNotAllowed|InvalidKey/i.test(combined)) {
+  if (/BillingNotEnabled|RefererNotAllowed|InvalidKey|ApiNotActivated/i.test(combined)) {
     tripMonthlyGoogleShutoff('billing_disabled', true);
     if (requestKey) latchedFailedKeys.add(requestKey);
     return 'fatal';
   }
 
-  if (/400|INVALID_ARGUMENT|INVALID_REQUEST/i.test(combined)) {
-    if (requestKey) latchedFailedKeys.add(requestKey);
-    return 'fatal';
+  if (/403|400|PERMISSION_DENIED|REQUEST_DENIED|INVALID_ARGUMENT|INVALID_REQUEST|field/i.test(combined)) {
+    return 'field_or_perm';
   }
 
   return 'other';
@@ -305,7 +301,7 @@ function mapGooglePlaceToOsmPlace(
   };
 }
 
-// Core search fields supported across standard and demo keys (avoids requesting restricted photo/review fields on search)
+// Full search fields (includes ratings, contact & hours where permitted by the active key)
 const SEARCH_FIELDS = [
   'id',
   'displayName',
@@ -321,7 +317,19 @@ const SEARCH_FIELDS = [
   'googleMapsURI',
   'businessStatus',
   'regularOpeningHours',
-  'editorialSummary',
+];
+
+// Universal fallback fields supported on every Places API (New) key tier (including Demo Keys)
+const SAFE_SEARCH_FIELDS = [
+  'id',
+  'displayName',
+  'location',
+  'formattedAddress',
+  'primaryType',
+  'primaryTypeDisplayName',
+  'types',
+  'googleMapsURI',
+  'businessStatus',
 ];
 
 /**
@@ -383,53 +391,83 @@ export async function fetchGooglePlacesNearby(
 
     // Call 1: Nearby Search (New) for lodging, resorts, camps, restaurants & attractions
     if (consumeGoogleQuota('placesSearch')) {
+      const nearbyBase = {
+        locationRestriction: {
+          center: { lat, lng },
+          radius: safeRadius,
+        },
+        includedTypes: [
+          'hotel',
+          'resort_hotel',
+          'lodging',
+          'campground',
+          'bed_and_breakfast',
+          'guest_house',
+          'restaurant',
+          'cafe',
+          'tourist_attraction',
+        ],
+        maxResultCount: 20,
+        language,
+        region: 'IN',
+      };
       try {
         const nearbyRes = await Place.searchNearby({
+          ...nearbyBase,
           fields: SEARCH_FIELDS,
-          locationRestriction: {
-            center: { lat, lng },
-            radius: safeRadius,
-          },
-          includedTypes: [
-            'hotel',
-            'resort_hotel',
-            'lodging',
-            'campground',
-            'bed_and_breakfast',
-            'guest_house',
-            'restaurant',
-            'cafe',
-            'tourist_attraction',
-          ],
-          maxResultCount: 20,
-          language,
-          region: 'IN',
         });
         addPlaces(nearbyRes?.places);
       } catch (err) {
         const kind = inspectAndHandleApiError(err, requestKey);
         if (kind === 'quota' || kind === 'fatal') return [];
+        if (kind === 'field_or_perm') {
+          try {
+            const fallbackRes = await Place.searchNearby({
+              ...nearbyBase,
+              fields: SAFE_SEARCH_FIELDS,
+            });
+            addPlaces(fallbackRes?.places);
+          } catch (err2) {
+            const kind2 = inspectAndHandleApiError(err2, requestKey);
+            if (kind2 === 'quota' || kind2 === 'fatal') return [];
+          }
+        }
       }
     }
 
-    // Call 2: Text Search (New) ONLY when Call 1 found fewer than 12 places (cuts monthly API usage in half)
+    // Call 2: Text Search (New) when Call 1 found fewer than 12 places
     if (!isGoogleShutoffActive() && mergedById.size < 12 && consumeGoogleQuota('placesSearch')) {
+      const textBase = {
+        textQuery: `hotel resort leopard camp safari near ${shortArea} Jawai Rajasthan`,
+        locationBias: {
+          center: { lat, lng },
+          radius: safeRadius,
+        },
+        maxResultCount: 20,
+        language,
+        region: 'IN',
+      };
       try {
         const textRes = await Place.searchByText({
-          textQuery: `hotel resort leopard camp safari near ${shortArea} Jawai Rajasthan`,
+          ...textBase,
           fields: SEARCH_FIELDS,
-          locationBias: {
-            center: { lat, lng },
-            radius: safeRadius,
-          },
-          maxResultCount: 20,
-          language,
-          region: 'IN',
         });
         addPlaces(textRes?.places);
       } catch (err) {
         const kind = inspectAndHandleApiError(err, requestKey);
         if ((kind === 'quota' || kind === 'fatal') && mergedById.size === 0) return [];
+        if (kind === 'field_or_perm') {
+          try {
+            const fallbackText = await Place.searchByText({
+              ...textBase,
+              fields: SAFE_SEARCH_FIELDS,
+            });
+            addPlaces(fallbackText?.places);
+          } catch (err2) {
+            const kind2 = inspectAndHandleApiError(err2, requestKey);
+            if ((kind2 === 'quota' || kind2 === 'fatal') && mergedById.size === 0) return [];
+          }
+        }
       }
     }
 
@@ -608,6 +646,29 @@ const CORE_DETAIL_FIELDS = [
   'servesVegetarianFood',
 ];
 
+const SAFE_DETAIL_FIELDS = [
+  'id',
+  'displayName',
+  'formattedAddress',
+  'nationalPhoneNumber',
+  'websiteURI',
+  'googleMapsURI',
+  'rating',
+  'userRatingCount',
+  'businessStatus',
+  'primaryTypeDisplayName',
+  'regularOpeningHours',
+];
+
+const BASIC_DETAIL_FIELDS = [
+  'id',
+  'displayName',
+  'formattedAddress',
+  'googleMapsURI',
+  'businessStatus',
+  'primaryTypeDisplayName',
+];
+
 /**
  * Fetches rich on-site place details (summary, ratings, phone, website, weekly hours,
  * amenities, and photos/reviews when permitted by the active API key) using Places API (New).
@@ -689,8 +750,20 @@ export async function fetchGooglePlaceDetails(
         return null;
       }
 
-      // 1. Fetch core rich details (supported on Demo Key & full projects)
-      await targetPlace.fetchFields({ fields: CORE_DETAIL_FIELDS });
+      // 1. Fetch rich details with graceful field-tier fallback so Demo Keys never fail
+      try {
+        await targetPlace.fetchFields({ fields: CORE_DETAIL_FIELDS });
+      } catch (err) {
+        const kind = inspectAndHandleApiError(err, cacheKey);
+        if (kind === 'quota' || kind === 'fatal') return null;
+        try {
+          await targetPlace.fetchFields({ fields: SAFE_DETAIL_FIELDS });
+        } catch (err2) {
+          const kind2 = inspectAndHandleApiError(err2, cacheKey);
+          if (kind2 === 'quota' || kind2 === 'fatal') return null;
+          await targetPlace.fetchFields({ fields: BASIC_DETAIL_FIELDS });
+        }
+      }
 
       let isOpenNow: boolean | undefined;
       try {

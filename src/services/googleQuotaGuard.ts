@@ -36,7 +36,7 @@ interface QuotaGuardState {
   dailyCounts: Record<GoogleQuotaSku, number>; // Daily counts
 }
 
-const STORAGE_KEY = 'jawai_gmp_quota_guard_v3';
+const STORAGE_KEY = 'jawai_gmp_quota_guard_v4';
 
 export const MONTHLY_FREE_CAPS: Record<GoogleQuotaSku, number> = {
   mapLoads: 9800,
