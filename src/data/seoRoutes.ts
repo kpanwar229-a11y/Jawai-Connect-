@@ -1521,6 +1521,9 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/dam-status">Dam Water Level</a>',
     '<a href="/trip-pass">Trip Pass &amp; Zones</a>',
     '<a href="/rabari-heritage">Rabari Heritage</a>',
+    '<a href="/day-trips">Day Trips &amp; Temples</a>',
+    '<a href="/essentials">Travel Essentials</a>',
+    '<a href="/reviews">Traveler Reviews</a>',
     '<a href="/guide/about-jawai">Travel Guide</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/list-property">List Your Property</a>',
@@ -1640,7 +1643,15 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
               .join('')}</section>`
         )
         .join('');
-      innerHtml = `<article><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.excerpt)}</p>${sectionsHtml}</article>`;
+      const relatedLinks = getPublishedArticles(now)
+        .filter((a) => a.slug !== article.slug)
+        .slice(0, 4)
+        .map((a) => `<li><a href="/articles/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a></li>`)
+        .join('');
+      const guideLink = article.relatedGuideSlug
+        ? `<p><a href="/guide/${escapeHtml(article.relatedGuideSlug)}">Read the full related Jawai regional guide</a></p>`
+        : '';
+      innerHtml = `<article><h1>${escapeHtml(article.title)}</h1><p>${escapeHtml(article.excerpt)}</p>${sectionsHtml}</article><aside>${guideLink}<h2>More Jawai Guides</h2><ul>${relatedLinks}</ul></aside>`;
     }
   } else if (normalized === '/about') {
     innerHtml = `<h1>About JAWAI CONNECT</h1><p>An independent, open-data tourism discovery directory and original travel guide for Jawai Dam, Bera, and Pali district, Rajasthan powered by OpenStreetMap.</p>`;

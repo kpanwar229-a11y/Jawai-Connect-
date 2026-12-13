@@ -49,11 +49,50 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
   );
 
   if (article) {
-    const related = publishedArticles.filter((a) => a.slug !== article.slug).slice(0, 2);
+    const others = publishedArticles.filter((a) => a.slug !== article.slug);
+    const sameGuideOrTopic = others.filter(
+      (a) => a.topic === article.topic || (article.relatedGuideSlug && a.relatedGuideSlug === article.relatedGuideSlug)
+    );
+    const remaining = others.filter((a) => !sameGuideOrTopic.some((s) => s.slug === a.slug));
+    const related = [...sameGuideOrTopic, ...remaining].slice(0, 4);
+
     const rawRelatedGuide = article.relatedGuideSlug
       ? getGuideBySlug(article.relatedGuideSlug)
       : undefined;
     const relatedGuide = rawRelatedGuide ? getLocalizedGuide(rawRelatedGuide, lang) : undefined;
+
+    const topicHubLinks = [
+      {
+        path: '/dam-status',
+        label: lang === 'hi' ? 'जवाई बांध जलस्तर व सफारी घड़ी' : 'Dam Water Level & Safari Clock',
+        sub: lang === 'hi' ? '61.25 फीट गेज और 13 फाटक' : '61.25 ft gauge & 13 gates',
+      },
+      {
+        path: '/trip-pass',
+        label: lang === 'hi' ? 'कहाँ रुकें (बेरा/पेरवा/सेणा) + पास' : 'Where to Stay & Trip Pass',
+        sub: lang === 'hi' ? '5 ज़ोन तुलना और PNG पास' : '5-zone comparison & PNG card',
+      },
+      {
+        path: '/rabari-heritage',
+        label: lang === 'hi' ? 'रबारी विरासत और मारवाड़ी बोली' : 'Rabari Heritage & Marwari Audio',
+        sub: lang === 'hi' ? 'सह-अस्तित्व और 14 वाक्य' : 'Coexistence & 14 voice phrases',
+      },
+      {
+        path: '/day-trips',
+        label: lang === 'hi' ? 'रणकपुर, कुंभलगढ़ व मंदिर रूट' : 'Ranakpur, Kumbhalgarh & Temples',
+        sub: lang === 'hi' ? 'आसपास के 1-दिन के सर्किट' : '1-day circuits around Jawai',
+      },
+      {
+        path: '/essentials',
+        label: lang === 'hi' ? 'एटीएम, पेट्रोल पंप व पैकिंग गाइड' : 'ATMs, Fuel & Photography Tips',
+        sub: lang === 'hi' ? 'आपातकालीन नंबर व चेकलिस्ट' : 'Helplines & gear checklist',
+      },
+      {
+        path: '/map',
+        label: lang === 'hi' ? 'जवाई लाइव मैप और होटल खोजें' : 'Jawai Live Interactive Map',
+        sub: lang === 'hi' ? 'बेरा, कैंप व रेलवे स्टेशन' : 'Bera camps & rail stations',
+      },
+    ];
 
     return (
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
@@ -182,6 +221,34 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               </a>
             </div>
           </aside>
+
+          {/* Internal Topic-Hub Strip across Core Interactive Jawai Tools */}
+          <nav
+            aria-label={lang === 'hi' ? 'जवाई के प्रमुख टूल और गाइड' : 'Explore Live Jawai Tools & Guides'}
+            className="mt-8 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6"
+          >
+            <h2 className="font-serif text-lg font-medium text-[#1A1D1B] mb-4">
+              {lang === 'hi' ? 'जवाई के लाइव टूल और आवश्यक गाइड' : 'Explore Live Jawai Tools & Guides'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {topicHubLinks.map((hub) => (
+                <a
+                  key={hub.path}
+                  href={hub.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(hub.path);
+                  }}
+                  className="group rounded-lg border border-[#DDD6C9] bg-[#FAF7F2] px-4 py-3 hover:border-[#1C3B2E] transition-colors block"
+                >
+                  <p className="text-sm font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                    {hub.label}
+                  </p>
+                  <p className="text-xs text-[#4C524E] mt-0.5">{hub.sub}</p>
+                </a>
+              ))}
+            </div>
+          </nav>
         </article>
 
         <section className="mt-14 pt-8 border-t border-[#DDD6C9]">
@@ -244,13 +311,15 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           </p>
         </div>
 
-        {/* Clean Weekly Editorial Publication Note + RSS Feed */}
+        {/* Clean Editorial Library Note + RSS Feed */}
         <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5 max-w-md space-y-2">
           <div className="flex items-center justify-between gap-3">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E]">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {lang === 'hi' ? 'साप्ताहिक जवाई जर्नल (हर सोमवार)' : 'Weekly Jawai Journal · Every Monday'}
+                {lang === 'hi'
+                  ? `जवाई ट्रैवल जर्नल · ${publishedArticles.length} गाइड उपलब्ध`
+                  : `Jawai Travel Journal · ${publishedArticles.length} Guides Live`}
               </span>
             </span>
             <a
@@ -263,13 +332,15 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               <span>RSS</span>
             </a>
           </div>
-          {nextEdition && (
-            <p className="text-xs text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
+          <p className="text-xs text-[#4C524E] leading-relaxed">
+            {nextEdition
+              ? lang === 'hi'
                 ? `अगला लेख (${formatEditorialDate(nextEdition.publishedAt, lang)}): ${nextEdition.title}`
-                : `Next scheduled edition (${formatEditorialDate(nextEdition.publishedAt, lang)}): ${nextEdition.title}`}
-            </p>
-          )}
+                : `Next scheduled edition (${formatEditorialDate(nextEdition.publishedAt, lang)}): ${nextEdition.title}`
+              : lang === 'hi'
+                ? 'सफारी, जवाई बांध जलस्तर, स्टे ज़ोन, ट्रेन-रोड रूट, मौसम, फोटोग्राफी और रबारी संस्कृति पर संपूर्ण गाइड।'
+                : 'Complete coverage across leopard safari, dam water level, stay zones, road/rail routes, weather, photography & Rabari culture.'}
+          </p>
         </div>
       </div>
 
