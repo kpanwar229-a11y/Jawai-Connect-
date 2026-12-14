@@ -948,6 +948,43 @@ export function PlaceDetailModal({
                 </dl>
               </section>
 
+              {/* Free Google Maps Location Preview (works outside AI Studio & without API key) */}
+              {!place.isDemo && Number.isFinite(place.lat) && Number.isFinite(place.lng) && (
+                <section className="space-y-2.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                      {isHi ? 'Google Maps पर लोकेशन' : 'Location on Google Maps'}
+                    </h3>
+                    <a
+                      href={
+                        resolvedGoogleMapsUrl ||
+                        `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                          resolvedAddress ? `${place.name}, ${resolvedAddress}` : `${place.name} ${place.lat.toFixed(5)},${place.lng.toFixed(5)}`
+                        )}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+                    >
+                      <span>{isHi ? 'रिव्यू व फ़ोटो Google Maps में देखें' : 'Reviews & Photos on Google Maps'}</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <div className="rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0] h-56 sm:h-64">
+                    <iframe
+                      src={`https://maps.google.com/maps?q=${encodeURIComponent(
+                        resolvedAddress ? `${place.name}, ${resolvedAddress}` : place.name
+                      )}&ll=${place.lat.toFixed(5)},${place.lng.toFixed(5)}&z=15&hl=${isHi ? 'hi' : 'en'}&output=embed`}
+                      title={`${place.name} Google Maps location`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="w-full h-full border-0"
+                      allowFullScreen
+                    />
+                  </div>
+                </section>
+              )}
+
               {/* Nearby Mapped Places */}
               {nearbySuggestions.length > 0 && onSelectAnotherPlace && (
                 <section className="space-y-3">

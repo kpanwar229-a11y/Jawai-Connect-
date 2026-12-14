@@ -23,6 +23,7 @@ import { EXPLORE_CATEGORIES } from '../../data/categories';
 import { JAWAI_VILLAGES } from '../../data/villages';
 import { JawaiLeafletMap } from './JawaiLeafletMap';
 import { JawaiGoogleMap } from './JawaiGoogleMap';
+import { JawaiFreeGoogleMapEmbed } from './JawaiFreeGoogleMapEmbed';
 import { PlaceCard } from './PlaceCard';
 import { PlaceDetailModal } from './PlaceDetailModal';
 import { useLanguage } from '../../context/LanguageContext';
@@ -98,6 +99,7 @@ export function MapExplorer({
   const [googleEnrichedKey, setGoogleEnrichedKey] = useState<string | null>(null);
 
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [mapViewChoice, setMapViewChoice] = useState<'auto' | 'google_free' | 'osm'>('auto');
   const [detailPlace, setDetailPlace] = useState<OsmPlace | null>(null);
   const [detailTab, setDetailTab] = useState<'info' | 'website'>('info');
   const [mobileTab, setMobileTab] = useState<'map' | 'results'>('map');
@@ -502,6 +504,14 @@ export function MapExplorer({
     [visibleBasePlaces, quotaExceeded, isGoogleConfigured]
   );
 
+  const activeMapEngine: 'google_js' | 'google_free' | 'osm' = useMemo(() => {
+    if (mapViewChoice === 'google_free') return 'google_free';
+    if (mapViewChoice === 'osm') return 'osm';
+    if (hasGooglePlaces) return 'google_js';
+    if (!isGoogleConfigured || quotaExceeded) return 'google_free';
+    return 'osm';
+  }, [mapViewChoice, hasGooglePlaces, isGoogleConfigured, quotaExceeded]);
+
   const categoryCounts = useMemo(() => {
     const counts: Record<PlaceCategory, number> = {
       all: visibleBasePlaces.length,
@@ -535,6 +545,14 @@ export function MapExplorer({
       );
     });
   }, [visibleBasePlaces, activeCategory, keyword]);
+
+  const selectedPlace = useMemo(
+    () =>
+      filteredPlaces.find((p) => p.id === selectedPlaceId) ??
+      visibleBasePlaces.find((p) => p.id === selectedPlaceId) ??
+      null,
+    [filteredPlaces, visibleBasePlaces, selectedPlaceId]
+  );
 
   const handleSelectPlace = (place: OsmPlace) => {
     setSelectedPlaceId(place.id);
@@ -959,55 +977,112 @@ export function MapExplorer({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Map Column */}
         <div
-          className={`lg:col-span-7 xl:col-span-8 relative ${
+          className={`lg:col-span-7 xl:col-span-8 space-y-2.5 ${
             mobileTab === 'map' ? 'block' : 'hidden lg:block'
           }`}
         >
-          {pannedCenter && !loading && (
-            <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20">
+          {/* Map Layer Switcher: Free Google Maps View vs OpenStreetMap */}
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] px-3 py-2">
+            <div
+              className="inline-flex items-center rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-0.5"
+              role="group"
+              aria-label={lang === 'hi' ? 'मैप चुनें' : 'Select map source'}
+            >
               <button
                 type="button"
-                onClick={handleSearchPannedArea}
-                className="px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium shadow-md hover:bg-[#274E3E] transition-colors whitespace-nowrap cursor-pointer"
+                onClick={() => setMapViewChoice(hasGooglePlaces ? 'auto' : 'google_free')}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  activeMapEngine === 'google_js' || activeMapEngine === 'google_free'
+                    ? 'bg-[#1C3B2E] text-[#FDFCF9] shadow-xs'
+                    : 'text-[#4C524E] hover:text-[#1A1D1B]'
+                }`}
               >
-                {t.mapExplorer.searchThisArea}
+                {lang === 'hi' ? 'Google Maps (लाइव)' : 'Google Maps (Live)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMapViewChoice('osm')}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                  activeMapEngine === 'osm'
+                    ? 'bg-[#1C3B2E] text-[#FDFCF9] shadow-xs'
+                    : 'text-[#4C524E] hover:text-[#1A1D1B]'
+                }`}
+              >
+                OpenStreetMap
               </button>
             </div>
-          )}
 
-          {hasGooglePlaces ? (
-            <JawaiGoogleMap
-              centerArea={area}
-              places={filteredPlaces}
-              selectedPlaceId={selectedPlaceId}
-              onSelectPlace={(place) => setSelectedPlaceId(place.id)}
-              onClearSelection={() => setSelectedPlaceId(null)}
-              onOpenDetails={(place, tab = 'info') => {
-                setDetailTab(tab);
-                setDetailPlace(place);
-              }}
-              onViewportMoved={handleViewportMoved}
-              onReportCorrection={onReportCorrection}
-              userLocation={userLocation}
-              heightClass={mapHeight}
-            />
-          ) : (
-            <JawaiLeafletMap
-              centerArea={area}
-              places={filteredPlaces}
-              selectedPlaceId={selectedPlaceId}
-              onSelectPlace={(place) => setSelectedPlaceId(place.id)}
-              onOpenDetails={(place, tab = 'info') => {
-                setDetailTab(tab);
-                setDetailPlace(place);
-              }}
-              onViewportMoved={handleViewportMoved}
-              onReportCorrection={onReportCorrection}
-              userLocation={userLocation}
-              heightClass={mapHeight}
-              isVisible={mobileTab === 'map'}
-            />
-          )}
+            <p className="text-[11px] text-[#4C524E]">
+              {activeMapEngine === 'google_free'
+                ? lang === 'hi'
+                  ? 'इस क्षेत्र के Google पर लिस्टेड सभी होटल्स, रिसॉर्ट्स व कैंप्स — पिन पर टैप करें'
+                  : 'All Google-listed hotels, resorts & camps in this area — tap any pin for info'
+                : activeMapEngine === 'google_js'
+                  ? lang === 'hi'
+                    ? 'OpenStreetMap + Google Maps इंटरैक्टिव व्यू'
+                    : 'Interactive OpenStreetMap + Google Maps view'
+                  : lang === 'hi'
+                    ? 'ओपनस्ट्रीमैप इंटरैक्टिव पिन और डायरेक्ट लिस्ट'
+                    : 'Interactive OpenStreetMap pins synced with results'}
+            </p>
+          </div>
+
+          <div className="relative">
+            {pannedCenter && !loading && activeMapEngine !== 'google_free' && (
+              <div className="absolute top-3 left-1/2 -translate-x-1/2 z-20">
+                <button
+                  type="button"
+                  onClick={handleSearchPannedArea}
+                  className="px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium shadow-md hover:bg-[#274E3E] transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  {t.mapExplorer.searchThisArea}
+                </button>
+              </div>
+            )}
+
+            {activeMapEngine === 'google_js' ? (
+              <JawaiGoogleMap
+                centerArea={area}
+                places={filteredPlaces}
+                selectedPlaceId={selectedPlaceId}
+                onSelectPlace={(place) => setSelectedPlaceId(place.id)}
+                onClearSelection={() => setSelectedPlaceId(null)}
+                onOpenDetails={(place, tab = 'info') => {
+                  setDetailTab(tab);
+                  setDetailPlace(place);
+                }}
+                onViewportMoved={handleViewportMoved}
+                onReportCorrection={onReportCorrection}
+                userLocation={userLocation}
+                heightClass={mapHeight}
+              />
+            ) : activeMapEngine === 'google_free' ? (
+              <JawaiFreeGoogleMapEmbed
+                centerArea={area}
+                activeCategory={activeCategory}
+                keyword={keyword}
+                selectedPlace={selectedPlace}
+                onClearSelectedPlace={() => setSelectedPlaceId(null)}
+                heightClass={mapHeight}
+              />
+            ) : (
+              <JawaiLeafletMap
+                centerArea={area}
+                places={filteredPlaces}
+                selectedPlaceId={selectedPlaceId}
+                onSelectPlace={(place) => setSelectedPlaceId(place.id)}
+                onOpenDetails={(place, tab = 'info') => {
+                  setDetailTab(tab);
+                  setDetailPlace(place);
+                }}
+                onViewportMoved={handleViewportMoved}
+                onReportCorrection={onReportCorrection}
+                userLocation={userLocation}
+                heightClass={mapHeight}
+                isVisible={mobileTab === 'map'}
+              />
+            )}
+          </div>
         </div>
 
         {/* Results List Column */}
