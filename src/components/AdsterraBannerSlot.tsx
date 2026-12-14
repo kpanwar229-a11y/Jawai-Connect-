@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 export type AdsterraBannerVariant =
   | 'banner-320x50'
   | 'banner-468x60'
+  | 'banner-728x90'
   | 'rect-300x250'
   | 'skyscraper-160x300'
   | 'skyscraper-160x600'
@@ -36,6 +37,14 @@ const BANNER_CONFIGS: Record<ConcreteBannerVariant, BannerConfig> = {
     src: 'https://bauval.org/22/efbe87bdde1bf8216364ae5665653a7f',
     sizeClass: 'w-[468px] min-h-[60px]',
     title: 'Sponsored banner 468x60',
+  },
+  'banner-728x90': {
+    key: '70cb1d2ebaf958b9ab6516959904caf1',
+    width: 728,
+    height: 90,
+    src: 'https://bauval.org/22/70cb1d2ebaf958b9ab6516959904caf1',
+    sizeClass: 'w-[728px] min-h-[90px]',
+    title: 'Sponsored banner 728x90',
   },
   'rect-300x250': {
     key: 'e1ed9a1bb3d91d182ae7ef093605027b',
@@ -145,16 +154,21 @@ export function AdsterraBannerSlot({ variant, className = '' }: AdsterraBannerSl
   const [isOnline, setIsOnline] = useState<boolean>(() =>
     typeof navigator === 'undefined' ? true : navigator.onLine
   );
-  const [isWideScreen, setIsWideScreen] = useState<boolean>(() =>
-    typeof window === 'undefined' ? false : window.matchMedia('(min-width: 640px)').matches
-  );
+  const [viewportTier, setViewportTier] = useState<'mobile' | 'tablet' | 'desktop'>(() => {
+    if (typeof window === 'undefined') return 'mobile';
+    if (window.matchMedia('(min-width: 780px)').matches) return 'desktop';
+    if (window.matchMedia('(min-width: 500px)').matches) return 'tablet';
+    return 'mobile';
+  });
   const [shouldRender, setShouldRender] = useState(false);
 
   const resolvedVariant: ConcreteBannerVariant =
     variant === 'responsive-leaderboard'
-      ? isWideScreen
-        ? 'banner-468x60'
-        : 'banner-320x50'
+      ? viewportTier === 'desktop'
+        ? 'banner-728x90'
+        : viewportTier === 'tablet'
+          ? 'banner-468x60'
+          : 'banner-320x50'
       : variant;
 
   const config = BANNER_CONFIGS[resolvedVariant];
@@ -172,11 +186,24 @@ export function AdsterraBannerSlot({ variant, className = '' }: AdsterraBannerSl
 
   useEffect(() => {
     if (variant !== 'responsive-leaderboard' || typeof window === 'undefined') return;
-    const mq = window.matchMedia('(min-width: 640px)');
-    const handleChange = (e: MediaQueryListEvent) => setIsWideScreen(e.matches);
-    setIsWideScreen(mq.matches);
-    mq.addEventListener('change', handleChange);
-    return () => mq.removeEventListener('change', handleChange);
+    const desktopMq = window.matchMedia('(min-width: 780px)');
+    const tabletMq = window.matchMedia('(min-width: 500px)');
+    const updateTier = () => {
+      if (desktopMq.matches) {
+        setViewportTier('desktop');
+      } else if (tabletMq.matches) {
+        setViewportTier('tablet');
+      } else {
+        setViewportTier('mobile');
+      }
+    };
+    updateTier();
+    desktopMq.addEventListener('change', updateTier);
+    tabletMq.addEventListener('change', updateTier);
+    return () => {
+      desktopMq.removeEventListener('change', updateTier);
+      tabletMq.removeEventListener('change', updateTier);
+    };
   }, [variant]);
 
   useEffect(() => {

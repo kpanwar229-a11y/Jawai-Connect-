@@ -51,6 +51,7 @@ export function NativeAdBanner() {
     if (!existing) {
       const script = document.createElement('script');
       script.async = true;
+      script.setAttribute('fetchpriority', 'high');
       script.setAttribute('data-cfasync', 'false');
       script.setAttribute(AD_SCRIPT_ATTR, AD_CONTAINER_ID);
       script.src = AD_SCRIPT_SRC;

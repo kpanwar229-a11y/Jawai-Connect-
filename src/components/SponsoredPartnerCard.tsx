@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ExternalLink, Tag } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 
-const PARTNER_DEALS_SMARTLINK_URL = 'https://asiafilm.org/4/b90d13c72293928f8ed63dbee2fd4631';
+const PARTNER_DEALS_SMARTLINK_URL = 'https://araplhn.org/4/a9af1ad4c83c6adadb9e34317e107741';
 
 interface SponsoredPartnerCardProps {
   className?: string;
