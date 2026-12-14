@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Compass,
+  ExternalLink,
   List,
   Loader2,
   LocateFixed,
@@ -554,6 +555,37 @@ export function MapExplorer({
     [filteredPlaces, visibleBasePlaces, selectedPlaceId]
   );
 
+  const googleFreeSearchUrl = useMemo(() => {
+    const cleanArea =
+      !area.label ||
+      /^map area\s*\(/i.test(area.label) ||
+      /^मैप क्षेत्र/i.test(area.label) ||
+      /^near your location/i.test(area.label) ||
+      /^जवाई में आपके पास/i.test(area.label)
+        ? 'Jawai, Pali, Rajasthan'
+        : /rajasthan|राजस्थान/i.test(area.label)
+          ? area.label
+          : /pali|पाली/i.test(area.label)
+            ? `${area.label}, Rajasthan`
+            : `${area.label}, Pali, Rajasthan`;
+    const catTerm =
+      keyword.trim() ||
+      (activeCategory === 'hotels'
+        ? 'hotels'
+        : activeCategory === 'resorts'
+          ? 'resorts'
+          : activeCategory === 'safari'
+            ? 'leopard safari'
+            : activeCategory === 'camping'
+              ? 'camps and resorts'
+              : activeCategory === 'restaurants'
+                ? 'restaurants'
+                : activeCategory === 'tourist_places'
+                  ? 'tourist places'
+                  : 'hotels resorts camps');
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${catTerm} near ${cleanArea}`)}`;
+  }, [area.label, activeCategory, keyword]);
+
   const handleSelectPlace = (place: OsmPlace) => {
     setSelectedPlaceId(place.id);
     if (window.innerWidth < 1024) {
@@ -990,7 +1022,22 @@ export function MapExplorer({
             >
               <button
                 type="button"
-                onClick={() => setMapViewChoice(hasGooglePlaces ? 'auto' : 'google_free')}
+                onClick={() => {
+                  if (hasGooglePlaces) {
+                    setMapViewChoice('auto');
+                  } else {
+                    setMapViewChoice('google_free');
+                    if (
+                      isGoogleConfigured &&
+                      !quotaExceeded &&
+                      placesLib &&
+                      !loadingGoogle &&
+                      googleEnrichedKey !== currentAreaKey
+                    ) {
+                      void enrichWithGooglePlaces(area, visibleBasePlaces, currentAreaKey, false);
+                    }
+                  }
+                }}
                 className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   activeMapEngine === 'google_js' || activeMapEngine === 'google_free'
                     ? 'bg-[#1C3B2E] text-[#FDFCF9] shadow-xs'
@@ -1091,6 +1138,45 @@ export function MapExplorer({
             mobileTab === 'results' ? 'block' : 'hidden lg:block'
           }`}
         >
+          {/* In Free Google Maps (Live) mode without Places API data, clearly surface Google Maps results link */}
+          {activeMapEngine === 'google_free' && !hasGooglePlaces && !loading && (
+            <div className="rounded-xl border border-[#1C3B2E]/30 bg-[#E8EFEA]/70 p-3.5 space-y-2.5">
+              <div className="space-y-1">
+                <p className="text-xs font-semibold text-[#1C3B2E]">
+                  {lang === 'hi'
+                    ? `Google Maps लिस्ट — ${area.label}`
+                    : `Google Maps Results — ${area.label}`}
+                </p>
+                <p className="text-xs text-[#1A1D1B]/85 leading-relaxed">
+                  {lang === 'hi'
+                    ? 'फ्री (बिना कार्ड) मोड में Google पर लिस्टेड सभी होटल्स व रिसॉर्ट्स Map View के अंदर दिखते हैं; नीचे OpenStreetMap से मिली जगहें दिखाई जा रही हैं।'
+                    : 'In free no-card mode, all Google-listed hotels & resorts appear inside Map View (Google Maps Live); OpenStreetMap places are listed below.'}
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMobileTab('map')}
+                  className="lg:hidden px-3 py-1.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                >
+                  <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>{lang === 'hi' ? 'मैप पर Google होटल्स देखें' : 'View on Google Map'}</span>
+                </button>
+                <a
+                  href={googleFreeSearchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg border border-[#1C3B2E]/35 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:bg-[#F7F4EE] inline-flex items-center gap-1.5 transition-colors"
+                >
+                  <span>
+                    {lang === 'hi' ? 'Google Maps में पूरी लिस्ट खोलें' : 'Open Full Google List'}
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+          )}
+
           {loading ? (
             <div className="space-y-3" aria-live="polite" aria-busy="true">
               {[0, 1, 2, 3].map((idx) => (

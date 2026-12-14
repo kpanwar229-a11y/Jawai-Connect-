@@ -248,10 +248,10 @@ function mapGooglePlaceToOsmPlace(
   centerLat: number,
   centerLng: number
 ): OsmPlace | null {
-  const id = place.id;
   const name = (place.displayName || '').trim();
   const coords = extractLocationLatLng(place.location);
-  if (!id || !name || !coords) return null;
+  if (!name || !coords) return null;
+  const id = place.id || `${name.toLowerCase().replace(/[^a-z0-9]+/g, '_')}_${coords.lat.toFixed(4)}_${coords.lng.toFixed(4)}`;
 
   const classified = classifyGooglePlace(
     name,
@@ -332,6 +332,14 @@ const SAFE_SEARCH_FIELDS = [
   'businessStatus',
 ];
 
+// Minimal fields from official Place.searchNearby / Place.searchByText documentation
+const MINIMAL_SEARCH_FIELDS = [
+  'displayName',
+  'location',
+  'formattedAddress',
+  'googleMapsURI',
+];
+
 /**
  * Queries Places API (New) via Maps JS SDK (`Place.searchNearby` + `Place.searchByText`)
  * to enrich areas where OpenStreetMap has sparse rural coverage (e.g. Bijapur, Bera, Sena).
@@ -409,7 +417,7 @@ export async function fetchGooglePlacesNearby(
         ],
         maxResultCount: 20,
         language,
-        region: 'IN',
+        region: 'in',
       };
       try {
         const nearbyRes = await Place.searchNearby({
@@ -420,16 +428,26 @@ export async function fetchGooglePlacesNearby(
       } catch (err) {
         const kind = inspectAndHandleApiError(err, requestKey);
         if (kind === 'quota' || kind === 'fatal') return [];
-        if (kind === 'field_or_perm') {
+        try {
+          const fallbackRes = await Place.searchNearby({
+            ...nearbyBase,
+            fields: SAFE_SEARCH_FIELDS,
+          });
+          addPlaces(fallbackRes?.places);
+        } catch (err2) {
+          const kind2 = inspectAndHandleApiError(err2, requestKey);
+          if (kind2 === 'quota' || kind2 === 'fatal') return [];
           try {
-            const fallbackRes = await Place.searchNearby({
-              ...nearbyBase,
-              fields: SAFE_SEARCH_FIELDS,
+            const minimalRes = await Place.searchNearby({
+              locationRestriction: nearbyBase.locationRestriction,
+              includedPrimaryTypes: ['hotel', 'resort_hotel', 'lodging', 'restaurant', 'tourist_attraction'],
+              maxResultCount: 20,
+              fields: MINIMAL_SEARCH_FIELDS,
             });
-            addPlaces(fallbackRes?.places);
-          } catch (err2) {
-            const kind2 = inspectAndHandleApiError(err2, requestKey);
-            if (kind2 === 'quota' || kind2 === 'fatal') return [];
+            addPlaces(minimalRes?.places);
+          } catch (err3) {
+            const kind3 = inspectAndHandleApiError(err3, requestKey);
+            if (kind3 === 'quota' || kind3 === 'fatal') return [];
           }
         }
       }
@@ -445,7 +463,7 @@ export async function fetchGooglePlacesNearby(
         },
         maxResultCount: 20,
         language,
-        region: 'IN',
+        region: 'in',
       };
       try {
         const textRes = await Place.searchByText({
@@ -456,16 +474,26 @@ export async function fetchGooglePlacesNearby(
       } catch (err) {
         const kind = inspectAndHandleApiError(err, requestKey);
         if ((kind === 'quota' || kind === 'fatal') && mergedById.size === 0) return [];
-        if (kind === 'field_or_perm') {
+        try {
+          const fallbackText = await Place.searchByText({
+            ...textBase,
+            fields: SAFE_SEARCH_FIELDS,
+          });
+          addPlaces(fallbackText?.places);
+        } catch (err2) {
+          const kind2 = inspectAndHandleApiError(err2, requestKey);
+          if ((kind2 === 'quota' || kind2 === 'fatal') && mergedById.size === 0) return [];
           try {
-            const fallbackText = await Place.searchByText({
-              ...textBase,
-              fields: SAFE_SEARCH_FIELDS,
+            const minimalText = await Place.searchByText({
+              textQuery: textBase.textQuery,
+              locationBias: { lat, lng },
+              maxResultCount: 20,
+              fields: MINIMAL_SEARCH_FIELDS,
             });
-            addPlaces(fallbackText?.places);
-          } catch (err2) {
-            const kind2 = inspectAndHandleApiError(err2, requestKey);
-            if ((kind2 === 'quota' || kind2 === 'fatal') && mergedById.size === 0) return [];
+            addPlaces(minimalText?.places);
+          } catch (err3) {
+            const kind3 = inspectAndHandleApiError(err3, requestKey);
+            if ((kind3 === 'quota' || kind3 === 'fatal') && mergedById.size === 0) return [];
           }
         }
       }

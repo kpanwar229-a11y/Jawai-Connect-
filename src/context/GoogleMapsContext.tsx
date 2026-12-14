@@ -61,7 +61,6 @@ function PlacesLibraryBridge({
 export function GoogleMapsProvider({ children }: { children: ReactNode }) {
   const { lang } = useLanguage();
   const [quotaExceeded, setQuotaExceeded] = useState<boolean>(() => isGoogleQuotaExhausted());
-  const [loadRequested, setLoadRequested] = useState<boolean>(false);
 
   useEffect(() => {
     syncServerGoogleQuotaState();
@@ -87,9 +86,8 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const requestGoogleMapsLoad = useCallback(() => {
-    if (!isGoogleQuotaExhausted() && isGoogleMapsApiKeyConfigured()) {
-      setLoadRequested(true);
-    }
+    // APIProvider is already mounted stably when configured & within free quota;
+    // actual billable map loads & Places calls remain gated by consumeGoogleQuota.
   }, []);
 
   const configured = isGoogleMapsApiKeyConfigured();
@@ -162,15 +160,14 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
     </div>
   ) : null;
 
-  // ZERO-BILL SAFETY: Never mount <APIProvider> (zero Google scripts or map loads) if:
-  // 1) No key is configured, OR
-  // 2) Monthly free quota shutoff is active, OR
-  // 3) No map/details view has actually requested Google Maps yet (lazy load).
-  if (!configured || quotaExceeded || !loadRequested) {
+  // ZERO-BILL SAFETY: Never mount <APIProvider> when no key is configured or quota shutoff is active.
+  // Loading the Maps JS bootstrap script itself incurs $0; billable Map instances & Places calls
+  // are strictly gated by googleQuotaGuard (30/day & 800/month Places, 320/day & 9,800/month Maps).
+  if (!configured || quotaExceeded) {
     return (
       <GoogleMapsContext.Provider
         value={{
-          isConfigured: configured && !quotaExceeded,
+          isConfigured: false,
           placesLib: null,
           quotaExceeded,
           requestGoogleMapsLoad,
