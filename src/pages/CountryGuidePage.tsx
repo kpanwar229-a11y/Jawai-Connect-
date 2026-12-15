@@ -327,6 +327,8 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
           </div>
         </section>
 
+        <AdsterraBannerSlot variant="rect-300x250" />
+
         {/* Section 6: Country-Specific FAQs (Matches FAQPage Schema.org) */}
         <section id="faq" className="scroll-mt-24 pt-6 border-t border-[#DDD6C9] space-y-5">
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]">

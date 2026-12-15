@@ -10,6 +10,7 @@ import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 
 interface GalleryPageProps {
   onNavigate: (path: string) => void;
@@ -199,6 +200,8 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
           ? 'नोट: इस गैलरी में दिखाए गए सभी 24 दृश्य JAWAI CONNECT के लिए तैयार किए गए मूल, कॉपीराइट-मुक्त क्षेत्रीय जवाई चित्र हैं। यह किसी निजी होटल या रिसॉर्ट की कॉपी की गई तस्वीरें नहीं हैं।'
           : 'Note: All 24 images in this gallery are original, non-copyrighted regional Jawai scenery visuals created for JAWAI CONNECT to showcase the landscape, wildlife, and heritage of the Jawai region—not scraped or private hotel photographs.'}
       </div>
+
+      <AdsterraBannerSlot variant="responsive-leaderboard" />
 
       {/* Embedded Visitor Inquiry Box */}
       <InquiryBox id="gallery-inquiry" />

@@ -2,6 +2,7 @@ import { ArrowRight, Building2, CloudSun, Compass, Train } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea } from '../types/osm';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -70,6 +71,10 @@ export function LiveMapPage({
         mode="full"
         triggerNearMeCounter={triggerNearMeCounter}
       />
+
+      <div className="mt-8">
+        <AdsterraBannerSlot variant="responsive-leaderboard" />
+      </div>
 
       {/* Helpful Travel Map Guide & Quick Tool Links */}
       <section

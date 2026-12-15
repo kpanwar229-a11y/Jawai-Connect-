@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
+import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
@@ -581,6 +582,10 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
               })}
             </div>
           )}
+
+          <div className="pt-4">
+            <AdsterraBannerSlot variant="responsive-leaderboard" />
+          </div>
         </section>
       )}
 

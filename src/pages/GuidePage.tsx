@@ -266,6 +266,10 @@ export function GuidePage({
             </section>
           )}
 
+          <div className="mt-10">
+            <AdsterraBannerSlot variant="responsive-leaderboard" />
+          </div>
+
           {/* Featured Snippet & People-Also-Ask FAQ Section (Synced with FAQPage JSON-LD) */}
           {GUIDE_FAQS_BY_SLUG[guide.slug] && (
             <section
