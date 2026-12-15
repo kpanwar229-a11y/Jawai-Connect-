@@ -269,6 +269,44 @@ export async function moderateTravelerReview(
   }
 }
 
+export async function updateTravelerReviewAdmin(
+  reviewId: string,
+  updates: {
+    authorName: string;
+    city: string;
+    visitMonth: string;
+    rating: number;
+    spotTag: ReviewSpotTag;
+    safariTip: string;
+    story: string;
+    photoUrl: string;
+    photoCaption: string;
+    status: ReviewStatus;
+    adminNote: string;
+  }
+): Promise<void> {
+  const path = `reviews/${reviewId}`;
+  const cleanPhotoUrl = updates.photoUrl.trim().slice(0, REVIEW_BOUNDS.photoUrlMax);
+  try {
+    await updateDoc(doc(db, 'reviews', reviewId), {
+      authorName: cleanText(updates.authorName, REVIEW_BOUNDS.authorNameMax),
+      city: cleanText(updates.city, REVIEW_BOUNDS.cityMax),
+      visitMonth: cleanText(updates.visitMonth, REVIEW_BOUNDS.visitMonthMax),
+      rating: Math.max(1, Math.min(5, Math.round(updates.rating))),
+      spotTag: updates.spotTag,
+      safariTip: cleanText(updates.safariTip, REVIEW_BOUNDS.safariTipMax),
+      story: cleanMultiLine(updates.story, REVIEW_BOUNDS.storyMax),
+      photoUrl: REVIEW_BOUNDS.photoUrlRegex.test(cleanPhotoUrl) ? cleanPhotoUrl : '',
+      photoCaption: cleanText(updates.photoCaption, REVIEW_BOUNDS.photoCaptionMax),
+      status: updates.status,
+      adminNote: cleanText(updates.adminNote, REVIEW_BOUNDS.adminNoteMax),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export async function deleteTravelerReview(reviewId: string): Promise<void> {
   const path = `reviews/${reviewId}`;
   try {

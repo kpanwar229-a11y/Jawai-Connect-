@@ -280,6 +280,46 @@ export async function moderateLocalGuide(
   }
 }
 
+export async function updateLocalGuideAdmin(
+  guideId: string,
+  updates: {
+    fullName: string;
+    villageZone: GuideVillageZone;
+    roleType: GuideRoleType;
+    vehicleModel: string;
+    experienceYears: number;
+    languages: string;
+    businessPhone: string;
+    whatsappEnabled: boolean;
+    bio: string;
+    status: GuideStatus;
+    adminNote: string;
+  }
+): Promise<void> {
+  const path = `local_guides/${guideId}`;
+  try {
+    await updateDoc(doc(db, 'local_guides', guideId), {
+      fullName: cleanText(updates.fullName, LOCAL_GUIDE_BOUNDS.fullNameMax),
+      villageZone: updates.villageZone,
+      roleType: updates.roleType,
+      vehicleModel: cleanText(updates.vehicleModel, LOCAL_GUIDE_BOUNDS.vehicleModelMax),
+      experienceYears: Math.max(
+        LOCAL_GUIDE_BOUNDS.experienceMin,
+        Math.min(LOCAL_GUIDE_BOUNDS.experienceMax, Math.round(updates.experienceYears))
+      ),
+      languages: cleanText(updates.languages, LOCAL_GUIDE_BOUNDS.languagesMax),
+      businessPhone: normalizeIndianPhone(updates.businessPhone),
+      whatsappEnabled: Boolean(updates.whatsappEnabled),
+      bio: cleanText(updates.bio, LOCAL_GUIDE_BOUNDS.bioMax),
+      status: updates.status,
+      adminNote: cleanText(updates.adminNote, LOCAL_GUIDE_BOUNDS.adminNoteMax),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export async function deleteLocalGuide(guideId: string): Promise<void> {
   const path = `local_guides/${guideId}`;
   try {

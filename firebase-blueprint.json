@@ -347,6 +347,132 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "InquiryRecord": {
+      "title": "Visitor Inquiry, Property Listing, Safari Driver & Correction Record",
+      "description": "Private inbox record for all JAWAI CONNECT inquiries, hotel/property listings, safari driver applications, and map corrections. Write-only create for visitors, strictly readable/editable/deletable by the sole verified admin.",
+      "type": "object",
+      "properties": {
+        "referenceId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["visitor", "property_listing", "driver_registration", "correction"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "mobile": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "requestType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "propertyName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "propertyType": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "locationArea": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "listingPlan": {
+          "type": "string",
+          "enum": ["", "free", "featured", "claim"]
+        },
+        "websiteOrSocial": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "osmUrl": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "driverRole": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "vehicleModel": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "experienceYears": {
+          "type": "integer"
+        },
+        "languagesSpoken": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "whatsappEnabled": {
+          "type": "boolean"
+        },
+        "query": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1800
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "resolved", "archived"]
+        },
+        "adminNote": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "referenceId",
+        "type",
+        "name",
+        "city",
+        "mobile",
+        "email",
+        "requestType",
+        "propertyName",
+        "propertyType",
+        "locationArea",
+        "listingPlan",
+        "websiteOrSocial",
+        "osmUrl",
+        "driverRole",
+        "vehicleModel",
+        "experienceYears",
+        "languagesSpoken",
+        "whatsappEnabled",
+        "query",
+        "status",
+        "adminNote",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -354,31 +480,37 @@
       "schema": {
         "$ref": "#/entities/TravelerReview"
       },
-      "description": "Traveler reviews and photo wall entries. Publicly readable only when status == 'approved'; moderated by admins."
+      "description": "Traveler reviews and photo wall entries. Publicly readable only when status == 'approved'; moderated/edited/deleted by sole admin."
     },
     "/admins/{adminUid}": {
       "schema": {
         "$ref": "#/entities/AdminRecord"
       },
-      "description": "Admin role documents used for RBAC moderation checks."
+      "description": "Admin verification collection restricted strictly to the sole verified admin."
     },
     "/dam_status/{statusId}": {
       "schema": {
         "$ref": "#/entities/DamStatus"
       },
-      "description": "Latest Jawai Dam water level and spillway gate status (/dam_status/latest), publicly readable and admin-writable only."
+      "description": "Latest Jawai Dam water level and spillway gate status (/dam_status/latest), publicly readable and sole-admin writable only."
     },
     "/sightings/{sightingId}": {
       "schema": {
         "$ref": "#/entities/WildlifeSighting"
       },
-      "description": "Zone-wise wildlife sightings log. Publicly readable only when status == 'approved'; moderated by admins."
+      "description": "Zone-wise wildlife sightings log. Publicly readable only when status == 'approved'; moderated/edited/deleted by sole admin."
     },
     "/local_guides/{guideId}": {
       "schema": {
         "$ref": "#/entities/LocalSafariGuide"
       },
-      "description": "Zero-commission local Gypsy drivers and village naturalists directory. Publicly readable only when status == 'approved'; moderated by admins."
+      "description": "Zero-commission local Gypsy drivers and village naturalists directory. Publicly readable only when status == 'approved'; moderated/edited/deleted by sole admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/InquiryRecord"
+      },
+      "description": "Private admin inbox for visitor inquiries, property listings, safari driver applications, and map corrections. Write-only create for visitors, strictly readable/editable/deletable by the sole verified admin."
     }
   }
 }

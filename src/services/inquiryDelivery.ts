@@ -1,3 +1,5 @@
+import { saveInquiryToFirestore } from './inquiriesService';
+
 export const OFFICIAL_INQUIRY_EMAIL = 'jawaiconnect@gmail.com';
 
 export interface InquirySubmissionPayload {
@@ -267,8 +269,17 @@ export async function submitInquiryWithFallback(
   const isHi = payload.lang === 'hi';
   let referenceId = createReferenceId(payload.type);
   let serverNeedsActivation = false;
+  let savedToAdminInbox = false;
 
-  // Step 1: Submit through server-side /api/inquiry (validates, rate-limits, tries Resend/Web3Forms/FormSubmit)
+  const persistToInboxOnce = async (ref: string) => {
+    if (savedToAdminInbox || (payload.company && payload.company.trim().length > 0)) return;
+    const savedId = await saveInquiryToFirestore(payload, ref);
+    if (savedId) {
+      savedToAdminInbox = true;
+    }
+  };
+
+  // Step 1: Submit through server-side /api/inquiry (validates, rate-limits, delivers email to jawaiconnect@gmail.com)
   try {
     const serverRes = await fetchJsonWithTimeout(
       '/api/inquiry',
@@ -284,10 +295,6 @@ export async function submitInquiryWithFallback(
       referenceId = serverRes.data.referenceId;
     }
 
-    if (serverRes.ok && serverRes.data.ok === true) {
-      return { ok: true, referenceId };
-    }
-
     // Never bypass genuine client validation or rate-limit errors
     if (serverRes.status === 400 || serverRes.status === 429) {
       return {
@@ -300,14 +307,22 @@ export async function submitInquiryWithFallback(
       };
     }
 
+    // Mirror validated submission into private Firestore /inquiries for the Admin Panel
+    await persistToInboxOnce(referenceId);
+
+    if (serverRes.ok && serverRes.data.ok === true) {
+      return { ok: true, referenceId };
+    }
+
     if (serverRes.data.needsActivation === true) {
       serverNeedsActivation = true;
     }
   } catch {
-    // Server route timed out or temporarily unreachable — fall through to direct browser delivery
+    // Server route timed out or temporarily unreachable — persist to Admin Panel and fall through to direct browser email relay
+    await persistToInboxOnce(referenceId);
   }
 
-  // Step 2: Direct browser CORS submission to FormSubmit (bypasses datacenter IP blocking)
+  // Step 2: Direct browser CORS submission to FormSubmit (delivers email to jawaiconnect@gmail.com)
   if (!serverNeedsActivation) {
     const browserResult = await sendViaBrowserFormSubmit(payload, referenceId);
     if (browserResult.delivered) {
@@ -318,12 +333,21 @@ export async function submitInquiryWithFallback(
     }
   }
 
+  // If saved cleanly to the Admin Panel inbox even when email relay was throttled, confirm receipt cleanly
+  if (savedToAdminInbox && !serverNeedsActivation) {
+    return {
+      ok: true,
+      referenceId,
+      mailtoHref: buildInquiryMailtoHref(payload, referenceId),
+    };
+  }
+
   // Step 3: Provide clear status + one-tap email fallback so the visitor is never stuck
   const mailtoHref = buildInquiryMailtoHref(payload, referenceId);
 
   if (serverNeedsActivation) {
     return {
-      ok: false,
+      ok: savedToAdminInbox,
       needsActivation: true,
       referenceId,
       mailtoHref,

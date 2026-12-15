@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, ShieldCheck, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
+import { useAuth } from '../../context/AuthContext';
 import { PWAInstallButton } from '../PWAInstallButton';
 
 interface HeaderProps {
@@ -11,6 +12,7 @@ interface HeaderProps {
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useLanguage();
+  const { isAdmin } = useAuth();
 
   const navLinks = [
     { label: 'Home', path: '/' },
@@ -90,8 +92,22 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Explore Map CTA (desktop) & Menu Toggle (mobile) */}
+        {/* Zone 3: Explore Map CTA (desktop), owner-only Admin shortcut & Menu Toggle (mobile) */}
         <div className="flex items-center gap-2.5 shrink-0">
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => onNavigate('/admin')}
+              className={`jc-btn-hover hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer ${
+                currentPath === '/admin'
+                  ? 'border-[#1C3B2E] bg-[#E8EFEA] text-[#1C3B2E]'
+                  : 'border-[#1C3B2E]/35 bg-[#FDFCF9] text-[#1C3B2E] hover:bg-[#E8EFEA]'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Admin</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={() => onNavigate('/map')}
@@ -194,6 +210,19 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             })}
           </div>
           <div className="pt-2 space-y-2">
+            {isAdmin && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onNavigate('/admin');
+                }}
+                className="w-full h-11 rounded-lg border border-[#1C3B2E] bg-[#E8EFEA] text-[#1C3B2E] text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+                <span>Admin Panel</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {

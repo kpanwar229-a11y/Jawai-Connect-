@@ -296,6 +296,44 @@ export async function moderateWildlifeSighting(
   }
 }
 
+export async function updateWildlifeSightingAdmin(
+  sightingId: string,
+  updates: {
+    reporterName: string;
+    reporterRole: SightingReporterRole;
+    zone: SightingZone;
+    species: SightingSpecies;
+    session: SightingSession;
+    sightingDate: string;
+    count: number;
+    note: string;
+    status: SightingStatus;
+    adminNote: string;
+  }
+): Promise<void> {
+  const path = `sightings/${sightingId}`;
+  try {
+    await updateDoc(doc(db, 'sightings', sightingId), {
+      reporterName: cleanText(updates.reporterName, SIGHTING_BOUNDS.reporterNameMax),
+      reporterRole: updates.reporterRole,
+      zone: updates.zone,
+      species: updates.species,
+      session: updates.session,
+      sightingDate: updates.sightingDate.trim().slice(0, 10),
+      count: Math.max(
+        SIGHTING_BOUNDS.countMin,
+        Math.min(SIGHTING_BOUNDS.countMax, Math.round(updates.count))
+      ),
+      note: cleanText(updates.note, SIGHTING_BOUNDS.noteMax),
+      status: updates.status,
+      adminNote: cleanText(updates.adminNote, SIGHTING_BOUNDS.adminNoteMax),
+      updatedAt: serverTimestamp(),
+    });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
 export async function deleteWildlifeSighting(sightingId: string): Promise<void> {
   const path = `sightings/${sightingId}`;
   try {

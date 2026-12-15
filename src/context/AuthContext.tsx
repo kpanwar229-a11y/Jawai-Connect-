@@ -12,7 +12,7 @@ import {
   signOut,
   type User,
 } from 'firebase/auth';
-import { collection, doc, getDoc, getDocs, limit, query } from 'firebase/firestore';
+import { collection, getDocs, limit, query } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../firebase';
 
 interface AuthContextValue {
@@ -30,7 +30,6 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 async function resolveAdminStatus(user: User | null): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
-  if (user.email?.toLowerCase() === 'jawaiconnect@gmail.com') return true;
 
   // Ensure a fresh auth token is attached before probing Firestore admin capability
   try {
@@ -39,14 +38,7 @@ async function resolveAdminStatus(user: User | null): Promise<boolean> {
     // Proceed with current token
   }
 
-  try {
-    const adminSnap = await getDoc(doc(db, 'admins', user.uid));
-    if (adminSnap.exists()) return true;
-  } catch {
-    // Not in /admins collection or no access
-  }
-
-  // Probe server-enforced admin list rule on /admins (strictly isAdmin() with zero filter conflicts)
+  // Strictly probe server-enforced sole-admin list rule on /admins (never expose owner email in client JS)
   try {
     await getDocs(query(collection(db, 'admins'), limit(1)));
     return true;

@@ -27,19 +27,11 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
-    function isBootstrappedAdmin() {
-      return isVerifiedUser() &&
-        request.auth.token.email is string && (
-          request.auth.token.email.lower() == 'jawaiconnect@gmail.com' ||
-          request.auth.token.email.lower() == 'kpanwar229@gmail.com'
-        );
-    }
-
+    // Sole verified admin owner (email inquiries still route to jawaiconnect@gmail.com without granting admin access)
     function isAdmin() {
-      return isBootstrappedAdmin() || (
-        isVerifiedUser() &&
-        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
-      );
+      return isVerifiedUser() &&
+        request.auth.token.email is string &&
+        request.auth.token.email.lower() == 'kpanwar229@gmail.com';
     }
 
     function isValidSpotTag(tag) {
@@ -329,18 +321,129 @@ service cloud.firestore {
       data.updatedAt is timestamp;
     }
 
+    function isValidInquiryType(kind) {
+      return kind in ['visitor', 'property_listing', 'driver_registration', 'correction'];
+    }
+
+    function isValidInquiryStatus(status) {
+      return status in ['new', 'contacted', 'resolved', 'archived'];
+    }
+
+    function isValidInquiryPlan(plan) {
+      return plan in ['', 'free', 'featured', 'claim'];
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+        'referenceId',
+        'type',
+        'name',
+        'city',
+        'mobile',
+        'email',
+        'requestType',
+        'propertyName',
+        'propertyType',
+        'locationArea',
+        'listingPlan',
+        'websiteOrSocial',
+        'osmUrl',
+        'driverRole',
+        'vehicleModel',
+        'experienceYears',
+        'languagesSpoken',
+        'whatsappEnabled',
+        'query',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'referenceId',
+        'type',
+        'name',
+        'city',
+        'mobile',
+        'email',
+        'requestType',
+        'propertyName',
+        'propertyType',
+        'locationArea',
+        'listingPlan',
+        'websiteOrSocial',
+        'osmUrl',
+        'driverRole',
+        'vehicleModel',
+        'experienceYears',
+        'languagesSpoken',
+        'whatsappEnabled',
+        'query',
+        'status',
+        'adminNote',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.referenceId is string &&
+      data.referenceId.size() >= 3 &&
+      data.referenceId.size() <= 32 &&
+      data.referenceId.matches('^[A-Z0-9\\-]+$') &&
+      data.type is string &&
+      isValidInquiryType(data.type) &&
+      data.name is string &&
+      data.name.size() >= 2 &&
+      data.name.size() <= 80 &&
+      data.city is string &&
+      data.city.size() <= 80 &&
+      data.mobile is string &&
+      data.mobile.size() <= 24 &&
+      data.email is string &&
+      data.email.size() <= 120 &&
+      data.requestType is string &&
+      data.requestType.size() <= 80 &&
+      data.propertyName is string &&
+      data.propertyName.size() <= 120 &&
+      data.propertyType is string &&
+      data.propertyType.size() <= 60 &&
+      data.locationArea is string &&
+      data.locationArea.size() <= 80 &&
+      data.listingPlan is string &&
+      isValidInquiryPlan(data.listingPlan) &&
+      data.websiteOrSocial is string &&
+      data.websiteOrSocial.size() <= 200 &&
+      data.osmUrl is string &&
+      data.osmUrl.size() <= 240 &&
+      data.driverRole is string &&
+      data.driverRole.size() <= 80 &&
+      data.vehicleModel is string &&
+      data.vehicleModel.size() <= 80 &&
+      data.experienceYears is int &&
+      data.experienceYears >= 0 &&
+      data.experienceYears <= 60 &&
+      data.languagesSpoken is string &&
+      data.languagesSpoken.size() <= 120 &&
+      data.whatsappEnabled is bool &&
+      data.query is string &&
+      data.query.size() >= 3 &&
+      data.query.size() <= 1800 &&
+      data.status is string &&
+      isValidInquiryStatus(data.status) &&
+      data.adminNote is string &&
+      data.adminNote.size() <= 400 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
     match /reviews/{reviewId} {
       allow get: if isValidId(reviewId) && (
-        isBootstrappedAdmin() ||
+        isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin()
+        (isVerifiedUser() && existing().authorUid == request.auth.uid)
       );
 
-      allow list: if isBootstrappedAdmin() ||
+      allow list: if isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin();
+        (isVerifiedUser() && existing().authorUid == request.auth.uid);
 
       allow create: if isVerifiedUser() &&
         isValidId(reviewId) &&
@@ -362,7 +465,20 @@ service cloud.firestore {
         (
           (
             isAdmin() &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'authorName',
+              'city',
+              'visitMonth',
+              'rating',
+              'spotTag',
+              'safariTip',
+              'story',
+              'photoUrl',
+              'photoCaption',
+              'status',
+              'adminNote',
+              'updatedAt'
+            ])
           ) ||
           (
             existing().status == 'pending' &&
@@ -393,12 +509,8 @@ service cloud.firestore {
     }
 
     match /admins/{adminUid} {
-      allow get: if isValidId(adminUid) && (
-        isBootstrappedAdmin() ||
-        (isVerifiedUser() && request.auth.uid == adminUid) ||
-        isAdmin()
-      );
-      allow list: if isBootstrappedAdmin() || isAdmin();
+      allow get: if isValidId(adminUid) && isAdmin();
+      allow list: if isAdmin();
       allow create: if isVerifiedUser() &&
         isValidId(adminUid) &&
         isValidAdminRecord(incoming(), adminUid) &&
@@ -439,16 +551,14 @@ service cloud.firestore {
 
     match /sightings/{sightingId} {
       allow get: if isValidId(sightingId) && (
-        isBootstrappedAdmin() ||
+        isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin()
+        (isVerifiedUser() && existing().authorUid == request.auth.uid)
       );
 
-      allow list: if isBootstrappedAdmin() ||
+      allow list: if isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin();
+        (isVerifiedUser() && existing().authorUid == request.auth.uid);
 
       allow create: if isVerifiedUser() &&
         isValidId(sightingId) &&
@@ -470,7 +580,19 @@ service cloud.firestore {
         (
           (
             isAdmin() &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'reporterName',
+              'reporterRole',
+              'zone',
+              'species',
+              'session',
+              'sightingDate',
+              'count',
+              'note',
+              'status',
+              'adminNote',
+              'updatedAt'
+            ])
           ) ||
           (
             existing().status == 'pending' &&
@@ -501,16 +623,14 @@ service cloud.firestore {
 
     match /local_guides/{guideId} {
       allow get: if isValidId(guideId) && (
-        isBootstrappedAdmin() ||
+        isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin()
+        (isVerifiedUser() && existing().authorUid == request.auth.uid)
       );
 
-      allow list: if isBootstrappedAdmin() ||
+      allow list: if isAdmin() ||
         existing().status == 'approved' ||
-        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
-        isAdmin();
+        (isVerifiedUser() && existing().authorUid == request.auth.uid);
 
       allow create: if isVerifiedUser() &&
         isValidId(guideId) &&
@@ -532,7 +652,20 @@ service cloud.firestore {
         (
           (
             isAdmin() &&
-            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNote', 'updatedAt'])
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName',
+              'villageZone',
+              'roleType',
+              'vehicleModel',
+              'experienceYears',
+              'languages',
+              'businessPhone',
+              'whatsappEnabled',
+              'bio',
+              'status',
+              'adminNote',
+              'updatedAt'
+            ])
           ) ||
           (
             existing().status == 'pending' &&
@@ -560,6 +693,54 @@ service cloud.firestore {
           isAdmin() ||
           (existing().authorUid == request.auth.uid && existing().status == 'pending')
         );
+    }
+
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+
+      // Public drop-box creation for visitor inquiries, property listings, driver applications, and map corrections
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().adminNote == '' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().referenceId == existing().referenceId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        isAdmin() &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'type',
+          'name',
+          'city',
+          'mobile',
+          'email',
+          'requestType',
+          'propertyName',
+          'propertyType',
+          'locationArea',
+          'listingPlan',
+          'websiteOrSocial',
+          'osmUrl',
+          'driverRole',
+          'vehicleModel',
+          'experienceYears',
+          'languagesSpoken',
+          'whatsappEnabled',
+          'query',
+          'status',
+          'adminNote',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(inquiryId) &&
+        isAdmin();
     }
   }
 }

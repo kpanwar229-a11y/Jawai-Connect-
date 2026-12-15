@@ -71,6 +71,9 @@ const PrivacyPage = lazy(() =>
 const DisclaimerPage = lazy(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage }))
 );
+const AdminPanelPage = lazy(() =>
+  import('./pages/AdminPanelPage').then((m) => ({ default: m.AdminPanelPage }))
+);
 
 const VALID_EXPLORE_TABS: ExploreTabId[] = [
   'planner',
@@ -404,6 +407,10 @@ function AppContent() {
       return <DisclaimerPage onNavigate={navigate} />;
     }
 
+    if (currentPath === '/admin') {
+      return <AdminPanelPage onNavigate={navigate} />;
+    }
+
     // Fallback to HomePage for any unrecognized path
     return (
       <HomePage
@@ -439,7 +446,7 @@ function AppContent() {
           {renderPage()}
         </Suspense>
       </div>
-      <NativeAdBanner />
+      {currentPath !== '/admin' && <NativeAdBanner />}
       <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
       <OfflineIndicator />
       <FloatingHelpWidget
