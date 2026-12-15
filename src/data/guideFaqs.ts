@@ -8,6 +8,33 @@ export interface GuideFaqItem {
  * Rendered visibly on GuidePage.tsx AND injected as Schema.org FAQPage JSON-LD in seoRoutes.ts.
  */
 export const GUIDE_FAQS_BY_SLUG: Record<string, GuideFaqItem[]> = {
+  'jawai-dam-travel-guide': [
+    {
+      question: 'Which river is Jawai Dam built on, and where is it located?',
+      answer:
+        'Jawai Dam is built across the Jawai River (a tributary of the Luni River) near Sumerpur in Pali district, Rajasthan (25.0938° N, 73.1518° E). Initiated by Maharaja Umaid Singh of Jodhpur in 1946 and completed in 1957, it is western Rajasthan’s largest reservoir.',
+    },
+    {
+      question: 'What is the entry fee and best visiting time for Jawai Dam?',
+      answer:
+        'Public viewpoints and shoreline embankments around Jawai Dam have free entry (₹0). Visit between 6:00–9:00 AM or 4:00–6:30 PM for sunrise/sunset reflections, basking marsh crocodiles, and winter migratory birds (November to February).',
+    },
+    {
+      question: 'What is the full water level capacity and height of Jawai Dam?',
+      answer:
+        'Jawai Dam has a full reservoir gauge level of 61.25 feet, holding approximately 7,327.5 million cubic feet (MCFT) of water across 13 steel spillway gates.',
+    },
+    {
+      question: 'What is the distance to Jawai Dam from Udaipur, Jodhpur, and Ajmer?',
+      answer:
+        'Jawai Dam is ~10 km from Sumerpur, ~25 km from Falna Railway Station, ~145 km (3–3.5 hrs) from Udaipur, ~165 km (3–3.5 hrs) from Jodhpur, and ~240 km (4–4.5 hrs) from Ajmer via Beawar and Pali.',
+    },
+    {
+      question: 'Can you see crocodiles and leopards near Jawai Dam?',
+      answer:
+        'Yes. Mugger (marsh) crocodiles bask daily along rocky inlets of Jawai Dam, while wild Indian leopards inhabit the surrounding granite hills of Bera, Perwa, Sena, and Devgiri just 5–15 minutes from the dam.',
+    },
+  ],
   'leopard-safari-guide': [
     {
       question: 'What is the cost of a Jawai leopard safari in USD?',
@@ -49,7 +76,12 @@ export const GUIDE_FAQS_BY_SLUG: Record<string, GuideFaqItem[]> = {
     {
       question: 'Can you visit Jawai as a stopover between Udaipur and Jodhpur?',
       answer:
-        'Yes—Jawai sits almost directly midway between Udaipur (3 hrs) and Jodhpur (3 hrs), making a 2- or 3-night leopard safari stay the easiest wildlife stopover on any Rajasthan circuit.',
+        'Yes—Jawai sits almost directly midway between Udaipur (145 km / 3 hrs) and Jodhpur (165 km / 3 hrs), making a 2- or 3-night leopard safari stay the easiest wildlife stopover on any Rajasthan circuit.',
+    },
+    {
+      question: 'What is the Ajmer to Jawai Dam distance by road and train?',
+      answer:
+        'Ajmer to Jawai Dam is approximately 240 km by road (4 to 4.5 hours via Beawar, Pali, and Sumerpur on smooth four-lane NH 62). By rail, direct express trains run from Ajmer Junction (AII) to Falna (FA) in about 3.5 hours, followed by a 35-minute transfer to Jawai Dam.',
     },
   ],
   'jawai-hotels-resorts-stay': [
@@ -270,6 +302,72 @@ export const GUIDE_FAQS_BY_SLUG: Record<string, GuideFaqItem[]> = {
       question: 'Which Indian wildlife safari stays open during the July–September monsoon?',
       answer:
         'While core tiger parks like Ranthambore, Bandhavgarh, and Kanha close from July 1 to September 30, Jawai remains open year-round—making it one of India’s best summer/monsoon luxury wildlife destinations.',
+    },
+  ],
+  'india-2-week-itinerary-golden-triangle-jawai': [
+    {
+      question: 'Can you fit the Golden Triangle, Rajasthan, and a leopard safari into 2 weeks in India?',
+      answer:
+        'Yes—14 days is ideal: Delhi (2 nights) → Agra / Taj Mahal (1 night) → Jaipur (2 nights) → Ranthambore Tigers (2 nights) → Jodhpur (2 nights) → Jawai Leopard Hills (2 nights) → Ranakpur & Udaipur (2 nights), then fly Udaipur to Delhi or Mumbai.',
+    },
+    {
+      question: 'How much does a 2-week India Golden Triangle and Rajasthan safari tour cost?',
+      answer:
+        'A comfortable mid-luxury 14-day trip with private AC SUV transfers, boutique heritage hotels, and Jawai safaris averages $2,400–$3,800 USD (£1,900–£3,000) per person, while ultra-luxury palace hotels and tented camps run $6,500–$12,000+.',
+    },
+    {
+      question: 'What is the best time of year for a 14-day North India and Jawai itinerary?',
+      answer:
+        'Mid-October through March offers pleasant 50–82°F (10–28°C) daytime weather across Delhi, Agra, Jaipur, and Udaipur, plus open Ranthambore tiger zones and winter migratory flamingos at Jawai Dam.',
+    },
+    {
+      question: 'Which airport should international travelers fly out of after Udaipur and Jawai?',
+      answer:
+        'Take an 80-minute domestic flight from Udaipur (UDR) directly into Delhi (DEL) or Mumbai (BOM) to connect smoothly onto evening long-haul flights back to the USA, UK, Canada, Europe, or Australia.',
+    },
+  ],
+  'solo-female-travel-rajasthan-jawai-safety': [
+    {
+      question: 'Is Jawai Rajasthan safe for solo female travelers from abroad?',
+      answer:
+        'Yes—Jawai’s quiet pastoral villages (Bera, Perwa, Sena) and small gated boutique lodges offer one of the calmest, most respectful travel environments in Rajasthan, free from aggressive city touts.',
+    },
+    {
+      question: 'How should a solo woman travel from Udaipur or Jodhpur to Jawai safely?',
+      answer:
+        'Pre-arrange a daytime private AC SUV transfer directly through your Jawai camp or lodge (~3–3.5 hours) and aim to arrive before 5:00 PM while rural roads are well lit.',
+    },
+    {
+      question: 'Do solo travelers have to pay extra for a Jawai leopard safari?',
+      answer:
+        'Private 4x4 Gypsy safaris cost ~$45–$70 USD (₹3,800–₹5,500) per vehicle rather than per person, and many boutique Bera lodges can pair solo travelers who want to share a drive on request.',
+    },
+    {
+      question: 'What should women wear on a Jawai safari and Rajasthan temple visit?',
+      answer:
+        'Neutral-colored breathable cotton trousers, linen shirts, a warm fleece/down layer for chilly winter dawn drives, and a lightweight scarf for covering shoulders at Ranakpur Jain Temple and village shrines.',
+    },
+  ],
+  'luxury-safari-camps-india-jawai-alternatives': [
+    {
+      question: 'What are the best alternatives to SUJÁN JAWAI for a luxury leopard safari?',
+      answer:
+        'Several boutique architectural lodges and luxury tented camps around Bera, Perwa, and Sena offer granite-hill views, plunge pools, and private open-top 4x4 naturalists at $180–$420 USD/night compared to $900–$1,350+ at ultra-luxury flagship camps.',
+    },
+    {
+      question: 'Are Jawai luxury safari camps all-inclusive?',
+      answer:
+        'Ultra-luxury tented camps ($700–$1,350+/night) typically bundle gourmet meals, bush sundowners, and two private 4x4 safaris daily, whereas boutique resorts ($180–$420/night) often offer flexible room-plus-meals plans where you add private safaris as needed.',
+    },
+    {
+      question: 'How far in advance should I book a luxury safari camp in Jawai?',
+      answer:
+        'Because top Jawai camps have only 6 to 14 tents/suites, book 4–6 months ahead for peak winter months (November to February) and 4–8 weeks ahead for October, March, or lush monsoon stays.',
+    },
+    {
+      question: 'Are India’s luxury tented camps in Jawai good for a honeymoon?',
+      answer:
+        'Yes—Jawai is one of India’s premier honeymoon pairings alongside Udaipur’s lake palaces, offering total privacy, private rock-ridge sundowners, stargazing dinners, and thrilling wild leopard sightings without national-park crowds.',
     },
   ],
 };

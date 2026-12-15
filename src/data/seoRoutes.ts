@@ -98,6 +98,9 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#RanakpurKumbhalgarh', path: '/guide/ranakpur-kumbhalgarh-jawai-heritage-route' },
   { tag: '#JaisalmerJodhpurJawai', path: '/guide/jodhpur-jaisalmer-jawai-desert-safari' },
   { tag: '#BestIndiaSafari', path: '/guide/jawai-vs-ranthambore-bandhavgarh-kabini' },
+  { tag: '#India2WeekItinerary', path: '/guide/india-2-week-itinerary-golden-triangle-jawai' },
+  { tag: '#SoloFemaleRajasthan', path: '/guide/solo-female-travel-rajasthan-jawai-safety' },
+  { tag: '#LuxurySafariIndia', path: '/guide/luxury-safari-camps-india-jawai-alternatives' },
   { tag: '#ListYourHotelJawai', path: '/list-property' },
   { tag: '#PaliRajasthan', path: '/guide/nearby-villages' },
   { tag: '#JawaiConnect', path: '/' },
@@ -234,6 +237,22 @@ export const DAM_STATUS_FAQS: HomeFaqItem[] = [
     questionHi: 'आज की जवाई लेपर्ड सफारी का समय और गोल्डन आवर क्या है?',
     answerHi:
       'सुबह की सफारी सूर्योदय से लगभग 30 मिनट पहले शुरू होकर ~3 घंटे चलती है, और शाम की सफारी सूर्यास्त से ~2.5 घंटे पहले शुरू होती है। ऊपर दी गई लाइव सफारी घड़ी जवाई बांध के सटीक जीपीएस के अनुसार प्रतिदिन अपडेट होती है।',
+  },
+  {
+    questionEn: 'Which river is Jawai Dam built on, and what is the entry fee?',
+    answerEn:
+      'Jawai Dam is built across the Jawai River (a tributary of the Luni River) near Sumerpur in Pali district, Rajasthan. Public scenic viewpoints along the embankment are free to visit during daylight hours.',
+    questionHi: 'जवाई बांध किस नदी पर बना है और क्या यहाँ कोई एंट्री फीस है?',
+    answerHi:
+      'जवाई बांध राजस्थान के पाली ज़िले में सुमेरपुर के पास जवाई नदी (लूनी की सहायक नदी) पर बना है। बांध के सार्वजनिक व्यूपॉइंट्स घूमने के लिए बिल्कुल मुफ़्त हैं।',
+  },
+  {
+    questionEn: 'What is the distance to Jawai Dam from Udaipur, Jodhpur, and Ajmer?',
+    answerEn:
+      'Jawai Dam is ~10 km from Sumerpur, ~25 km from Falna Railway Station, ~145 km (3–3.5 hrs) from Udaipur, ~165 km (3–3.5 hrs) from Jodhpur, and ~240 km (4–4.5 hrs) from Ajmer via Pali on NH 62.',
+    questionHi: 'उदयपुर, जोधपुर और अजमेर से जवाई बांध की दूरी कितनी है?',
+    answerHi:
+      'जवाई बांध सुमेरपुर से ~10 किमी, फालना स्टेशन से ~25 किमी, उदयपुर से ~145 किमी, जोधपुर से ~165 किमी और अजमेर से ~240 किमी (NH 62 होकर) दूर है।',
   },
 ];
 
@@ -464,11 +483,11 @@ export function getRouteSeoData(
   const inLanguage = 'en';
   const publishedArticles = getPublishedArticles(now);
 
-  // 1. Home Page (Primary Keyword: Jawai Travel Guide — International Audience)
+  // 1. Home Page (Primary Keyword: Jawai Dam & Leopard Safari Guide)
   if (normalized === '/') {
-    const title = 'Jawai Travel Guide – India Leopard Safari | JAWAI CONNECT';
+    const title = 'Jawai Dam & Leopard Safari (2026): Live Level, Costs & Map';
     const description =
-      'Plan an unforgettable Jawai Rajasthan wildlife holiday from the USA, UK, Canada & Australia: leopard safaris, luxury tented camps, 3-day itinerary & live map.';
+      'Plan Jawai, Rajasthan smarter: check live Jawai Dam 61.25 ft water level, ₹3,800+ Gypsy safari costs, Udaipur–Jodhpur distances, luxury camps & free map.';
     const combinedKeywords = JAWAI_CORE_KEYWORDS.join(', ');
 
     return {
@@ -567,12 +586,12 @@ export function getRouteSeoData(
   if (normalized === '/map') {
     const title =
       lang === 'hi'
-        ? 'जवाई लाइव मैप: पास के होटल, लेपर्ड कैंप और सफारी स्पॉट्स'
-        : 'Jawai Live Map: Hotels, Leopard Camps & Safari Spots Nearby';
+        ? 'जवाई लाइव मैप (2026): पास के होटल, लेपर्ड कैंप और बांध'
+        : 'Jawai Live Map (2026): Hotels, Leopard Zones & Near Me';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध और बेरा के आसपास के होटल, रिसॉर्ट, लेपर्ड कैंप, रेस्टोरेंट और व्यूपॉइंट्स लाइव मैप पर देखें। गांव चुनें या "मेरे पास" से सीधे खोजें।'
-        : 'Find hotels, resorts, leopard camps, restaurants & viewpoints around Jawai Dam and Bera live on map. Filter by village, use Near Me & view direct info.';
+        ? 'जवाई बांध और बेरा के पास होटल, रिसॉर्ट, लेपर्ड कैंप, रेस्टोरेंट और रेलवे स्टेशन लाइव मैप पर देखें। 1-टैप "मेरे पास" से तुरंत दूरी जानें।'
+        : 'Interactive Jawai Dam & Bera map: spot hotels, luxury camps, leopard hills, crocodiles & nearest railway stations with 1-tap Near Me & 0% booking fees.';
 
     return {
       title,
@@ -979,12 +998,12 @@ export function getRouteSeoData(
   if (normalized === '/dam-status') {
     const title =
       lang === 'hi'
-        ? 'जवाई बांध आज का जलस्तर (फीट), 13 फाटक स्थिति और लाइव सफारी घड़ी | JAWAI CONNECT'
-        : 'Jawai Dam Water Level Today (ft & MCFT), 13 Gates Status & Safari Clock | JAWAI CONNECT';
+        ? 'जवाई बांध लाइव जलस्तर आज (61.25 फीट), 13 फाटक व समय'
+        : 'Jawai Dam Live Water Level Today (ft), 13 Gates & Timing';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध का ताज़ा जलस्तर (61.25 फीट गेज), 13 स्पिलवे फाटक बोर्ड, 1957 से फाटक खुलने का इतिहास, और आज की सुबह-शाम सफारी व गोल्डन आवर समय देखें।'
-        : 'Check Jawai Dam water level gauge (61.25 ft / 7,327.5 MCFT), 13 spillway gates monitor, historical flood gate archive (1957–2023), and live Jawai safari golden hour & moon phase clock.';
+        ? 'आज जवाई बांध में कितना पानी है? लाइव 61.25 फीट गेज, 13 फाटक बोर्ड, 1957–2023 बाढ़ इतिहास, फ्री एंट्री, दूरी व आज की सफारी घड़ी देखें।'
+        : 'See live Jawai Dam water level today (61.25 ft / 7,327.5 MCFT), 13 spillway gates status, ₹0 entry timings, Udaipur/Ajmer distances & today’s safari clock.';
 
     return {
       title,
@@ -994,13 +1013,37 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai Dam Rajasthan, Jawai Dam water level today, Jawai Bandh gauge feet, Jawai safari timing today, Jawai golden hour clock, Jawai sunset view',
+        'Jawai Dam, Jawai Dam Rajasthan, Jawai Dam water level today, Jawai River, Jawai Dam distance, Jawai Bandh gauge feet, Jawai Dam 13 gates, Jawai Dam entry fee, Jawai Dam timings, Jawai safari timing today',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
           orgNode,
+          {
+            '@type': 'TouristAttraction',
+            name: 'Jawai Dam, Pali, Rajasthan',
+            alternateName: ['Jawai Bandh', 'Jawai Reservoir', 'Jawai River Dam'],
+            description:
+              'Western Rajasthan’s largest reservoir built across the Jawai River (completed 1957, 61.25 ft / 7,327.5 MCFT full capacity, 13 spillway gates), famed for sunrise views, mugger crocodiles, and winter flamingos.',
+            url: `${cleanOrigin}/dam-status`,
+            image: buildAbsoluteUrl(cleanOrigin, GENERIC_LANDSCAPE_IMAGES.damHero),
+            isAccessibleForFree: true,
+            publicAccess: true,
+            openingHours: 'Mo-Su 06:00-18:30',
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 25.0938,
+              longitude: 73.1518,
+            },
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Sumerpur / Jawai Bandh',
+              addressRegion: 'Rajasthan',
+              postalCode: '306126',
+              addressCountry: 'IN',
+            },
+          },
           {
             '@type': 'WebApplication',
             name: 'Jawai Dam Water Level Gauge & Safari Clock',
@@ -1867,6 +1910,9 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/guide/ranakpur-kumbhalgarh-jawai-heritage-route">Ranakpur &amp; Kumbhalgarh</a>',
     '<a href="/guide/jodhpur-jaisalmer-jawai-desert-safari">Jodhpur &amp; Jaisalmer Circuit</a>',
     '<a href="/guide/jawai-vs-ranthambore-bandhavgarh-kabini">India Safari Comparison</a>',
+    '<a href="/guide/india-2-week-itinerary-golden-triangle-jawai">India 2-Week Itinerary</a>',
+    '<a href="/guide/solo-female-travel-rajasthan-jawai-safety">Solo Female Rajasthan Safety</a>',
+    '<a href="/guide/luxury-safari-camps-india-jawai-alternatives">Luxury Safari Camps India</a>',
     '<a href="/articles">Travel Articles</a>',
     '<a href="/list-property">List Your Property</a>',
     '<a href="/about">About</a>',
@@ -1929,8 +1975,19 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
     ).join('');
     innerHtml = `
-      <h1>Jawai Dam Water Level Today (61.25 ft Gauge), 13 Spillway Gates &amp; Live Safari Clock</h1>
-      <p>Monitor Jawai Dam reservoir gauge (max 61.25 ft / 7,327.5 MCFT), 13 spillway gates board, historical gate opening records from 1957 to 2023, and today’s morning/evening safari golden hour, twilight, and moon phase calendar in Pali, Rajasthan.</p>
+      <h1>Jawai Dam Live Water Level Today (61.25 ft Gauge), 13 Spillway Gates &amp; Distance Guide</h1>
+      <p>Monitor Jawai Dam reservoir gauge (max 61.25 ft / 7,327.5 MCFT) across the Jawai River in Pali, Rajasthan: 13 spillway gates status, 1957–2023 flood history, free public entry timings, road distances from Udaipur, Jodhpur, and Ajmer, plus today’s safari golden hour &amp; moon phase.</p>
+      <h2>Jawai Dam Quick Facts &amp; City Distances</h2>
+      <table>
+        <tbody>
+          <tr><th>River &amp; District</th><td>Jawai River (Luni tributary), Pali District, Rajasthan</td></tr>
+          <tr><th>Built / Completed</th><td>1946 – 1957 (Maharaja Umaid Singh of Jodhpur)</td></tr>
+          <tr><th>Full Water Level &amp; Capacity</th><td>61.25 ft · 7,327.5 MCFT · 13 Spillway Gates</td></tr>
+          <tr><th>Entry Fee &amp; Best Timings</th><td>Free (₹0) · 6:00–9:00 AM &amp; 4:00–6:30 PM</td></tr>
+          <tr><th>Distance from Sumerpur / Falna</th><td>10 km from Sumerpur · 25 km from Falna Railway Station</td></tr>
+          <tr><th>Distance from Udaipur / Jodhpur / Ajmer</th><td>Udaipur 145 km (3 hrs) · Jodhpur 165 km (3 hrs) · Ajmer 240 km (4.5 hrs)</td></tr>
+        </tbody>
+      </table>
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/trip-pass') {

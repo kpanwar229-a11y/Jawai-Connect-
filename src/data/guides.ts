@@ -51,16 +51,32 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   },
   {
     slug: 'jawai-dam-travel-guide',
-    title: 'Jawai Dam Travel Guide',
-    seoTitle: 'Jawai Dam Travel Guide – Reservoir & Birds | JAWAI CONNECT',
+    title: 'Jawai Dam Rajasthan: Water Level, Timings, Distance & Guide',
+    seoTitle: 'Jawai Dam (2026): Free Entry, Live Level, Timings & Map',
     seoDescription:
-      'Plan your visit to Jawai Dam in Pali, Rajasthan. Learn about dam history, sunrise viewpoints, winter migratory birds, and local access guidelines.',
+      'Visiting Jawai Dam, Rajasthan? Check 61.25 ft live water level, ₹0 entry, sunrise timings, Jawai River facts, crocodiles & Udaipur/Jodhpur/Ajmer distances.',
+    seoKeywords: [
+      'Jawai Dam',
+      'Jawai Dam Rajasthan',
+      'Jawai Dam Water Level',
+      'Jawai Dam Distance',
+      'Jawai River',
+      'Jawai Dam Timings',
+      'Jawai Dam Entry Fee',
+      'Jawai Dam Pali',
+      'Jawai Dam Crocodiles',
+      'Udaipur to Jawai Dam Distance',
+      'Jodhpur to Jawai Dam Distance',
+      'Ajmer to Jawai Distance',
+      'Jawai Bandh Rajasthan',
+    ],
+    updatedAt: '2026-12-15',
     eyebrow: 'Landmark Guide',
-    readingTime: '5 min read',
+    readingTime: '6 min read',
     summary:
-      'Everything visitors need to know about western Rajasthan’s largest reservoir, its masonry embankment, scenic shoreline, and migratory bird season.',
+      'Everything travelers need to visit Jawai Dam on the Jawai River in Pali, Rajasthan—including its 61.25 ft reservoir gauge, 13 spillway gates, free entry timings, mugger crocodiles, winter flamingos, and exact road distances from Udaipur, Jodhpur, Ajmer, and Jaipur.',
     heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
-    heroCaption: 'Generic morning landscape illustration of the Jawai reservoir and surrounding hills.',
+    heroCaption: 'Sunrise landscape over Jawai Dam reservoir and granite Aravalli hills in Pali, Rajasthan.',
     mapFocus: {
       label: 'Jawai Dam, Pali',
       lat: 25.0938,
@@ -69,29 +85,53 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       category: 'tourist_places',
     },
     practicalNotes: [
-      { label: 'Construction Era', value: 'Completed in 1957 across the Jawai River' },
-      { label: 'Primary Role', value: 'Drinking water & irrigation for Pali and Jodhpur regions' },
-      { label: 'Best Light', value: 'Early sunrise and late afternoon before dusk' },
-      { label: 'Key Wildlife', value: 'Marsh crocodiles & winter migratory waterfowl' },
+      { label: 'River & Capacity', value: 'Built on Jawai River (1946–1957) · 61.25 ft / 7,327.5 MCFT · 13 Gates' },
+      { label: 'Entry Fee & Timings', value: 'Free public access · Best visited 6:00–9:00 AM & 4:00–6:30 PM' },
+      { label: 'Key Distances', value: 'Sumerpur 10 km · Udaipur 145 km · Jodhpur 165 km · Ajmer 240 km' },
+      { label: 'Wildlife & Birds', value: 'Marsh crocodiles, leopards on nearby hills & 100+ migratory birds' },
     ],
     sections: [
       {
-        heading: 'History and Purpose of the Dam',
+        heading: 'Jawai Dam & Jawai River: History, Height, Capacity & 13 Gates',
         paragraphs: [
-          'Commissioned by Maharaja Umaid Singh of Jodhpur and completed in 1957, Jawai Dam is one of the largest reservoirs in western Rajasthan. Built across the Jawai River, it supplies vital drinking water to Jodhpur and surrounding towns in Pali district while supporting seasonal irrigation downstream.',
-          'Because the reservoir is active public water infrastructure, visitors should observe posted signage, stay outside restricted operational zones, and avoid littering anywhere along the rocky banks.',
+          'Commissioned by Maharaja Umaid Singh of Jodhpur in 1946 and completed in 1957, Jawai Dam is the largest dam in western Rajasthan. Constructed across the Jawai River—a major tributary of the Luni River originating in the Aravalli hills of Udaipur district—the masonry reservoir holds up to 7,327.5 million cubic feet (MCFT) at its full gauge level of 61.25 feet.',
+          'Controlled by 13 steel spillway gates and supplemented during heavy rains by the Sai Dam feeder tunnel, Jawai Dam serves as the primary drinking water lifeline for Pali district, Sumerpur, and Jodhpur city while irrigating fertile Marwar farmland downstream. You can check the live reservoir gauge and historical gate-opening years on our dedicated Jawai Dam Water Level tracker.',
         ],
       },
       {
-        heading: 'Viewpoints, Crocodiles, and Migratory Birds',
+        heading: 'Jawai Dam Entry Fee, Visiting Timings & Best Sunrise Viewpoints',
         paragraphs: [
-          'The reservoir shoreline offers wide views where dark granite hillocks rise straight from the water. Along calmer rocky inlets, visitors frequently observe marsh crocodiles basking on sunlit boulders from a safe distance.',
-          'From November through February, the shallow margins and islands attract migratory and resident birds including bar-headed geese, demoiselle cranes, flamingos, pelicans, cormorants, and herons. Bringing binoculars makes shoreline observation far more rewarding without disturbing nesting or resting flocks.',
+          'There is no entry fee to visit the public scenic embankments, surrounding rocky viewpoints, and nearby hill overlooks at Jawai Dam. While the open roads around the reservoir are accessible throughout daylight hours, the most rewarding visiting timings are early morning (6:00 AM to 9:00 AM) and late afternoon (4:00 PM to 6:30 PM) when soft golden light reflects across the water and granite domes.',
+          'Because Jawai Dam is active drinking-water infrastructure managed by Rajasthan’s Water Resources Department, visitors must stay outside fenced operational gate walkways, avoid swimming or stepping down slippery granite ledges, and carry back all plastic waste.',
         ],
         bullets: [
-          'Visit shortly after sunrise for calm water reflections and active birdlife.',
-          'Maintain a generous distance from the water’s edge due to mugger crocodiles and slippery granite slopes.',
-          'Carry drinking water and sun protection, as shade along the embankment is minimal.',
+          'Devgiri Mata & nearby granite ridges offer panoramic views over the full reservoir expanse.',
+          'Check live Jawai Dam water level and sunrise/sunset timings on JAWAI CONNECT before heading out.',
+          'Carry drinking water, sun hat, and binoculars—shade along the stone shoreline is minimal.',
+        ],
+      },
+      {
+        heading: 'Jawai Dam Distance from Major Rajasthan & Gujarat Cities',
+        paragraphs: [
+          'Located just 10 km from Sumerpur town along National Highway 62 in Pali district, Jawai Dam sits at a convenient crossroads connecting Udaipur, Jodhpur, Ajmer, Mount Abu, and Ahmedabad. Falna Junction (25 km) and Jawai Bandh (5 km) provide direct rail access.',
+        ],
+        bullets: [
+          'Sumerpur to Jawai Dam: ~10 km (15–20 mins) — nearest market town, ATMs, fuel & budget hotels.',
+          'Falna Railway Station to Jawai Dam: ~25 km (35–40 mins) — primary express rail hub.',
+          'Pali to Jawai Dam: ~85 km (1 hr 30 mins) via NH 62.',
+          'Mount Abu to Jawai Dam: ~105 km (2 hrs 15 mins) via Sirohi & Sumerpur.',
+          'Udaipur to Jawai Dam distance: ~145 km (3–3.5 hrs) via Ranakpur Jain Temple or Gogunda highway.',
+          'Jodhpur to Jawai Dam distance: ~165 km (3–3.5 hrs) via Pali & Sumerpur on NH 62.',
+          'Ajmer to Jawai Dam distance: ~240 km (4–4.5 hrs) via Beawar, Pali & Sumerpur (direct highway & express trains to Falna).',
+          'Ahmedabad to Jawai Dam distance: ~265 km (4.5–5.5 hrs) via Palanpur, Abu Road & Sirohi.',
+          'Jaipur to Jawai Dam distance: ~365 km (6–7 hrs) via Ajmer, Beawar & Pali.',
+        ],
+      },
+      {
+        heading: 'Crocodiles, Winter Migratory Birds & Nearby Leopard Safaris',
+        paragraphs: [
+          'Where dark prehistoric granite hillocks rise straight out of the Jawai reservoir, calm rocky inlets host one of Rajasthan’s densest populations of wild mugger (marsh) crocodiles basking in the morning sun. Visitors should always observe them from elevated rocks or safari vehicles and keep well back from the water’s edge.',
+          'From November through February, the shallow wetlands along the Jawai River backwaters attract over 100 resident and migratory bird species—including greater flamingos, bar-headed geese, demoiselle cranes, pelicans, painted storks, and ospreys. Pair a morning birding visit at Jawai Dam with an evening open-top 4x4 leopard safari across nearby Bera, Perwa, and Sena hills.',
         ],
       },
     ],
@@ -99,9 +139,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'best-time-to-visit',
     title: 'Best Time to Visit Jawai',
-    seoTitle: 'Best Time to Visit Jawai – Seasons Guide | JAWAI CONNECT',
+    seoTitle: 'Best Time to Visit Jawai (2026): Month-by-Month Guide',
     seoDescription:
-      'Month-by-month weather guide for Jawai, Rajasthan. Compare winter birdwatching, spring drives, monsoon greenery, and summer heat before traveling.',
+      'Best months for Jawai leopard sightings & flamingos: compare Oct–Mar cool winters, Apr–Jun dry heat & Jul–Sep open monsoon safaris before booking.',
     eyebrow: 'Seasonal Planning',
     readingTime: '4 min read',
     summary:
@@ -147,34 +187,34 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   },
   {
     slug: 'how-to-reach',
-    title: 'How to Reach Jawai Rajasthan',
-    seoTitle: 'How to Reach Jawai Rajasthan – Routes & Map | JAWAI CONNECT',
+    title: 'How to Reach Jawai Dam Rajasthan: Distance, Trains & Flights',
+    seoTitle: 'How to Reach Jawai Dam (2026): Distance, Trains & Fare',
     seoDescription:
-      'How to reach Jawai Rajasthan by flight, train & road: Udaipur, Jodhpur, Jaipur, Delhi, Mumbai & Ahmedabad routes, nearest airport, rail station & taxi tips.',
+      'Exact Jawai Dam distances: Udaipur (145 km), Jodhpur (165 km), Ajmer (240 km), Jaipur & Ahmedabad — plus Falna Junction trains, airports & taxi fares.',
     seoKeywords: [
       'How to Reach Jawai Rajasthan',
-      'How to Travel to Jawai India',
-      'Nearest Airport to Jawai',
-      'Nearest Railway Station to Jawai',
+      'Jawai Rajasthan Distance',
+      'Jawai Dam Distance',
+      'Ajmer to Jawai Distance',
       'Udaipur to Jawai',
       'Jodhpur to Jawai',
       'Jaipur to Jawai',
+      'Nearest Airport to Jawai',
+      'Nearest Railway Station to Jawai',
       'Delhi to Jawai Rajasthan',
       'Mumbai to Jawai Rajasthan',
       'Ahmedabad to Jawai',
       'Jawai Airport Transfer',
       'Jawai Private Taxi Service',
-      'Jawai Road Trip',
-      'Rajasthan Travel Route',
       'How to Reach Jawai from Udaipur Airport',
     ],
     updatedAt: '2026-12-15',
     eyebrow: 'Transit & Routes',
     readingTime: '6 min read',
     summary:
-      'Complete route guide on how to travel to Jawai India by air, train, and highway—covering Udaipur, Jodhpur, Jaipur, Delhi, Mumbai, and Ahmedabad connections plus airport transfer tips.',
+      'Exact Jawai Dam & Bera road distances, nearest airports, and Falna/Jawai Bandh train routes from Udaipur, Jodhpur, Ajmer, Jaipur, Mount Abu, Ahmedabad, Delhi, and Mumbai.',
     heroImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
-    heroCaption: 'Generic countryside access road winding through Jawai’s granite boulder terrain.',
+    heroCaption: 'Countryside access road winding toward Jawai Dam and Bera granite boulder terrain.',
     mapFocus: {
       label: 'Jawai Bandh & Sumerpur Corridor',
       lat: 25.125,
@@ -183,9 +223,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       category: 'hotels',
     },
     practicalNotes: [
-      { label: 'Nearest Railway Station', value: 'Jawai Bandh (JWB), Mori Bera (MOI) & Falna (FA ~25 km)' },
-      { label: 'Nearest Airports', value: 'Udaipur (UDR ~145 km) & Jodhpur (JDH ~165 km)' },
-      { label: 'Highway Corridor', value: 'NH 62 via Sumerpur / Sirohi & Ranakpur Aravalli road' },
+      { label: 'Nearest Railway Station', value: 'Jawai Bandh (JWB 5 km), Mori Bera (MOI) & Falna (FA 25 km)' },
+      { label: 'Nearest Airports', value: 'Udaipur (UDR 145 km) & Jodhpur (JDH 165 km)' },
+      { label: 'Major Road Distances', value: 'Pali 85 km · Mount Abu 105 km · Ajmer 240 km · Jaipur 365 km' },
       { label: 'Transfers', value: 'Pre-booked airport transfers & private taxis via local hubs' },
     ],
     sections: [
@@ -197,22 +237,26 @@ export const TOURISM_GUIDES: GuidePageData[] = [
         ],
       },
       {
-        heading: 'Nearest Railway Station to Jawai (Delhi, Mumbai, Jaipur & Ahmedabad)',
+        heading: 'Nearest Railway Station to Jawai (Ajmer, Jaipur, Delhi, Mumbai & Ahmedabad)',
         paragraphs: [
-          'Rail is one of the smoothest ways to travel to Jawai India along the broad-gauge Delhi–Jaipur–Ajmer–Ahmedabad–Mumbai mainline. Falna Junction (station code: FA, ~20–30 km from Jawai Dam and Bera) is the main express hub with direct trains for Jaipur to Jawai, Delhi to Jawai Rajasthan, Mumbai to Jawai Rajasthan, and Ahmedabad to Jawai journeys.',
-          'Smaller local stations at Jawai Bandh (JWB) and Mori Bera (MOI) sit right inside the valley for selective train halts. Always verify current Indian Railways schedules and book a pre-arranged pickup from Falna or Jawai Bandh if arriving after dusk.',
+          'Rail is one of the smoothest ways to travel to Jawai India along the broad-gauge Delhi–Jaipur–Ajmer–Ahmedabad–Mumbai mainline. Falna Junction (station code: FA, ~20–30 km from Jawai Dam and Bera) is the main express hub with direct trains for Ajmer to Jawai (~3.5 hrs by train), Jaipur to Jawai, Delhi to Jawai Rajasthan, Mumbai to Jawai Rajasthan, and Ahmedabad to Jawai journeys.',
+          'Smaller local stations at Jawai Bandh (JWB, ~5 km from Jawai Dam) and Mori Bera (MOI) sit right inside the valley for selective train halts. Always verify current Indian Railways schedules and book a pre-arranged pickup from Falna or Jawai Bandh if arriving after dusk.',
         ],
       },
       {
-        heading: 'Jawai Road Trip & Major Rajasthan Travel Route Distances',
+        heading: 'Jawai Rajasthan Distance Chart & Major Road Trip Routes',
         paragraphs: [
-          'A Jawai road trip fits effortlessly into almost any Rajasthan travel route because National Highway 62 runs right beside Sumerpur and Erinpura, linking Marwar with Mewar and Gujarat.',
+          'A Jawai road trip fits effortlessly into almost any Rajasthan travel route because National Highway 62 runs right beside Sumerpur and Erinpura, linking Marwar with Mewar, Ajmer, and Gujarat.',
         ],
         bullets: [
-          'Udaipur to Jawai: ~145 km (3–3.5 hrs) — pair with a midday stop at Ranakpur Jain Temple.',
-          'Jodhpur to Jawai: ~165 km (3–3.5 hrs) — direct south on NH 62 via Pali and Sumerpur.',
-          'Ahmedabad to Jawai: ~265 km (4.5–5.5 hrs) — popular weekend drive via Palanpur, Abu Road, and Sirohi.',
-          'Jaipur to Jawai: ~365 km (6–7 hrs) — smooth highway corridor via Ajmer, Beawar, and Pali.',
+          'Sumerpur to Jawai Dam: ~10 km (15–20 mins) — closest town on NH 62 for fuel, ATMs, and local supplies.',
+          'Pali to Jawai Dam: ~85 km (1.5 hrs) — straight south on NH 62.',
+          'Mount Abu to Jawai Dam: ~105 km (2–2.5 hrs) — easy hill-station pairing via Sirohi.',
+          'Udaipur to Jawai distance: ~145 km (3–3.5 hrs) — pair with a midday stop at Ranakpur Jain Temple.',
+          'Jodhpur to Jawai distance: ~165 km (3–3.5 hrs) — direct south on NH 62 via Pali and Sumerpur.',
+          'Ajmer to Jawai distance: ~240 km (4–4.5 hrs) — smooth four-lane highway via Beawar, Pali, and Sumerpur (or 3.5 hrs by direct train to Falna).',
+          'Ahmedabad to Jawai distance: ~265 km (4.5–5.5 hrs) — popular weekend drive via Palanpur, Abu Road, and Sirohi.',
+          'Jaipur to Jawai distance: ~365 km (6–7 hrs) — highway corridor via Ajmer, Beawar, and Pali.',
           'Delhi to Jawai Rajasthan (~640 km) & Mumbai to Jawai Rajasthan (~790 km): best done by flight to Udaipur/Jodhpur or overnight express train to Falna Junction.',
           'Plan your final rural turnoff from Sumerpur into Bera, Sena, or Perwa during daylight, as village roads are unlit after sunset.',
         ],
@@ -222,9 +266,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'leopard-safari-guide',
     title: 'Jawai Leopard Safari Guide',
-    seoTitle: 'Jawai Leopard Safari – Timings, Jeep & Tips | JAWAI CONNECT',
+    seoTitle: 'Jawai Leopard Safari Cost (2026): Timings, Jeep & Zones',
     seoDescription:
-      'Complete Jawai Leopard Safari guide in Rajasthan: private 4x4 jeep safari, morning & evening timings, price factors, wildlife photography & booking tips.',
+      'Real Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening timings, sighting odds, top granite zones & 0% commission tips.',
     seoKeywords: [
       'Jawai Leopard Safari',
       'Leopard Safari in Rajasthan',
@@ -382,9 +426,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-hotels-resorts-stay',
     title: 'Luxury Resorts in Jawai, Hotels & Camps Guide',
-    seoTitle: 'Luxury Resorts in Jawai – Hotels & Camps | JAWAI CONNECT',
+    seoTitle: 'Best Jawai Resorts & Camps (2026): Prices $60–$1,200+',
     seoDescription:
-      'Compare luxury resorts in Jawai, safari resorts, boutique hotels, luxury camps, tent stays, couple & family resorts in Rajasthan with 0% commission map.',
+      'Compare luxury tented camps, boutique resorts & budget stays in Bera, Perwa, Sena & Sumerpur with real nightly price bands, live map & 0% booking fees.',
     seoKeywords: [
       'Best Hotels in Jawai Rajasthan',
       'Luxury Resorts in Jawai',
@@ -642,9 +686,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-3-day-itinerary',
     title: 'Jawai 3 Day Itinerary, 2 Day Weekend Trip & Budget Planner',
-    seoTitle: 'Jawai 3 Day Itinerary – Cost, Budget & Map | JAWAI CONNECT',
+    seoTitle: 'Jawai 3-Day Itinerary (2026): Safari Plan, Map & Budget',
     seoDescription:
-      'Detailed Jawai 3 day itinerary & 2 day weekend trip guide: Udaipur–Jodhpur–Jawai tour, Rajasthan 10 day route, travel cost, budget, best time & checklist.',
+      'Hour-by-hour 2 & 3-day Jawai trip plan: dawn leopard drives, Jawai Dam crocodiles, Ranakpur Temple stopover, real INR/USD budgets & ready packing list.',
     seoKeywords: [
       'Jawai 2 Day Itinerary',
       'Jawai 3 Day Itinerary',
@@ -715,9 +759,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'rajasthan-10-day-itinerary-jawai',
     title: 'Rajasthan 10-Day Wildlife & Heritage Itinerary (With Jawai)',
-    seoTitle: 'Rajasthan 10 Day Itinerary with Jawai Safari | JAWAI CONNECT',
+    seoTitle: '10-Day Rajasthan Itinerary + Jawai Safari (2026 Route)',
     seoDescription:
-      'Complete 10-day Rajasthan itinerary for USA, UK, Canada & Australia travelers: Jaipur, Ranthambore, Jodhpur, Jawai Leopard Safari, Ranakpur & Udaipur with USD/GBP costs.',
+      'Effortless 10-day Rajasthan loop: Jaipur, Ranthambore tigers, Jodhpur, Jawai leopards, Ranakpur & Udaipur — with driving times, USD/GBP costs & rail tips.',
     seoKeywords: [
       'Rajasthan 10 Day Itinerary',
       'Rajasthan Wildlife and Heritage Tour',
@@ -788,9 +832,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'udaipur-to-jawai-jodhpur-circuit',
     title: 'Udaipur to Jawai & Jodhpur Road Trip Guide',
-    seoTitle: 'Udaipur to Jawai to Jodhpur Circuit Guide | JAWAI CONNECT',
+    seoTitle: 'Udaipur to Jawai & Jodhpur (2026): 145 km Route & Taxi',
     seoDescription:
-      'Plan the scenic Udaipur–Ranakpur–Jawai–Jodhpur road trip in Rajasthan: exact driving times (miles & km), private SUV transfer prices in USD/GBP, luggage-safe stops & 4-day route.',
+      'Drive Udaipur → Ranakpur Temple → Jawai Leopard Hills → Jodhpur: exact km, 3-hr road times, private Innova SUV taxi fares ($70–$95) & luggage-safe stops.',
     seoKeywords: [
       'Udaipur to Jawai',
       'Jawai to Jodhpur',
@@ -1066,9 +1110,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-vs-ranthambore-bandhavgarh-kabini',
     title: 'Jawai vs Ranthambore vs Bandhavgarh vs Kabini: Best India Safari',
-    seoTitle: 'Jawai vs Ranthambore vs Bandhavgarh vs Kabini | JAWAI CONNECT',
+    seoTitle: 'Jawai vs Ranthambore (2026): Which India Safari Wins?',
     seoDescription:
-      'Honest comparison of India’s top 4 wildlife safaris for international travelers: Jawai (leopards), Ranthambore (tigers), Bandhavgarh (tigers) & Kabini (black panther) — odds, costs & seasons.',
+      'Honest side-by-side: Jawai leopards vs Ranthambore & Bandhavgarh tigers vs Kabini black panther — real sighting odds, permit rules, monsoon access & costs.',
     seoKeywords: [
       'Best Wildlife Safari in India for Foreigners',
       'Jawai vs Ranthambore vs Bandhavgarh vs Kabini',
@@ -1133,6 +1177,231 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       },
     ],
   },
+  {
+    slug: 'india-2-week-itinerary-golden-triangle-jawai',
+    title: 'India 2-Week Itinerary: Golden Triangle, Rajasthan & Jawai Safari',
+    seoTitle: 'India 2-Week Itinerary (2026): Taj Mahal, Jaipur & Jawai',
+    seoDescription:
+      'Complete 14-day India itinerary for USA, UK & Australia travelers: Delhi, Agra (Taj Mahal), Jaipur, Ranthambore, Jawai leopards & Udaipur with USD/GBP costs.',
+    seoKeywords: [
+      'India 2 Week Itinerary',
+      '14 Days in India Itinerary',
+      'Golden Triangle and Rajasthan Wildlife Itinerary',
+      'Taj Mahal and Leopard Safari India',
+      'First Time India Itinerary from USA UK Australia',
+      'Delhi Agra Jaipur Jodhpur Jawai Udaipur Route',
+      'Luxury India 2 Week Tour Cost USD GBP',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'International Route',
+    readingTime: '9 min read',
+    summary:
+      'The ultimate 14-day first-time India itinerary pairing Delhi, the Taj Mahal in Agra, Pink City Jaipur, Ranthambore tigers, Blue City Jodhpur, wild leopards in Jawai, and Lake City Udaipur—with realistic USD/GBP/AUD budgets.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    heroCaption:
+      'Granite hills of Jawai add calm luxury wilderness to India’s classic Golden Triangle and Rajasthan palaces.',
+    mapFocus: {
+      label: 'Jawai Stopover on 14-Day India Route',
+      lat: 25.0938,
+      lng: 73.1518,
+      zoom: 11,
+      category: 'safari',
+    },
+    practicalNotes: [
+      { label: 'Ideal Duration', value: '14 Days / 13 Nights (Oct–Mar peak season)' },
+      { label: 'Route Flow', value: 'Delhi → Agra → Jaipur → Ranthambore → Jodhpur → Jawai → Udaipur' },
+      { label: 'Realistic Budget', value: 'Mid-Luxury $2,400–$3,800 USD · Ultra-Luxury $6,500–$12,000+ pp' },
+      { label: 'Key Advantage', value: 'Ends in Udaipur (UDR) with easy 80-min flights to Delhi/Mumbai' },
+    ],
+    sections: [
+      {
+        heading: 'Why Pair India’s Golden Triangle with Jawai Leopard Hills?',
+        paragraphs: [
+          'Most first-time visitors from the USA, UK, Canada, Australia, and Europe rush through Delhi, Agra, and Jaipur—leaving exhausted by traffic and palace crowds without ever seeing wild India. Adding two calm nights in Jawai between Jodhpur and Udaipur transforms a busy heritage tour into a balanced trip of monuments, open-top 4x4 leopard tracking, starry desert skies, and warm village hospitality.',
+          'Because Jawai sits directly on the highway between Jodhpur (3 hrs) and Udaipur (3 hrs via Ranakpur Jain Temple), it adds zero wasted backtracking days to a classic 2-week North India itinerary.',
+        ],
+      },
+      {
+        heading: 'Day-by-Day 14-Day India Itinerary (Golden Triangle + Rajasthan Wildlife)',
+        paragraphs: [
+          'This pacing minimizes long travel days and saves the most relaxing lakeside city (Udaipur) for your grand finale:',
+        ],
+        bullets: [
+          'Days 1–2 — New & Old Delhi (2 nights): Recover from jet lag, explore Humayun’s Tomb, Qutub Minar, and take a guided morning rickshaw heritage walk in Old Delhi.',
+          'Day 3 — Agra & Sunrise Taj Mahal (1 night): Drive the smooth Yamuna Expressway (~3.5 hrs) for sunset views at Mehtab Bagh and a dawn entry into the Taj Mahal plus Agra Fort.',
+          'Days 4–5 — Jaipur, The Pink City (2 nights): Drive Agra → Fatehpur Sikri → Jaipur (~4.5 hrs). Visit Amber Fort early morning, Hawa Mahal, City Palace, and traditional block-printing studios.',
+          'Days 6–7 — Ranthambore National Park (2 nights): 3.5-hour transfer south for 3 core-zone Royal Bengal Tiger safaris (book Zone 1–5 permits 90–120 days ahead).',
+          'Days 8–9 — Jodhpur, The Blue City (2 nights): Morning express train or private transfer to Jodhpur for Mehrangarh Fort, Rao Jodha Rock Park, and Blue City lanes.',
+          'Days 10–11 — Jawai Leopard Hills & Dam (2 nights): 3-hour drive south on NH 62 to your granite-hill camp. Enjoy 3–4 private open 4x4 leopard safaris, Jawai Dam crocodiles & winter flamingos, and a Rabari village walk.',
+          'Days 12–13 — Ranakpur Jain Temple & Udaipur (2 nights): Drive via Ranakpur’s 1,444 carved marble pillars (1 hr from Jawai) to Udaipur for City Palace, Lake Pichola sunset boat rides, and rooftop dining.',
+          'Day 14 — Fly Udaipur (UDR) → Delhi (DEL) or Mumbai (BOM): Smooth 80-minute domestic hop connecting to your international evening departure.',
+        ],
+      },
+      {
+        heading: '2-Week India Trip Cost Breakdown (USD, GBP & AUD)',
+        paragraphs: [
+          'India scales seamlessly across comfort tiers without compromising safety. Here is what overseas couples and small groups typically spend per person (excluding international long-haul airfare):',
+        ],
+        bullets: [
+          'Boutique & Heritage Tier ($2,400–$3,800 USD / £1,900–£3,000 / A$3,700–A$5,800): Heritage havelis, private AC Toyota Innova chauffeur across Rajasthan, 3 Ranthambore drives, and a boutique Bera/Sena safari lodge.',
+          'Ultra-Luxury Palace & Tented Camp Tier ($6,500–$12,000+ USD / £5,100–£9,500+): Oberoi/Taj palace hotels in Agra, Jaipur & Udaipur paired with an all-inclusive luxury tented camp in Jawai.',
+          'e-Visa & Domestic Flight Buffer: Indian 30-day e-Tourist Visa (~$25–$40 USD seasonal fee) + Udaipur–Delhi domestic flight ($65–$120 USD booked 4–6 weeks ahead).',
+        ],
+      },
+      {
+        heading: 'Smart Booking Order & Seasonal Tips',
+        paragraphs: [
+          'Book your international flights and Ranthambore tiger permits first (120 days out), then reserve your small-inventory Jawai camp (most top Jawai properties have only 6–12 tents), followed by Delhi/Jaipur/Udaipur hotels. If traveling during July–September monsoon, skip Ranthambore (closed for rains) and spend 3 full nights in lush emerald-green Jawai instead.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'solo-female-travel-rajasthan-jawai-safety',
+    title: 'Solo Female Travel in Rajasthan & Jawai: Honest Safety Guide',
+    seoTitle: 'Solo Female Travel Rajasthan & Jawai (2026): Safety Guide',
+    seoDescription:
+      'Honest safety guide for solo female & foreign travelers in Rajasthan & Jawai: vetted transfers, dress tips, luxury camps, scams to avoid & 24/7 helplines.',
+    seoKeywords: [
+      'Is Rajasthan Safe for Solo Female Travelers',
+      'Solo Female Travel India Rajasthan',
+      'Is Jawai Safe for Foreigners',
+      'Solo Woman Travel Udaipur Jodhpur Jawai',
+      'Rajasthan Safety Tips for Women Travelers',
+      'Safe Wildlife Safari in India for Solo Women',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Safety & Practicality',
+    readingTime: '7 min read',
+    summary:
+      'Clear, practical, no-fear safety guidance for solo women and international travelers exploring Udaipur, Jodhpur, Jaipur, and rural Jawai—covering vetted airport pickups, camp choices, dress etiquette, and reliable connectivity.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    heroCaption:
+      'Calm pastoral hills and gated boutique lodges make Jawai one of Rajasthan’s most peaceful stops for solo travelers.',
+    mapFocus: {
+      label: 'Bera & Jawai Bandh Safe Stay Zones',
+      lat: 25.068,
+      lng: 73.175,
+      zoom: 12,
+      category: 'hotels',
+    },
+    practicalNotes: [
+      { label: 'Jawai Safety Profile', value: 'Quiet rural villages, gated lodges & vetted camp naturalists' },
+      { label: 'Best Base Cities', value: 'Udaipur & Jawai rank highest for calm solo comfort in Rajasthan' },
+      { label: 'Transport Rule', value: 'Pre-book daytime private SUV transfers; avoid night rural drives' },
+      { label: 'Emergency Numbers', value: '112 (All-India Emergency) · 1363 (24/7 Tourist Helpline)' },
+    ],
+    sections: [
+      {
+        heading: 'Is Rajasthan—and Specifically Jawai—Safe for Solo Female Travelers?',
+        paragraphs: [
+          'Yes—thousands of solo female travelers from the UK, USA, Germany, Australia, and Canada tour Rajasthan smoothly every winter by pairing big cities (Jaipur, Jodhpur, Udaipur) with well-reviewed boutique stays and pre-booked transport. Among Rajasthan’s destinations, rural Jawai (Bera, Perwa, and Sena) consistently surprises solo women with how calm, respectful, and hassle-free it feels compared to busy bazaar hubs.',
+          'Unlike crowded tourist streets where touts compete for attention, Jawai has no street hawkers, no pushy souvenir strips, and very small family-run or luxury wilderness estates where hosts know every guest by name.',
+        ],
+      },
+      {
+        heading: '7 Practical Safety Rules for Solo Women in Rajasthan & Jawai',
+        paragraphs: [
+          'Following a few grounded habits removes 95% of common friction on an independent India journey:',
+        ],
+        bullets: [
+          'Pre-book Airport & Intercity Transfers Through Your Stay: Arrange your Udaipur (UDR) or Jodhpur (JDH) pickup directly with your Jawai camp or a top-rated driver rather than hailing unverified cabs outside stations.',
+          'Schedule All Highway & Village Arrivals in Daylight: Aim to reach Jawai before 5:00 PM because rural lanes past Sumerpur are dark and unlit after sunset.',
+          'Choose Established Lodges in Bera, Perwa, or Sena: Stay at verified boutique lodges or luxury camps with 24-hour staff, gated grounds, and in-house English-speaking naturalists.',
+          'Use an Indian eSIM / Airtel or Jio 4G/5G SIM: Active mobile data lets you track your live Google Maps route, share live WhatsApp location with family, and message your camp host anytime.',
+          'Dress Comfortably & Modestly: Loose breathable cotton trousers, midi skirts, linen shirts, and a lightweight scarf work effortlessly for temples (like Ranakpur), villages, and open-top 4x4 safaris.',
+          'Stay Politely Firm Against Selfie Requests or City Touts: A confident smile and "No, thank you" works everywhere; in cities, book Uber/Ola or hotel cars rather than random auto-rickshaws late at night.',
+          'Save Key Contacts Offline: Store your camp manager’s WhatsApp, India’s unified emergency number (112), and the 24/7 Multilingual India Tourist Helpline (1363 / +91-1800-11-1363).',
+        ],
+      },
+      {
+        heading: 'Joining Safaris Solo Without Paying Double',
+        paragraphs: [
+          'One common question from solo travelers is cost: while luxury all-inclusive camps charge a single-supplement nightly rate, boutique lodges in Bera and verified local 4x4 Gypsy drivers in our 0%-commission directory charge per vehicle (~₹3,800–₹5,500 / $45–$70 total for 3 hours). Many boutique properties happily pair solo guests who wish to share a morning or evening drive if requested in advance.',
+        ],
+      },
+      {
+        heading: 'Cultural Etiquette Around Rabari Villages & Hill Temples',
+        paragraphs: [
+          'The Rabari (Raika) pastoralists around Jawai are warm and dignified hosts. Greet elders with "Khamma Ghani" or "Namaste", ask politely before photographing anyone (especially women or children), remove shoes and leather items at Ranakpur Jain Temple and local Mata shrines, and enjoy one of the most genuinely welcoming corners of India.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'luxury-safari-camps-india-jawai-alternatives',
+    title: 'Best Luxury Safari Camps in India: Jawai Tented Camps & Alternatives',
+    seoTitle: 'Best Luxury Safari Camps in India (2026): Jawai & Beyond',
+    seoDescription:
+      'Compare India’s top luxury tented camps & SUJÁN JAWAI alternatives ($180–$1,200/night): private 4x4 safaris, honeymoon suites, direct booking & best months.',
+    seoKeywords: [
+      'Best Luxury Safari Camps in India',
+      'SUJAN JAWAI Alternatives',
+      'Luxury Tented Camps Rajasthan',
+      'Best Boutique Resorts in Jawai',
+      'Honeymoon Wildlife Safari India',
+      'All Inclusive Luxury Safari India Cost',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Luxury Stays Guide',
+    readingTime: '8 min read',
+    summary:
+      'An independent comparison of India’s premier luxury tented safari camps—explaining why Jawai rivals African-style glamping, how to compare ultra-luxury suites with boutique $180–$400 alternatives, and how to book smart with 0% middleman fees.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
+    heroCaption:
+      'Low-density wilderness camps set against Jawai’s granite monoliths deliver serene luxury between Udaipur and Jodhpur.',
+    mapFocus: {
+      label: 'Bera & Perwa Luxury Camp Belt',
+      lat: 25.072,
+      lng: 73.178,
+      zoom: 12,
+      category: 'resorts',
+    },
+    practicalNotes: [
+      { label: 'Ultra-Luxury Tented Camps', value: '$700–$1,350+ USD / night (all-inclusive dining & private 4x4)' },
+      { label: 'Boutique Design Alternatives', value: '$180–$420 USD / night (pool villas, granite views & custom safaris)' },
+      { label: 'Smart Local Value Stays', value: '$65–$140 USD / night (homestays & lodges + direct Gypsy hire)' },
+      { label: 'Booking Lead Time', value: '4–6 months ahead for Nov–Feb peak winter dates' },
+    ],
+    sections: [
+      {
+        heading: 'Why Jawai Leads India’s Luxury Tented Safari Experience',
+        paragraphs: [
+          'For international travelers who love East African tented camps (Kenya, Tanzania, Botswana) and want that same serene, uncrowded wilderness atmosphere in India, Jawai in Rajasthan is in a league of its own. While famous tiger parks restrict you to busy government entry gates and fixed transit corridors, Jawai’s low-density camps sit privately beneath ancient granite boulder hills where wild leopards roam freely.',
+          'Most flagship camps in Jawai feature just 6 to 14 canvas suites or stone cottages, farm-to-table Marwari and European dining under starlit skies, heated plunge pools in winter, and private open-top 4x4 vehicles with veteran local trackers.',
+        ],
+      },
+      {
+        heading: 'Comparing the 3 Luxury & Boutique Stay Tiers in Jawai (SUJÁN JAWAI & Alternatives)',
+        paragraphs: [
+          'Travelers searching for SUJÁN JAWAI often discover it is sold out months ahead for winter dates—or want an equally atmospheric granite-hill camp at half the nightly rate. Here is how Jawai’s three accommodation tiers compare transparently:',
+        ],
+        bullets: [
+          'Tier 1 — Icon Ultra-Luxury Tented Camps ($700–$1,350+ USD / £550–£1,050+ per night): Relais & Châteaux-caliber canvas suites (10 or fewer tents), fully all-inclusive gourmet meals, sundowners on granite ridges, private bespoke 4x4 trackers, and spa pavilions. Ideal for once-in-a-lifetime honeymoons.',
+          'Tier 2 — Boutique Granite-Hill Camps & Heritage Lodges ($180–$420 USD / £145–£330 per night): Architectural stone villas and luxury safari tents scattered across Bera, Perwa, and Sena with swimming pools, warm family hospitality, and flexible private safaris—delivering 90% of the same leopard terrain at a fraction of ultra-luxury tariffs.',
+          'Tier 3 — Authentic Village Stays & Photography Bases ($65–$140 USD / £50–£110 per night): Clean, comfortable stays near Bera, Sena, Jawai Bandh, and Sumerpur favored by wildlife photographers and independent travelers who hire local 4x4 Gypsy drivers directly for $45–$70/drive.',
+        ],
+      },
+      {
+        heading: 'How Jawai Compares to Ranthambore, Panna & Satpura Luxury Camps',
+        paragraphs: [
+          'Ranthambore (Sher Bagh, Aman-i-Khas) and Central India’s Taj Safaris (Bandhavgarh, Pench, Panna) deliver world-class tiger hospitality, yet they remain bound by strict national-park gate hours and July–September monsoon closures. Jawai’s luxury camps operate 365 days a year, allow sunrise hilltop coffee and sunset ridge sundowners outside fenced park restrictions, and sit effortlessly between Udaipur and Jodhpur.',
+        ],
+      },
+      {
+        heading: '4 Insider Tips Before Booking a Jawai Safari Camp',
+        paragraphs: [
+          'Maximize value and avoid surprises when reserving from overseas:',
+        ],
+        bullets: [
+          'Check Safari Inclusions Carefully: Confirm whether your nightly rate is "Room + Meals Only" or "All-Inclusive with 2 Private 4x4 Safaris Daily"—two private drives add ~$100–$150 USD/day if billed separately.',
+          'Pick Your Zone Based on Vibe: Bera and Perwa sit closest to core granite boulder ridges; Sena offers serene rural estates near Ranakpur Temple; Bisalpur faces Jawai Dam’s bird-rich shores.',
+          'Contact Properties Directly via Live Map: JAWAI CONNECT is 0% commission—use our Live Map to inspect exact hill proximity and reach camps directly for seasonal offers and custom airport transfers.',
+          'Book 2–3 Nights Minimum: One night allows only 1–2 drives, whereas 2 to 3 nights (3–5 drives) gives near-certain leopard photography plus a relaxed afternoon for Rabari heritage or Jawai Dam birding.',
+        ],
+      },
+    ],
+  },
 ];
 
 export const RAJASTHAN_CIRCUIT_GUIDE_SLUGS = [
@@ -1142,6 +1411,9 @@ export const RAJASTHAN_CIRCUIT_GUIDE_SLUGS = [
   'ranakpur-kumbhalgarh-jawai-heritage-route',
   'jodhpur-jaisalmer-jawai-desert-safari',
   'jawai-vs-ranthambore-bandhavgarh-kabini',
+  'india-2-week-itinerary-golden-triangle-jawai',
+  'solo-female-travel-rajasthan-jawai-safety',
+  'luxury-safari-camps-india-jawai-alternatives',
 ] as const;
 
 export function getGuideBySlug(slug: string): GuidePageData | undefined {

@@ -715,6 +715,79 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
             </div>
           </div>
         </div>
+
+        {/* Quick Facts & Distance Summary Table (matches Google Featured Snippet schema) */}
+        <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+          <div className="px-5 py-4 border-b border-[#DDD6C9] bg-[#EFEAE0]/50 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                {isHi
+                  ? 'जवाई बांध: प्रमुख जानकारी, एंट्री फीस और शहरों से दूरी'
+                  : 'Jawai Dam Quick Facts, Free Entry & City Distances'}
+              </h3>
+              <p className="text-xs text-[#4C524E]">
+                {isHi
+                  ? 'पाली ज़िला, राजस्थान · जवाई नदी (लूनी की सहायक नदी)'
+                  : 'Pali District, Rajasthan · Built across the Jawai River (Luni tributary)'}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('/guide/jawai-dam-travel-guide')}
+              className="text-xs font-medium text-[#1C3B2E] hover:underline inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>{isHi ? 'पूरा जवाई बांध गाइड पढ़ें' : 'Full Jawai Dam Travel Guide'}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <tbody className="divide-y divide-[#EFEAE0]">
+                {[
+                  {
+                    kEn: 'River & Completion Year',
+                    kHi: 'नदी व निर्माण वर्ष',
+                    vEn: 'Jawai River · Built 1946–1957 (Maharaja Umaid Singh)',
+                    vHi: 'जवाई नदी · निर्माण 1946–1957 (महाराजा उम्मेद सिंह)',
+                  },
+                  {
+                    kEn: 'Full Gauge & Storage',
+                    kHi: 'पूर्ण जलस्तर व क्षमता',
+                    vEn: '61.25 ft · 7,327.5 MCFT · 13 Spillway Gates',
+                    vHi: '61.25 फीट · 7,327.5 MCFT · 13 स्पिलवे फाटक',
+                  },
+                  {
+                    kEn: 'Entry Fee & Best Timings',
+                    kHi: 'एंट्री फीस व श्रेष्ठ समय',
+                    vEn: 'Free public viewpoints (₹0) · 6:00–9:00 AM & 4:00–6:30 PM',
+                    vHi: 'निःशुल्क (₹0) · सुबह 6:00–9:00 व शाम 4:00–6:30 बजे',
+                  },
+                  {
+                    kEn: 'Nearest Town & Station',
+                    kHi: 'नज़दीकी कस्बा व स्टेशन',
+                    vEn: 'Sumerpur 10 km · Jawai Bandh (JWB) 5 km · Falna (FA) 25 km',
+                    vHi: 'सुमेरपुर 10 किमी · जवाई बांध स्टेशन 5 किमी · फालना 25 किमी',
+                  },
+                  {
+                    kEn: 'Major City Distances',
+                    kHi: 'प्रमुख शहरों से दूरी',
+                    vEn: 'Udaipur 145 km (3 hrs) · Jodhpur 165 km (3 hrs) · Ajmer 240 km (4.5 hrs) · Jaipur 365 km',
+                    vHi: 'उदयपुर 145 किमी · जोधपुर 165 किमी · अजमेर 240 किमी · जयपुर 365 किमी',
+                  },
+                ].map((item) => (
+                  <tr key={item.kEn} className="hover:bg-[#F7F4EE]/60 transition-colors">
+                    <th className="py-3 px-5 font-medium text-[#1A1D1B] whitespace-nowrap w-48 sm:w-56">
+                      {isHi ? item.kHi : item.kEn}
+                    </th>
+                    <td className="py-3 px-5 text-[#4C524E]">
+                      {isHi ? item.vHi : item.vEn}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       {/* SECTION 2: TODAY'S LIVE SAFARI & GOLDEN HOUR CLOCK + MOON PHASE */}
