@@ -66,9 +66,9 @@ export const COUNTRY_GUIDES: CountryGuideData[] = [
     ogLocale: 'en_US',
     currencyCode: 'USD',
     currencySymbol: '$',
-    seoTitle: 'Rajasthan Holiday from USA – Jawai Leopard Safari | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari from USA (2026): Flights, USD Cost & Route',
     seoDescription:
-      'Plan a Jawai Rajasthan leopard safari from the USA: NYC/SFO/ORD flights to Udaipur, US passport e-Visa, USD luxury tented camp budgets & 10-day itinerary.',
+      'Flying from NYC, SFO or Chicago to Jawai, Rajasthan? Check 10-day Rajasthan itineraries, US e-Visa tips, Udaipur transfers & real USD camp budgets.',
     seoKeywords: [
       'Rajasthan holiday from USA',
       'Jawai leopard safari from USA',
@@ -189,9 +189,9 @@ export const COUNTRY_GUIDES: CountryGuideData[] = [
     ogLocale: 'en_GB',
     currencyCode: 'GBP',
     currencySymbol: '£',
-    seoTitle: 'Rajasthan Tour from UK – Jawai Leopard Safari | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari from UK (2026): Heathrow Flights & £ Cost',
     seoDescription:
-      'Plan a Jawai Rajasthan leopard safari holiday from the UK: London Heathrow flights to Udaipur/Jodhpur, UK e-Visa tips, GBP (£) budgets & 10-day itinerary.',
+      'Plan a Rajasthan & Jawai leopard holiday from London/Manchester: direct Delhi flights, Udaipur hops, UK e-Visa tips, GBP (£) budgets & 10-day route.',
     seoKeywords: [
       'Rajasthan tour from UK',
       'Jawai leopard safari from UK',
@@ -311,9 +311,9 @@ export const COUNTRY_GUIDES: CountryGuideData[] = [
     ogLocale: 'en_CA',
     currencyCode: 'CAD',
     currencySymbol: 'C$',
-    seoTitle: 'India Wildlife Tour from Canada – Jawai Safari | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari from Canada (2026): Flights, C$ Cost & Tips',
     seoDescription:
-      'Plan an India wildlife & Jawai leopard safari tour from Canada: Toronto/Vancouver flights to Delhi & Udaipur, Canadian e-Visa, CAD (C$) budgets & itinerary.',
+      'Escape winter from Toronto or Vancouver to Jawai, Rajasthan: flights to Udaipur/Jodhpur, Canadian e-Visa rules, CAD (C$) budgets & 10-day itinerary.',
     seoKeywords: [
       'India wildlife tour from Canada',
       'Rajasthan tour from Canada',
@@ -432,9 +432,9 @@ export const COUNTRY_GUIDES: CountryGuideData[] = [
     ogLocale: 'en_AU',
     currencyCode: 'AUD',
     currencySymbol: 'A$',
-    seoTitle: 'India Holiday from Australia – Jawai Leopard Safari | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari from Australia (2026): Flights & A$ Cost',
     seoDescription:
-      'Plan an India wildlife & Jawai leopard safari holiday from Australia: Sydney/Melbourne flights to Udaipur/Jodhpur, Australian e-Visa, AUD (A$) budgets & itinerary.',
+      'Plan a Rajasthan & Jawai leopard safari from Sydney or Melbourne: one-stop flights to Udaipur, Australian e-Visa, AUD (A$) camp budgets & route plan.',
     seoKeywords: [
       'India holiday from Australia',
       'Rajasthan tour from Australia',

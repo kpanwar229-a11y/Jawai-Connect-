@@ -643,12 +643,12 @@ export function getRouteSeoData(
   if (normalized === '/gallery') {
     const title =
       lang === 'hi'
-        ? '24 शानदार जवाई फ़ोटो: लेपर्ड, बांध और पहाड़ियां | गैलरी'
-        : '24 Stunning Jawai Photos: Leopards, Dam & Hills | Gallery';
+        ? '24 असली जवाई फ़ोटो (2026): लेपर्ड, बांध और पहाड़ियां'
+        : '24 Stunning Jawai Photos (2026): Leopards, Dam & Hills';
     const description =
       lang === 'hi'
-        ? 'जवाई आने से पहले देखें जवाई बांध के सूर्योदय, बेरा की ग्रेनाइट लेपर्ड पहाड़ियां, प्रवासी पक्षी, रबारी संस्कृति और तारों भरी रातों की 24 अद्भुत तस्वीरें।'
-        : 'See 24 breathtaking views of Jawai Dam sunrises, Bera granite leopard hills, winter flamingos, Rabari heritage & starry desert skies before you visit.';
+        ? 'जवाई आने से पहले देखें जवाई बांध के सूर्योदय, बेरा की ग्रेनाइट लेपर्ड पहाड़ियां, प्रवासी फ्लेमिंगो, रबारी संस्कृति और तारों भरी रातों की 24 तस्वीरें।'
+        : 'Preview 24 original views of Jawai Dam sunrises, Bera granite leopard hills, winter flamingos, Rabari heritage & starry skies before you travel.';
 
     return {
       title,
@@ -690,9 +690,9 @@ export function getRouteSeoData(
 
   // 2C. Interactive Jawai Trip Planner, Budget Estimator, Season Calendar, Train Finder, Weather, Wildlife, Quiz & Routes
   if (normalized === '/explore') {
-    const title = 'Jawai Trip Planner, USD/GBP Budget Calculator & Season Calendar';
+    const title = 'Jawai Trip Planner (2026): Cost Calculator & Weather';
     const description =
-      'Plan your Jawai Rajasthan wildlife holiday: 1–4 day itinerary builder, USD/GBP/CAD/AUD/EUR budget calculator, 12-month safari calendar & live °F/°C weather.';
+      'Free Jawai holiday toolkit: build a 1–4 day itinerary, calculate trip cost in INR/USD/GBP/AUD, check live °F/°C weather & 12-month safari calendar.';
 
     return {
       title,
@@ -744,12 +744,12 @@ export function getRouteSeoData(
   if (normalized === '/list-property') {
     const title =
       lang === 'hi'
-        ? 'अपना जवाई होटल, रिसॉर्ट या कैंप फ्री लिस्ट करें (0% कमीशन) | JAWAI CONNECT'
-        : 'List Your Jawai Hotel, Resort, Camp or Safari Free (0% Commission) | JAWAI CONNECT';
+        ? 'जवाई होटल व कैंप फ्री लिस्ट करें (0% कमीशन, 2026)'
+        : 'List Your Jawai Hotel or Camp Free (0% Commission)';
     const description =
       lang === 'hi'
-        ? 'बेरा, जवाई बांध, सुमेरपुर या फालना में आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? JAWAI CONNECT पर बिल्कुल फ्री लिस्ट करें और 0% कमीशन में सीधे यात्री पूछताछ पाएं।'
-        : 'Own a hotel, resort, leopard camp, homestay, or safari around Jawai Dam, Bera, Sumerpur, or Falna? List free on JAWAI CONNECT and get direct tourist inquiries with 0% commission.';
+        ? 'बेरा, जवाई बांध, सुमेरपुर या फालना में आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? बिल्कुल फ्री लिस्ट करें और 0% कमीशन में सीधी बुकिंग पाएं।'
+        : 'Own a hotel, resort, leopard camp or homestay near Jawai Dam or Bera? List free in 2 minutes and get direct tourist WhatsApp & phone leads at 0% fee.';
 
     return {
       title,
@@ -786,12 +786,12 @@ export function getRouteSeoData(
   if (normalized === '/day-trips') {
     const title =
       lang === 'hi'
-        ? 'जवाई के पास रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी व परशुराम महादेव | JAWAI CONNECT'
-        : 'Ranakpur Temple, Kumbhalgarh Fort & Nearby Day-Trips From Jawai | JAWAI CONNECT';
+        ? 'जवाई के पास घूमने की जगहें (2026): रणकपुर व कुंभलगढ़'
+        : 'Best Day Trips from Jawai (2026): Ranakpur & Kumbhalgarh';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध और बेरा से रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी माता, कांबेश्वर महादेव, परशुराम महादेव और नारलाई की दूरी, दर्शन समय व 1-दिन के रूट।'
-        : 'Plan 1-day trips from Jawai Dam & Bera to Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar Mahadev, Parshuram Mahadev & Narlai village.';
+        ? 'जवाई बांध से रणकपुर जैन मंदिर (45 किमी), कुंभलगढ़ किला (80 किमी), देवगिरी माता, कांबेश्वर व परशुराम महादेव की दूरी, समय और 1-दिन के रूट।'
+        : 'Top 1-day loops from Jawai Dam: Ranakpur Jain Temple (45 km), UNESCO Kumbhalgarh Fort (80 km), Devgiri Mata, Kambeshwar Mahadev & Narlai village.';
 
     return {
       title,
@@ -828,12 +828,12 @@ export function getRouteSeoData(
   if (normalized === '/essentials') {
     const title =
       lang === 'hi'
-        ? 'जवाई यात्रा आवश्यक जानकारी: एटीएम, पेट्रोल पंप, पैकिंग लिस्ट व फ़ोटोग्राफ़ी गाइड'
-        : 'Jawai Travel Essentials: Fuel, ATMs, Packing List & Leopard Photography Guide';
+        ? 'जवाई यात्रा टिप्स (2026): एटीएम, पैकिंग लिस्ट व कैमरा'
+        : 'Jawai Packing List, ATMs & Camera Guide (2026 Tips)';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध व बेरा के नज़दीकी पेट्रोल पंप, एटीएम, अस्पताल (सुमेरपुर/फालना), आपातकालीन नंबर, मौसम के अनुसार पैकिंग चेकलिस्ट और वाइल्डलाइफ़ कैमरा सेटिंग्स।'
-        : 'Nearest ATMs, petrol pumps & hospitals near Jawai Dam and Bera (Sumerpur/Falna), emergency helplines, seasonal safari packing checklist & camera lens settings.';
+        ? 'जवाई बांध व बेरा के नज़दीकी एटीएम, पेट्रोल पंप, अस्पताल (सुमेरपुर/फालना), मौसम के अनुसार पैकिंग लिस्ट और लेपर्ड फ़ोटोग्राफ़ी लेंस सेटिंग्स।'
+        : 'Nearest ATMs, fuel pumps & hospitals around Jawai Dam (Sumerpur/Falna), seasonal safari packing checklist & exact telephoto settings for leopards.';
 
     return {
       title,
@@ -870,12 +870,12 @@ export function getRouteSeoData(
   if (normalized === '/reviews') {
     const title =
       lang === 'hi'
-        ? 'जवाई यात्री अनुभव, सफारी टिप्स और असली फ़ोटो वॉल | JAWAI CONNECT'
-        : 'Jawai Traveler Reviews, Safari Tips & Real Photo Wall | JAWAI CONNECT';
+        ? 'जवाई सफारी रिव्यूज (2026): असली यात्री अनुभव व फ़ोटो'
+        : 'Jawai Safari Reviews (2026): Verified Stories & Photos';
     const description =
       lang === 'hi'
-        ? 'जवाई बांध और बेरा लेपर्ड सफारी घूमकर आए यात्रियों के एडमिन-सत्यापित अनुभव, उपयोगी सफारी सुझाव और वास्तविक तस्वीरें देखें व साझा करें।'
-        : 'Read admin-approved traveler stories, genuine Jawai leopard safari tips, and real visitor photos from Jawai Dam and Bera, or share your own trip experience.';
+        ? 'जवाई बांध और बेरा लेपर्ड सफारी घूम चुके यात्रियों के सत्यापित अनुभव, सफारी टिप्स और असली फ़ोटो पढ़ें — या अपना अनुभव साझा करें।'
+        : 'Read verified traveler reviews, honest Jawai leopard safari tips & real visitor photos from Bera and Jawai Dam—zero fake ratings, 100% real stories.';
 
     return {
       title,
@@ -912,12 +912,12 @@ export function getRouteSeoData(
   if (normalized === '/sightings') {
     const title =
       lang === 'hi'
-        ? 'जवाई लेपर्ड व वाइल्डलाइफ साइटिंग्स बोर्ड (बेरा, पेरवा, सेणा ज़ोन) | JAWAI CONNECT'
-        : 'Jawai Leopard & Wildlife Sightings Board by Hill Zone (Bera, Perwa, Sena) | JAWAI CONNECT';
+        ? 'जवाई लेपर्ड साइटिंग्स लॉग (2026): बेरा, पेरवा व सेणा'
+        : 'Jawai Leopard Sightings Log (2026): Bera, Perwa & Sena';
     const description =
       lang === 'hi'
-        ? 'बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी और जवाई बांध किनारों पर हालिया सत्यापित लेपर्ड, मगरमच्छ व प्रवासी पक्षी साइटिंग्स देखें — वन्यजीव सुरक्षा हेतु केवल ज़ोन-वार लॉग।'
-        : 'Explore admin-verified zone-wise Jawai leopard, crocodile, and bird sightings across Bera, Perwa, Sena, Kambeshwar, Devgiri, and Jawai Dam—ethical hill-zone reporting with zero exact GPS.';
+        ? 'बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी व जवाई बांध पर ताज़ा सत्यापित लेपर्ड, मगरमच्छ व पक्षी साइटिंग्स देखें — वन्यजीव सुरक्षा हेतु ज़ोन-वार लॉग।'
+        : 'Track verified Jawai leopard, marsh crocodile & migratory bird sightings across Bera, Perwa, Sena, Devgiri & Jawai Dam—ethical zone-only reporting.';
 
     return {
       title,
@@ -955,12 +955,12 @@ export function getRouteSeoData(
   if (normalized === '/drivers') {
     const title =
       lang === 'hi'
-        ? 'जवाई स्थानीय 4x4 जिप्सी ड्राइवर व गाइड डायरेक्टरी (0% कमीशन) | JAWAI CONNECT'
-        : 'Verified Local Jawai 4x4 Gypsy Drivers & Village Guides (0% Commission) | JAWAI CONNECT';
+        ? 'जवाई 4x4 जिप्सी सफारी ड्राइवर (2026): सीधा फोन, 0% फीस'
+        : 'Jawai Gypsy Safari Drivers (2026): Direct Phone, 0% Fee';
     const description =
       lang === 'hi'
-        ? 'बेरा, पेरवा, सेणा, जवाई बांध, सुमेरपुर और फालना स्टेशन के स्थानीय 4x4 जिप्सी ड्राइवर व नेचुरलिस्ट गाइड से सीधे कॉल/व्हाट्सऐप करें — 0% कमीशन।'
-        : 'Contact local 4x4 Gypsy safari drivers, Thar operators, and village naturalists directly in Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna with 0% commission.';
+        ? 'बेरा, पेरवा, सेणा, जवाई बांध, सुमेरपुर व फालना के सत्यापित 4x4 जिप्सी ड्राइवरों से सीधे कॉल/व्हाट्सऐप पर सफारी बुक करें — 0% कमीशन।'
+        : 'Call or WhatsApp verified local 4x4 Gypsy drivers & village guides in Bera, Perwa, Sena, Sumerpur & Falna directly—0% middleman commission always.';
 
     return {
       title,
@@ -1073,12 +1073,12 @@ export function getRouteSeoData(
   if (normalized === '/trip-pass') {
     const title =
       lang === 'hi'
-        ? 'जवाई सफारी ट्रिप पास PNG मेकर और 5-ज़ोन स्टे तुलना (बेरा बनाम पेरवा, सेना) | JAWAI CONNECT'
-        : 'Jawai Safari Trip Pass PNG Maker & Where to Stay Zone Comparator | JAWAI CONNECT';
+        ? 'जवाई में कहाँ रुकें (2026): 5 ज़ोन तुलना व फ्री ट्रिप पास'
+        : 'Where to Stay in Jawai (2026): 5-Zone Guide & Trip Pass';
     const description =
       lang === 'hi'
-        ? 'इंस्टाग्राम व पिनटेरेस्ट के लिए अपना जवाई सफारी ट्रिप पास PNG बनाएं और बेरा, पेरवा, सेना, बीसलपुर व सुमेरपुर ज़ोन की लेपर्ड स्पॉटिंग और बजट तुलना करें।'
-        : 'Create a free vintage Jawai Safari Trip Pass PNG for Instagram Stories or Pinterest, and compare where to stay across Bera, Perwa, Sena, Bisalpur, and Jawai Bandh / Sumerpur.';
+        ? 'बेरा, पेरवा, सेणा, बीसलपुर और सुमेरपुर ज़ोन की तुलना करें और इंस्टाग्राम/पिनटेरेस्ट के लिए फ्री जवाई सफारी ट्रिप पास PNG डाउनलोड करें।'
+        : 'Compare Jawai’s 5 stay zones (Bera, Perwa, Sena, Bisalpur & Sumerpur) by leopard proximity & budget, plus generate a free Jawai Safari Trip Pass PNG.';
 
     return {
       title,
@@ -1124,12 +1124,12 @@ export function getRouteSeoData(
   if (normalized === '/rabari-heritage') {
     const title =
       lang === 'hi'
-        ? 'रबारी (राइका) सह-अस्तित्व विरासत और बोलता मारवाड़ी शब्दकोश | JAWAI CONNECT'
-        : 'Rabari (Raika) Coexistence Heritage & Spoken Marwari Phrasebook | JAWAI CONNECT';
+        ? 'रबारी समाज व जवाई लेपर्ड कहानी + मारवाड़ी वॉइस गाइड'
+        : 'Rabari Tribe & Jawai Leopards: Coexistence + Marwari Audio';
     const description =
       lang === 'hi'
-        ? 'जानें जवाई में रबारी (राइका) पशुपालक और तेंदुए सदियों से शांति से कैसे साथ रहते हैं, और 14 बोलने वाले मारवाड़ी व गोड़वाड़ी वाक्यों के साथ स्थानीय लोगों से संवाद करें।'
-        : 'Explore the true story of peaceful coexistence between Rabari (Raika) herders and Jawai leopards, plus an interactive tap-to-listen Marwari & Godwari voice phrasebook for travelers.';
+        ? 'जानें जवाई में रबारी पशुपालक और तेंदुए सदियों से बिना संघर्ष कैसे साथ रहते हैं, और 14 ऑडियो मारवाड़ी वाक्यों के साथ स्थानीय लोगों से जुड़ें।'
+        : 'Discover why wild leopards never attack Jawai’s Rabari herders—plus a tap-to-listen Marwari & Godwari voice phrasebook for respectful village visits.';
 
     return {
       title,
@@ -1277,8 +1277,8 @@ export function getRouteSeoData(
       description: guide.seoDescription,
       canonicalPath,
       ogType: 'article',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: imagePath,
+      ogImageAlt: guide.heroCaption || DEFAULT_OG_IMAGE_ALT,
       hreflangAlternates:
         guide.slug === 'international-travelers-jawai' ? COUNTRY_CLUSTER_HREFLANGS : undefined,
       keywords: guideKeywords,
@@ -1347,12 +1347,12 @@ export function getRouteSeoData(
   if (normalized === '/articles') {
     const title =
       lang === 'hi'
-        ? 'जवाई यात्रा लेख और साप्ताहिक जर्नल | JAWAI CONNECT'
-        : 'Jawai Travel Articles & Weekly Journal | JAWAI CONNECT';
+        ? 'जवाई ट्रैवल आर्टिकल्स (2026): सफारी, बांध और रूट गाइड'
+        : 'Jawai Travel Articles (2026): Safari, Dam & Route Guides';
     const description =
       lang === 'hi'
-        ? 'जवाई की ग्रेनाइट पहाड़ियों, 2-दिवसीय यात्रा योजना, शीतकालीन पक्षियों, उदयपुर-जोधपुर रोड ट्रिप और OpenStreetMap डेटा पर साप्ताहिक यात्रा लेख पढ़ें।'
-        : 'Read original weekly travel articles on Jawai itineraries, granite hills, Jawai Dam birdwatching, Rajasthan road trips, and transparent OpenStreetMap travel.';
+        ? 'जवाई बांध, बेरा लेपर्ड सफारी, 2-दिवसीय यात्रा योजना, शीतकालीन प्रवासी पक्षियों और उदयपुर-जोधपुर रोड ट्रिप पर 20+ विस्तृत गाइड पढ़ें।'
+        : 'Browse 20+ original field guides on Jawai Dam water levels, leopard safari costs, luxury tented camps, birdwatching & Rajasthan road trip itineraries.';
 
     return {
       title,
@@ -1411,8 +1411,8 @@ export function getRouteSeoData(
         description: article.seoDescription,
         canonicalPath,
         ogType: 'article',
-        ogImage: DEFAULT_OG_IMAGE,
-        ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+        ogImage: imagePath,
+        ogImageAlt: article.imageCaption || DEFAULT_OG_IMAGE_ALT,
         keywords: `${keywordsStr}, #Jawai, #JawaiDam, #JawaiRajasthan`,
         robots: 'index, follow, max-image-preview:large, max-snippet:-1',
         lang,

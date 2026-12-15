@@ -10,9 +10,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'about-jawai',
     title: 'About Jawai',
-    seoTitle: 'About Jawai, Rajasthan – Hills & Culture | JAWAI CONNECT',
+    seoTitle: 'About Jawai, Rajasthan (2026): Leopard Hills & Dam Guide',
     seoDescription:
-      'Discover Jawai in Pali district, Rajasthan: ancient granite hills, Jawai Dam reservoir, pastoral Rabari heritage, and human-wildlife coexistence.',
+      'Why Jawai in Pali, Rajasthan is famous: billion-year-old granite leopard hills, Jawai Dam, peaceful Rabari tribe coexistence & top travel facts.',
     eyebrow: 'Regional Overview',
     readingTime: '4 min read',
     summary:
@@ -339,9 +339,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'nearby-villages',
     title: 'Nearby Villages Around Jawai',
-    seoTitle: 'Nearby Villages Around Jawai – Bera & More | JAWAI CONNECT',
+    seoTitle: '7 Villages Around Jawai Dam (2026): Bera, Sena & Perwa',
     seoDescription:
-      'Explore villages around Jawai Dam including Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, and Bijapur with interactive map links.',
+      'Compare Bera, Perwa, Sena, Bisalpur, Jawai Bandh, Sumerpur & Bijapur: distances from Jawai Dam, leopard zones, railway stations & budget stay tips.',
     eyebrow: 'Local Geography',
     readingTime: '4 min read',
     summary:
@@ -379,9 +379,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'travel-safety-tips',
     title: 'Travel Safety and Visitor Tips',
-    seoTitle: 'Jawai Travel Safety & Visitor Tips | JAWAI CONNECT',
+    seoTitle: 'Jawai Travel Safety Tips (2026): Night Roads & Wildlife',
     seoDescription:
-      'Practical safety advice for visiting Jawai, Rajasthan: rural night driving, wildlife distance, mobile connectivity, hydration, and village etiquette.',
+      'Essential safety tips before visiting Jawai, Rajasthan: unlit rural roads, crocodile distance at Jawai Dam, mobile signal, ATMs & village etiquette.',
     eyebrow: 'Visitor Advisory',
     readingTime: '4 min read',
     summary:
@@ -498,9 +498,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-safari-camps',
     title: 'Jawai Safari Camps & Tent Stay Guide',
-    seoTitle: 'Jawai Camp & Safari Tent Stays in Bera | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari Camps & Glamping (2026): Bera Tents & Map',
     seoDescription:
-      'Explore Jawai safari camps, luxury tented stays & riverside glamping near Bera and Jawai Dam. Compare camp zones, seasons, stargazing & live camping map.',
+      'Compare Jawai tented safari camps & granite-hill glamping in Bera, Perwa & Sena: nightly costs, stargazing, best months & direct 0% commission map.',
     eyebrow: 'Camping & Glamping',
     readingTime: '5 min read',
     summary:
@@ -545,9 +545,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jawai-wildlife-guide',
     title: 'Jawai Wildlife Photography, Dam, Birds & Rural Nature Guide',
-    seoTitle: 'Jawai Wildlife Photography – Birds & Hills | JAWAI CONNECT',
+    seoTitle: 'Jawai Wildlife Photography (2026): Lens, Birds & Hills',
     seoDescription:
-      'Jawai wildlife photography & nature guide: Jawai Dam Rajasthan, granite hills, bird & crocodile watching, Rabari village rural tourism & sunset views.',
+      'Photograph wild leopards on granite boulders, mugger crocodiles & 100+ winter flamingos at Jawai Dam: best 100–600mm lenses, golden light & ethics.',
     seoKeywords: [
       'Jawai Wildlife Photography',
       'Jawai Dam Rajasthan',
@@ -613,9 +613,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'international-travelers-jawai',
     title: 'Jawai India Tour for Foreigners & International Wildlife Guide',
-    seoTitle: 'Jawai India Tour for Foreigners – Guide | JAWAI CONNECT',
+    seoTitle: 'Jawai India Tour for Foreigners (2026): Visa, USD & Map',
     seoDescription:
-      'Plan a Jawai India tour for foreigners from USA, UK, Canada & Australia: private Rajasthan wildlife holidays, leopard safari tours, safety & transfers.',
+      'Everything overseas visitors from USA, UK, Canada & Australia need for Jawai: e-Visa, Udaipur/Jodhpur private cars, USD/GBP costs & solo safety.',
     seoKeywords: [
       'Jawai India Tour for Foreigners',
       'Jawai Rajasthan International Travel',
@@ -903,9 +903,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jaipur-ranthambore-jawai-wildlife-circuit',
     title: 'Jaipur, Ranthambore & Jawai Big Cat Safari Circuit',
-    seoTitle: 'Jaipur, Ranthambore & Jawai Big Cat Safari | JAWAI CONNECT',
+    seoTitle: 'Jaipur, Ranthambore & Jawai (2026): Tiger + Leopard Loop',
     seoDescription:
-      'Combine Royal Bengal Tigers in Ranthambore with Wild Leopards in Jawai from Jaipur: 7-day Rajasthan Big Cat safari itinerary, permit booking rules, transfers & USD/GBP costs.',
+      'See both Royal Bengal Tigers in Ranthambore & wild leopards in Jawai from Jaipur: 7-day route, 120-day permit tips, train transfers & USD/GBP costs.',
     seoKeywords: [
       'Ranthambore and Jawai Safari',
       'Jaipur Ranthambore Jawai Tour',
@@ -975,9 +975,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'ranakpur-kumbhalgarh-jawai-heritage-route',
     title: 'Ranakpur Temple, Kumbhalgarh Fort & Jawai Heritage Route',
-    seoTitle: 'Ranakpur, Kumbhalgarh & Jawai Heritage Route | JAWAI CONNECT',
+    seoTitle: 'Ranakpur Temple, Kumbhalgarh & Jawai (2026): 1-Day Loop',
     seoDescription:
-      'Explore UNESCO Kumbhalgarh Fort, 1,444-pillar Ranakpur Jain Temple, and Jawai Leopard Hills in one Aravalli circuit: timings, dress code, drive times & 2-day route.',
+      'Visit 1,444-pillar Ranakpur Jain Temple (45 km) & UNESCO Kumbhalgarh Fort (80 km) from Jawai: exact noon timings, dress rules & 1-day drive map.',
     seoKeywords: [
       'Ranakpur Jain Temple to Jawai',
       'Kumbhalgarh Fort to Jawai',
@@ -1046,9 +1046,9 @@ export const TOURISM_GUIDES: GuidePageData[] = [
   {
     slug: 'jodhpur-jaisalmer-jawai-desert-safari',
     title: 'Jodhpur, Jaisalmer & Jawai Desert-to-Leopard Circuit',
-    seoTitle: 'Jodhpur, Jaisalmer & Jawai Desert Safari | JAWAI CONNECT',
+    seoTitle: 'Jodhpur, Jaisalmer & Jawai (2026): 7-Day Desert Safari',
     seoDescription:
-      'Combine Thar Desert dunes in Jaisalmer, Mehrangarh Fort in Jodhpur, and wild leopards in Jawai: 7-day Western Rajasthan circuit, driving times, winter packing & USD/GBP costs.',
+      'Pair Thar Desert dunes in Jaisalmer, Mehrangarh Fort in Jodhpur & wild leopards in Jawai: exact km, 7-day route, winter packing & USD/GBP budgets.',
     seoKeywords: [
       'Jodhpur Jaisalmer Jawai Tour',
       'Thar Desert and Leopard Safari Rajasthan',

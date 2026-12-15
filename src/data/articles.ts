@@ -12,9 +12,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-vs-ranthambore-leopard-safari-rajasthan',
     title: 'Jawai vs Ranthambore: Where to See Leopards in India & Wildlife Safari Guide',
-    seoTitle: 'Jawai vs Ranthambore – Leopard Safari Rajasthan | JAWAI CONNECT',
+    seoTitle: 'Jawai vs Ranthambore (2026): Best India Leopard Safari?',
     seoDescription:
-      'Comparing Jawai (Bera) vs Ranthambore for international travelers: leopard sightings on granite hills, unfenced conservation, Rabari coexistence & photography.',
+      'Compare Jawai Bera granite hills vs Ranthambore tiger zones: sighting odds, jeep crowds, monsoon access, Rabari coexistence & real USD/INR costs.',
     topic: 'International Wildlife Guide',
     readingTime: '6 min read',
     publishedLabel: 'Global Guide · Dec 2026',
@@ -66,9 +66,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'udaipur-to-jodhpur-stopover-jawai-2-day-itinerary',
     title: 'Udaipur to Jodhpur Stopover via Jawai: Off-the-Beaten-Path Rajasthan Itinerary',
-    seoTitle: 'Udaipur to Jodhpur Stopover via Jawai Guide | JAWAI CONNECT',
+    seoTitle: 'Udaipur to Jodhpur via Jawai (2026): 2-Day Stopover Plan',
     seoDescription:
-      'Add a 2-night Jawai leopard safari stopover between Udaipur and Jodhpur via Ranakpur Jain Temple. Airport drive times, private car tips & route plan.',
+      'Turn Udaipur to Jodhpur into an unforgettable 2-night stopover: Ranakpur Temple + Jawai leopard safaris with exact km, airport drive times & taxi tips.',
     topic: 'Rajasthan Itinerary',
     readingTime: '5 min read',
     publishedLabel: 'Global Route · Dec 2026',
@@ -114,9 +114,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'luxury-tented-camps-jawai-sujan-alternatives-boutique-stays',
     title: 'Luxury Tented Camps in Jawai & Boutique Resort Alternatives in Bera, Rajasthan',
-    seoTitle: 'Luxury Tented Camps & Boutique Stays in Jawai | JAWAI CONNECT',
+    seoTitle: 'SUJÁN JAWAI Alternatives (2026): Best Luxury Tented Camps',
     seoDescription:
-      'Independent guide to choosing luxury tented camps in Rajasthan, mid-luxury boutique alternatives to flagship Jawai camps, and eco-lodges around Bera & Perwa.',
+      'Compare flagship Jawai luxury tented camps with boutique granite-hill lodges in Bera & Perwa ($180–$1,200/night) — real inclusions & 0% fee booking.',
     topic: 'Luxury & Boutique Stays',
     readingTime: '5 min read',
     publishedLabel: 'Stay Guide · Dec 2026',
@@ -161,9 +161,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'international-travelers-guide-jawai-safety-weather-birding',
     title: 'Foreign Travelers Guide to Jawai: Solo Safety, Nov–Feb Weather & Flamingo Birding',
-    seoTitle: 'International Guide to Jawai: Safety, Weather & Birds | JAWAI CONNECT',
+    seoTitle: 'Foreigners Guide to Jawai (2026): Safety, Weather & Birds',
     seoDescription:
-      'Essential Jawai Rajasthan tips for overseas visitors: solo female traveler safety, November–February weather, monsoon access, flamingos, ATMs & village etiquette.',
+      'Visiting Jawai, Rajasthan from abroad? Honest solo female safety tips, Nov–Feb °F/°C weather, open monsoon safaris, flamingos, ATMs & etiquette.',
     topic: 'International Planning',
     readingTime: '6 min read',
     publishedLabel: 'Global Essentials · Dec 2026',
@@ -215,9 +215,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-leopard-safari-price-timings-booking-guide',
     title: 'Jawai Leopard Safari Price, Timings, Booking & Family Safety Guide',
-    seoTitle: 'Jawai Leopard Safari Price, Timings & Booking | JAWAI CONNECT',
+    seoTitle: 'Jawai Leopard Safari Price (2026): ₹3,800+ Gypsy & Timing',
     seoDescription:
-      'Complete factual guide to Jawai leopard safari timings (morning & evening), typical local 4x4 Gypsy cost factors, how drives are booked, and family safety.',
+      'Exact Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening slots, how to book directly with 0% fee & family safety.',
     topic: 'Safari Guide',
     readingTime: '5 min read',
     publishedLabel: 'Essential Guide · Dec 2026',
@@ -267,9 +267,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-dam-water-level-gates-monsoon-guide',
     title: 'Jawai Dam Water Level Today (61.25 ft Gauge), 13 Gates & Overflow History',
-    seoTitle: 'Jawai Dam Water Level Today & 13 Gates Guide | JAWAI CONNECT',
+    seoTitle: 'Jawai Dam Water Level & 13 Gates History (1957–2026)',
     seoDescription:
-      'Understand Jawai Dam’s 61.25 ft (7,327.5 MCFT) full gauge, 13 spillway gates, Sai Dam feeder inflow, and historic gate-opening years since 1957.',
+      'Track Jawai Dam’s 61.25 ft (7,327.5 MCFT) full gauge, all 13 spillway gates, Sai Dam feeder inflow & every historic gate-opening year since 1957.',
     topic: 'Jawai Dam & Hydrology',
     readingTime: '4 min read',
     publishedLabel: 'Live Reference · Dec 2026',
@@ -312,9 +312,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'where-to-stay-in-jawai-bera-perwa-sena-budget-hotels',
     title: 'Where to Stay in Jawai: Bera vs Perwa vs Sena vs Budget Stays Near Jawai Dam',
-    seoTitle: 'Where to Stay in Jawai – Bera, Perwa, Sena & Budget | JAWAI CONNECT',
+    seoTitle: 'Where to Stay in Jawai (2026): Bera vs Perwa vs Budget',
     seoDescription:
-      'Honest comparison of where to stay in Jawai: Bera luxury leopard camps, Perwa quiet retreats, Sena heritage stays, Bisalpur birding, and budget hotels near Jawai Dam.',
+      'Pick the right Jawai zone: Bera luxury leopard camps, quiet Perwa hills, Sena heritage stays, Bisalpur birding & budget hotels near Jawai Dam.',
     topic: 'Stay & Zones',
     readingTime: '5 min read',
     publishedLabel: 'Zone Comparison · Dec 2026',
@@ -357,9 +357,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide',
     title: 'How to Reach Jawai by Road: Distance & Routes From Ahmedabad, Udaipur, Jodhpur & Mount Abu',
-    seoTitle: 'Ahmedabad, Udaipur & Mount Abu to Jawai Distance | JAWAI CONNECT',
+    seoTitle: 'Ahmedabad, Udaipur & Mount Abu to Jawai Distance (2026)',
     seoDescription:
-      'Exact driving distances, highway routes (NH 62 & NH 27), travel times, and train options to reach Jawai Dam and Bera from Ahmedabad, Udaipur, Jodhpur, and Mount Abu.',
+      'Exact km & NH 62 highway times to Jawai Dam from Ahmedabad (265 km), Udaipur (145 km), Jodhpur (165 km), Ajmer (240 km) & Mount Abu (105 km).',
     topic: 'Routes & Transit',
     readingTime: '4 min read',
     publishedLabel: 'Road Guide · Dec 2026',
@@ -404,9 +404,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'best-time-to-visit-jawai-month-by-month-weather',
     title: 'Best Time to Visit Jawai: Month-by-Month Weather, Sightings & Crowd Guide',
-    seoTitle: 'Best Time to Visit Jawai – Month-by-Month Weather | JAWAI CONNECT',
+    seoTitle: 'Best Month to Visit Jawai (2026): Weather & Sightings',
     seoDescription:
-      'Compare Jawai weather month by month (October–March winter, April–June summer sightings, July–September monsoon dam views) to pick the best month for your trip.',
+      'Month-by-month Jawai chart: Oct–Mar cool winters & flamingos, Apr–Jun dry summer sightings & Jul–Sep green monsoon dam views—pick your ideal month.',
     topic: 'Seasonal Planning',
     readingTime: '5 min read',
     publishedLabel: 'Seasonal Guide · Dec 2026',
@@ -447,9 +447,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'top-places-to-visit-in-jawai-bera-temples-viewpoints',
     title: 'Top Places to Visit in Jawai: Dam, Bera Hills, Temples & Scenic Viewpoints',
-    seoTitle: 'Top Places to Visit in Jawai & Nearby Temples | JAWAI CONNECT',
+    seoTitle: 'Top 10 Places to Visit in Jawai (2026): Dam & Temples',
     seoDescription:
-      'Discover the best places to visit in Jawai, Rajasthan: Jawai Dam embankment, Bera leopard hills, Devgiri Mata shrine, Kambeshwar Mahadev, and Ranakpur day loop.',
+      'Must-see spots around Jawai, Rajasthan: Jawai Dam sunrise point, Bera granite hills, Devgiri Mata cave shrine, Kambeshwar Mahadev & Ranakpur loop.',
     topic: 'Sightseeing Guide',
     readingTime: '5 min read',
     publishedLabel: 'Sightseeing · Dec 2026',
@@ -492,9 +492,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-2-day-itinerary-guide',
     title: '2-Day Jawai Travel Itinerary: Dam, Granite Hills & Rural Villages',
-    seoTitle: '2-Day Jawai Travel Itinerary & Route Plan | JAWAI CONNECT',
+    seoTitle: '2-Day Jawai Weekend Itinerary (2026): Safari & Dam Plan',
     seoDescription:
-      'Plan a realistic 2-day Jawai, Rajasthan itinerary covering Jawai Dam sunrise viewpoints, Bera granite hills, rural village roads, and calm daylight transfers.',
+      'Make the most of 48 hours in Jawai: sunrise Jawai Dam crocodiles, 3 private Bera leopard drives, Rabari village sunset & stress-free highway timings.',
     topic: 'Itinerary Planning',
     readingTime: '5 min read',
     publishedLabel: 'Weekly Edition · Dec 2026',
@@ -537,9 +537,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-vs-ranthambore-comparison',
     title: 'Jawai vs Fenced National Parks: How This Open Granite Landscape Differs',
-    seoTitle: 'Jawai vs National Parks in Rajasthan | JAWAI CONNECT',
+    seoTitle: 'Jawai vs Rajasthan National Parks (2026): Key Differences',
     seoDescription:
-      'Compare Jawai’s shared granite countryside in Pali district with gated national parks like Ranthambore and Sariska before planning your Rajasthan wildlife trip.',
+      'Why Jawai’s unfenced granite hills beat crowded national-park gates like Ranthambore & Sariska for flexible timing, zero permit lotteries & monsoon.',
     topic: 'Wildlife & Geography',
     readingTime: '5 min read',
     publishedLabel: 'Weekly Edition · Nov 2026',
@@ -581,9 +581,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'granite-hills-and-coexistence',
     title: 'Granite Monoliths and Quiet Coexistence in Southern Pali',
-    seoTitle: 'Granite Monoliths & Coexistence in Jawai | JAWAI CONNECT',
+    seoTitle: 'Why Leopards & Humans Coexist Peacefully in Jawai Hills',
     seoDescription:
-      'How Jawai’s ancient Aravalli granite hills and pastoral traditions shaped one of Rajasthan’s most unusual shared landscapes.',
+      'The extraordinary story of Jawai’s billion-year-old Aravalli granite monoliths and how Rabari pastoralists live peacefully beside 50+ wild leopards.',
     topic: 'Landscape & Culture',
     readingTime: '5 min read',
     publishedLabel: 'Field Notes',
@@ -614,9 +614,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'winter-birdlife-at-jawai-dam',
     title: 'Dawn on the Reservoir: Winter Birdwatching Around Jawai Dam',
-    seoTitle: 'Winter Birdwatching at Jawai Dam | JAWAI CONNECT',
+    seoTitle: 'Winter Birdwatching at Jawai Dam (2026): 100+ Species',
     seoDescription:
-      'A seasonal look at migratory waterfowl, shoreline habitats, and patient birdwatching ethics around Jawai Dam in winter.',
+      'Spot greater flamingos, bar-headed geese, demoiselle cranes & pelicans at Jawai Dam from Nov to Feb—best sunrise banks, optics & quiet birding tips.',
     topic: 'Nature & Birdlife',
     readingTime: '4 min read',
     publishedLabel: 'Seasonal Essay',
@@ -652,9 +652,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'slow-road-trip-udaipur-jawai-jodhpur',
     title: 'Connecting Udaipur, Ranakpur, Jawai, and Jodhpur at a Slower Pace',
-    seoTitle: 'Udaipur to Jodhpur Road Trip via Jawai | JAWAI CONNECT',
+    seoTitle: 'Slow Road Trip: Udaipur, Ranakpur, Jawai & Jodhpur (2026)',
     seoDescription:
-      'Plan a balanced Rajasthan road journey linking Udaipur, Ranakpur, Jawai Dam, and Jodhpur without rushing rural transfers.',
+      'Skip rushed highways: link Udaipur’s lakes, Ranakpur’s marble temple, Jawai Dam leopard hills & Jodhpur’s Blue City in one effortless scenic drive.',
     topic: 'Itinerary Planning',
     readingTime: '4 min read',
     publishedLabel: 'Route Journal',
@@ -689,9 +689,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'understanding-open-map-data-in-rural-india',
     title: 'How OpenStreetMap Helps Travelers Navigate Rural Destinations Honestly',
-    seoTitle: 'OpenStreetMap in Rural Rajasthan Tourism | JAWAI CONNECT',
+    seoTitle: 'How OpenStreetMap Keeps Rural Jawai Maps 100% Honest',
     seoDescription:
-      'Why JAWAI CONNECT relies on transparent public OpenStreetMap data instead of fabricated hotel ratings, scraped photos, or unverified price claims.',
+      'Why JAWAI CONNECT uses transparent OpenStreetMap data for Bera & Jawai Dam—zero fake star ratings, zero hidden commissions & direct property info.',
     topic: 'Transparent Travel',
     readingTime: '3 min read',
     publishedLabel: 'Directory Note',
@@ -723,9 +723,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-packing-checklist-by-season',
     title: 'Jawai Packing Checklist by Season: Winter Drives, Summer Sun & Monsoon Gear',
-    seoTitle: 'Jawai Packing List by Season | JAWAI CONNECT',
+    seoTitle: 'Jawai Safari Packing List (2026): Winter, Summer & Rain',
     seoDescription:
-      'What to pack for Jawai, Rajasthan in winter, summer, and monsoon—layered clothing for open dawn drives, muted wildlife colors, optics, and rural essentials.',
+      'What to wear on chilly 5:45 AM open Gypsy drives vs warm afternoons in Jawai: neutral colors, down layers, dust covers, binoculars & essentials.',
     topic: 'Travel Preparation',
     readingTime: '4 min read',
     publishedLabel: 'Seasonal Guide · Dec 2026',
@@ -761,9 +761,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'rabari-pastoral-heritage-village-etiquette',
     title: 'Rabari Pastoral Heritage and Respectful Village Etiquette in Jawai',
-    seoTitle: 'Rabari Culture & Village Etiquette in Jawai | JAWAI CONNECT',
+    seoTitle: 'Rabari Tribe Culture & Village Etiquette in Jawai (2026)',
     seoDescription:
-      'Learn about the pastoral Rabari communities around Bera, Sena, and Jawai Bandh, and simple etiquette guidelines for respectful countryside travel.',
+      'Meet the crimson-turbaned Rabari (Raika) pastoralists of Bera & Sena: their history, leopard reverence, photo permission rules & Marwari greetings.',
     topic: 'Culture & Heritage',
     readingTime: '4 min read',
     publishedLabel: 'Culture Guide · Dec 2026',
@@ -793,9 +793,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-railway-stations-guide-falna-jawai-bandh',
     title: 'Train Travel to Jawai: Comparing Falna, Jawai Bandh, and Mori Bera Stations',
-    seoTitle: 'Nearest Railway Stations to Jawai Dam | JAWAI CONNECT',
+    seoTitle: 'Nearest Railway Station to Jawai Dam (2026): Falna vs JWB',
     seoDescription:
-      'Compare Falna Junction (FA), Jawai Bandh (JWB), and Mori Bera (MOI) railway stations for reaching Jawai Dam and Bera smoothly by train.',
+      'Compare Falna Junction (FA 25 km), Jawai Bandh (JWB 5 km) & Mori Bera (MOI) stations: express trains from Delhi, Mumbai, Jaipur, Ajmer & taxi times.',
     topic: 'Transit & Routes',
     readingTime: '4 min read',
     publishedLabel: 'Transit Guide · Dec 2026',
@@ -830,9 +830,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'jawai-wildlife-photography-light-guide',
     title: 'Field Photography in Jawai: Working With Granite Light and Low-Impact Ethics',
-    seoTitle: 'Jawai Photography Tips & Wildlife Ethics | JAWAI CONNECT',
+    seoTitle: 'Jawai Leopard Photography Tips (2026): Lenses & Light',
     seoDescription:
-      'Practical photography tips for Jawai’s granite hills and Jawai Dam—golden hour angles, dust protection, quiet shutter habits, and ethical wildlife distance.',
+      'Master golden-hour leopard portraits on Jawai granite boulders: 100–600mm lens tips, dust protection, silent shutter & ethical low-impact rules.',
     topic: 'Photography & Nature',
     readingTime: '4 min read',
     publishedLabel: 'Photography Guide · Dec 2026',
@@ -862,9 +862,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'marsh-crocodiles-jawai-dam-ecology',
     title: 'Marsh Crocodiles and Freshwater Ecology of the Jawai Reservoir',
-    seoTitle: 'Jawai Dam Crocodiles & Reservoir Ecology | JAWAI CONNECT',
+    seoTitle: 'Jawai Dam Crocodiles (2026): Best Viewpoints & Safety',
     seoDescription:
-      'Explore how Jawai Dam’s granite shoreline supports basking mugger crocodiles, fish populations, and winter waterfowl—plus essential waterside safety tips.',
+      'Where to spot basking mugger (marsh) crocodiles along Jawai Dam’s granite shoreline, best morning timings, freshwater ecology & safe bank distance.',
     topic: 'Nature & Wildlife',
     readingTime: '4 min read',
     publishedLabel: 'Wildlife Guide · Dec 2026',
@@ -893,9 +893,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'day-trips-from-jawai-ranakpur-kumbhalgarh',
     title: 'Day Trips From Jawai: Ranakpur Jain Temples and Kumbhalgarh Fort',
-    seoTitle: 'Day Trips From Jawai – Ranakpur & Kumbhalgarh | JAWAI CONNECT',
+    seoTitle: 'Ranakpur Temple & Kumbhalgarh Day Trip from Jawai (2026)',
     seoDescription:
-      'Extend your Jawai trip with scenic Aravalli day excursions to the marble Jain temples of Ranakpur (~45 km) and Kumbhalgarh Fort (~80 km).',
+      'Easy 1-day heritage excursion from Jawai: 1,444-pillar Ranakpur Jain Temple (45 km / 1 hr) & UNESCO Kumbhalgarh Fort (80 km) with visiting hours.',
     topic: 'Regional Excursions',
     readingTime: '4 min read',
     publishedLabel: 'Excursion Guide · Dec 2026',
@@ -925,9 +925,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'monsoon-in-jawai-greenery-and-road-safety',
     title: 'Monsoon in Jawai: Green Granite Hills, Rising Waters & Practical Safety',
-    seoTitle: 'Monsoon in Jawai – Weather & Travel Tips | JAWAI CONNECT',
+    seoTitle: 'Jawai in Monsoon (Jul–Sep 2026): Open Safari & Full Dam',
     seoDescription:
-      'What Jawai, Rajasthan looks like during July to September monsoon rains, how the reservoir refills, and road safety precautions for rural tracks.',
+      'While tiger parks close for rain, Jawai stays open! See emerald granite hills, rising 61.25 ft Jawai Dam waters & practical rural road safety tips.',
     topic: 'Seasonal Planning',
     readingTime: '4 min read',
     publishedLabel: 'Monsoon Guide · Dec 2026',
@@ -956,9 +956,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'family-and-senior-travel-guide-jawai',
     title: 'Planning a Comfortable Family or Senior-Friendly Trip to Jawai',
-    seoTitle: 'Family & Senior Travel Guide to Jawai | JAWAI CONNECT',
+    seoTitle: 'Jawai with Kids & Seniors (2026): Safe Family Trip Guide',
     seoDescription:
-      'Practical tips for visiting Jawai, Rajasthan with kids or older travelers: road comfort, nearest pharmacies in Sumerpur, pacing, and gentle viewpoints.',
+      'Planning Jawai with children or elderly parents? Comfortable 4x4 pacing, nearest Sumerpur hospitals & pharmacies, gentle dam views & calm stays.',
     topic: 'Visitor Planning',
     readingTime: '4 min read',
     publishedLabel: 'Family Guide · Dec 2026',
@@ -987,9 +987,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'stargazing-and-night-skies-in-jawai',
     title: 'Clear Skies After Sunset: Stargazing in the Rural Jawai Valley',
-    seoTitle: 'Stargazing & Night Skies in Jawai | JAWAI CONNECT',
+    seoTitle: 'Stargazing in Jawai (2026): Dark Skies & Milky Way Tips',
     seoDescription:
-      'Why Jawai’s low light pollution and dry winter air create crisp stargazing conditions across Pali district, and safe ways to enjoy the night sky.',
+      'Experience pitch-black Rajasthan night skies over Jawai’s granite hills: best new-moon winter dates, stargazing camps & safe outdoor sky viewing.',
     topic: 'Nature & Landscapes',
     readingTime: '3 min read',
     publishedLabel: 'Nature Guide · Dec 2026',
@@ -1018,9 +1018,9 @@ export const ALL_ARTICLES: ArticleData[] = [
   {
     slug: 'local-food-traditions-sumerpur-pali',
     title: 'Local Marwari & Rajasthani Food Traditions Around Sumerpur and Pali',
-    seoTitle: 'Local Food Around Jawai, Sumerpur & Pali | JAWAI CONNECT',
+    seoTitle: 'Best Marwari Food Around Jawai, Sumerpur & Pali (2026)',
     seoDescription:
-      'Discover traditional Marwari and seasonal Rajasthani dishes found around Sumerpur, Falna, and Pali near Jawai Dam, plus practical dining tips.',
+      'Taste authentic Dal Baati Churma, Ker Sangri, Rabari chai & fresh seasonal Marwari thalis around Jawai Dam, Sumerpur & Falna—local dining tips.',
     topic: 'Food & Culture',
     readingTime: '4 min read',
     publishedLabel: 'Food Guide · Dec 2026',
