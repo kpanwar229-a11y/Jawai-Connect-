@@ -16,6 +16,14 @@
 - [Jawai 3-Day Itinerary & 10-Day Rajasthan Circuit](https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary)
 - [Jawai Wildlife Photography, Crocodiles & Migratory Bird Guide](https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide)
 
+## Rajasthan Wildlife & Heritage Circuit Guides
+- [Rajasthan 10-Day Wildlife & Heritage Itinerary (Delhi, Jaipur, Ranthambore, Jodhpur, Jawai, Udaipur)](https://jawaiconnect.vercel.app/guide/rajasthan-10-day-itinerary-jawai)
+- [Udaipur to Jawai & Jodhpur Road Trip Guide (Distances, Private SUV Costs & Ranakpur Stop)](https://jawaiconnect.vercel.app/guide/udaipur-to-jawai-jodhpur-circuit)
+- [Jaipur, Ranthambore & Jawai Big Cat Safari Circuit (Tigers + Wild Leopards)](https://jawaiconnect.vercel.app/guide/jaipur-ranthambore-jawai-wildlife-circuit)
+- [Ranakpur Jain Temple, UNESCO Kumbhalgarh Fort & Jawai Heritage Route](https://jawaiconnect.vercel.app/guide/ranakpur-kumbhalgarh-jawai-heritage-route)
+- [Jodhpur, Jaisalmer Thar Desert & Jawai Leopard Safari Circuit](https://jawaiconnect.vercel.app/guide/jodhpur-jaisalmer-jawai-desert-safari)
+- [Jawai vs Ranthambore vs Bandhavgarh vs Kabini: Best India Wildlife Safari Comparison](https://jawaiconnect.vercel.app/guide/jawai-vs-ranthambore-bandhavgarh-kabini)
+
 ## Interactive Planning Tools
 - [Interactive Trip Planner, Multi-Currency Budget Calculator (USD/GBP/CAD/AUD/EUR) & Live °F/°C Weather](https://jawaiconnect.vercel.app/explore)
 - [Live Interactive Jawai Safari & Luxury Camp Map](https://jawaiconnect.vercel.app/map)

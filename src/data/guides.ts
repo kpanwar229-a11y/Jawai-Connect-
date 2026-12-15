@@ -712,7 +712,437 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       },
     ],
   },
+  {
+    slug: 'rajasthan-10-day-itinerary-jawai',
+    title: 'Rajasthan 10-Day Wildlife & Heritage Itinerary (With Jawai)',
+    seoTitle: 'Rajasthan 10 Day Itinerary with Jawai Safari | JAWAI CONNECT',
+    seoDescription:
+      'Complete 10-day Rajasthan itinerary for USA, UK, Canada & Australia travelers: Jaipur, Ranthambore, Jodhpur, Jawai Leopard Safari, Ranakpur & Udaipur with USD/GBP costs.',
+    seoKeywords: [
+      'Rajasthan 10 Day Itinerary',
+      'Rajasthan Wildlife and Heritage Tour',
+      'Jaipur Jodhpur Udaipur Jawai Itinerary',
+      'Rajasthan Itinerary for Foreigners',
+      'India Wildlife and Culture Tour',
+      'Best Rajasthan Route 10 Days',
+      'Rajasthan Private Chauffeur Itinerary',
+      'Jawai Rajasthan 10 Day Tour',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Rajasthan Circuit',
+    readingTime: '8 min read',
+    summary:
+      'The ultimate 10-day Rajasthan route for international travelers combining Jaipur palaces, Ranthambore tigers, Jodhpur forts, Jawai wild leopards, Ranakpur temple, and Udaipur lakes.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
+    heroCaption:
+      'Jawai Dam and the Aravalli granite hills—the tranquil wildlife centerpiece of a 10-day Rajasthan heritage and safari circuit.',
+    mapFocus: {
+      label: 'Jawai Stopover on Rajasthan 10-Day Circuit',
+      lat: 25.0938,
+      lng: 73.1518,
+      zoom: 11,
+      category: 'all',
+    },
+    practicalNotes: [
+      { label: 'Ideal Route Order', value: 'Delhi → Jaipur → Ranthambore → Jodhpur → Jawai → Udaipur' },
+      { label: 'Best Travel Window', value: 'October to March (50–82°F / 10–28°C, peak wildlife)' },
+      { label: 'Transport Mode', value: 'Private AC SUV chauffeur (~$55–$85/day) + 1 domestic flight' },
+      { label: 'Est. 10-Day Budget', value: '$1,600–$2,800 (boutique) · $4,500–$8,000+ (luxury camps)' },
+    ],
+    sections: [
+      {
+        heading: 'Why Combine Rajasthan Heritage Cities with Jawai Leopard Hills?',
+        paragraphs: [
+          'Most first-time visitors from the USA, UK, Canada, and Australia pack Jaipur, Jodhpur, and Udaipur back-to-back—and leave feeling exhausted by city traffic and fortress crowds. Inserting two nights in Jawai Leopard Hills between Jodhpur and Udaipur transforms a standard sightseeing loop into a balanced Rajasthan wildlife and heritage holiday.',
+          'Geographically, Jawai sits right along the Aravalli corridor connecting Jodhpur (~102 mi / 165 km) and Udaipur (~90 mi / 145 km), with Ranakpur Jain Temple only 45 km away. You add zero backtracking while gaining open-top 4x4 leopard drives, quiet granite monoliths, migratory birding at Jawai Dam, and warm Rabari pastoral encounters.',
+        ],
+      },
+      {
+        heading: 'Day-by-Day 10-Day Rajasthan & Jawai Wildlife Itinerary',
+        paragraphs: [
+          'This pacing avoids grueling 8-hour highway slogs and keeps most drives between 3 and 4.5 hours in a private air-conditioned Innova Hycross or Crysta with an English-speaking driver.',
+        ],
+        bullets: [
+          'Days 1–2 — Jaipur (Pink City): Arrive via Delhi (4.5-hr expressway or 55-min flight). Explore Amber Fort at dawn, Hawa Mahal, City Palace, and Johari Bazaar.',
+          'Days 3–4 — Ranthambore National Park (Royal Bengal Tigers): Drive 3.5 hrs from Jaipur. Take two pre-booked morning/afternoon safari zones (Zones 1–5) for wild tigers framed by 10th-century fort ruins.',
+          'Days 5–6 — Jodhpur (Blue City): Connect via flight/train or scenic highway to Jodhpur. Visit Mehrangarh Fort, Jaswant Thada, Stepwell Square, and old blue alleyways.',
+          'Days 7–8 — Jawai Leopard Hills (Bera & Jawai Dam): Drive 3 hrs south from Jodhpur. Enjoy three private 4x4 sunrise/sunset leopard safaris, Jawai Dam crocodile & flamingo spotting, and a guided Rabari village visit.',
+          'Days 9–10 — Ranakpur Temple & Udaipur (City of Lakes): Depart Jawai after dawn safari, tour the 1,444-pillar Ranakpur Jain Temple en route, and spend two serene evenings on Lake Pichola before flying out of Udaipur (UDR) to Delhi or Mumbai.',
+        ],
+      },
+      {
+        heading: 'Realistic 10-Day Costs in USD, GBP, CAD & AUD',
+        paragraphs: [
+          'Foreign travelers often overpay by 30–50% when booking generic multi-city packages abroad. Booking boutique heritage havelis in Jaipur/Jodhpur/Udaipur plus a vetted local Jawai camp and private Rajasthan driver directly gives you superior hotels at transparent rates.',
+          'Expect $160–$280/night (£125–£220 / C$220–C$380 / A$245–A$430) for charming mid-luxury heritage properties and boutique Jawai safari lodges, or $550–$1,100+/night for ultra-luxury all-inclusive tented camps. A dedicated private AC Toyota Innova for the full 10-day Rajasthan circuit averages $550–$850 total including fuel, tolls, state border taxes, and driver allowance.',
+        ],
+      },
+      {
+        heading: 'Essential Logistics for International Visitors',
+        paragraphs: [
+          'Reserve Ranthambore National Park permits 90–120 days ahead on Rajasthan’s official portal because prime zones sell out fast—whereas Jawai private leopard drives remain flexible even 2–4 weeks prior. Fly into New Delhi (DEL) and book an open-jaw return from Udaipur (UDR) via Delhi or Mumbai (BOM) to save a full travel day.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'udaipur-to-jawai-jodhpur-circuit',
+    title: 'Udaipur to Jawai & Jodhpur Road Trip Guide',
+    seoTitle: 'Udaipur to Jawai to Jodhpur Circuit Guide | JAWAI CONNECT',
+    seoDescription:
+      'Plan the scenic Udaipur–Ranakpur–Jawai–Jodhpur road trip in Rajasthan: exact driving times (miles & km), private SUV transfer prices in USD/GBP, luggage-safe stops & 4-day route.',
+    seoKeywords: [
+      'Udaipur to Jawai',
+      'Jawai to Jodhpur',
+      'Udaipur Jodhpur Jawai Tour',
+      'Udaipur Airport to Jawai Transfer',
+      'Jawai Private Taxi Service',
+      'Rajasthan Road Trip Route',
+      'Udaipur to Jodhpur Stopover',
+      'Mewar to Marwar Wildlife Route',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Rajasthan Circuit',
+    readingTime: '6 min read',
+    summary:
+      'Everything international travelers need to drive between Udaipur and Jodhpur via Ranakpur Jain Temple and Jawai Leopard Hills—distances, private car rates, and day-by-day pacing.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    heroCaption:
+      'Granite outcrops of Bera and Jawai Bandh—positioned almost exactly halfway along the scenic Udaipur to Jodhpur corridor.',
+    mapFocus: {
+      label: 'Udaipur – Ranakpur – Jawai – Jodhpur Corridor',
+      lat: 25.0695,
+      lng: 73.1755,
+      zoom: 11,
+      category: 'all',
+    },
+    practicalNotes: [
+      { label: 'Udaipur → Jawai', value: '90 mi / 145 km (3 to 3.5 hrs via NH27 & Ranakpur)' },
+      { label: 'Jawai → Jodhpur', value: '102 mi / 165 km (3 to 3.5 hrs via Pali NH62)' },
+      { label: 'Private AC SUV Rate', value: '$65–$95 USD (£50–£75) one-way with luggage' },
+      { label: 'Best En-Route Stop', value: 'Ranakpur Jain Temple (opens 12:00 PM for non-Jains)' },
+    ],
+    sections: [
+      {
+        heading: 'The Smartest Stopover Between Udaipur and Jodhpur',
+        paragraphs: [
+          'Driving straight from Udaipur to Jodhpur takes 5 to 6 tiring hours over winding Aravalli mountain passes and busy Rajasthan highways. Breaking that journey with 2 nights in Jawai splits the trip into two effortless 3-hour daytime drives while adding India’s most reliable wild leopard safari.',
+          'Works seamlessly in either direction: start at Udaipur Maharana Pratap Airport (UDR) heading north toward Jodhpur (JDH), or start in Jodhpur heading south to Udaipur. Paved two-lane and four-lane highways connect the entire Mewar–Marwar circuit year-round.',
+        ],
+      },
+      {
+        heading: 'Exact Distances, Drive Times & Private Transfer Costs',
+        paragraphs: [
+          'Because rural Jawai camps lie 10–20 minutes off the main highway near Bera, Perwa, Sena, or Jawai Bandh, private air-conditioned transfers are strongly recommended over public buses for overseas travelers carrying suitcases.',
+        ],
+        bullets: [
+          'Udaipur City / Airport (UDR) to Jawai: ~90 miles (145 km) · 3 to 3.5 hours via Gogunda and Sayra or via Ranakpur ghat. Private Toyota Innova SUV: $70–$95 USD (£55–£75).',
+          'Jawai to Jodhpur City / Airport (JDH): ~102 miles (165 km) · 3 to 3.5 hours via Sumerpur and Pali on smooth NH62 highway. Private SUV: $75–$100 USD (£60–£80).',
+          'Railway Alternative: Board superfast express trains between Jodhpur Junction (JU) and Falna (FA) or Jawai Bandh (JWB) in ~2.5 hours ($10–$22 in AC Chair Car/2AC), then take a 30-minute camp pickup.',
+        ],
+      },
+      {
+        heading: 'Timing Ranakpur Jain Temple & Kumbhalgarh on Transfer Day',
+        paragraphs: [
+          'If driving from Udaipur to Jawai, depart your Udaipur hotel around 9:30 AM so you cross the scenic Aravalli hills in cool morning light and reach Ranakpur Jain Temple right around 12:00 PM—the exact hour the marble Chaumukha temple opens to international and non-Jain visitors.',
+          'Spend 75 minutes exploring the 1,444 individually carved marble pillars with an English audio guide, enjoy a clean vegetarian lunch nearby, and reach your Jawai camp by 3:00 PM—just in time to refresh before your first 4:00 PM sunset leopard safari.',
+        ],
+      },
+      {
+        heading: 'Road Safety & Daylight Driving Tips',
+        paragraphs: [
+          'Always schedule highway transfers between 7:00 AM and 6:00 PM so you enjoy Aravalli valley scenery and avoid unlit rural stretches after dark. Confirm whether your driver quote includes highway FASTag tolls, Rajasthan state tax, and parking at Ranakpur, and keep small INR notes for temple entry and camera tickets.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jaipur-ranthambore-jawai-wildlife-circuit',
+    title: 'Jaipur, Ranthambore & Jawai Big Cat Safari Circuit',
+    seoTitle: 'Jaipur, Ranthambore & Jawai Big Cat Safari | JAWAI CONNECT',
+    seoDescription:
+      'Combine Royal Bengal Tigers in Ranthambore with Wild Leopards in Jawai from Jaipur: 7-day Rajasthan Big Cat safari itinerary, permit booking rules, transfers & USD/GBP costs.',
+    seoKeywords: [
+      'Ranthambore and Jawai Safari',
+      'Jaipur Ranthambore Jawai Tour',
+      'India Tiger and Leopard Safari',
+      'Rajasthan Big Cat Safari Circuit',
+      'Jaipur to Jawai Route',
+      'Best India Big Cat Wildlife Tour',
+      'Ranthambore vs Jawai Combined Trip',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Rajasthan Circuit',
+    readingTime: '7 min read',
+    summary:
+      'How to plan India’s signature Rajasthan Big Cat circuit—tracking Royal Bengal Tigers in Ranthambore and wild leopards across Jawai’s granite hills on one seamless 7-day journey from Jaipur.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    heroCaption:
+      'Golden dusk across Jawai’s scrubland and granite hills—the ideal leopard counterpart to Ranthambore’s tiger forests.',
+    mapFocus: {
+      label: 'Jawai Leopard Country (Big Cat Circuit)',
+      lat: 25.055,
+      lng: 73.175,
+      zoom: 12,
+      category: 'safari',
+    },
+    practicalNotes: [
+      { label: 'Two Iconic Big Cats', value: 'Royal Bengal Tigers (Ranthambore) + Wild Leopards (Jawai)' },
+      { label: 'Best Months Combined', value: 'November to May (Ranthambore closed Jul–Sep)' },
+      { label: 'Jaipur → Jawai Distance', value: '248 mi / 400 km (6.5 hrs road or 5.5 hrs express train)' },
+      { label: 'Permit Lead Time', value: 'Ranthambore: 90–120 days ahead · Jawai: 2–4 weeks ahead' },
+    ],
+    sections: [
+      {
+        heading: 'Why Ranthambore + Jawai Is India’s Best Big Cat Pairing',
+        paragraphs: [
+          'For wildlife enthusiasts flying in from North America, the UK, Europe, or Australia, pairing Ranthambore National Park with Jawai Leopard Hills delivers two dramatically different ecosystems inside one state—without needing multiple domestic flights across central India.',
+          'Ranthambore offers dense dry-deciduous forest lakes, historic Mughal ruins, and dramatic Royal Bengal Tiger sightings inside regulated park zones. Jawai delivers the exact contrast: uncrowded, open Aravalli granite domes where free-roaming leopards live peacefully beside crimson-turbaned Rabari herders—with near-95% sighting odds over two nights.',
+        ],
+      },
+      {
+        heading: '7-Day Jaipur → Ranthambore → Jawai Big Cat Itinerary',
+        paragraphs: [
+          'Start in Jaipur International Airport (JAI) or Delhi (DEL) and finish cleanly in Udaipur (UDR) or Jodhpur (JDH) for a smooth flight home.',
+        ],
+        bullets: [
+          'Day 1 — Jaipur Arrival: Land in Jaipur, visit Amber Fort or Nahargarh sunset viewpoint, and rest after international flights.',
+          'Days 2–3 — Ranthambore National Park (Sawai Madhopur): Drive 3.5 hrs from Jaipur. Complete 3 to 4 pre-booked Gypsy safaris across core Zones 1–5 for Bengal tigers, sambar deer, and marsh crocodiles.',
+          'Day 4 — Transfer Ranthambore / Jaipur to Jawai: Take a scenic highway transfer via Ajmer/Pali (7.5 hrs) OR catch a direct express train from Jaipur Junction (JP) to Falna (FA) (~5 hrs in AC 2-Tier) followed by a 35-minute camp transfer.',
+          'Days 5–6 — Jawai Leopard Hills & Dam: Four private 4x4 leopard safaris across Bera, Perwa, and Sena granite hills plus sunrise birdwatching and crocodile viewing at Jawai Dam.',
+          'Day 7 — Ranakpur & Udaipur Departure: Drive 3.5 hrs via Ranakpur Jain Temple to Udaipur Airport (UDR) for your onward connection.',
+        ],
+      },
+      {
+        heading: 'Safari Permit & Cost Differences International Travelers Must Know',
+        paragraphs: [
+          'Ranthambore requires strict government zone permits booked 90–120 days in advance with passport details; private 6-seater Gypsy drives cost roughly $110–$170 USD per vehicle per drive (including guide and park fees) and follow fixed park gates with 20+ vehicles sharing a zone.',
+          'Jawai operates outside a fenced national park buffer on community and private conservation landscapes. There are no rigid 120-day permit lotteries, no crowded 20-jeep traffic jams around a single sighting, and private 4x4 drives average $45–$85 USD independently (or are bundled into all-inclusive boutique camps at $250–$950+/night).',
+        ],
+      },
+      {
+        heading: 'Monsoon Caveat (July to September)',
+        paragraphs: [
+          'Remember that Ranthambore core zones close completely from July 1 to September 30 for the monsoon. If you are visiting India during summer school holidays in July, August, or September, Jawai remains 100% open year-round—making it Rajasthan’s premier monsoon wildlife sanctuary.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'ranakpur-kumbhalgarh-jawai-heritage-route',
+    title: 'Ranakpur Temple, Kumbhalgarh Fort & Jawai Heritage Route',
+    seoTitle: 'Ranakpur, Kumbhalgarh & Jawai Heritage Route | JAWAI CONNECT',
+    seoDescription:
+      'Explore UNESCO Kumbhalgarh Fort, 1,444-pillar Ranakpur Jain Temple, and Jawai Leopard Hills in one Aravalli circuit: timings, dress code, drive times & 2-day route.',
+    seoKeywords: [
+      'Ranakpur Jain Temple to Jawai',
+      'Kumbhalgarh Fort to Jawai',
+      'Ranakpur Kumbhalgarh Jawai Tour',
+      'UNESCO Heritage Sites Near Jawai',
+      'Aravalli Hills Heritage and Wildlife',
+      'Day Trips Between Udaipur and Jawai',
+      'Ranakpur Temple Timings for Foreigners',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Rajasthan Circuit',
+    readingTime: '6 min read',
+    summary:
+      'A cultural and architectural guide linking the 15th-century Ranakpur marble temple, UNESCO-listed Kumbhalgarh Fort (Great Wall of India), and Jawai’s granite leopard hills.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+    heroCaption:
+      'The western Aravalli foothills connect Jawai’s granite leopard dens directly to Ranakpur’s marble sanctuary and Kumbhalgarh’s mountain ramparts.',
+    mapFocus: {
+      label: 'Jawai – Ranakpur – Kumbhalgarh Aravalli Circuit',
+      lat: 25.1157,
+      lng: 73.4728,
+      zoom: 10,
+      category: 'all',
+    },
+    practicalNotes: [
+      { label: 'Jawai → Ranakpur Temple', value: '28 mi / 45 km (~1 hr scenic valley drive)' },
+      { label: 'Jawai → Kumbhalgarh Fort', value: '50 mi / 80 km (~1 hr 45 min via Sadri ghat)' },
+      { label: 'Ranakpur Visitor Hours', value: '12:00 PM – 5:00 PM daily for non-Jain visitors' },
+      { label: 'UNESCO Highlight', value: 'Kumbhalgarh Fort — 36 km wall (2nd longest after China)' },
+    ],
+    sections: [
+      {
+        heading: 'Three Extraordinary Landmarks Within 80 Kilometers',
+        paragraphs: [
+          'Few corners of India pack world-class marble architecture, a UNESCO World Heritage mountain fortress, and thriving wild leopards inside a single 80 km radius. Staying in Jawai puts you right on the doorstep of both Ranakpur Jain Temple (45 km) and Kumbhalgarh Fort (80 km).',
+          'Because foreign visitors often rush through Ranakpur on a single transfer from Udaipur to Jodhpur, dedicating either a relaxed full-day loop from Jawai or a 2-day transfer allows you to experience the quiet forest valleys of the western Aravallis properly.',
+        ],
+      },
+      {
+        heading: 'Ranakpur Jain Temple: Timings, Dress Code & Visitor Etiquette',
+        paragraphs: [
+          'Built in the 15th century in white Makrana marble, Chaumukha Mandir in Ranakpur is celebrated for its 1,444 intricately carved pillars—no two of which share the exact same design. Sunlight filtering through its domes makes it one of India’s most photogenic sacred interiors.',
+        ],
+        bullets: [
+          'Opening Hours for Foreign / Non-Jain Visitors: Strictly 12:00 PM to 5:00 PM daily (mornings are reserved for Jain prayer).',
+          'Dress Code & Leather Rule: Cover shoulders and knees completely. All leather items (belts, wallets, leather watch straps, shoes) must be left outside at the attended shoe counter.',
+          'Audio Guides & Tickets: Multilingual audio guides (English, French, German, Spanish, Japanese) are available at the entrance counter for a modest fee (~$3–$5 USD in INR cash).',
+        ],
+      },
+      {
+        heading: 'UNESCO Kumbhalgarh Fort: The Great Wall of India',
+        paragraphs: [
+          'Crowning an Aravalli ridge at 1,100 meters, Kumbhalgarh Fort is protected by a continuous 36-kilometer stone rampart wide enough for eight horses abreast—second in length only to the Great Wall of China. Inside its seven fortified gateways stand over 300 historic temples and the dramatic Badal Mahal (Palace of Clouds) overlooking sweeping forested valleys.',
+          'Plan 2.5 to 3 hours to walk the upper ramparts and palace terraces. Foreign visitor entry is roughly INR 600 (~$7 USD), and the fort stays open from 9:00 AM to 6:00 PM (with an optional evening sound-and-light show).',
+        ],
+      },
+      {
+        heading: 'Best Way to Pace Both Sites with Your Jawai Safaris',
+        paragraphs: [
+          'Option A (Midday Loop from Jawai): Complete your sunrise leopard safari in Jawai by 8:45 AM, leave around 9:30 AM for Kumbhalgarh Fort (arrive 11:15 AM), descend to Ranakpur Temple around 2:30 PM, and return to Jawai by 5:30 PM.',
+          'Option B (Transfer Day): Visit Ranakpur Temple at 12:00 PM while transferring between Udaipur and Jawai, and save Kumbhalgarh for a separate half-day excursion if you have 3 nights in Jawai.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jodhpur-jaisalmer-jawai-desert-safari',
+    title: 'Jodhpur, Jaisalmer & Jawai Desert-to-Leopard Circuit',
+    seoTitle: 'Jodhpur, Jaisalmer & Jawai Desert Safari | JAWAI CONNECT',
+    seoDescription:
+      'Combine Thar Desert dunes in Jaisalmer, Mehrangarh Fort in Jodhpur, and wild leopards in Jawai: 7-day Western Rajasthan circuit, driving times, winter packing & USD/GBP costs.',
+    seoKeywords: [
+      'Jodhpur Jaisalmer Jawai Tour',
+      'Thar Desert and Leopard Safari Rajasthan',
+      'Jaisalmer to Jawai Distance',
+      'Western Rajasthan Offbeat Itinerary',
+      'Jodhpur to Jawai Wildlife Route',
+      'Rajasthan Desert and Wildlife Holiday',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Rajasthan Circuit',
+    readingTime: '6 min read',
+    summary:
+      'Explore Western Rajasthan’s wildest contrast—golden Thar Desert dunes in Jaisalmer, royal blue Jodhpur, and granite-hill leopard safaris in Jawai on one unforgettable winter loop.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.countrysideDusk,
+    heroCaption:
+      'Warm evening skies over western Rajasthan’s rocky Marwar plains—connecting Jodhpur and the Thar Desert seamlessly to Jawai.',
+    mapFocus: {
+      label: 'Jawai Marwar Gateway (Jodhpur–Jaisalmer Route)',
+      lat: 25.0938,
+      lng: 73.1518,
+      zoom: 11,
+      category: 'camping',
+    },
+    practicalNotes: [
+      { label: 'Jaisalmer → Jodhpur', value: '177 mi / 285 km (~4.5 hrs smooth desert highway)' },
+      { label: 'Jodhpur → Jawai', value: '102 mi / 165 km (~3 hrs via Pali NH62)' },
+      { label: 'Peak Desert Season', value: 'November to February (crisp days, chilly starlit nights)' },
+      { label: 'Signature Contrast', value: 'Golden Thar sand dunes + Aravalli granite leopard hills' },
+    ],
+    sections: [
+      {
+        heading: 'Two Distinct Tented-Camp Experiences in Western Rajasthan',
+        paragraphs: [
+          'Travelers from Europe, the UK, USA, Canada, and Australia who want Rajasthan’s dramatic western frontier often combine Jaisalmer’s Thar Desert with Jodhpur—and miss out on wildlife altogether. Adding Jawai Leopard Hills at the southern end of the Marwar circuit pairs desert stargazing with world-class leopard tracking.',
+          'While Jaisalmer’s luxury desert camps celebrate golden sand dunes, folk Manganiyar musicians, and camel/jeep dune sundowners, Jawai’s tented lodges sit beneath soaring prehistoric granite inselbergs overlooking a freshwater dam teeming with flamingos and marsh crocodiles.',
+        ],
+      },
+      {
+        heading: '7-Day Jaisalmer → Jodhpur → Jawai Route Plan',
+        paragraphs: [
+          'Fly directly into Jaisalmer (JSA, seasonal winter flights from Delhi/Mumbai) or Jodhpur (JDH) to minimize highway fatigue.',
+        ],
+        bullets: [
+          'Days 1–2 — Jaisalmer Fort & Thar Desert Dunes: Explore the living yellow-sandstone Jaisalmer Fort and Patwon Ki Haveli, then spend night two at a quiet boutique desert camp near Khuri or peaceful Sam dunes.',
+          'Days 3–4 — Jodhpur (Blue City & Mehrangarh Fort): Drive 4.5 hrs east across the Thar plains to Jodhpur. Tour Mehrangarh Fort, Rao Jodha Desert Rock Park, and heritage stepwells.',
+          'Days 5–6 — Jawai Leopard Hills & Dam: Drive 3 hrs south to Bera/Jawai Bandh. Enjoy 3–4 private 4x4 leopard safaris, Jawai Dam migratory birdwatching, and a pastoral Rabari village walk.',
+          'Day 7 — Udaipur Onward (Optional): Continue 3 hrs south via Ranakpur Jain Temple to Udaipur Airport (UDR) for an effortless flight back to Delhi or Mumbai.',
+        ],
+      },
+      {
+        heading: 'Winter Packing & Temperature Swings (°F / °C)',
+        paragraphs: [
+          'From November through February, both the Thar Desert and Jawai’s open-top 4x4 dawn jeeps experience sharp desert-style temperature drops. Afternoons feel glorious at 72–82°F (22–28°C), while 5:45 AM safari starts and desert nights plunge to 41–50°F (5–10°C).',
+          'Pack breathable neutral cotton layers for midday forts plus a packable down jacket, fleece mid-layer, warm beanie, and windproof gloves for sunrise Jawai drives and starry Thar evenings.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'jawai-vs-ranthambore-bandhavgarh-kabini',
+    title: 'Jawai vs Ranthambore vs Bandhavgarh vs Kabini: Best India Safari',
+    seoTitle: 'Jawai vs Ranthambore vs Bandhavgarh vs Kabini | JAWAI CONNECT',
+    seoDescription:
+      'Honest comparison of India’s top 4 wildlife safaris for international travelers: Jawai (leopards), Ranthambore (tigers), Bandhavgarh (tigers) & Kabini (black panther) — odds, costs & seasons.',
+    seoKeywords: [
+      'Best Wildlife Safari in India for Foreigners',
+      'Jawai vs Ranthambore vs Bandhavgarh vs Kabini',
+      'India Leopard Safari vs Tiger Safari',
+      'Where to See Leopards in India',
+      'Luxury Wildlife Safari India Comparison',
+      'Best National Park in India for First Timers',
+    ],
+    updatedAt: '2026-12-15',
+    eyebrow: 'Wildlife Comparison',
+    readingTime: '8 min read',
+    summary:
+      'Choosing your India wildlife safari from abroad? Compare Jawai, Ranthambore, Bandhavgarh, and Kabini side by side on big-cat sighting odds, crowds, monsoon access, and USD/GBP cost.',
+    heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
+    heroCaption:
+      'Open granite horizons and crowd-free private 4x4 tracking set Jawai apart from India’s fenced national tiger reserves.',
+    mapFocus: {
+      label: 'Jawai Leopard Conservation Landscape',
+      lat: 25.0938,
+      lng: 73.1518,
+      zoom: 12,
+      category: 'safari',
+    },
+    practicalNotes: [
+      { label: 'Best for Wild Leopards', value: 'Jawai (~95% sighting rate over 2 nights, open granite hills)' },
+      { label: 'Best for Easy Tiger Access', value: 'Ranthambore (3.5 hrs from Jaipur, fort-backdrop tigers)' },
+      { label: 'Highest Tiger Density', value: 'Bandhavgarh & Kanha (Madhya Pradesh sal forests)' },
+      { label: 'Best South India / Panther', value: 'Kabini (Karnataka — elephants, leopards & rare black panther)' },
+    ],
+    sections: [
+      {
+        heading: 'How India’s 4 Most Famous Safari Reserves Differ',
+        paragraphs: [
+          'International travelers planning their first Indian wildlife holiday often assume all Indian safaris feel identical. In reality, terrain, crowd rules, sighting probabilities, and seasonal closures vary dramatically across India’s flagship parks.',
+          'Understanding what makes Jawai, Ranthambore, Bandhavgarh, and Kabini unique helps you choose the right single park—or combine two complementary reserves on one unforgettable trip.',
+        ],
+      },
+      {
+        heading: 'Side-by-Side Comparison for International Travelers',
+        paragraphs: [
+          'Compare target wildlife, vehicle crowds, permit difficulty, and average boutique/luxury trip costs across all four destinations:',
+        ],
+        bullets: [
+          'Jawai, Rajasthan (Wild Leopards & Birds): Open Aravalli granite hills & reservoir. Near-95% leopard sighting odds over 2–3 nights, NO fenced park lottery, very low jeep crowds, open ALL 12 months (even monsoon), and effortless to pair with Udaipur & Jodhpur. Private safaris: $45–$85 USD; boutique/luxury camps: $180–$950+/night.',
+          'Ranthambore, Rajasthan (Royal Bengal Tigers): Historic fort ruins and forest lakes 3.5 hrs from Jaipur. Moderate-to-high tiger odds (~60–75% over 4 drives) in core Zones 1–5, requires booking permits 90–120 days ahead, busier jeep clusters, closed July–September. Permits + private Gypsy: ~$110–$170 USD/drive.',
+          'Bandhavgarh, Madhya Pradesh (Dense Bengal Tiger Forests): Central India’s premier sal-and-bamboo tiger stronghold with India’s highest tiger sighting consistency (~75–85% over 4 drives). Requires flying to Jabalpur (JLR) or Khajuraho (HJR) + 3.5–4.5 hr road transfer; closed July–September.',
+          'Kabini / Nagarhole, Karnataka (Elephants, Leopards & Rare Black Panther): Lush riverine southern forest 4.5 hrs from Bengaluru (BLR). Famous for massive Asian elephant herds (summer), river boat safaris, leopards, tigers, and occasional melanistic (black) panther sightings. Open year-round, though peak dry-season gatherings are February–May.',
+        ],
+      },
+      {
+        heading: 'Which Safari Should You Pick for Your First Trip to India?',
+        paragraphs: [
+          'Choose Jawai if you want guaranteed big-cat drama without 120-day permit stress, hate sharing a sighting with 25 noisy vehicles, are traveling during July–September monsoon, or are already touring Jaipur, Udaipur, and Jodhpur.',
+          'Choose Ranthambore + Jawai together if you have 10–14 days in Rajasthan and want both Royal Bengal Tigers and wild leopards in one seamless heritage-and-wildlife loop. Choose Bandhavgarh or Kabini if you are building a dedicated 2-week pure wildlife photography expedition across Central or South India.',
+        ],
+      },
+      {
+        heading: 'Ethical Wildlife Viewing & Conservation Impact',
+        paragraphs: [
+          'Unlike strict exclusion zones where communities were relocated, Jawai represents a living conservation model where Rabari pastoralists and wild leopards share the same hills peacefully with zero recorded fatal attacks in modern memory. Supporting vetted local Jawai camps, village naturalists, and 0%-commission local Gypsy drivers keeps tourism income directly inside the villages protecting these leopards.',
+        ],
+      },
+    ],
+  },
 ];
+
+export const RAJASTHAN_CIRCUIT_GUIDE_SLUGS = [
+  'rajasthan-10-day-itinerary-jawai',
+  'udaipur-to-jawai-jodhpur-circuit',
+  'jaipur-ranthambore-jawai-wildlife-circuit',
+  'ranakpur-kumbhalgarh-jawai-heritage-route',
+  'jodhpur-jaisalmer-jawai-desert-safari',
+  'jawai-vs-ranthambore-bandhavgarh-kabini',
+] as const;
 
 export function getGuideBySlug(slug: string): GuidePageData | undefined {
   return TOURISM_GUIDES.find((g) => g.slug === slug);

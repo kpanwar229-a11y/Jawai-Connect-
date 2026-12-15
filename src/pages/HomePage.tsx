@@ -27,7 +27,11 @@ import {
 } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
-import { GENERIC_LANDSCAPE_IMAGES, TOURISM_GUIDES } from '../data/guides';
+import {
+  GENERIC_LANDSCAPE_IMAGES,
+  RAJASTHAN_CIRCUIT_GUIDE_SLUGS,
+  TOURISM_GUIDES,
+} from '../data/guides';
 import { getLocalizedGuide } from '../data/guidesHi';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticles } from '../data/articles';
@@ -876,52 +880,140 @@ export function HomePage({
             );
           })()}
 
-          {/* Remaining Chapters in Clean Editorial Index */}
+          {/* Remaining Core Jawai Chapters in Clean Editorial Index */}
           <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
-            {TOURISM_GUIDES.slice(1).map((rawGuide, index) => {
-              const guide = getLocalizedGuide(rawGuide, lang);
-              return (
-                <div
-                  key={guide.slug}
-                  className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
-                >
-                  <div className="space-y-1 max-w-xl">
-                    <div className="text-xs text-[#4C524E]">
-                      <span className="tabular-nums">{String(index + 2).padStart(2, '0')}.</span>{' '}
-                      {guide.eyebrow}
-                      <span className="mx-1.5" aria-hidden="true">·</span>
-                      <span>{guide.readingTime}</span>
+            {TOURISM_GUIDES.slice(1)
+              .filter(
+                (rawGuide) =>
+                  !(RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
+              )
+              .map((rawGuide, index) => {
+                const guide = getLocalizedGuide(rawGuide, lang);
+                return (
+                  <div
+                    key={guide.slug}
+                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
+                  >
+                    <div className="space-y-1 max-w-xl">
+                      <div className="text-xs text-[#4C524E]">
+                        <span className="tabular-nums">{String(index + 2).padStart(2, '0')}.</span>{' '}
+                        {guide.eyebrow}
+                        <span className="mx-1.5" aria-hidden="true">·</span>
+                        <span>{guide.readingTime}</span>
+                      </div>
+                      <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                        <a
+                          href={`/guide/${guide.slug}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(`/guide/${guide.slug}`);
+                          }}
+                          className="hover:text-[#1C3B2E] transition-colors"
+                        >
+                          {guide.title}
+                        </a>
+                      </h3>
+                      <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
                     </div>
-                    <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                      <a
-                        href={`/guide/${guide.slug}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          onNavigate(`/guide/${guide.slug}`);
-                        }}
-                        className="hover:text-[#1C3B2E] transition-colors"
-                      >
-                        {guide.title}
-                      </a>
-                    </h3>
-                    <p className="text-sm text-[#4C524E] line-clamp-2">{guide.summary}</p>
-                  </div>
 
+                    <a
+                      href={`/guide/${guide.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/guide/${guide.slug}`);
+                      }}
+                      className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
+                    >
+                      <span>{t.guideSection.read}</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4B. RAJASTHAN WILDLIFE & HERITAGE CIRCUIT GUIDES */}
+      <section
+        aria-labelledby="rajasthan-circuit-heading"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+      >
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DDD6C9] pb-5">
+          <div className="max-w-3xl">
+            <p className="text-xs font-medium text-[#1C3B2E]">
+              Rajasthan Wildlife &amp; Heritage Circuit
+            </p>
+            <h2
+              id="rajasthan-circuit-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
+            >
+              Combine Jawai with Udaipur, Jodhpur, Jaipur, Ranthambore, Ranakpur &amp; Kumbhalgarh
+            </h2>
+            <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
+              Dedicated route planning guides for international travelers pairing Jawai Leopard
+              Hills with Rajasthan’s iconic forts, marble temples, tiger parks, and Thar Desert dunes.
+            </p>
+          </div>
+          <a
+            href="/guide/rajasthan-10-day-itinerary-jawai"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/guide/rajasthan-10-day-itinerary-jawai');
+            }}
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+          >
+            <span>Start 10-Day Route</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {TOURISM_GUIDES.filter((rawGuide) =>
+            (RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
+          ).map((guide) => (
+            <article
+              key={guide.slug}
+              className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/50 transition-colors"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
+                  <span className="font-medium text-[#1C3B2E]">{guide.eyebrow}</span>
+                  <span>{guide.readingTime}</span>
+                </div>
+                <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
                   <a
                     href={`/guide/${guide.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/guide/${guide.slug}`);
                     }}
-                    className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
+                    className="hover:text-[#1C3B2E] transition-colors"
                   >
-                    <span>{t.guideSection.read}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    {guide.title}
                   </a>
-                </div>
-              );
-            })}
-          </div>
+                </h3>
+                <p className="text-sm text-[#4C524E] leading-relaxed">{guide.summary}</p>
+              </div>
+
+              <div className="pt-3 border-t border-[#EFEAE0] flex items-center justify-between gap-3">
+                <span className="text-[11px] text-[#4C524E] truncate">
+                  {guide.practicalNotes?.[0]?.value}
+                </span>
+                <a
+                  href={`/guide/${guide.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/guide/${guide.slug}`);
+                  }}
+                  className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] hover:underline whitespace-nowrap"
+                >
+                  <span>Read Guide</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

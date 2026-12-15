@@ -237,7 +237,9 @@ export function GuidePage({
           {/* Dedicated Country-Specific Planning Strip */}
           {(guide.slug === 'international-travelers-jawai' ||
             guide.slug === 'how-to-reach' ||
-            guide.slug === 'jawai-3-day-itinerary') && (
+            guide.slug === 'jawai-3-day-itinerary' ||
+            guide.eyebrow === 'Rajasthan Circuit' ||
+            guide.eyebrow === 'Wildlife Comparison') && (
             <section className="mt-10 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-3">
               <div className="flex items-center gap-2 text-[#1C3B2E]">
                 <Globe className="w-4 h-4" aria-hidden="true" />
