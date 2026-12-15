@@ -89,31 +89,28 @@ function FormattedBotText({ text }: { text: string }) {
 
 const STARTER_PROMPTS = {
   en: [
-    'Best hotels & camps near Bijapur and Bera?',
-    'Leopard safari timings & Gypsy guide info',
-    'How to reach Jawai by train or airport?',
-    'Plan a 2-day Jawai trip with budget',
+    'Best luxury tented camps in Jawai & Bera?',
+    'Plan a 3-day Jawai stopover between Udaipur & Jodhpur',
+    'How to reach Jawai from Delhi, Mumbai or Udaipur Airport?',
+    'Is Jawai safe for USA, UK & solo female travelers?',
   ],
   hi: [
-    'बीजापुर और बेरा के पास होटल व रिसॉर्ट बताएं',
-    'लेपर्ड सफारी का समय और जिप्सी गाइड जानकारी',
-    'ट्रेन या एयरपोर्ट से जवाई कैसे पहुँचें?',
-    '2 दिन का जवाई ट्रिप प्लान और बजट बताएं',
+    'Best luxury tented camps in Jawai & Bera?',
+    'Plan a 3-day Jawai stopover between Udaipur & Jodhpur',
+    'How to reach Jawai from Delhi, Mumbai or Udaipur Airport?',
+    'Is Jawai safe for USA, UK & solo female travelers?',
   ],
 };
 
-function createWelcomeMessage(lang: 'en' | 'hi'): ChatMessage {
+function createWelcomeMessage(_lang: 'en' | 'hi'): ChatMessage {
   return {
     id: 'welcome',
     role: 'model',
     source: 'offline',
-    text:
-      lang === 'hi'
-        ? 'नमस्ते! मैं **JAWAI CONNECT यात्रा गाइड** हूँ। मुझसे जवाई बांध, बेरा, बीजापुर के होटल/रिसॉर्ट, लेपर्ड सफारी टाइमिंग, ट्रेन/एयरपोर्ट रूट, बजट या मौसम के बारे में कुछ भी पूछें।'
-        : 'Namaste! I am the **JAWAI CONNECT Travel Guide**. Ask me about hotels & camps in Bera or Bijapur, leopard safari timings, trains & airports, trip budgets, or the best season to visit Jawai.',
+    text: 'Welcome! I am the **JAWAI CONNECT International Travel Concierge**. Ask me about luxury tented camps in Bera, private 4×4 leopard safaris, Udaipur or Jodhpur airport transfers, 3-day Rajasthan itineraries, weather (°F/°C), or USD/GBP budgets.',
     actions: [
-      { label: lang === 'hi' ? 'जवाई के होटल देखें' : 'Browse Jawai Hotels', path: '/map?category=hotels' },
-      { label: lang === 'hi' ? 'लोकल जिप्सी ड्राइवर' : 'Local Gypsy Drivers', path: '/drivers' },
+      { label: 'International Travelers Guide', path: '/guide/international-travelers-jawai' },
+      { label: 'Luxury Resorts & Camps', path: '/guide/jawai-hotels-resorts-stay' },
     ],
   };
 }

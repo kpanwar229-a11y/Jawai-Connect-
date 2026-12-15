@@ -27,6 +27,10 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
 
   const now = new Date();
   const deployHookUrl = process.env.VERCEL_DEPLOY_HOOK_URL?.trim();
+  const siteOrigin = (process.env.SITE_URL || 'https://jawaiconnect.vercel.app')
+    .trim()
+    .replace(/\/+$/, '');
+  const indexNowKey = '8f3a9d2c4e7b1a605d9e2c3b4a1f8e7d';
 
   let rebuildTriggered = false;
   if (
@@ -41,9 +45,44 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     }
   }
 
+  let indexNowPinged = false;
+  try {
+    const parsedOrigin = new URL(siteOrigin);
+    const keyPaths = [
+      '/',
+      '/from-usa',
+      '/from-uk',
+      '/from-canada',
+      '/from-australia',
+      '/guide/international-travelers-jawai',
+      '/guide/leopard-safari-guide',
+      '/guide/jawai-hotels-resorts-stay',
+      '/guide/how-to-reach',
+      '/guide/jawai-3-day-itinerary',
+      '/guide/jawai-wildlife-guide',
+      '/explore',
+      '/map',
+      '/articles',
+    ];
+    const pingRes = await fetch('https://api.indexnow.org/indexnow', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: parsedOrigin.host,
+        key: indexNowKey,
+        keyLocation: `${siteOrigin}/${indexNowKey}.txt`,
+        urlList: keyPaths.map((p) => `${siteOrigin}${p}`),
+      }),
+    });
+    indexNowPinged = pingRes.ok || pingRes.status === 202;
+  } catch {
+    indexNowPinged = false;
+  }
+
   res.status(200).json({
     ok: true,
     checkedAt: now.toISOString(),
     rebuildTriggered,
+    indexNowPinged,
   });
 }

@@ -149,7 +149,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
 
   const istClockLabel = useMemo(() => {
     try {
-      return new Intl.DateTimeFormat('en-IN', {
+      return new Intl.DateTimeFormat('en-US', {
         hour: 'numeric',
         minute: '2-digit',
         hour12: true,
@@ -242,7 +242,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
       return isHi ? 'संदर्भ डेटा (एडमिन अपडेट प्रतीक्षित)' : 'Seasonal reference baseline';
     }
     try {
-      return new Intl.DateTimeFormat(isHi ? 'hi-IN' : 'en-IN', {
+      return new Intl.DateTimeFormat('en-US', {
         day: 'numeric',
         month: 'short',
         year: 'numeric',
@@ -639,7 +639,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
                 {
                   labelEn: 'Est. Storage',
                   labelHi: 'अनुमानित जल भंडारण',
-                  val: `${estimatedMcft.toLocaleString('en-IN')} MCFT`,
+                  val: `${estimatedMcft.toLocaleString('en-US')} MCFT`,
                 },
                 {
                   labelEn: 'Gates Open',

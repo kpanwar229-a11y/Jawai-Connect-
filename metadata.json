@@ -1,6 +1,6 @@
 {
   "name": "JAWAI CONNECT",
-  "description": "Discover Jawai. Explore More. An interactive OpenStreetMap tourism directory and travel guide for Jawai Dam, Bera, and Pali, Rajasthan.",
+  "description": "Plan an unforgettable Jawai Rajasthan wildlife holiday from the USA, UK, Canada & Australia: leopard safaris, luxury tented camps, 3-day itinerary & live map.",
   "requestFramePermissions": [
     "geolocation"
   ],

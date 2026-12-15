@@ -310,15 +310,15 @@ export function ListPropertyPage({
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#4C524E]">{isHi ? 'भाषाएं' : 'Languages'}</dt>
+              <dt className="text-xs text-[#4C524E]">Audience</dt>
               <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B] mt-0.5">
-                EN + हिन्दी
+                Global EN
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#4C524E]">{isHi ? 'संपर्क मॉडल' : 'Guest Contact'}</dt>
+              <dt className="text-xs text-[#4C524E]">Guest Contact</dt>
               <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B] mt-0.5">
-                {isHi ? 'सीधा कॉल' : 'Direct'}
+                Direct
               </dd>
             </div>
           </dl>
@@ -433,12 +433,12 @@ export function ListPropertyPage({
             },
             {
               num: '02.',
-              titleEn: 'Bilingual English & हिन्दी Reach',
-              titleHi: 'English और हिन्दी दोनों में पहचान',
+              titleEn: 'Global High-Value Traveler Reach',
+              titleHi: 'Global High-Value Traveler Reach',
               bodyEn:
-                'Capture weekend road-trippers from Udaipur, Jodhpur, Ahmedabad, Mumbai, and Delhi alongside regional Hindi travelers searching Jawai Dam and Bera.',
+                'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
               bodyHi:
-                'उदयपुर, जोधपुर, अहमदाबाद, मुंबई और दिल्ली के सैलानियों के साथ-साथ हिन्दी में जवाई बांध और बेरा खोजने वाले यात्रियों तक सीधी पहुंच।',
+                'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
             },
             {
               num: '03.',
@@ -493,30 +493,20 @@ export function ListPropertyPage({
                   {isHi ? 'बिल्कुल निःशुल्क' : 'Standard Open Directory'}
                 </p>
                 <h3 className="font-serif text-2xl font-medium text-[#1A1D1B] mt-1">
-                  {isHi ? 'फ्री डायरेक्टरी लिस्टिंग (₹0)' : 'Free Directory Listing (₹0)'}
+                  Free Directory Listing ($0)
                 </h3>
                 <p className="text-sm text-[#4C524E] mt-1.5 leading-relaxed">
-                  {isHi
-                    ? 'आसपास के हर होटल, होमस्टे, रिसॉर्ट, कैंप और सफारी ऑपरेटर के लिए।'
-                    : 'For every hotel, resort, homestay, camp, restaurant, and safari operator around Jawai.'}
+                  For every luxury camp, boutique resort, heritage lodge, hotel, and safari operator around Jawai.
                 </p>
               </div>
 
               <ul className="space-y-2.5 text-sm text-[#1A1D1B]">
-                {(isHi
-                  ? [
-                      'OpenStreetMap और JAWAI CONNECT लाइव मैप पर सही लोकेशन और नाम जोड़ने में सहायता',
-                      'सही फ़ोन नंबर, पता और आधिकारिक वेबसाइट लिंक अपडेट',
-                      'English और हिन्दी दोनों भाषाओं में यात्री खोज में शामिल',
-                      '0% बुकिंग कमीशन — कोई छिपा हुआ शुल्क नहीं',
-                    ]
-                  : [
-                      'Guidance & update assistance for accurate placement on OpenStreetMap & Live Map',
-                      'Correct public phone number, village address, and official website display',
-                      'Discoverable by both English and हिन्दी travelers across Pali district',
-                      '0% booking commission — no hidden charges',
-                    ]
-                ).map((point) => (
+                {[
+                  'Guidance & update assistance for accurate placement on OpenStreetMap & Live Map',
+                  'Correct public phone number, village address, and official website display',
+                  'Discoverable by international travelers from the USA, UK, Canada, Australia & Europe',
+                  '0% booking commission — no hidden charges',
+                ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{point}</span>

@@ -189,11 +189,10 @@ export function generateOfflineJawaiReply(rawQuery: string, lang: 'en' | 'hi'): 
   }
 
   // Budget & Prices
-  if (includesAny(q, [/budget|cost|price|rate|expense|kharcha|kitna|पैसा|खर्च|बजट|किराया|रेट/i])) {
+  if (includesAny(q, [/budget|cost|price|rate|expense|usd|gbp|aud|cad|eur/i])) {
     return {
-      reply: isHi
-        ? 'जवाई ट्रिप का अनुमानित खर्च (प्रति व्यक्ति/परिवार के अनुसार बदलता है):\n• बजट होटल/होमस्टे (सुमेरपुर/फालना/जवाई): ₹1,500–₹4,000/रात\n• मिड-रेंज कैंप व रिसॉर्ट (बेरा/बीजापुर/सेना): ₹5,000–₹12,000/रात\n• लग्ज़री लेपर्ड लॉज: ₹15,000+/रात\n• 4x4 जिप्सी सफारी (पूरी गाड़ी, 1–6 लोग): सामान्यतः ₹3,500–₹5,500 प्रति सफारी। सटीक रेट हमेशा सीधे प्रॉपर्टी या ड्राइवर से कन्फर्म करें।'
-        : 'Typical Jawai trip budget guide (verify final rates directly with properties/drivers):\n• Budget hotels/homestays (Sumerpur/Falna/Jawai): ₹1,500–₹4,000/night\n• Mid-range camps & resorts (Bera/Bijapur/Sena): ₹5,000–₹12,000/night\n• Luxury leopard lodges: ₹15,000+/night\n• Private 4x4 Gypsy safari (full vehicle, up to 6 guests): typically ₹3,500–₹5,500 per drive. Use our Budget Calculator below to plan your exact trip.',
+      reply:
+        'Indicative Jawai Rajasthan trip costs (confirm final rates directly with camps/operators):\n• Mid-range countryside resorts (Bera/Sena): ~$70–$140 USD (£55–£115) per night\n• Boutique safari lodges & heritage stays: ~$160–$350 USD (£130–£280) per night\n• Ultra-luxury tented camps (all-inclusive): ~$650–$1,350+ USD (£520–£1,100+) per night\n• Private 4x4 Gypsy leopard safari (full vehicle, up to 6 guests): typically ~$45–$70 USD (£36–£55) per 3-hour drive. Open our Multi-Currency Budget Calculator (USD, GBP, CAD, AUD, EUR) below for a custom estimate.',
       actions,
     };
   }

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>JAWAI CONNECT – Jawai Weekly Travel Journal</title>
+    <title>JAWAI CONNECT – International Jawai Wildlife Travel Journal</title>
     <link>https://jawaiconnect.vercel.app/articles</link>
     <atom:link href="https://jawaiconnect.vercel.app/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Weekly original tourism articles, route notes, and open-data guides for Jawai Dam, Bera, and Pali district, Rajasthan.</description>
-    <language>en-in</language>
+    <description>Original English wildlife safari guides, 3-day itineraries, luxury camp comparisons, and route planning for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai, Rajasthan.</description>
+    <language>en</language>
     <item>
       <title>Jawai vs Ranthambore: Where to See Leopards in India &amp; Wildlife Safari Guide</title>
       <link>https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan</link>

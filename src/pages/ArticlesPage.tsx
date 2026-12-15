@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, BookOpen, Calendar, MapPin, Rss } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Calendar, MapPin, Rss, ShieldCheck } from 'lucide-react';
 import {
   getArticleBySlug,
   getPublishedArticles,
@@ -19,12 +19,12 @@ interface ArticlesPageProps {
   onNavigate: (path: string) => void;
 }
 
-function formatEditorialDate(isoDate: string, lang: 'en' | 'hi'): string {
+function formatEditorialDate(isoDate: string): string {
   try {
     const dt = new Date(`${isoDate}T00:00:00Z`);
-    return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
-      day: 'numeric',
+    return new Intl.DateTimeFormat('en-US', {
       month: 'short',
+      day: 'numeric',
       year: 'numeric',
       timeZone: 'UTC',
     }).format(dt);
@@ -124,10 +124,15 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
               <span aria-hidden="true">·</span>
               <time dateTime={article.publishedAt}>
-                {formatEditorialDate(article.publishedAt, lang)}
+                {formatEditorialDate(article.publishedAt)}
               </time>
               <span aria-hidden="true">·</span>
               <span>{article.readingTime}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                Independent Field Guide
+              </span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
               {article.title}
@@ -269,7 +274,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                 <p className="text-xs text-[#4C524E]">
                   {item.topic} ·{' '}
                   <time dateTime={item.publishedAt}>
-                    {formatEditorialDate(item.publishedAt, lang)}
+                    {formatEditorialDate(item.publishedAt)}
                   </time>
                 </p>
                 <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-1">
@@ -334,12 +339,8 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           </div>
           <p className="text-xs text-[#4C524E] leading-relaxed">
             {nextEdition
-              ? lang === 'hi'
-                ? `अगला लेख (${formatEditorialDate(nextEdition.publishedAt, lang)}): ${nextEdition.title}`
-                : `Next scheduled edition (${formatEditorialDate(nextEdition.publishedAt, lang)}): ${nextEdition.title}`
-              : lang === 'hi'
-                ? 'सफारी, जवाई बांध जलस्तर, स्टे ज़ोन, ट्रेन-रोड रूट, मौसम, फोटोग्राफी और रबारी संस्कृति पर संपूर्ण गाइड।'
-                : 'Complete coverage across leopard safari, dam water level, stay zones, road/rail routes, weather, photography & Rabari culture.'}
+              ? `Next scheduled edition (${formatEditorialDate(nextEdition.publishedAt)}): ${nextEdition.title}`
+              : 'Complete coverage across leopard safari, dam water level, stay zones, road/rail routes, weather, photography & Rabari culture.'}
           </p>
         </div>
       </div>
@@ -368,7 +369,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   <span className="text-[#1C3B2E] font-medium">{item.topic}</span>
                   <span className="mx-1.5" aria-hidden="true">·</span>
                   <time dateTime={item.publishedAt}>
-                    {formatEditorialDate(item.publishedAt, lang)}
+                    {formatEditorialDate(item.publishedAt)}
                   </time>
                   <span className="mx-1.5" aria-hidden="true">·</span>
                   <span>{item.readingTime}</span>

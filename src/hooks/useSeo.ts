@@ -13,6 +13,8 @@ export interface SeoConfig {
   ogType?: 'website' | 'article';
   ogImage?: string;
   ogImageAlt?: string;
+  ogLocale?: string;
+  hreflangAlternates?: { hreflang: string; path: string }[];
   keywords?: string;
   robots?: string;
   lang?: 'en' | 'hi';
@@ -56,23 +58,24 @@ export function useSeo({
   ogType = 'website',
   ogImage = DEFAULT_OG_IMAGE,
   ogImageAlt = DEFAULT_OG_IMAGE_ALT,
+  ogLocale = 'en_US',
+  hreflangAlternates,
   keywords,
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   lang = 'en',
   jsonLd,
 }: SeoConfig) {
   const jsonLdSerialized = jsonLd ? JSON.stringify(jsonLd) : '';
+  const hreflangSerialized = hreflangAlternates ? JSON.stringify(hreflangAlternates) : '';
 
   useEffect(() => {
     document.title = title;
-    document.documentElement.lang = lang === 'hi' ? 'hi' : 'en';
+    document.documentElement.lang = 'en';
 
     const origin = window.location.origin;
     const cleanPath = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
     const canonicalUrl = `${origin}${cleanPath}`;
     const absoluteImageUrl = buildAbsoluteUrl(origin, ogImage || DEFAULT_OG_IMAGE);
-    const primaryLocale = lang === 'hi' ? 'hi_IN' : 'en_IN';
-    const alternateLocale = lang === 'hi' ? 'en_IN' : 'hi_IN';
 
     upsertMeta('meta[name="description"]', 'name', 'description', description);
     upsertMeta('meta[name="robots"]', 'name', 'robots', robots);
@@ -80,11 +83,16 @@ export function useSeo({
       upsertMeta('meta[name="keywords"]', 'name', 'keywords', keywords);
     }
 
-    // OpenGraph tags (including WhatsApp / Facebook / LinkedIn logo & dimensions)
+    // OpenGraph tags targeting International English audiences (USA, UK, Canada, Australia, Europe)
     upsertMeta('meta[property="og:type"]', 'property', 'og:type', ogType);
     upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_NAME);
-    upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', primaryLocale);
-    upsertMeta('meta[property="og:locale:alternate"]', 'property', 'og:locale:alternate', alternateLocale);
+    upsertMeta('meta[property="og:locale"]', 'property', 'og:locale', ogLocale);
+    upsertMeta(
+      'meta[property="og:locale:alternate"]',
+      'property',
+      'og:locale:alternate',
+      ogLocale === 'en_GB' ? 'en_US' : 'en_GB'
+    );
     upsertMeta('meta[property="og:title"]', 'property', 'og:title', title);
     upsertMeta('meta[property="og:description"]', 'property', 'og:description', description);
     upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
@@ -103,8 +111,23 @@ export function useSeo({
     upsertMeta('meta[name="twitter:image"]', 'name', 'twitter:image', absoluteImageUrl);
     upsertMeta('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', ogImageAlt);
 
-    // Canonical URL
+    // Canonical & Global International English hreflang (supports reciprocal regional cluster)
+    upsertMeta('meta[name="distribution"]', 'name', 'distribution', 'global');
     upsertLink('link[rel="canonical"]', 'canonical', canonicalUrl);
+    if (hreflangAlternates && hreflangAlternates.length > 0) {
+      for (const alt of hreflangAlternates) {
+        const altUrl = buildAbsoluteUrl(origin, alt.path);
+        upsertLink(`link[rel="alternate"][hreflang="${alt.hreflang}"]`, 'alternate', altUrl, {
+          hreflang: alt.hreflang,
+        });
+      }
+    } else {
+      for (const hl of ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU', 'x-default']) {
+        upsertLink(`link[rel="alternate"][hreflang="${hl}"]`, 'alternate', canonicalUrl, {
+          hreflang: hl,
+        });
+      }
+    }
 
     // Schema.org JSON-LD
     const scriptId = 'jawai-dynamic-jsonld';
@@ -127,6 +150,8 @@ export function useSeo({
     ogType,
     ogImage,
     ogImageAlt,
+    ogLocale,
+    hreflangSerialized,
     keywords,
     robots,
     lang,

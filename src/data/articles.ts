@@ -83,7 +83,7 @@ export const ALL_ARTICLES: ArticleData[] = [
       'Jodhpur to Udaipur stopover',
       'Ranakpur to Jawai road route',
     ],
-    relatedGuideSlug: 'how-to-reach-jawai',
+    relatedGuideSlug: 'how-to-reach',
     excerpt:
       'Turn the 5-hour highway transfer between Udaipur and Jodhpur into the highlight of your Rajasthan trip with marble temples at Ranakpur and two nights in Bera’s leopard hills.',
     image: GENERIC_LANDSCAPE_IMAGES.damHero,
@@ -179,7 +179,7 @@ export const ALL_ARTICLES: ArticleData[] = [
       'rural Rajasthan village experience',
       'foreigner guide to Jawai Rajasthan',
     ],
-    relatedGuideSlug: 'travel-safety-tips',
+    relatedGuideSlug: 'international-travelers-jawai',
     excerpt:
       'Everything overseas visitors check before visiting rural Rajasthan: solo female travel safety, winter temperatures, monsoon availability, flamingo birdwatching, cash, and connectivity.',
     image: GENERIC_LANDSCAPE_IMAGES.damHero,
@@ -506,7 +506,7 @@ export const ALL_ARTICLES: ArticleData[] = [
       'Jawai Dam sightseeing',
       'Bera Rajasthan travel plan',
     ],
-    relatedGuideSlug: 'jawai-dam-travel-guide',
+    relatedGuideSlug: 'jawai-3-day-itinerary',
     isWeeklyEdition: true,
     excerpt:
       'A calm, practical two-day pacing plan for first-time visitors arriving via Udaipur, Jodhpur, or Falna Junction—built around sunrise and dusk light.',

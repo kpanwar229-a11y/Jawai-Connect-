@@ -10,22 +10,22 @@ interface HeaderProps {
 
 export function Header({ currentPath, onNavigate }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { lang, setLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const navLinks = [
-    { label: t.nav.home, path: '/' },
-    { label: t.nav.liveMap, path: '/map' },
-    { label: t.nav.gallery, path: '/gallery' },
-    { label: t.nav.planTrip, path: '/explore' },
-    { label: t.nav.travelGuide, path: '/guide/about-jawai' },
-    { label: t.nav.articles, path: '/articles' },
-    { label: t.nav.listProperty, path: '/list-property' },
-    { label: t.nav.contact, path: '/contact' },
+    { label: 'Home', path: '/' },
+    { label: 'Safari', path: '/guide/leopard-safari-guide' },
+    { label: 'Luxury Stays', path: '/guide/jawai-hotels-resorts-stay' },
+    { label: 'International', path: '/guide/international-travelers-jawai' },
+    { label: '3-Day Itinerary', path: '/guide/jawai-3-day-itinerary' },
+    { label: 'Plan Trip', path: '/explore' },
+    { label: 'Live Map', path: '/map' },
+    { label: 'Articles', path: '/articles' },
   ];
 
   const isActive = (path: string) => {
     if (path === '/') return currentPath === '/';
-    if (path.startsWith('/guide')) return currentPath.startsWith('/guide');
+    if (path.startsWith('/guide/')) return currentPath === path;
     if (path.startsWith('/articles')) return currentPath.startsWith('/articles');
     if (path === '/explore') return currentPath === '/explore';
     if (path === '/list-property') return currentPath === '/list-property';
@@ -48,7 +48,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 bg-[#F7F4EE]/95 backdrop-blur-xs border-b border-[#DDD6C9]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
         {/* Zone 1: Brand emblem + wordmark */}
         <a
           href="/"
@@ -90,39 +90,8 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        {/* Zone 3: Language Switch + CTA (desktop) / Language Switch + Menu Toggle (mobile) */}
+        {/* Zone 3: Explore Map CTA (desktop) & Menu Toggle (mobile) */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <div
-            role="group"
-            aria-label="Language switch"
-            className="inline-flex items-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] p-0.5 shrink-0"
-          >
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`h-9 md:h-8 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                lang === 'en'
-                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                  : 'text-[#4C524E] hover:text-[#1A1D1B]'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('hi')}
-              aria-pressed={lang === 'hi'}
-              className={`h-9 md:h-8 px-2.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                lang === 'hi'
-                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                  : 'text-[#4C524E] hover:text-[#1A1D1B]'
-              }`}
-            >
-              हिन्दी
-            </button>
-          </div>
-
           <button
             type="button"
             onClick={() => onNavigate('/map')}
@@ -168,6 +137,34 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             );
           })}
           <div className="pt-2 mt-2 border-t border-[#EFEAE0] space-y-1">
+            <p className="px-3.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+              Country Editions
+            </p>
+            <div className="grid grid-cols-2 gap-1.5 px-2 pb-2">
+              {[
+                { label: 'From USA ($)', path: '/from-usa' },
+                { label: 'From UK (£)', path: '/from-uk' },
+                { label: 'From Canada (C$)', path: '/from-canada' },
+                { label: 'From Australia (A$)', path: '/from-australia' },
+              ].map((edition) => {
+                const active = currentPath === edition.path;
+                return (
+                  <a
+                    key={edition.path}
+                    href={edition.path}
+                    onClick={(e) => handleLinkClick(e, edition.path)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
+                      active
+                        ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                        : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9]'
+                    }`}
+                  >
+                    {edition.label}
+                  </a>
+                );
+              })}
+            </div>
             {[
               { label: t.footer.damStatus, path: '/dam-status' },
               { label: t.footer.sightings, path: '/sightings' },

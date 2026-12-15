@@ -1,325 +1,897 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://jawaiconnect.vercel.app/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Jawai Dam and Granite Leopard Hills, Rajasthan, India</image:title>
+    </image:image>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://jawaiconnect.vercel.app/from-usa</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/from-usa" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/from-uk" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/from-canada" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/from-australia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Rajasthan Holiday from USA: Complete Jawai Leopard Safari Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/from-uk</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/from-usa" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/from-uk" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/from-canada" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/from-australia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Rajasthan Tour from UK: Complete Jawai Leopard Safari Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/from-canada</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/from-usa" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/from-uk" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/from-canada" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/from-australia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>India Wildlife Tour from Canada: Complete Jawai Leopard Safari Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/from-australia</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/from-usa" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/from-uk" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/from-canada" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/from-australia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>India Holiday from Australia: Complete Jawai Leopard Safari Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://jawaiconnect.vercel.app/map</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/map" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/map" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/map" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/map" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/map" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/map" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/gallery</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/gallery" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/gallery" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai Leopard Hills &amp; Wildlife Photo Gallery, Rajasthan</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/explore</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/explore" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/explore" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/explore" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/explore" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/explore" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/explore" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/dam-status</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/dam-status" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/dam-status" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/dam-status" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/dam-status" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/dam-status" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/dam-status" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/trip-pass</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/trip-pass" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/rabari-heritage</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/rabari-heritage" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/day-trips</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/day-trips" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/day-trips" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/day-trips" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/day-trips" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/day-trips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/day-trips" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/essentials</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/essentials" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/essentials" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/essentials" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/essentials" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/essentials" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/essentials" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/reviews</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/reviews" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/reviews" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/reviews" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/reviews" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/reviews" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/reviews" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/sightings</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/sightings" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/sightings" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/sightings" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/sightings" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/sightings" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/sightings" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/drivers</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/drivers" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/drivers" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/drivers" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/drivers" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/drivers" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/drivers" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/list-property</loc>
-    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/list-property" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/list-property" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/list-property" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/list-property" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/list-property" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/list-property" />
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/about-jawai</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/about-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>About Jawai</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Jawai Dam Travel Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/best-time-to-visit</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/best-time-to-visit" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Best Time to Visit Jawai</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/how-to-reach</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>How to Reach Jawai Rajasthan</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/leopard-safari-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/leopard-safari-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai Leopard Safari Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/nearby-villages</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/nearby-villages" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Nearby Villages Around Jawai</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/travel-safety-tips</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/travel-safety-tips" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Travel Safety and Visitor Tips</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/wilderness-tents-dusk.jpg</image:loc>
+      <image:title>Luxury Resorts in Jawai, Hotels &amp; Camps Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/jawai-safari-camps</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-safari-camps" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/wilderness-tents-dusk.jpg</image:loc>
+      <image:title>Jawai Safari Camps &amp; Tent Stay Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai Wildlife Photography, Dam, Birds &amp; Rural Nature Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/guide/international-travelers-jawai</loc>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/from-usa" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/from-uk" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/from-canada" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/from-australia" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/international-travelers-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Jawai India Tour for Foreigners &amp; International Wildlife Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Jawai 3 Day Itinerary, 2 Day Weekend Trip &amp; Budget Planner</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles" />
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-leopard-safari-rajasthan" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai vs Ranthambore: Where to See Leopards in India &amp; Wildlife Safari Guide</image:title>
+    </image:image>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Udaipur to Jodhpur Stopover via Jawai: Off-the-Beaten-Path Rajasthan Itinerary</image:title>
+    </image:image>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Luxury Tented Camps in Jawai &amp; Boutique Resort Alternatives in Bera, Rajasthan</image:title>
+    </image:image>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/international-travelers-guide-jawai-safety-weather-birding" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Foreign Travelers Guide to Jawai: Solo Safety, Nov–Feb Weather &amp; Flamingo Birding</image:title>
+    </image:image>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-leopard-safari-price-timings-booking-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai Leopard Safari Price, Timings, Booking &amp; Family Safety Guide</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-dam-water-level-gates-monsoon-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Jawai Dam Water Level Today (61.25 ft Gauge), 13 Gates &amp; Overflow History</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/where-to-stay-in-jawai-bera-perwa-sena-budget-hotels" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Where to Stay in Jawai: Bera vs Perwa vs Sena vs Budget Stays Near Jawai Dam</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/ahmedabad-udaipur-mount-abu-to-jawai-distance-road-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>How to Reach Jawai by Road: Distance &amp; Routes From Ahmedabad, Udaipur, Jodhpur &amp; Mount Abu</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/best-time-to-visit-jawai-month-by-month-weather" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Best Time to Visit Jawai: Month-by-Month Weather, Sightings &amp; Crowd Guide</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/top-places-to-visit-in-jawai-bera-temples-viewpoints" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Top Places to Visit in Jawai: Dam, Bera Hills, Temples &amp; Scenic Viewpoints</image:title>
+    </image:image>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-packing-checklist-by-season" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Jawai Packing Checklist by Season: Winter Drives, Summer Sun &amp; Monsoon Gear</image:title>
+    </image:image>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/rabari-pastoral-heritage-village-etiquette" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Rabari Pastoral Heritage and Respectful Village Etiquette in Jawai</image:title>
+    </image:image>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-railway-stations-guide-falna-jawai-bandh" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Train Travel to Jawai: Comparing Falna, Jawai Bandh, and Mori Bera Stations</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-wildlife-photography-light-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Field Photography in Jawai: Working With Granite Light and Low-Impact Ethics</image:title>
+    </image:image>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/marsh-crocodiles-jawai-dam-ecology" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Marsh Crocodiles and Freshwater Ecology of the Jawai Reservoir</image:title>
+    </image:image>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-2-day-itinerary-guide" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>2-Day Jawai Travel Itinerary: Dam, Granite Hills &amp; Rural Villages</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/day-trips-from-jawai-ranakpur-kumbhalgarh" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Day Trips From Jawai: Ranakpur Jain Temples and Kumbhalgarh Fort</image:title>
+    </image:image>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/monsoon-in-jawai-greenery-and-road-safety" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Monsoon in Jawai: Green Granite Hills, Rising Waters &amp; Practical Safety</image:title>
+    </image:image>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/family-and-senior-travel-guide-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Planning a Comfortable Family or Senior-Friendly Trip to Jawai</image:title>
+    </image:image>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/stargazing-and-night-skies-in-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Clear Skies After Sunset: Stargazing in the Rural Jawai Valley</image:title>
+    </image:image>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/local-food-traditions-sumerpur-pali" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Local Marwari &amp; Rajasthani Food Traditions Around Sumerpur and Pali</image:title>
+    </image:image>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/jawai-vs-ranthambore-comparison" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Jawai vs Fenced National Parks: How This Open Granite Landscape Differs</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/granite-hills-and-coexistence" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>Granite Monoliths and Quiet Coexistence in Southern Pali</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/winter-birdlife-at-jawai-dam" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Dawn on the Reservoir: Winter Birdwatching Around Jawai Dam</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/slow-road-trip-udaipur-jawai-jodhpur" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Connecting Udaipur, Ranakpur, Jawai, and Jodhpur at a Slower Pace</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/articles/understanding-open-map-data-in-rural-india" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/og-image.jpg</image:loc>
+      <image:title>How OpenStreetMap Helps Travelers Navigate Rural Destinations Honestly</image:title>
+    </image:image>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/about" />
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/contact" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/contact" />
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/privacy" />
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://jawaiconnect.vercel.app/disclaimer</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/disclaimer" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/disclaimer" />
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>

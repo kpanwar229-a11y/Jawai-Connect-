@@ -321,8 +321,7 @@ export function PlaceDetailModal({
                     <span>{resolvedRating.toFixed(1)}</span>
                     {typeof resolvedReviewCount === 'number' && resolvedReviewCount > 0 && (
                       <span className="font-normal text-[#4C524E]">
-                        ({resolvedReviewCount.toLocaleString('en-IN')}{' '}
-                        {isHi ? 'समीक्षाएँ' : 'reviews'})
+                        ({resolvedReviewCount.toLocaleString('en-US')} reviews)
                       </span>
                     )}
                   </span>

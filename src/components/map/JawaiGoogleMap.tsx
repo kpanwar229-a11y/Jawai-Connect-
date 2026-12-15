@@ -230,8 +230,7 @@ function GooglePlaceMarkerItem({
                 <span className="tabular-nums">{place.rating.toFixed(1)}</span>
                 {typeof place.userRatingCount === 'number' && place.userRatingCount > 0 && (
                   <span className="text-[#4C524E] font-normal tabular-nums">
-                    ({place.userRatingCount.toLocaleString('en-IN')}{' '}
-                    {lang === 'hi' ? 'समीक्षाएँ' : 'reviews'})
+                    ({place.userRatingCount.toLocaleString('en-US')} reviews)
                   </span>
                 )}
               </div>

@@ -647,18 +647,13 @@ function getGoogleVerificationToken(): string | undefined {
 function injectSeoIntoHtml(
   html: string,
   pathname: string,
-  origin: string,
-  lang: 'en' | 'hi' = 'en'
+  origin: string
 ): string {
-  const seoHead = buildSeoHeadHtml(pathname, origin, lang, getGoogleVerificationToken());
-  const updatedHtml = html.replace(
+  const seoHead = buildSeoHeadHtml(pathname, origin, 'en', getGoogleVerificationToken());
+  return html.replace(
     /<!-- SEO_HEAD_START -->[\s\S]*?<!-- SEO_HEAD_END -->/,
     `<!-- SEO_HEAD_START -->\n    ${seoHead}\n    <!-- SEO_HEAD_END -->`
   );
-  if (lang === 'hi') {
-    return updatedHtml.replace('<html lang="en">', '<html lang="hi">');
-  }
-  return updatedHtml;
 }
 
 async function createServer() {
@@ -983,9 +978,9 @@ STRICT RULES:
         return;
       }
       const origin = resolveSiteOrigin(req);
-      const langParam = req.query.lang === 'hi' ? 'hi' : 'en';
-      const rendered = injectSeoIntoHtml(cachedProdTemplate, req.path, origin, langParam);
+      const rendered = injectSeoIntoHtml(cachedProdTemplate, req.path, origin);
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Content-Language', 'en');
       res.send(rendered);
     });
   } else {
@@ -1010,10 +1005,12 @@ STRICT RULES:
         const indexPath = path.resolve(__dirname, 'index.html');
         const rawTemplate = fs.readFileSync(indexPath, 'utf-8');
         const origin = resolveSiteOrigin(req);
-        const langParam = req.query.lang === 'hi' ? 'hi' : 'en';
-        const withSeo = injectSeoIntoHtml(rawTemplate, req.path, origin, langParam);
+        const withSeo = injectSeoIntoHtml(rawTemplate, req.path, origin);
         const transformed = await vite.transformIndexHtml(req.originalUrl, withSeo);
-        res.status(200).set({ 'Content-Type': 'text/html; charset=utf-8' }).end(transformed);
+        res
+          .status(200)
+          .set({ 'Content-Type': 'text/html; charset=utf-8', 'Content-Language': 'en' })
+          .end(transformed);
       } catch (err) {
         vite.ssrFixStacktrace(err as Error);
         next(err);

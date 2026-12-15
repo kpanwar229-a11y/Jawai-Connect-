@@ -11,7 +11,7 @@ interface FooterProps {
 }
 
 export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
-  const { lang, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
 
   const handleLink = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
@@ -106,7 +106,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                     onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
                     className="hover:text-[#FDFCF9] hover:underline transition-colors"
                   >
-                    {lang === 'hi' ? t.guideTitlesHi[guide.slug] ?? guide.title : guide.title}
+                    {guide.title}
                   </a>
                 </li>
               ))}
@@ -129,9 +129,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                     }}
                     className="hover:text-[#FDFCF9] hover:underline transition-colors text-left inline-block"
                   >
-                    {lang === 'hi'
-                      ? t.villageNamesHi[village.slug]?.name ?? village.name
-                      : village.name}
+                    {village.name}
                   </a>
                 </li>
               ))}
@@ -292,11 +290,29 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
           </div>
         </div>
 
+        {/* International Country Editions Row (Site-Wide Crawl Depth = 1) */}
+        <div className="mt-10 pt-6 border-t border-[#2E3330] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#C7C2B8]">
+          <span className="font-semibold text-[#FDFCF9]">International Editions:</span>
+          {[
+            { label: 'Rajasthan Holiday from USA (USD)', path: '/from-usa' },
+            { label: 'Rajasthan Tour from UK (GBP)', path: '/from-uk' },
+            { label: 'India Wildlife Tour from Canada (CAD)', path: '/from-canada' },
+            { label: 'India Holiday from Australia (AUD)', path: '/from-australia' },
+          ].map((edition) => (
+            <a
+              key={edition.path}
+              href={edition.path}
+              onClick={(e) => handleLink(e, edition.path)}
+              className="text-[#D6A461] hover:text-[#FDFCF9] hover:underline transition-colors whitespace-nowrap"
+            >
+              {edition.label}
+            </a>
+          ))}
+        </div>
+
         {/* Jawai Discovery Topics & Hashtags */}
-        <div className="mt-10 pt-6 border-t border-[#2E3330] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A39E94]">
-          <span className="font-medium text-[#EFEAE0]">
-            {lang === 'hi' ? 'जवाई खोजें:' : 'Explore Jawai:'}
-          </span>
+        <div className="mt-5 pt-5 border-t border-[#2E3330] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A39E94]">
+          <span className="font-medium text-[#EFEAE0]">Explore Jawai:</span>
           {JAWAI_HASHTAGS.map((item) => (
             <a
               key={item.tag}
@@ -315,13 +331,6 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <p>
               © {new Date().getFullYear()} JAWAI CONNECT. {t.footer.copyrightRegion}
             </p>
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="text-[#EFEAE0] underline hover:text-white cursor-pointer"
-            >
-              {lang === 'en' ? 'हिन्दी में देखें' : 'View in English'}
-            </button>
             <PWAInstallButton variant="footer" />
           </div>
           <p>

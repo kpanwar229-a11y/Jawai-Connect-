@@ -1,11 +1,13 @@
 {
+  "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Content-Language", "value": "en" }
       ]
     },
     {
@@ -94,11 +96,18 @@
       "headers": [
         { "key": "Content-Type", "value": "application/xml; charset=utf-8" }
       ]
+    },
+    {
+      "source": "/(llms|8f3a9d2c4e7b1a605d9e2c3b4a1f8e7d).txt",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|hero-jawai-dam\\.jpg|logo\\.png|logo-64\\.png|apple-touch-icon\\.png|favicon-48\\.png|pwa-.*\\.png|sw\\.js|registerSW\\.js|workbox-.*\\.js|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|google[a-zA-Z0-9_-]+\\.html).*)",
+      "source": "/((?!api/|assets/|src/|gallery-images/|og-image\\.jpg|hero-jawai-dam\\.jpg|logo\\.png|logo-64\\.png|apple-touch-icon\\.png|favicon-48\\.png|pwa-.*\\.png|sw\\.js|registerSW\\.js|workbox-.*\\.js|favicon\\.ico|sitemap\\.xml|rss\\.xml|robots\\.txt|llms\\.txt|manifest\\.webmanifest|BingSiteAuth\\.xml|8f3a9d2c4e7b1a605d9e2c3b4a1f8e7d\\.txt|google[a-zA-Z0-9_-]+\\.html).*)",
       "destination": "/index.html"
     }
   ],

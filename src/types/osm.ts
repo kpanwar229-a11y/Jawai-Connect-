@@ -116,6 +116,7 @@ export interface GuidePageData {
   title: string;
   seoTitle: string;
   seoDescription: string;
+  seoKeywords?: string[];
   eyebrow: string;
   readingTime: string;
   summary: string;

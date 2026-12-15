@@ -1,5 +1,7 @@
-import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Globe, MapPin, ShieldCheck } from 'lucide-react';
 import { TOURISM_GUIDES, getGuideBySlug } from '../data/guides';
+import { GUIDE_FAQS_BY_SLUG } from '../data/guideFaqs';
+import { COUNTRY_GUIDES } from '../data/countryGuides';
 import { getLocalizedGuide } from '../data/guidesHi';
 import { getPublishedArticles } from '../data/articles';
 import { getLocalizedArticle } from '../data/articlesHi';
@@ -11,6 +13,13 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+
+function slugifyHeading(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 interface GuidePageProps {
   slug?: string;
@@ -125,16 +134,17 @@ export function GuidePage({
         {/* Main Editorial Article Column */}
         <article className="lg:col-span-9 max-w-3xl">
           <div className="space-y-4 pb-6 border-b border-[#DDD6C9]">
-            <div className="text-xs text-[#4C524E]">
+            <div className="text-xs text-[#4C524E] flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="text-[#1C3B2E] font-medium">{guide.eyebrow}</span>
-              <span className="mx-1.5" aria-hidden="true">·</span>
-              <span>
-                {lang === 'hi'
-                  ? `अध्याय ${chapterCurrent} / ${chapterTotal}`
-                  : `Chapter ${chapterCurrent} of ${chapterTotal}`}
-              </span>
-              <span className="mx-1.5" aria-hidden="true">·</span>
+              <span aria-hidden="true">·</span>
+              <span>Chapter {chapterCurrent} of {chapterTotal}</span>
+              <span aria-hidden="true">·</span>
               <span>{guide.readingTime}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                Field-Verified · Updated Dec 2026
+              </span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
               {guide.title}
@@ -142,6 +152,36 @@ export function GuidePage({
             <p className="text-base sm:text-lg text-[#4C524E] leading-relaxed">
               {guide.summary}
             </p>
+
+            {/* In-Page Table of Contents (Encourages Google SERP Sitelink Jump Links) */}
+            {guide.sections.length > 1 && (
+              <nav
+                aria-label="In this guide"
+                className="pt-2 flex flex-wrap items-center gap-2 text-xs"
+              >
+                <span className="font-medium text-[#4C524E]">In this guide:</span>
+                {guide.sections.map((section) => {
+                  const secId = slugifyHeading(section.heading);
+                  return (
+                    <a
+                      key={secId}
+                      href={`#${secId}`}
+                      className="px-2.5 py-1 rounded-md border border-[#DDD6C9] bg-[#FDFCF9] text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+                    >
+                      {section.heading}
+                    </a>
+                  );
+                })}
+                {GUIDE_FAQS_BY_SLUG[guide.slug] && (
+                  <a
+                    href="#guide-faqs"
+                    className="px-2.5 py-1 rounded-md border border-[#DDD6C9] bg-[#FDFCF9] text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+                  >
+                    FAQs
+                  </a>
+                )}
+              </nav>
+            )}
           </div>
 
           {guide.heroImage && (
@@ -167,29 +207,92 @@ export function GuidePage({
           )}
 
           <div className="mt-10 space-y-9">
-            {guide.sections.map((section) => (
-              <section key={section.heading} className="space-y-4">
-                <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                  {section.heading}
-                </h2>
-                {section.paragraphs.map((paragraph, pIdx) => (
-                  <p
-                    key={pIdx}
-                    className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.75]"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                {section.bullets && (
-                  <ul className="space-y-2.5 pl-5 list-disc text-[15px] text-[#1A1D1B]/90 leading-relaxed">
-                    {section.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx}>{bullet}</li>
-                    ))}
-                  </ul>
-                )}
-              </section>
-            ))}
+            {guide.sections.map((section) => {
+              const secId = slugifyHeading(section.heading);
+              return (
+                <section key={section.heading} id={secId} className="scroll-mt-24 space-y-4">
+                  <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                    {section.heading}
+                  </h2>
+                  {section.paragraphs.map((paragraph, pIdx) => (
+                    <p
+                      key={pIdx}
+                      className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.75]"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="space-y-2.5 pl-5 list-disc text-[15px] text-[#1A1D1B]/90 leading-relaxed">
+                      {section.bullets.map((bullet, bIdx) => (
+                        <li key={bIdx}>{bullet}</li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+              );
+            })}
           </div>
+
+          {/* Dedicated Country-Specific Planning Strip */}
+          {(guide.slug === 'international-travelers-jawai' ||
+            guide.slug === 'how-to-reach' ||
+            guide.slug === 'jawai-3-day-itinerary') && (
+            <section className="mt-10 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-3">
+              <div className="flex items-center gap-2 text-[#1C3B2E]">
+                <Globe className="w-4 h-4" aria-hidden="true" />
+                <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                  Country-Specific Jawai Planning Guides (Flights, Visas &amp; Local Currency)
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {COUNTRY_GUIDES.map((c) => (
+                  <a
+                    key={c.slug}
+                    href={`/${c.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(`/${c.slug}`);
+                    }}
+                    className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2.5 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors flex items-center justify-between gap-2"
+                  >
+                    <span>
+                      {c.shortLabel} ({c.currencyCode})
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Featured Snippet & People-Also-Ask FAQ Section (Synced with FAQPage JSON-LD) */}
+          {GUIDE_FAQS_BY_SLUG[guide.slug] && (
+            <section
+              id="guide-faqs"
+              className="mt-10 pt-8 border-t border-[#DDD6C9] scroll-mt-24 space-y-4"
+            >
+              <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                Frequently Asked Questions
+              </h2>
+              <div className="space-y-3">
+                {GUIDE_FAQS_BY_SLUG[guide.slug].map((faq) => (
+                  <details
+                    key={faq.question}
+                    open
+                    className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5"
+                  >
+                    <summary className="cursor-pointer list-none font-serif text-base sm:text-lg font-medium text-[#1A1D1B]">
+                      {faq.question}
+                    </summary>
+                    <p className="mt-2 text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
 
           <div className="mt-10">
             <AdsterraBannerSlot variant="rect-300x250" />

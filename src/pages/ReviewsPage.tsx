@@ -67,7 +67,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
   const [authorName, setAuthorName] = useState('');
   const [city, setCity] = useState('');
   const [visitMonth, setVisitMonth] = useState(() =>
-    new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })
+    new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
   );
   const [rating, setRating] = useState<number>(5);
   const [spotTag, setSpotTag] = useState<ReviewSpotTag>('leopard-safari');

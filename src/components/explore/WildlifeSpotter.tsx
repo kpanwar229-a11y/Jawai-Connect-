@@ -204,9 +204,9 @@ export function WildlifeSpotter() {
     }
 
     // Date & Signature Strip
-    const todayStr = new Date().toLocaleDateString('en-IN', {
-      day: 'numeric',
+    const todayStr = new Date().toLocaleDateString('en-US', {
       month: 'long',
+      day: 'numeric',
       year: 'numeric',
     });
     ctx.strokeStyle = '#DDD6C9';

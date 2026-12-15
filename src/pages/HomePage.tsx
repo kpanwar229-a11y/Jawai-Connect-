@@ -326,6 +326,71 @@ export function HomePage({
         </div>
       </section>
 
+      {/* 1B. INTERNATIONAL TRAVELER QUICK-START STRIP (USA, UK, Canada, Australia & Europe) */}
+      <section
+        aria-label="International traveler planning guides"
+        className="border-b border-[#DDD6C9] bg-[#FDFCF9]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-0.5 shrink-0">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                International Country Editions · Flights, Visas &amp; Local Currency
+              </p>
+              <p className="font-serif text-base text-[#1A1D1B]">
+                Choose your departure country for a tailored Jawai Rajasthan safari plan:
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {[
+                { label: 'From USA (USD $)', path: '/from-usa' },
+                { label: 'From UK (GBP £)', path: '/from-uk' },
+                { label: 'From Canada (CAD C$)', path: '/from-canada' },
+                { label: 'From Australia (AUD A$)', path: '/from-australia' },
+              ].map((country) => (
+                <a
+                  key={country.path}
+                  href={country.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(country.path);
+                  }}
+                  className="inline-flex items-center justify-between gap-1.5 px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap"
+                >
+                  <span>{country.label}</span>
+                  <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-[#4C524E] mr-1">Core Travel Pillars:</span>
+            {[
+              { label: 'Foreigners Guide', path: '/guide/international-travelers-jawai' },
+              { label: 'Leopard Safari', path: '/guide/leopard-safari-guide' },
+              { label: 'Luxury Resorts & Camps', path: '/guide/jawai-hotels-resorts-stay' },
+              { label: '3-Day Itinerary', path: '/guide/jawai-3-day-itinerary' },
+              { label: 'How to Reach', path: '/guide/how-to-reach' },
+              { label: 'Wildlife Photography', path: '/guide/jawai-wildlife-guide' },
+            ].map((item) => (
+              <a
+                key={item.path}
+                href={item.path}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.path);
+                }}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors whitespace-nowrap"
+              >
+                <span>{item.label}</span>
+                <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 2. EXPLORE CATEGORIES */}
       <section
         aria-labelledby="explore-categories-heading"
@@ -437,34 +502,34 @@ export function HomePage({
             {
               tab: 'budget',
               icon: Calculator,
-              titleEn: 'Budget Estimator',
-              titleHi: 'बजट कैलकुलेटर',
-              descEn: 'Estimate total INR stay, gypsy safari & travel cost range in seconds.',
-              descHi: 'ठहरने, जिप्सी सफारी और यात्रा का अनुमानित ₹ खर्च तुरंत जानें।',
+              titleEn: 'Budget Estimator (USD / GBP)',
+              titleHi: 'Budget Estimator (USD / GBP)',
+              descEn: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
+              descHi: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
             },
             {
               tab: 'calendar',
               icon: CalendarDays,
-              titleEn: '12-Month Calendar',
-              titleHi: '12-महीने का कैलेंडर',
-              descEn: 'Month-by-month leopard sightings, migratory birds, dam water & weather.',
-              descHi: 'जनवरी से दिसंबर तक लेपर्ड साइटिंग, पक्षी, मौसम और पैकिंग गाइड।',
+              titleEn: '12-Month Safari Calendar',
+              titleHi: '12-Month Safari Calendar',
+              descEn: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
+              descHi: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
             },
             {
               tab: 'trains',
               icon: Train,
-              titleEn: 'Train Finder',
-              titleHi: 'ट्रेन और स्टेशन गाइड',
-              descEn: 'Best station (Falna / Jawai Bandh / Mori Bera) & trains from 6 major cities.',
-              descHi: 'दिल्ली, मुंबई, अहमदाबाद, जयपुर से सबसे पास के स्टेशन और ट्रेनें।',
+              titleEn: 'Airports, Flights & Trains',
+              titleHi: 'Airports, Flights & Trains',
+              descEn: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
+              descHi: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
             },
             {
               tab: 'weather',
               icon: CloudSun,
-              titleEn: 'Live Weather',
-              titleHi: 'लाइव मौसम',
-              descEn: 'Real-time Jawai Dam temperature, golden hour & 7-day forecast.',
-              descHi: 'जवाई बांध का अभी का मौसम, सूर्योदय-सूर्यास्त व 7-दिन पूर्वानुमान।',
+              titleEn: 'Live Weather (°F & °C)',
+              titleHi: 'Live Weather (°F & °C)',
+              descEn: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
+              descHi: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
             },
             {
               tab: 'wildlife',
@@ -1153,20 +1218,12 @@ export function HomePage({
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F7F4EE] pt-1">
-                  {(lang === 'hi'
-                    ? [
-                        'फ्री लिस्टिंग और मैप क्लेम (₹0)',
-                        '0% कमीशन — सीधे कॉल व WhatsApp',
-                        'English + हिन्दी दोनों में पहचान',
-                        'वेरिफाइड पार्टनर व प्राथमिकता स्थान',
-                      ]
-                    : [
-                        'Free listing & map claim (₹0)',
-                        '0% commission — direct call & WhatsApp',
-                        'Bilingual English + हिन्दी visibility',
-                        'Optional Verified Featured Partner spot',
-                      ]
-                  ).map((point) => (
+                  {[
+                    'Free listing & map claim ($0)',
+                    '0% commission — direct guest inquiries',
+                    'Global English reach (USA, UK, CA, AU & EU)',
+                    'Optional Verified Featured Partner spot',
+                  ].map((point) => (
                     <li key={point} className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-[#D6A461] shrink-0" aria-hidden="true" />
                       <span>{point}</span>

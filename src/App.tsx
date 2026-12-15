@@ -20,6 +20,9 @@ const LiveMapPage = lazy(() =>
 const GuidePage = lazy(() =>
   import('./pages/GuidePage').then((m) => ({ default: m.GuidePage }))
 );
+const CountryGuidePage = lazy(() =>
+  import('./pages/CountryGuidePage').then((m) => ({ default: m.CountryGuidePage }))
+);
 const ArticlesPage = lazy(() =>
   import('./pages/ArticlesPage').then((m) => ({ default: m.ArticlesPage }))
 );
@@ -284,6 +287,20 @@ function AppContent() {
           onReportCorrection={handleReportCorrection}
           onClaimProperty={handleClaimProperty}
           triggerNearMeCounter={nearMeCounter}
+        />
+      );
+    }
+
+    if (
+      currentPath === '/from-usa' ||
+      currentPath === '/from-uk' ||
+      currentPath === '/from-canada' ||
+      currentPath === '/from-australia'
+    ) {
+      return (
+        <CountryGuidePage
+          slug={currentPath.slice(1) as 'from-usa' | 'from-uk' | 'from-canada' | 'from-australia'}
+          onNavigate={navigate}
         />
       );
     }

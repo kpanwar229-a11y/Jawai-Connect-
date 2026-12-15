@@ -122,7 +122,7 @@ async function sendViaBrowserFormSubmit(
   payload: InquirySubmissionPayload,
   referenceId: string
 ): Promise<{ delivered: boolean; needsActivation?: boolean }> {
-  const submittedAt = new Date().toLocaleString('en-IN', {
+  const submittedAt = new Date().toLocaleString('en-US', {
     timeZone: 'Asia/Kolkata',
     dateStyle: 'medium',
     timeStyle: 'short',

@@ -1,81 +1,98 @@
 import { useMemo, useState } from 'react';
 import { Calculator, Check, Copy, Info, Share2 } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
 
 type StayTier = 'budget' | 'mid' | 'luxury';
-type TravelMode = 'train' | 'self_drive' | 'airport_taxi';
+type TravelMode = 'airport_taxi' | 'train' | 'self_drive';
+type CurrencyCode = 'USD' | 'GBP' | 'CAD' | 'AUD' | 'EUR' | 'INR';
 
 interface BudgetEstimatorProps {
   onOpenHelp?: () => void;
 }
 
-const STAY_RATES_PER_ROOM_NIGHT: Record<StayTier, { min: number; max: number; labelEn: string; labelHi: string; noteEn: string; noteHi: string }> = {
+const CURRENCIES: Record<
+  CurrencyCode,
+  { symbol: string; perInr: number; label: string }
+> = {
+  USD: { symbol: '$', perInr: 1 / 84, label: 'USD ($)' },
+  GBP: { symbol: '£', perInr: 1 / 106, label: 'GBP (£)' },
+  CAD: { symbol: 'C$', perInr: 1 / 61, label: 'CAD (C$)' },
+  AUD: { symbol: 'A$', perInr: 1 / 55, label: 'AUD (A$)' },
+  EUR: { symbol: '€', perInr: 1 / 91, label: 'EUR (€)' },
+  INR: { symbol: '₹', perInr: 1, label: 'INR (₹)' },
+};
+
+const STAY_RATES_PER_ROOM_NIGHT: Record<
+  StayTier,
+  { min: number; max: number; label: string; note: string }
+> = {
   budget: {
     min: 1800,
     max: 3500,
-    labelEn: 'Budget Hotel / Homestay',
-    labelHi: 'बजट होटल / होमस्टे',
-    noteEn: 'Sumerpur, Falna & local village guesthouses',
-    noteHi: 'सुमेरपुर, फालना व स्थानीय गेस्ट हाउस',
+    label: 'Guesthouse / Homestay',
+    note: 'Clean local homestays & town hotels near Jawai Bandh or Sumerpur',
   },
   mid: {
     min: 5500,
     max: 11000,
-    labelEn: 'Mid-Range Resort / Lodge',
-    labelHi: 'मिड-रेंज रिसॉर्ट / लॉज',
-    noteEn: 'Countryside resorts & boutique lodges near Bera / Jawai Bandh',
-    noteHi: 'बेरा और जवाई बांध के पास ग्रामीण रिसॉर्ट व लॉज',
+    label: 'Boutique Safari Lodge',
+    note: 'Countryside resorts & granite-view lodges around Bera, Sena & Perwa',
   },
   luxury: {
     min: 16000,
     max: 34000,
-    labelEn: 'Luxury Leopard Camp',
-    labelHi: 'लक्ज़री लेपर्ड कैंप',
-    noteEn: 'Private tented camps & heritage estates (often meal-inclusive)',
-    noteHi: 'प्राइवेट टेंटेड कैंप व हेरिटेज एस्टेट (अक्सर भोजन सहित)',
+    label: 'Luxury Tented Camp',
+    note: 'Private canvas suites & heritage estates (often meal-inclusive)',
   },
 };
 
-const SAFARI_PER_JEEP = { min: 3500, max: 5000 }; // Typical private 4x4 gypsy (up to 6 guests)
+const SAFARI_PER_JEEP = { min: 3500, max: 5000 }; // Typical private 4x4 Gypsy (up to 6 guests)
 
-const TRAVEL_COSTS: Record<TravelMode, { min: number; max: number; perPerson?: boolean; labelEn: string; labelHi: string }> = {
+const TRAVEL_COSTS: Record<
+  TravelMode,
+  { min: number; max: number; perPerson?: boolean; label: string }
+> = {
+  airport_taxi: {
+    min: 6500,
+    max: 11500,
+    perPerson: false,
+    label: 'Private Car Transfer (Udaipur / Jodhpur Airport)',
+  },
   train: {
     min: 1200,
     max: 2600,
     perPerson: true,
-    labelEn: 'Train (to Falna/JWB) + Station Cab',
-    labelHi: 'ट्रेन (फालना/जवाई बांध) + लोकल टैक्सी',
+    label: 'AC Express Train (Falna / JWB) + Private Pickup',
   },
   self_drive: {
     min: 3200,
     max: 6500,
     perPerson: false,
-    labelEn: 'Self-Drive Car (Fuel & Tolls)',
-    labelHi: 'अपनी कार (पेट्रोल/डीज़ल व टोल)',
-  },
-  airport_taxi: {
-    min: 6500,
-    max: 11500,
-    perPerson: false,
-    labelEn: 'Round-Trip Taxi (Udaipur / Jodhpur)',
-    labelHi: 'राउंड-ट्रिप टैक्सी (उदयपुर / जोधपुर)',
+    label: 'Chauffeured Rajasthan Circuit (Fuel & Tolls)',
   },
 };
 
-function formatInr(amount: number): string {
-  return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+function formatCurrency(amountInr: number, currency: CurrencyCode): string {
+  const cfg = CURRENCIES[currency];
+  const converted = amountInr * cfg.perInr;
+  const rounded =
+    currency === 'INR'
+      ? Math.round(converted / 100) * 100
+      : converted >= 100
+        ? Math.round(converted / 5) * 5
+        : Math.max(1, Math.round(converted));
+  return `${cfg.symbol}${rounded.toLocaleString('en-US')}`;
 }
 
 export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
-  const { lang } = useLanguage();
-  const isHi = lang === 'hi';
-
+  const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [travelers, setTravelers] = useState(2);
-  const [nights, setNights] = useState(2);
+  const [nights, setNights] = useState(3);
   const [stayTier, setStayTier] = useState<StayTier>('mid');
-  const [safariDrives, setSafariDrives] = useState(2);
-  const [travelMode, setTravelMode] = useState<TravelMode>('train');
+  const [safariDrives, setSafariDrives] = useState(3);
+  const [travelMode, setTravelMode] = useState<TravelMode>('airport_taxi');
   const [copied, setCopied] = useState(false);
+
+  const fmt = (val: number) => formatCurrency(val, currency);
 
   const estimate = useMemo(() => {
     const rooms = Math.max(1, Math.ceil(travelers / 2));
@@ -88,9 +105,12 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
     const safariMin = safariDrives * jeeps * SAFARI_PER_JEEP.min;
     const safariMax = safariDrives * jeeps * SAFARI_PER_JEEP.max;
 
-    // Meals: luxury camps often include meals, so keep extra dining modest
     const foodPerPersonDay =
-      stayTier === 'luxury' ? { min: 400, max: 900 } : stayTier === 'mid' ? { min: 900, max: 1600 } : { min: 550, max: 1000 };
+      stayTier === 'luxury'
+        ? { min: 400, max: 900 }
+        : stayTier === 'mid'
+          ? { min: 900, max: 1600 }
+          : { min: 550, max: 1000 };
     const foodDays = nights + 1;
     const foodMin = travelers * foodDays * foodPerPersonDay.min;
     const foodMax = travelers * foodDays * foodPerPersonDay.max;
@@ -124,9 +144,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
     };
   }, [travelers, nights, stayTier, safariDrives, travelMode]);
 
-  const summaryText = isHi
-    ? `जवाई ट्रिप बजट अनुमान (JAWAI CONNECT)\n• यात्री: ${travelers} | रातें: ${nights} (${estimate.rooms} कमरे)\n• स्टे: ${STAY_RATES_PER_ROOM_NIGHT[stayTier].labelHi} (${formatInr(estimate.stayMin)} – ${formatInr(estimate.stayMax)})\n• सफारी (${safariDrives} ड्राइव): ${formatInr(estimate.safariMin)} – ${formatInr(estimate.safariMax)}\n• भोजन व चाय: ${formatInr(estimate.foodMin)} – ${formatInr(estimate.foodMax)}\n• यात्रा: ${formatInr(estimate.travelMin)} – ${formatInr(estimate.travelMax)}\n• कुल अनुमान: ${formatInr(estimate.totalMin)} – ${formatInr(estimate.totalMax)} (प्रति व्यक्ति ~${formatInr(estimate.perPersonMin)} – ${formatInr(estimate.perPersonMax)})\nhttps://jawaiconnect.vercel.app/explore?tab=budget`
-    : `Jawai Trip Budget Estimate (JAWAI CONNECT)\n• Travelers: ${travelers} | Nights: ${nights} (${estimate.rooms} room${estimate.rooms > 1 ? 's' : ''})\n• Stay: ${STAY_RATES_PER_ROOM_NIGHT[stayTier].labelEn} (${formatInr(estimate.stayMin)} – ${formatInr(estimate.stayMax)})\n• Safari (${safariDrives} drive${safariDrives === 1 ? '' : 's'}): ${formatInr(estimate.safariMin)} – ${formatInr(estimate.safariMax)}\n• Food & Chai: ${formatInr(estimate.foodMin)} – ${formatInr(estimate.foodMax)}\n• Transport: ${formatInr(estimate.travelMin)} – ${formatInr(estimate.travelMax)}\n• Estimated Total: ${formatInr(estimate.totalMin)} – ${formatInr(estimate.totalMax)} (~${formatInr(estimate.perPersonMin)} – ${formatInr(estimate.perPersonMax)} per person)\nhttps://jawaiconnect.vercel.app/explore?tab=budget`;
+  const summaryText = `Jawai Rajasthan Safari Budget Estimate (${currency} · JAWAI CONNECT)\n• Travelers: ${travelers} | Nights: ${nights} (${estimate.rooms} room${estimate.rooms > 1 ? 's' : ''})\n• Stay: ${STAY_RATES_PER_ROOM_NIGHT[stayTier].label} (${fmt(estimate.stayMin)} – ${fmt(estimate.stayMax)})\n• Private 4×4 Safari (${safariDrives} drive${safariDrives === 1 ? '' : 's'}): ${fmt(estimate.safariMin)} – ${fmt(estimate.safariMax)}\n• Meals & Refreshments: ${fmt(estimate.foodMin)} – ${fmt(estimate.foodMax)}\n• Airport / Local Transfers: ${fmt(estimate.travelMin)} – ${fmt(estimate.travelMax)}\n• Estimated Total: ${fmt(estimate.totalMin)} – ${fmt(estimate.totalMax)} (~${fmt(estimate.perPersonMin)} – ${fmt(estimate.perPersonMax)} per person)\nhttps://jawaiconnect.vercel.app/explore?tab=budget`;
 
   const handleCopy = async () => {
     try {
@@ -143,25 +161,47 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: Controls */}
         <div className="lg:col-span-7 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 sm:p-6 space-y-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
-              <Calculator className="w-4 h-4" aria-hidden="true" />
-              <span>{isHi ? 'जवाई ट्रिप खर्च कैलकुलेटर' : 'Jawai Trip Cost Planner'}</span>
+          <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
+                <Calculator className="w-4 h-4" aria-hidden="true" />
+                <span>International Jawai Trip Cost Planner</span>
+              </div>
+              <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
+                Estimate Your Jawai Safari Budget
+              </h2>
             </div>
-            <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-              {isHi ? 'अपनी जवाई यात्रा का अनुमानित बजट जानें' : 'Estimate Your Jawai Trip Budget'}
-            </h2>
+
+            {/* Currency Switcher for USA, UK, Canada, Australia, Europe & Local */}
+            <div className="space-y-1">
+              <label
+                htmlFor="budget-currency"
+                className="block text-[11px] font-semibold text-[#4C524E] uppercase tracking-wider"
+              >
+                Display Currency
+              </label>
+              <select
+                id="budget-currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-semibold text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] cursor-pointer"
+              >
+                {(Object.keys(CURRENCIES) as CurrencyCode[]).map((code) => (
+                  <option key={code} value={code}>
+                    {CURRENCIES[code].label}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
 
           {/* Travelers & Nights Sliders/Buttons */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs font-semibold text-[#1A1D1B]">
-                <label htmlFor="budget-travelers">
-                  {isHi ? 'यात्रियों की संख्या' : 'Number of Travelers'}
-                </label>
+                <label htmlFor="budget-travelers">Number of Travelers</label>
                 <span className="font-mono text-sm text-[#1C3B2E] tabular-nums">
-                  {travelers} {isHi ? 'लोग' : travelers === 1 ? 'person' : 'people'}
+                  {travelers} {travelers === 1 ? 'guest' : 'guests'}
                 </span>
               </div>
               <input
@@ -183,9 +223,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-semibold text-[#1A1D1B]">
-                {isHi ? 'कितनी रातें रुकेंगे?' : 'Nights in Jawai'}
-              </p>
+              <p className="text-xs font-semibold text-[#1A1D1B]">Nights in Jawai</p>
               <div className="grid grid-cols-4 gap-2" role="group" aria-label="Nights">
                 {[1, 2, 3, 4].map((n) => (
                   <button
@@ -207,9 +245,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
 
           {/* Stay Tier */}
           <div className="space-y-2.5">
-            <p className="text-xs font-semibold text-[#1A1D1B]">
-              {isHi ? 'ठहरने की श्रेणी चुनें' : 'Accommodation Style'}
-            </p>
+            <p className="text-xs font-semibold text-[#1A1D1B]">Accommodation Style</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               {(['budget', 'mid', 'luxury'] as StayTier[]).map((tier) => {
                 const cfg = STAY_RATES_PER_ROOM_NIGHT[tier];
@@ -225,12 +261,8 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
                         : 'border-[#DDD6C9] bg-[#F7F4EE]/60 text-[#1A1D1B] hover:border-[#1C3B2E]/60'
                     }`}
                   >
-                    <p className="text-sm font-semibold">
-                      {isHi ? cfg.labelHi : cfg.labelEn}
-                    </p>
-                    <p className="text-[11px] text-[#4C524E] mt-1 leading-snug">
-                      {isHi ? cfg.noteHi : cfg.noteEn}
-                    </p>
+                    <p className="text-sm font-semibold">{cfg.label}</p>
+                    <p className="text-[11px] text-[#4C524E] mt-1 leading-snug">{cfg.note}</p>
                   </button>
                 );
               })}
@@ -240,7 +272,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
           {/* Safari Drives */}
           <div className="space-y-2">
             <p className="text-xs font-semibold text-[#1A1D1B]">
-              {isHi ? 'लेपर्ड सफारी ड्राइव (प्राइवेट 4×4 जीप)' : 'Leopard Safari Drives (Private 4×4 Gypsy)'}
+              Leopard Safari Drives (Private 4×4 Open Jeep)
             </p>
             <div className="grid grid-cols-5 gap-2">
               {[0, 1, 2, 3, 4].map((drives) => (
@@ -262,11 +294,9 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
 
           {/* Travel Mode */}
           <div className="space-y-2">
-            <p className="text-xs font-semibold text-[#1A1D1B]">
-              {isHi ? 'जवाई कैसे पहुंचेंगे?' : 'Travel Mode'}
-            </p>
+            <p className="text-xs font-semibold text-[#1A1D1B]">Arrival &amp; Transfer Mode</p>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              {(['train', 'self_drive', 'airport_taxi'] as TravelMode[]).map((mode) => {
+              {(['airport_taxi', 'train', 'self_drive'] as TravelMode[]).map((mode) => {
                 const cfg = TRAVEL_COSTS[mode];
                 const active = travelMode === mode;
                 return (
@@ -280,7 +310,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
                         : 'border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] hover:border-[#1C3B2E]'
                     }`}
                   >
-                    {isHi ? cfg.labelHi : cfg.labelEn}
+                    {cfg.label}
                   </button>
                 );
               })}
@@ -292,16 +322,16 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
         <div className="lg:col-span-5 rounded-xl border border-[#1C3B2E] bg-[#1C3B2E] text-[#FDFCF9] p-6 space-y-5">
           <div>
             <p className="text-xs font-medium text-[#D6A461]">
-              {isHi ? 'अनुमानित कुल बजट' : 'Estimated Group Budget'} · {travelers}{' '}
-              {isHi ? 'लोग' : travelers === 1 ? 'person' : 'people'} · {nights}N
+              Estimated Group Budget ({currency}) · {travelers}{' '}
+              {travelers === 1 ? 'guest' : 'guests'} · {nights}N
             </p>
             <p className="font-serif text-3xl sm:text-4xl font-medium mt-1.5 tabular-nums">
-              {formatInr(estimate.totalMin)} – {formatInr(estimate.totalMax)}
+              {fmt(estimate.totalMin)} – {fmt(estimate.totalMax)}
             </p>
             <p className="text-xs text-[#E5E0D5] mt-1 tabular-nums">
-              {isHi ? 'प्रति व्यक्ति लगभग:' : 'Approx. per person:'}{' '}
+              Approx. per person:{' '}
               <strong className="text-[#FDFCF9]">
-                {formatInr(estimate.perPersonMin)} – {formatInr(estimate.perPersonMax)}
+                {fmt(estimate.perPersonMin)} – {fmt(estimate.perPersonMax)}
               </strong>
             </p>
           </div>
@@ -309,36 +339,33 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
           <dl className="divide-y divide-[#FDFCF9]/15 text-sm">
             <div className="py-2.5 flex items-center justify-between gap-2">
               <dt className="text-[#E5E0D5]">
-                {isHi
-                  ? `ठहरना (${estimate.rooms} कमरा × ${nights} रात)`
-                  : `Stay (${estimate.rooms} room${estimate.rooms > 1 ? 's' : ''} × ${nights}N)`}
+                Stay ({estimate.rooms} room{estimate.rooms > 1 ? 's' : ''} × {nights}N)
               </dt>
               <dd className="font-mono text-xs sm:text-sm tabular-nums text-right">
-                {formatInr(estimate.stayMin)} – {formatInr(estimate.stayMax)}
+                {fmt(estimate.stayMin)} – {fmt(estimate.stayMax)}
               </dd>
             </div>
             <div className="py-2.5 flex items-center justify-between gap-2">
               <dt className="text-[#E5E0D5]">
-                {isHi
-                  ? `सफारी (${safariDrives} ड्राइव · ${estimate.jeeps} जीप)`
-                  : `Safari (${safariDrives} drive${safariDrives === 1 ? '' : 's'} · ${estimate.jeeps} jeep)`}
+                Safari ({safariDrives} drive{safariDrives === 1 ? '' : 's'} · {estimate.jeeps}{' '}
+                {estimate.jeeps === 1 ? 'jeep' : 'jeeps'})
               </dt>
               <dd className="font-mono text-xs sm:text-sm tabular-nums text-right">
                 {safariDrives === 0
-                  ? '₹0'
-                  : `${formatInr(estimate.safariMin)} – ${formatInr(estimate.safariMax)}`}
+                  ? `${CURRENCIES[currency].symbol}0`
+                  : `${fmt(estimate.safariMin)} – ${fmt(estimate.safariMax)}`}
               </dd>
             </div>
             <div className="py-2.5 flex items-center justify-between gap-2">
-              <dt className="text-[#E5E0D5]">{isHi ? 'भोजन व चाय' : 'Meals & Tea'}</dt>
+              <dt className="text-[#E5E0D5]">Meals &amp; Refreshments</dt>
               <dd className="font-mono text-xs sm:text-sm tabular-nums text-right">
-                {formatInr(estimate.foodMin)} – {formatInr(estimate.foodMax)}
+                {fmt(estimate.foodMin)} – {fmt(estimate.foodMax)}
               </dd>
             </div>
             <div className="py-2.5 flex items-center justify-between gap-2">
-              <dt className="text-[#E5E0D5]">{isHi ? 'यात्रा व लोकल कैब' : 'Transport & Cab'}</dt>
+              <dt className="text-[#E5E0D5]">Airport / Ground Transfers</dt>
               <dd className="font-mono text-xs sm:text-sm tabular-nums text-right">
-                {formatInr(estimate.travelMin)} – {formatInr(estimate.travelMax)}
+                {fmt(estimate.travelMin)} – {fmt(estimate.travelMax)}
               </dd>
             </div>
           </dl>
@@ -351,7 +378,7 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
               className="flex-1 h-11 px-4 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-xs font-semibold hover:bg-[#EFEAE0] inline-flex items-center justify-center gap-1.5 whitespace-nowrap transition-colors"
             >
               <Share2 className="w-4 h-4" aria-hidden="true" />
-              <span>{isHi ? 'WhatsApp पर शेयर करें' : 'Share on WhatsApp'}</span>
+              <span>Share Estimate</span>
             </a>
             <button
               type="button"
@@ -361,12 +388,12 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
               {copied ? (
                 <>
                   <Check className="w-4 h-4 text-[#D6A461]" aria-hidden="true" />
-                  <span>{isHi ? 'कॉपी हुआ' : 'Copied'}</span>
+                  <span>Copied</span>
                 </>
               ) : (
                 <>
                   <Copy className="w-4 h-4" aria-hidden="true" />
-                  <span>{isHi ? 'कॉपी करें' : 'Copy'}</span>
+                  <span>Copy</span>
                 </>
               )}
             </button>
@@ -378,18 +405,14 @@ export function BudgetEstimator({ onOpenHelp }: BudgetEstimatorProps) {
               onClick={onOpenHelp}
               className="w-full h-11 rounded-lg border border-[#D6A461]/60 bg-[#D6A461]/15 text-[#FDFCF9] text-xs font-semibold hover:bg-[#D6A461]/25 transition-colors cursor-pointer"
             >
-              {isHi
-                ? 'अपने बजट में सही एरिया चुनने के लिए फ्री सहायता पाएं'
-                : 'Need Help Picking the Right Area for Your Budget? Ask Free'}
+              Need Help Choosing the Right Safari Zone? Ask Free
             </button>
           )}
 
           <p className="text-[11px] text-[#C7C2B8] leading-relaxed flex items-start gap-1.5">
             <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#D6A461]" aria-hidden="true" />
             <span>
-              {isHi
-                ? 'यह केवल यात्रा प्लानिंग के लिए एक अनुमानित रेंज है। सटीक किराया मौसम और तारीख के अनुसार सीधे होटल/ऑपरेटर से जांचें।'
-                : 'Indicative planning range only—seasonal rates vary on weekends and holidays. Confirm exact tariffs directly with stays and local safari operators.'}
+              Indicative planning estimate only (converted from typical local tariffs; international flights not included). Always confirm exact seasonal rates directly with camps and local safari operators.
             </span>
           </p>
         </div>

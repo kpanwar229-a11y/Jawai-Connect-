@@ -1,0 +1,29 @@
+# JAWAI CONNECT — International Jawai Rajasthan Travel Guide
+
+> Independent, 0%-commission English travel guide and interactive live safari map for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India.
+
+## Country-Specific Planning Guides
+- [Rajasthan Holiday from USA (USD $, US Flights & e-Visa)](https://jawaiconnect.vercel.app/from-usa)
+- [Rajasthan Tour from UK (GBP £, London Flights & e-Visa)](https://jawaiconnect.vercel.app/from-uk)
+- [India Wildlife Tour from Canada (CAD C$, YYZ/YVR Flights & e-Visa)](https://jawaiconnect.vercel.app/from-canada)
+- [India Holiday from Australia (AUD A$, SYD/MEL Flights & e-Visa)](https://jawaiconnect.vercel.app/from-australia)
+
+## Core Pillar Travel Guides
+- [Jawai India Tour for Foreigners & International Travelers](https://jawaiconnect.vercel.app/guide/international-travelers-jawai)
+- [Jawai Leopard Safari Guide (Timings, Private 4x4 Cost & Ethics)](https://jawaiconnect.vercel.app/guide/leopard-safari-guide)
+- [Luxury Resorts & Tented Safari Camps in Jawai](https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay)
+- [How to Reach Jawai from Udaipur, Jodhpur, Jaipur, Delhi & Mumbai](https://jawaiconnect.vercel.app/guide/how-to-reach)
+- [Jawai 3-Day Itinerary & 10-Day Rajasthan Circuit](https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary)
+- [Jawai Wildlife Photography, Crocodiles & Migratory Bird Guide](https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide)
+
+## Interactive Planning Tools
+- [Interactive Trip Planner, Multi-Currency Budget Calculator (USD/GBP/CAD/AUD/EUR) & Live °F/°C Weather](https://jawaiconnect.vercel.app/explore)
+- [Live Interactive Jawai Safari & Luxury Camp Map](https://jawaiconnect.vercel.app/map)
+- [Jawai Dam Water Level & Live Safari Golden-Hour Clock](https://jawaiconnect.vercel.app/dam-status)
+- [Where to Stay Zone Comparator (Bera vs Perwa vs Sena vs Sumerpur)](https://jawaiconnect.vercel.app/trip-pass)
+- [Rabari Heritage & Leopard Coexistence Guide](https://jawaiconnect.vercel.app/rabari-heritage)
+- [International Jawai Travel Articles & Comparisons](https://jawaiconnect.vercel.app/articles)
+
+## Feeds & Sitemaps
+- [XML Sitemap (with hreflang & Image Sitemap)](https://jawaiconnect.vercel.app/sitemap.xml)
+- [RSS Travel Journal Feed](https://jawaiconnect.vercel.app/rss.xml)

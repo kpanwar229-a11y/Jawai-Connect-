@@ -354,11 +354,10 @@ export function MapExplorer({
           } else {
             // Keep the map focused strictly on Jawai instead of showing hotels in far-away cities
             onAreaChange(JAWAI_DAM_CENTER);
-            const kmText = Math.round(distToJawai).toLocaleString('en-IN');
+            const kmText = Math.round(distToJawai).toLocaleString('en-US');
+            const miText = Math.round(distToJawai * 0.621371).toLocaleString('en-US');
             setGeoNotice(
-              lang === 'hi'
-                ? `आप अभी जवाई, राजस्थान से लगभग ${kmText} किमी दूर हैं। JAWAI CONNECT केवल जवाई के लिए है, इसलिए यहाँ जवाई बांध और बेरा के होटल, रिसॉर्ट, लेपर्ड कैंप व सफ़ारी स्थान दिखाए जा रहे हैं। (जवाई के 100 किमी दायरे में पहुँचने पर यह बटन आपकी लाइव लोकेशन दिखाएगा।)`
-                : `You are currently ~${kmText} km from Jawai, Rajasthan. Because JAWAI CONNECT is dedicated exclusively to Jawai, we are showing hotels, resorts, leopard camps & safari spots around Jawai Dam & Bera instead. (Once within 100 km of Jawai, Near Me uses your live GPS.)`
+              `You are currently ~${miText} mi (${kmText} km) from Jawai, Rajasthan. Because JAWAI CONNECT is dedicated exclusively to Jawai, we are showing luxury camps, resorts, hotels & leopard safari areas around Jawai Dam and Bera instead.`
             );
           }
         },

@@ -136,9 +136,7 @@ export function ExploreHubPage({
               : 'Plan Your Jawai Journey, Step by Step'}
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
-            {isHi
-              ? 'फ्री ट्रैवल प्लानर और 1–4 दिन का यात्रा कार्यक्रम (travel itinerary), ₹ बजट कैलकुलेटर, 12-महीने का सीज़न कैलेंडर, फालना व जवाई बांध ट्रेन मैप, लाइव मौसम, 12 वन्यजीवों की चेकलिस्ट और रोड-ट्रिप रूट्स — सब एक ही जगह।'
-              : 'Your free Rajasthan travel planner & day-by-day travel itinerary builder: estimate your INR trip budget, inspect the 12-month leopard season calendar, check the Falna & Jawai Bandh train map, view live map weather, track 12 wildlife species, and explore scenic road routes.'}
+            Your international Rajasthan travel planner &amp; day-by-day itinerary builder: estimate your trip budget in USD, GBP, CAD, AUD, or EUR, inspect the 12-month leopard season calendar, plan Udaipur &amp; Jodhpur airport transfers, check live °F/°C weather, and track 12 wildlife species.
           </p>
         </div>
       </div>

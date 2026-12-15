@@ -2,6 +2,8 @@ import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guid
 import { getPublishedArticles, getArticleBySlug } from './articles.ts';
 import { JAWAI_VILLAGES } from './villages.ts';
 import { JAWAI_GALLERY_PHOTOS } from './gallery.ts';
+import { COUNTRY_GUIDES, getCountryGuideBySlug } from './countryGuides.ts';
+import { GUIDE_FAQS_BY_SLUG } from './guideFaqs.ts';
 
 export interface RouteSeoData {
   title: string;
@@ -10,6 +12,8 @@ export interface RouteSeoData {
   ogType: 'website' | 'article';
   ogImage: string;
   ogImageAlt: string;
+  ogLocale?: string;
+  hreflangAlternates?: { hreflang: string; path: string }[];
   keywords: string;
   robots: string;
   lang: 'en' | 'hi';
@@ -21,6 +25,9 @@ export interface SitemapEntry {
   lastmod: string;
   changefreq: 'daily' | 'weekly' | 'monthly';
   priority: string;
+  image?: string;
+  imageTitle?: string;
+  hreflangAlternates?: { hreflang: string; path: string }[];
 }
 
 export interface HomeFaqItem {
@@ -42,126 +49,21 @@ export const SOCIAL_LINKS = {
 } as const;
 
 export const JAWAI_CORE_KEYWORDS = [
-  'Jawai',
-  'Jawai safari',
-  'Jawai leopard',
-  'Jawai camp',
-  'Jawai hotels',
-  'Jawai bandh',
-  'Jawai station',
-  'Jawai safari camp',
-  'wildlife Jawai',
-  'Jawai wildlife',
-  'Jawai wildlife sanctuary',
-  'Jawai Rajasthan',
-  'Jawai Dam',
-  'Jawai Dam Rajasthan',
-  'Jawai Leopard Safari',
-  'Jawai leopard reserve',
-  'Jawai Bandh Leopard Conservation Reserve',
-  'Jawai jungle safari',
-  'Jawai leopard safari price',
-  'Jawai safari timings',
-  'Jawai safari booking',
-  'is Jawai safe for family',
-  'Jawai dam water level today',
-  'Jawai dam gate open news',
-  'where to stay in Jawai',
-  'Bera vs Perwa vs Sena Jawai',
-  'budget hotels near Jawai Dam',
-  'Jawai 2 day itinerary',
-  'Ranakpur from Jawai',
-  'Kumbhalgarh from Jawai',
-  'Rabari tribe Jawai',
-  'Jawai Resorts',
-  'best resorts in Jawai',
-  'luxury camps in Jawai',
-  'Jawai tent stay',
-  'Jawai homestay',
-  'Jawai Camping',
-  'Bera Jawai',
-  'Bera leopard safari',
-  'Jawai Bera Rajasthan',
-  'Jawai Tourism',
-  'Jawai Dam Pali',
-  'Jawai Bandh railway station',
-  'Hotels near Jawai Dam',
-  'Resorts in Jawai',
-  'places to visit in Jawai',
-  'Jawai crocodile',
-  'Jawai bird watching',
-  'Jawai flamingos',
-  'Jawai weather',
-  'How to reach Jawai',
-  'Best time to visit Jawai',
-  'Udaipur to Jawai',
-  'Jodhpur to Jawai',
-  'Mount Abu to Jawai',
-  'Ahmedabad to Jawai',
-  'Sumerpur Jawai',
-  'Falna to Jawai',
-  'Jawai Connect',
-  'travel map',
-  'rajasthan map',
-  'live location',
-  'location map live',
-  'open map',
-  'camping map',
-  'village map',
-  'train map',
-  'railway map',
-  'places nearby',
-  'popular places near me',
-  'map near me',
-  'your location',
-  'railway station near me',
-  'near me railway station',
-  'travel planner',
-  'planner travel',
-  'travel itinerary',
-  'map in travel',
-  'live map weather',
-  '10 km',
-  'where to see leopards in India',
-  'leopard safari Rajasthan',
-  'Bera leopard hills Rajasthan',
-  'Jawai leopard conservation reserve',
-  'Jawai vs Ranthambore',
-  'leopard safari near Udaipur',
-  'wildlife photography tour Rajasthan',
-  'Rabari tribe and leopards coexistence India',
-  'luxury tented camps Rajasthan',
-  'Jawai luxury leopard camp',
-  'SUJAN Jawai alternatives',
-  'best boutique resorts Bera Rajasthan',
-  'offbeat luxury places in Rajasthan',
-  'Udaipur to Jodhpur stopover',
-  'Jodhpur to Udaipur stopover',
-  'how to reach Jawai from Udaipur airport',
-  'Rajasthan 2 week itinerary off the beaten path',
-  'best time to visit Jawai for leopards',
-  'is Jawai open in monsoon',
-  'is Jawai safe for solo female travelers',
-  'private driver Udaipur to Jawai',
-  'flamingos and migratory birds Rajasthan',
-  'Jawai Dam birding guide',
-  'granite hills Rajasthan',
-  'rural Rajasthan village experience',
-  'जवाई',
-  'जवाई सफारी',
-  'जवाई लेपर्ड',
-  'जवाई कैंप',
-  'जवाई होटल',
-  'जवाई बांध',
-  'जवाई बांध आज का जलस्तर',
-  'जवाई बांध फाटक',
-  'जवाई में कहाँ रुकें',
-  'जवाई स्टेशन',
-  'जवाई वाइल्डलाइफ',
-  'जवाई राजस्थान',
-  'जवाई लेपर्ड सफारी',
-  'बेरा जवाई',
-  'जवाई रिसॉर्ट',
+  'Jawai Travel Guide',
+  'Visit Jawai Rajasthan',
+  'Jawai India Travel',
+  'Jawai Rajasthan Tourism',
+  'Jawai Wildlife Tourism',
+  'Jawai Travel Experience',
+  'Things to Do in Jawai',
+  'Places to Visit in Jawai',
+  'Jawai Holiday Guide',
+  'Jawai Travel Tips',
+  'Jawai Trip Planner',
+  'Jawai Tourism Guide',
+  'Jawai India Holiday',
+  'Jawai Offbeat Travel',
+  'Jawai Rajasthan Tour',
 ];
 
 export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
@@ -171,18 +73,21 @@ export const JAWAI_HASHTAGS: { tag: string; path: string }[] = [
   { tag: '#JawaiBandh', path: '/map?village=jawai-bandh' },
   { tag: '#JawaiLeopardSafari', path: '/guide/leopard-safari-guide' },
   { tag: '#BeraJawai', path: '/map?village=bera' },
+  { tag: '#HowToReachJawai', path: '/guide/how-to-reach' },
+  { tag: '#Jawai3DayItinerary', path: '/guide/jawai-3-day-itinerary' },
+  { tag: '#JawaiInternationalTour', path: '/guide/international-travelers-jawai' },
   { tag: '#JawaiVsRanthambore', path: '/articles/jawai-vs-ranthambore-leopard-safari-rajasthan' },
   { tag: '#UdaipurToJodhpur', path: '/articles/udaipur-to-jodhpur-stopover-jawai-2-day-itinerary' },
   { tag: '#LuxuryTentedCampsRajasthan', path: '/articles/luxury-tented-camps-jawai-sujan-alternatives-boutique-stays' },
-  { tag: '#OffbeatRajasthan', path: '/articles/international-travelers-guide-jawai-safety-weather-birding' },
+  { tag: '#OffbeatRajasthan', path: '/guide/international-travelers-jawai' },
   { tag: '#WhereToStayInJawai', path: '/trip-pass' },
   { tag: '#RabariHeritage', path: '/rabari-heritage' },
   { tag: '#JawaiHotels', path: '/guide/jawai-hotels-resorts-stay' },
-  { tag: '#JawaiStay', path: '/guide/jawai-hotels-resorts-stay' },
+  { tag: '#LuxuryResortsInJawai', path: '/guide/jawai-hotels-resorts-stay' },
   { tag: '#JawaiResorts', path: '/map?category=resorts' },
   { tag: '#JawaiSafariCamp', path: '/guide/jawai-safari-camps' },
   { tag: '#JawaiCamping', path: '/map?category=camping' },
-  { tag: '#WildlifeJawai', path: '/guide/jawai-wildlife-guide' },
+  { tag: '#JawaiWildlifePhotography', path: '/guide/jawai-wildlife-guide' },
   { tag: '#JawaiRajasthan', path: '/guide/best-time-to-visit' },
   { tag: '#JawaiTourism', path: '/articles' },
   { tag: '#JawaiGallery', path: '/gallery' },
@@ -474,12 +379,31 @@ export function buildAbsoluteUrl(origin: string, pathOrUrl: string): string {
   return `${cleanOrigin}${cleanPath}`;
 }
 
+const INTERNATIONAL_HREFLANGS = ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU', 'x-default'] as const;
+
+const INTERNATIONAL_TARGET_COUNTRIES = [
+  { '@type': 'Country', name: 'United States' },
+  { '@type': 'Country', name: 'United Kingdom' },
+  { '@type': 'Country', name: 'Canada' },
+  { '@type': 'Country', name: 'Australia' },
+  { '@type': 'Country', name: 'New Zealand' },
+  { '@type': 'Country', name: 'Germany' },
+  { '@type': 'Country', name: 'France' },
+  { '@type': 'Country', name: 'Netherlands' },
+];
+
+const INTERNATIONAL_AUDIENCE_NODE = {
+  '@type': 'Audience',
+  audienceType: 'International Wildlife & Luxury Travelers (USA, UK, Canada, Australia & Europe)',
+  geographicArea: INTERNATIONAL_TARGET_COUNTRIES,
+};
+
 function buildOrganizationNode(origin: string) {
   return {
     '@type': 'Organization',
     '@id': `${origin}/#organization`,
     name: SITE_NAME,
-    alternateName: ['Jawai Connect', 'Jawai Connect Rajasthan'],
+    alternateName: ['Jawai Connect', 'Jawai Rajasthan International Travel Guide'],
     url: `${origin}/`,
     logo: {
       '@type': 'ImageObject',
@@ -489,11 +413,10 @@ function buildOrganizationNode(origin: string) {
     },
     image: buildAbsoluteUrl(origin, DEFAULT_OG_IMAGE),
     description:
-      'Independent informational tourism discovery platform and OpenStreetMap directory for Jawai, Jawai Dam, Bera, and Pali district, Rajasthan.',
-    areaServed: {
-      '@type': 'AdministrativeArea',
-      name: 'Jawai, Pali District, Rajasthan, India',
-    },
+      'Independent international English travel guide and live safari map for overseas travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai, Rajasthan.',
+    knowsLanguage: ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU'],
+    areaServed: INTERNATIONAL_TARGET_COUNTRIES,
+    audience: INTERNATIONAL_AUDIENCE_NODE,
     sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook],
   };
 }
@@ -532,23 +455,15 @@ export function getRouteSeoData(
         : pathname;
 
   const orgNode = buildOrganizationNode(cleanOrigin);
-  const inLanguage = lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const inLanguage = 'en';
   const publishedArticles = getPublishedArticles(now);
 
-  // 1. Home Page
+  // 1. Home Page (Primary Keyword: Jawai Travel Guide — International Audience)
   if (normalized === '/') {
-    const title =
-      lang === 'hi'
-        ? 'जवाई लेपर्ड सफारी, बेस्ट होटल व लाइव मैप | JAWAI CONNECT'
-        : 'Jawai Leopard Safari, Best Stays & Live Map | JAWAI CONNECT';
+    const title = 'Jawai Travel Guide – India Leopard Safari | JAWAI CONNECT';
     const description =
-      lang === 'hi'
-        ? 'जवाई, राजस्थान की ट्रिप 1 मिनट में प्लान करें! बेरा लेपर्ड हिल्स, जवाई बांध, पास के होटल-कैंप लाइव मैप, लाइव मौसम, 24 असली फ़ोटो और फ्री ट्रिप प्लानर देखें।'
-        : 'Plan your Jawai, Rajasthan trip in 1 min! See Bera leopard hills, Jawai Dam, nearby resorts & camps on Live Map, live weather, 24 real photos & free guide.';
-    const combinedKeywords = [
-      ...JAWAI_CORE_KEYWORDS,
-      ...JAWAI_HASHTAGS.map((h) => h.tag),
-    ].join(', ');
+      'Plan an unforgettable Jawai Rajasthan wildlife holiday from the USA, UK, Canada & Australia: leopard safaris, luxury tented camps, 3-day itinerary & live map.';
+    const combinedKeywords = JAWAI_CORE_KEYWORDS.join(', ');
 
     return {
       title,
@@ -559,7 +474,7 @@ export function getRouteSeoData(
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords: combinedKeywords,
       robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-      lang,
+      lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -568,11 +483,12 @@ export function getRouteSeoData(
             '@type': 'WebSite',
             '@id': `${cleanOrigin}/#website`,
             name: SITE_NAME,
-            alternateName: 'Jawai Rajasthan Travel Directory',
+            alternateName: 'Jawai Rajasthan International Travel Guide',
             url: `${cleanOrigin}/`,
             description,
             keywords: combinedKeywords,
-            inLanguage: ['en-IN', 'hi-IN'],
+            inLanguage: ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU'],
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             publisher: { '@id': `${cleanOrigin}/#organization` },
             potentialAction: {
               '@type': 'SearchAction',
@@ -593,10 +509,15 @@ export function getRouteSeoData(
               'Jawai Leopard Hills',
               'Jawai Wildlife Area',
               'Jawai Safari Rajasthan',
-              'जवाई बांध, राजस्थान',
             ],
             description:
-              'Granite hill landscape and Jawai Dam reservoir in Pali district, Rajasthan, celebrated for Jawai leopard safari, Jawai safari camps, Jawai hotels, marsh crocodiles, winter migratory birds, and human-wildlife coexistence.',
+              'Granite hill landscape and Jawai Dam reservoir in Rajasthan, India, celebrated globally for private 4x4 leopard safaris, luxury tented camps, marsh crocodiles, winter migratory birds, and peaceful Rabari coexistence.',
+            touristType: [
+              'International Wildlife Travelers',
+              'Luxury Safari Guests from USA, UK, Canada, Australia & Europe',
+              'Wildlife Photographers',
+            ],
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             keywords: JAWAI_CORE_KEYWORDS.join(', '),
             url: `${cleanOrigin}/`,
             image: buildAbsoluteUrl(cleanOrigin, GENERIC_LANDSCAPE_IMAGES.damHero),
@@ -669,6 +590,7 @@ export function getRouteSeoData(
             applicationCategory: 'TravelApplication',
             operatingSystem: 'All',
             inLanguage,
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             description,
             featureList: [
               'Live location map near me with 10 km, 25 km, and 50 km radius filters',
@@ -679,7 +601,7 @@ export function getRouteSeoData(
             offers: {
               '@type': 'Offer',
               price: '0',
-              priceCurrency: 'INR',
+              priceCurrency: 'USD',
             },
             publisher: { '@id': `${cleanOrigin}/#organization` },
           },
@@ -711,7 +633,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai photos, Jawai gallery, Jawai Dam images, Bera leopard photos, Jawai Rajasthan tourism pictures, #JawaiGallery, #Jawai, जवाई फोटो गैलरी',
+        'Jawai photos, Jawai gallery, Jawai Dam images, Bera leopard photos, Jawai wildlife photography, Rajasthan leopard hills pictures',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -743,14 +665,9 @@ export function getRouteSeoData(
 
   // 2C. Interactive Jawai Trip Planner, Budget Estimator, Season Calendar, Train Finder, Weather, Wildlife, Quiz & Routes
   if (normalized === '/explore') {
-    const title =
-      lang === 'hi'
-        ? 'फ्री जवाई ट्रिप प्लानर, बजट कैलकुलेटर, सीज़न कैलेंडर व ट्रेन गाइड'
-        : 'Free Jawai Trip Planner, Budget Calculator, Season Calendar & Train Finder';
+    const title = 'Jawai Trip Planner, USD/GBP Budget Calculator & Season Calendar';
     const description =
-      lang === 'hi'
-        ? '1–4 दिन का जवाई ट्रिप प्लान, ₹ बजट अनुमान, 12-महीने का लेपर्ड सीज़न कैलेंडर, फालना/जवाई बांध ट्रेन गाइड, लाइव मौसम व वाइल्डलाइफ स्पॉटर — सब बिल्कुल फ्री।'
-        : 'Plan your Jawai trip in 1 min! 1–4 day itinerary builder, INR budget calculator, 12-month leopard season calendar, Falna/Jawai Bandh train finder & live weather.';
+      'Plan your Jawai Rajasthan wildlife holiday: 1–4 day itinerary builder, USD/GBP/CAD/AUD/EUR budget calculator, 12-month safari calendar & live °F/°C weather.';
 
     return {
       title,
@@ -760,31 +677,32 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'travel planner, planner travel, travel itinerary, Jawai trip planner, live map weather, train map, railway map, railway station near me, near me railway station, travel map, map in travel, rajasthan map, 10 km, Jawai trip cost budget calculator, best time to visit Jawai, Falna to Jawai train, Jawai Bandh railway station, जवाई ट्रिप प्लानर, जवाई बजट',
+        'Jawai trip planner, Jawai 3 day itinerary, Jawai travel cost, Jawai Rajasthan travel budget, best time to visit Jawai, Udaipur to Jawai, Jodhpur to Jawai, Rajasthan travel route, India wildlife holiday planner',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
-      lang,
+      lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
           orgNode,
           {
             '@type': 'WebApplication',
-            name: 'JAWAI CONNECT Travel Planner, Itinerary, Train Map & Live Weather',
+            name: 'JAWAI CONNECT International Trip Planner, Multi-Currency Budget & Live Weather',
             url: `${cleanOrigin}/explore`,
             applicationCategory: 'TravelApplication',
             operatingSystem: 'All',
             inLanguage,
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             description,
             featureList: [
               'Custom 1–4 day travel planner and downloadable travel itinerary',
-              'Live map weather, golden hour sunrise/sunset & 7-day Rajasthan forecast',
-              'Railway map & train map guide for Falna, Jawai Bandh & Mori Bera stations',
-              'INR Jawai budget estimator and 12-month leopard & bird season calendar',
+              'Multi-currency Jawai safari & luxury camp budget calculator (USD, GBP, CAD, AUD, EUR)',
+              'Live °F & °C weather, golden hour sunrise/sunset & 7-day Rajasthan forecast',
+              'Udaipur & Jodhpur airport transfer planner and 12-month leopard & bird season calendar',
             ],
             offers: {
               '@type': 'Offer',
               price: '0',
-              priceCurrency: 'INR',
+              priceCurrency: 'USD',
             },
             publisher: { '@id': `${cleanOrigin}/#organization` },
           },
@@ -816,7 +734,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai homestay directory, free hotel listing Pali Rajasthan, 0% commission hotel leads Jawai, जवाई होटल लिस्टिंग',
+        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai boutique hotel directory, international tourism listing Rajasthan, 0% commission hotel leads Jawai',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -858,7 +776,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Ranakpur Jain Temple from Jawai, Kumbhalgarh Fort from Jawai, Devgiri temple Bera, Kambeshwar Mahadev Pali, Parshuram Mahadev temple, Narlai village Jawai, places near Jawai Dam, रणकपुर मंदिर, कुंभलगढ़ किला',
+        'Ranakpur Jain Temple from Jawai, Kumbhalgarh Fort from Jawai, Devgiri temple Bera, Kambeshwar Mahadev Pali, Parshuram Mahadev temple, Narlai village Jawai, places to visit near Jawai',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -900,7 +818,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai packing list, Jawai leopard photography tips, nearest ATM petrol pump Jawai Dam, Sumerpur hospital Falna ATM, Jawai emergency helpline, wildlife lens Jawai safari, जवाई पैकिंग लिस्ट, जवाई फोटोग्राफी',
+        'Jawai packing list, Jawai travel checklist, Jawai leopard photography tips, nearest ATM petrol pump Jawai Dam, Sumerpur hospital Falna ATM, wildlife telephoto lens Jawai safari',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -942,7 +860,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai traveler reviews, Bera leopard safari experience, Jawai real visitor photos, Jawai safari tips, Jawai Dam reviews Rajasthan, जवाई यात्री अनुभव',
+        'Jawai traveler reviews, Bera leopard safari experience, Jawai real visitor photos, Jawai safari tips, Jawai Dam reviews Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -984,7 +902,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai leopard sightings today, Bera leopard sighting report, Jawai safari wildlife log, Perwa Sena leopard zone, Jawai crocodile bird sightings, जवाई लेपर्ड साइटिंग',
+        'Jawai leopard sightings today, Bera leopard sighting report, Jawai safari wildlife log, Perwa Sena leopard zone, Jawai crocodile bird sightings',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -1027,7 +945,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai gypsy driver contact number, Bera jeep safari direct booking, local safari guide Jawai, 4x4 Gypsy Jawai Bandh, Falna to Jawai safari cab, जवाई जिप्सी ड्राइवर',
+        'Jawai private jeep safari, Bera 4x4 Gypsy safari direct booking, local safari guide Jawai, private safari driver Bera Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -1070,9 +988,9 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai Dam water level today, Jawai Bandh gauge feet, Jawai Dam gates open news, Jawai safari timing today, Jawai golden hour clock, जवाई बांध आज का जलस्तर, जवाई बांध फाटक',
+        'Jawai Dam Rajasthan, Jawai Dam water level today, Jawai Bandh gauge feet, Jawai safari timing today, Jawai golden hour clock, Jawai sunset view',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
-      lang,
+      lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -1085,10 +1003,11 @@ export function getRouteSeoData(
             description,
             url: `${cleanOrigin}/dam-status`,
             inLanguage,
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             offers: {
               '@type': 'Offer',
               price: '0',
-              priceCurrency: 'INR',
+              priceCurrency: 'USD',
             },
           },
           buildFaqPageNode(DAM_STATUS_FAQS, lang),
@@ -1120,9 +1039,9 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Jawai safari trip pass, where to stay in Jawai, Bera vs Perwa vs Sena Jawai, Jawai luxury camps vs budget hotels, Jawai Pinterest itinerary card, जवाई कहां रुकें',
+        'Jawai safari trip pass, best places to stay in Jawai, Bera vs Perwa vs Sena Jawai, Jawai luxury camps vs boutique resorts, Jawai accommodation guide',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
-      lang,
+      lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -1135,10 +1054,11 @@ export function getRouteSeoData(
             description,
             url: `${cleanOrigin}/trip-pass`,
             inLanguage,
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             offers: {
               '@type': 'Offer',
               price: '0',
-              priceCurrency: 'INR',
+              priceCurrency: 'USD',
             },
           },
           buildFaqPageNode(TRIP_PASS_FAQS, lang),
@@ -1170,7 +1090,7 @@ export function getRouteSeoData(
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
       keywords:
-        'Rabari tribe Jawai, Raika herders leopard coexistence, Bera Rabari culture, Marwari phrases for travelers, Godwari voice phrasebook Rajasthan, रबारी समाज जवाई, मारवाड़ी शब्दकोश',
+        'Rabari village experience, Rabari tribe Jawai, Raika herders leopard coexistence, Bera Rabari culture, Jawai rural tourism, Jawai wildlife conservation',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang,
       jsonLd: {
@@ -1199,6 +1119,95 @@ export function getRouteSeoData(
     };
   }
 
+  // 2K. Dedicated Country-Intent Landing Pages (/from-usa, /from-uk, /from-canada, /from-australia)
+  const COUNTRY_CLUSTER_HREFLANGS: { hreflang: string; path: string }[] = [
+    { hreflang: 'en-US', path: '/from-usa' },
+    { hreflang: 'en-GB', path: '/from-uk' },
+    { hreflang: 'en-CA', path: '/from-canada' },
+    { hreflang: 'en-AU', path: '/from-australia' },
+    { hreflang: 'en', path: '/guide/international-travelers-jawai' },
+    { hreflang: 'x-default', path: '/guide/international-travelers-jawai' },
+  ];
+
+  const matchedCountry = getCountryGuideBySlug(normalized.replace(/^\/+/, ''));
+  if (matchedCountry) {
+    const canonicalPath = `/${matchedCountry.slug}`;
+    return {
+      title: matchedCountry.seoTitle,
+      description: matchedCountry.seoDescription,
+      canonicalPath,
+      ogType: 'article',
+      ogImage: DEFAULT_OG_IMAGE,
+      ogImageAlt: matchedCountry.heroCaption,
+      ogLocale: matchedCountry.ogLocale,
+      hreflangAlternates: COUNTRY_CLUSTER_HREFLANGS,
+      keywords: matchedCountry.seoKeywords.join(', '),
+      robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+      lang: 'en',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'Article',
+            headline: matchedCountry.h1,
+            description: matchedCountry.seoDescription,
+            keywords: matchedCountry.seoKeywords.join(', '),
+            inLanguage: matchedCountry.hreflang,
+            audience: {
+              '@type': 'Audience',
+              audienceType: `Travelers from ${matchedCountry.countryName}`,
+              geographicArea: {
+                '@type': 'Country',
+                name: matchedCountry.countryName,
+              },
+            },
+            datePublished: '2026-12-15',
+            dateModified: matchedCountry.updatedAt,
+            image: buildAbsoluteUrl(cleanOrigin, matchedCountry.heroImage),
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': buildAbsoluteUrl(cleanOrigin, canonicalPath),
+            },
+            author: { '@id': `${cleanOrigin}/#organization` },
+            publisher: { '@id': `${cleanOrigin}/#organization` },
+          },
+          {
+            '@type': 'TouristTrip',
+            name: `${matchedCountry.countryName} to Jawai Leopard Safari & Rajasthan Wildlife Itinerary`,
+            description: matchedCountry.heroSummary,
+            touristType: `International Travelers from ${matchedCountry.countryName}`,
+            itinerary: {
+              '@type': 'ItemList',
+              itemListElement: matchedCountry.sampleTenDayRoute.map((step, idx) => ({
+                '@type': 'ListItem',
+                position: idx + 1,
+                name: `${step.days}: ${step.stops}`,
+                description: step.highlight,
+              })),
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: matchedCountry.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'International Guide', path: '/guide/international-travelers-jawai' },
+            { name: matchedCountry.shortLabel, path: canonicalPath },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
     const rawSlug = normalized.startsWith('/guide/')
@@ -1208,6 +1217,11 @@ export function getRouteSeoData(
     const isValidSlug = normalized === '/guide' || Boolean(getGuideBySlug(rawSlug));
     const canonicalPath = `/guide/${guide.slug}`;
     const imagePath = guide.heroImage || DEFAULT_OG_IMAGE;
+    const guideFaqs = GUIDE_FAQS_BY_SLUG[guide.slug];
+
+    const guideKeywords = guide.seoKeywords?.length
+      ? guide.seoKeywords.join(', ')
+      : `${guide.title}, Jawai, Jawai Dam, Jawai Bandh, Jawai Rajasthan, Jawai travel guide, Bera Jawai, Pali Rajasthan, ${guide.eyebrow}`;
 
     return {
       title: guide.seoTitle,
@@ -1216,11 +1230,13 @@ export function getRouteSeoData(
       ogType: 'article',
       ogImage: DEFAULT_OG_IMAGE,
       ogImageAlt: DEFAULT_OG_IMAGE_ALT,
-      keywords: `${guide.title}, Jawai, Jawai Dam, Jawai Bandh, Jawai Rajasthan, Jawai travel guide, Bera Jawai, Pali Rajasthan, ${guide.eyebrow}, #Jawai, #JawaiDam`,
+      hreflangAlternates:
+        guide.slug === 'international-travelers-jawai' ? COUNTRY_CLUSTER_HREFLANGS : undefined,
+      keywords: guideKeywords,
       robots: isValidSlug
         ? 'index, follow, max-image-preview:large, max-snippet:-1'
         : 'noindex, follow',
-      lang,
+      lang: 'en',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
@@ -1229,10 +1245,12 @@ export function getRouteSeoData(
             '@type': 'Article',
             headline: guide.title,
             description: guide.seoDescription,
+            keywords: guideKeywords,
             inLanguage,
+            audience: INTERNATIONAL_AUDIENCE_NODE,
             articleSection: guide.eyebrow,
             datePublished: '2026-10-15',
-            dateModified: guide.updatedAt || '2026-12-10',
+            dateModified: guide.updatedAt || '2026-12-15',
             wordCount: countWords(guide.sections),
             image: buildAbsoluteUrl(cleanOrigin, imagePath),
             mainEntityOfPage: {
@@ -1251,6 +1269,21 @@ export function getRouteSeoData(
               },
             },
           },
+          ...(guideFaqs
+            ? [
+                {
+                  '@type': 'FAQPage',
+                  mainEntity: guideFaqs.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.question,
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: faq.answer,
+                    },
+                  })),
+                },
+              ]
+            : []),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Tourism Guide', path: '/guide/about-jawai' },
@@ -1348,6 +1381,7 @@ export function getRouteSeoData(
               dateModified: article.updatedAt || article.publishedAt,
               wordCount: countWords(article.body),
               inLanguage,
+              audience: INTERNATIONAL_AUDIENCE_NODE,
               image: buildAbsoluteUrl(cleanOrigin, imagePath),
               mainEntityOfPage: {
                 '@type': 'WebPage',
@@ -1542,10 +1576,42 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
   const publishedArticles = getPublishedArticles(now);
   const latestArticleDate = publishedArticles[0]?.publishedAt || safeToday;
 
+  const countryClusterAlternates: { hreflang: string; path: string }[] = [
+    { hreflang: 'en-US', path: '/from-usa' },
+    { hreflang: 'en-GB', path: '/from-uk' },
+    { hreflang: 'en-CA', path: '/from-canada' },
+    { hreflang: 'en-AU', path: '/from-australia' },
+    { hreflang: 'en', path: '/guide/international-travelers-jawai' },
+    { hreflang: 'x-default', path: '/guide/international-travelers-jawai' },
+  ];
+
   const entries: SitemapEntry[] = [
-    { path: '/', lastmod: latestArticleDate, changefreq: 'weekly', priority: '1.0' },
+    {
+      path: '/',
+      lastmod: latestArticleDate,
+      changefreq: 'weekly',
+      priority: '1.0',
+      image: GENERIC_LANDSCAPE_IMAGES.damHero,
+      imageTitle: 'Jawai Dam and Granite Leopard Hills, Rajasthan, India',
+    },
+    ...COUNTRY_GUIDES.map((c) => ({
+      path: `/${c.slug}`,
+      lastmod: c.updatedAt,
+      changefreq: 'weekly' as const,
+      priority: '0.95',
+      image: c.heroImage,
+      imageTitle: c.h1,
+      hreflangAlternates: countryClusterAlternates,
+    })),
     { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
-    { path: '/gallery', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
+    {
+      path: '/gallery',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
+      imageTitle: 'Jawai Leopard Hills & Wildlife Photo Gallery, Rajasthan',
+    },
     { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
     { path: '/dam-status', lastmod: safeToday, changefreq: 'daily', priority: '0.95' },
     { path: '/trip-pass', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
@@ -1558,12 +1624,25 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     { path: '/list-property', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
   ];
 
+  const PILLAR_GUIDE_SLUGS = new Set([
+    'leopard-safari-guide',
+    'how-to-reach',
+    'jawai-hotels-resorts-stay',
+    'international-travelers-jawai',
+    'jawai-3-day-itinerary',
+    'jawai-wildlife-guide',
+  ]);
+
   for (const guide of TOURISM_GUIDES) {
     entries.push({
       path: `/guide/${guide.slug}`,
-      lastmod: guide.updatedAt || '2026-12-10',
-      changefreq: 'monthly',
-      priority: '0.85',
+      lastmod: guide.updatedAt || '2026-12-15',
+      changefreq: 'weekly',
+      priority: PILLAR_GUIDE_SLUGS.has(guide.slug) ? '0.95' : '0.85',
+      image: guide.heroImage || DEFAULT_OG_IMAGE,
+      imageTitle: guide.title,
+      hreflangAlternates:
+        guide.slug === 'international-travelers-jawai' ? countryClusterAlternates : undefined,
     });
   }
 
@@ -1580,6 +1659,8 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
       lastmod: article.updatedAt || article.publishedAt,
       changefreq: 'monthly',
       priority: '0.8',
+      image: article.image || DEFAULT_OG_IMAGE,
+      imageTitle: article.title,
     });
   }
 
@@ -1598,11 +1679,36 @@ export function buildSitemapXml(origin: string, now: Date = new Date()): string 
   const urlBlocks = entries
     .map((entry) => {
       const loc = escapeXml(buildAbsoluteUrl(origin, entry.path));
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${escapeXml(entry.lastmod)}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`;
+      const alternates = entry.hreflangAlternates
+        ? entry.hreflangAlternates.map(
+            (alt) =>
+              `    <xhtml:link rel="alternate" hreflang="${alt.hreflang}" href="${escapeXml(
+                buildAbsoluteUrl(origin, alt.path)
+              )}" />`
+          )
+        : INTERNATIONAL_HREFLANGS.map(
+            (hl) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${loc}" />`
+          );
+
+      const imageBlock = entry.image
+        ? `\n    <image:image>\n      <image:loc>${escapeXml(
+            buildAbsoluteUrl(origin, entry.image)
+          )}</image:loc>${
+            entry.imageTitle
+              ? `\n      <image:title>${escapeXml(entry.imageTitle)}</image:title>`
+              : ''
+          }\n    </image:image>`
+        : '';
+
+      return `  <url>\n    <loc>${loc}</loc>\n${alternates.join('\n')}${imageBlock}\n    <lastmod>${escapeXml(
+        entry.lastmod
+      )}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${
+        entry.priority
+      }</priority>\n  </url>`;
     })
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlBlocks}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urlBlocks}\n</urlset>\n`;
 }
 
 export function buildRssFeedXml(origin: string, now: Date = new Date()): string {
@@ -1630,11 +1736,11 @@ export function buildRssFeedXml(origin: string, now: Date = new Date()): string 
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     '  <channel>',
-    `    <title>${escapeXml(`${SITE_NAME} – Jawai Weekly Travel Journal`)}</title>`,
+    `    <title>${escapeXml(`${SITE_NAME} – International Jawai Wildlife Travel Journal`)}</title>`,
     `    <link>${escapeXml(`${cleanOrigin}/articles`)}</link>`,
     `    <atom:link href="${escapeXml(`${cleanOrigin}/rss.xml`)}" rel="self" type="application/rss+xml" />`,
-    `    <description>${escapeXml('Weekly original tourism articles, route notes, and open-data guides for Jawai Dam, Bera, and Pali district, Rajasthan.')}</description>`,
-    '    <language>en-in</language>',
+    `    <description>${escapeXml('Original English wildlife safari guides, 3-day itineraries, luxury camp comparisons, and route planning for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai, Rajasthan.')}</description>`,
+    '    <language>en</language>',
     itemsXml,
     '  </channel>',
     '</rss>',
@@ -1645,38 +1751,56 @@ export function buildRssFeedXml(origin: string, now: Date = new Date()): string 
 export function buildSeoHeadHtml(
   pathname: string,
   origin: string,
-  lang: 'en' | 'hi' = 'en',
+  _lang: 'en' | 'hi' = 'en',
   gscToken?: string,
   now: Date = new Date()
 ): string {
-  const seo = getRouteSeoData(pathname, origin, lang, now);
+  const seo = getRouteSeoData(pathname, origin, 'en', now);
   const canonicalUrl = buildAbsoluteUrl(origin, seo.canonicalPath);
   const imageUrl = buildAbsoluteUrl(origin, seo.ogImage);
   const logoUrl = buildAbsoluteUrl(origin, DEFAULT_LOGO_IMAGE);
-  const primaryLocale = seo.lang === 'hi' ? 'hi_IN' : 'en_IN';
-  const altLocale = seo.lang === 'hi' ? 'en_IN' : 'hi_IN';
   const safeJsonLd = JSON.stringify(seo.jsonLd).replace(/</g, '\\u003c');
 
   const articleTags =
     seo.ogType === 'article'
-      ? ['Jawai', 'Jawai Dam', 'Jawai Rajasthan', 'Jawai Leopard Safari', 'Bera Jawai'].map(
+      ? ['Jawai', 'Jawai Dam', 'Jawai Rajasthan', 'Jawai Leopard Safari', 'Bera Jawai', 'India Wildlife Holiday'].map(
           (tag) => `<meta property="article:tag" content="${escapeHtml(tag)}" />`
         )
       : [];
+
+  const hreflangTags = seo.hreflangAlternates
+    ? seo.hreflangAlternates.map(
+        (alt) =>
+          `<link rel="alternate" hreflang="${alt.hreflang}" href="${escapeHtml(
+            buildAbsoluteUrl(origin, alt.path)
+          )}" />`
+      )
+    : INTERNATIONAL_HREFLANGS.map(
+        (hl) => `<link rel="alternate" hreflang="${hl}" href="${escapeHtml(canonicalUrl)}" />`
+      );
+
+  const primaryLocale = seo.ogLocale || 'en_US';
+  const alternateLocales = ['en_US', 'en_GB', 'en_CA', 'en_AU', 'en_NZ'].filter(
+    (loc) => loc !== primaryLocale
+  );
 
   const tags = [
     `<title>${escapeHtml(seo.title)}</title>`,
     `<meta name="description" content="${escapeHtml(seo.description)}" />`,
     `<meta name="keywords" content="${escapeHtml(seo.keywords)}" />`,
     `<meta name="robots" content="${escapeHtml(seo.robots)}" />`,
+    `<meta name="distribution" content="global" />`,
     ...(gscToken
       ? [`<meta name="google-site-verification" content="${escapeHtml(gscToken)}" />`]
       : []),
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+    ...hreflangTags,
     `<meta property="og:type" content="${escapeHtml(seo.ogType)}" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE_NAME)}" />`,
-    `<meta property="og:locale" content="${primaryLocale}" />`,
-    `<meta property="og:locale:alternate" content="${altLocale}" />`,
+    `<meta property="og:locale" content="${escapeHtml(primaryLocale)}" />`,
+    ...alternateLocales.map(
+      (loc) => `<meta property="og:locale:alternate" content="${loc}" />`
+    ),
     `<meta property="og:title" content="${escapeHtml(seo.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(seo.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
@@ -1715,6 +1839,10 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
 
   const navLinks = [
     '<a href="/">Home</a>',
+    '<a href="/from-usa">From USA</a>',
+    '<a href="/from-uk">From UK</a>',
+    '<a href="/from-canada">From Canada</a>',
+    '<a href="/from-australia">From Australia</a>',
     '<a href="/map">Live Map</a>',
     '<a href="/gallery">Gallery</a>',
     '<a href="/explore">Trip Planner</a>',
@@ -1753,12 +1881,12 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     ).join('');
 
     innerHtml = `
-      <h1>Discover Jawai – Jawai Leopard Safari, Bera Leopard Hills, Luxury Camps &amp; Live Travel Map</h1>
-      <p>Interactive OpenStreetMap travel map, Rajasthan map, village map, and camping map for Jawai, Jawai Bandh, Jawai Dam, and Bera in Pali district. Plan where to see leopards in India, compare Jawai vs Ranthambore, build an off-the-beaten-path Udaipur to Jodhpur stopover itinerary, explore luxury tented camps in Rajasthan and boutique SUJAN Jawai alternatives, learn about Rabari tribe leopard coexistence, check winter flamingos and Jawai Dam birding, and find nearby resorts, local 4x4 Gypsy drivers, Jawai station (JWB), and live weather.</p>
-      <h2>Explore Jawai Tourism Guide</h2><ul>${guidesList}</ul>
-      <h2>Popular Villages Around Jawai Dam (Village Map)</h2><ul>${villagesList}</ul>
-      <h2>International &amp; Weekly Jawai Travel Articles</h2><ul>${articlesList}</ul>
-      <h2>Frequently Asked Questions About Jawai</h2><dl>${faqList}</dl>
+      <h1>Jawai Travel Guide – India Leopard Safari, Luxury Tented Camps &amp; Live Map</h1>
+      <p>Independent English travel guide to Jawai, Rajasthan built for international travelers from the USA, UK, Canada, Australia, and Europe. Plan private 4x4 leopard safaris in Bera granite hills, compare luxury tented camps and boutique resorts, estimate your trip budget in USD, GBP, CAD, AUD, or EUR, check live °F/°C weather, and map an effortless Udaipur-to-Jodhpur Rajasthan wildlife holiday.</p>
+      <h2>International Jawai Travel Guide Chapters</h2><ul>${guidesList}</ul>
+      <h2>Villages &amp; Safari Zones Around Jawai Dam</h2><ul>${villagesList}</ul>
+      <h2>International Wildlife &amp; Itinerary Articles</h2><ul>${articlesList}</ul>
+      <h2>Frequently Asked Questions for International Visitors</h2><dl>${faqList}</dl>
     `;
   } else if (normalized === '/map') {
     innerHtml = `
@@ -1776,8 +1904,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     `;
   } else if (normalized === '/explore') {
     innerHtml = `
-      <h1>Jawai Travel Planner, Travel Itinerary, Train Map &amp; Live Map Weather</h1>
-      <p>Free planner travel toolkit for Jawai, Rajasthan: customize a 1 to 4 day travel itinerary, estimate INR stay and safari budgets, view the 12-month season calendar, explore the railway map and train map for the nearest railway station (Falna FA, Jawai Bandh JWB, Mori Bera MOI), check live map weather and golden hour, track 12 wildlife species, and plan road routes.</p>
+      <h1>Jawai Travel Planner, 3-Day Itinerary, USD/GBP Budget &amp; Live Weather</h1>
+      <p>Free international trip planning toolkit for Jawai, Rajasthan: customize a 1 to 4 day wildlife itinerary, estimate stay, private 4x4 safari, and airport transfer budgets in USD, GBP, CAD, AUD, or EUR, view the 12-month safari calendar, explore Udaipur/Jodhpur flight and express rail connections, check live °F/°C weather and golden hour, and track 12 wildlife species.</p>
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `
@@ -1829,6 +1957,46 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <p>Connect directly by phone or WhatsApp with local 4x4 Gypsy drivers, Thar operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna—zero commission, no middlemen.</p>
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
+  } else if (normalized === '/day-trips') {
+    innerHtml = `
+      <h1>Ranakpur Jain Temple, Kumbhalgarh Fort &amp; Day Trips From Jawai, Rajasthan</h1>
+      <p>Plan scenic 1-day heritage excursions from Jawai Leopard Hills and Bera: visit the 15th-century marble Ranakpur Jain Temple (~45 km / 1 hr), UNESCO-listed Kumbhalgarh Fort (~80 km / 2 hrs), Devgiri Mata hill cave shrine, Kambeshwar Mahadev, Parshuram Mahadev, and Narlai heritage village.</p>
+    `;
+  } else if (normalized === '/essentials') {
+    innerHtml = `
+      <h1>Jawai Travel Essentials: Packing Checklist, ATMs, Fuel &amp; Wildlife Photography Settings</h1>
+      <p>Practical preparation guide for international travelers visiting Jawai, Rajasthan: nearest ATMs, pharmacies, hospitals, and fuel stations in Sumerpur (~10 km) and Falna, seasonal winter/summer safari packing checklist, and telephoto camera lens settings for wild leopard photography.</p>
+    `;
+  } else if (normalized === '/reviews') {
+    innerHtml = `
+      <h1>Jawai Traveler Reviews, Leopard Safari Experiences &amp; Verified Visitor Photos</h1>
+      <p>Read verified visitor stories, honest Jawai leopard safari tips, luxury camp reflections, and real traveler photographs from Jawai Dam and Bera granite hills in Rajasthan, India.</p>
+    `;
+  } else if (getCountryGuideBySlug(normalized.replace(/^\/+/, ''))) {
+    const country = getCountryGuideBySlug(normalized.replace(/^\/+/, ''))!;
+    const routeList = country.sampleTenDayRoute
+      .map((r) => `<li><strong>${escapeHtml(r.days)} — ${escapeHtml(r.stops)}:</strong> ${escapeHtml(r.highlight)}</li>`)
+      .join('');
+    const budgetList = country.budgetBands
+      .map((b) => `<li><strong>${escapeHtml(b.tier)}:</strong> ${escapeHtml(b.threeDayTotal)} (${escapeHtml(b.nightlyRange)})</li>`)
+      .join('');
+    const faqHtml = country.faqs
+      .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+      .join('');
+    innerHtml = `
+      <article>
+        <h1>${escapeHtml(country.h1)}</h1>
+        <p>${escapeHtml(country.heroSummary)}</p>
+        <h2>Flights &amp; Airport Transfers from ${escapeHtml(country.countryName)}</h2>
+        <p>${escapeHtml(country.flightHubs.departureCities)} → ${escapeHtml(country.flightHubs.internationalHubs)} → ${escapeHtml(country.flightHubs.domesticHop)}. ${escapeHtml(country.flightHubs.privateTransfer)}.</p>
+        <h2>Trip Budgets in ${escapeHtml(country.currencyCode)}</h2>
+        <ul>${budgetList}</ul>
+        <h2>Recommended Rajasthan &amp; Jawai Itinerary</h2>
+        <ul>${routeList}</ul>
+        <h2>Frequently Asked Questions (${escapeHtml(country.countryName)} Travelers)</h2>
+        <dl>${faqHtml}</dl>
+      </article>
+    `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);
     const guide = getGuideBySlug(slug) ?? TOURISM_GUIDES[0];
@@ -1842,7 +2010,13 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
           }</section>`
       )
       .join('');
-    innerHtml = `<article><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.summary)}</p>${sectionsHtml}</article>`;
+    const guideFaqs = GUIDE_FAQS_BY_SLUG[guide.slug];
+    const faqHtml = guideFaqs
+      ? `<section><h2>Frequently Asked Questions</h2><dl>${guideFaqs
+          .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+          .join('')}</dl></section>`
+      : '';
+    innerHtml = `<article><h1>${escapeHtml(guide.title)}</h1><p>${escapeHtml(guide.summary)}</p>${sectionsHtml}${faqHtml}</article>`;
   } else if (normalized === '/articles') {
     const listHtml = getPublishedArticles(now)
       .map(
