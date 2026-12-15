@@ -27,7 +27,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <a
               href="/"
               onClick={(e) => handleLink(e, '/')}
-              className="inline-flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-[#FDFCF9]"
+              className="group inline-flex items-center gap-2.5 font-serif text-xl font-semibold tracking-tight text-[#FDFCF9] hover:text-[#D6A461] transition-colors"
             >
               <img
                 src="/logo-64.png"
@@ -35,7 +35,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 width={32}
                 height={32}
                 loading="lazy"
-                className="w-8 h-8 rounded-full object-cover border border-[#D6A461]/40 shrink-0"
+                className="w-8 h-8 rounded-full object-cover border border-[#D6A461]/40 group-hover:border-[#D6A461] transition-colors shrink-0"
               />
               <span>JAWAI CONNECT</span>
             </a>
@@ -51,7 +51,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow JAWAI CONNECT on Instagram"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#2E3330] bg-[#242826] px-3.5 py-2 text-xs font-medium text-[#FDFCF9] hover:border-[#D6A461] hover:text-[#D6A461] transition-colors"
+                className="jc-btn-hover inline-flex items-center gap-2 rounded-lg border border-[#2E3330] bg-[#242826] px-3.5 py-2 text-xs font-medium text-[#FDFCF9] hover:border-[#D6A461] hover:bg-[#2C312E] hover:text-[#D6A461]"
               >
                 <svg
                   className="w-4 h-4 shrink-0"
@@ -74,7 +74,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Follow JAWAI CONNECT on Facebook"
-                className="inline-flex items-center gap-2 rounded-lg border border-[#2E3330] bg-[#242826] px-3.5 py-2 text-xs font-medium text-[#FDFCF9] hover:border-[#D6A461] hover:text-[#D6A461] transition-colors"
+                className="jc-btn-hover inline-flex items-center gap-2 rounded-lg border border-[#2E3330] bg-[#242826] px-3.5 py-2 text-xs font-medium text-[#FDFCF9] hover:border-[#D6A461] hover:bg-[#2C312E] hover:text-[#D6A461]"
               >
                 <svg
                   className="w-4 h-4 shrink-0"
@@ -104,7 +104,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                   <a
                     href={`/guide/${guide.slug}`}
                     onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
-                    className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                    className="jc-footer-link hover:underline"
                   >
                     {guide.title}
                   </a>
@@ -127,7 +127,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                       e.preventDefault();
                       onExploreVillage(village);
                     }}
-                    className="hover:text-[#FDFCF9] hover:underline transition-colors text-left inline-block"
+                    className="jc-footer-link hover:underline text-left"
                   >
                     {village.name}
                   </a>
@@ -146,7 +146,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/list-property"
                   onClick={(e) => handleLink(e, '/list-property')}
-                  className="text-[#D6A461] font-medium hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link text-[#D6A461] font-medium hover:underline"
                 >
                   {t.footer.listProperty}
                 </a>
@@ -155,7 +155,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/about"
                   onClick={(e) => handleLink(e, '/about')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.about}
                 </a>
@@ -164,7 +164,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/contact"
                   onClick={(e) => handleLink(e, '/contact')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.contactCorrections}
                 </a>
@@ -173,7 +173,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/privacy"
                   onClick={(e) => handleLink(e, '/privacy')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.privacy}
                 </a>
@@ -182,7 +182,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/disclaimer"
                   onClick={(e) => handleLink(e, '/disclaimer')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.disclaimer}
                 </a>
@@ -191,7 +191,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/gallery"
                   onClick={(e) => handleLink(e, '/gallery')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.photoGallery}
                 </a>
@@ -200,7 +200,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/explore"
                   onClick={(e) => handleLink(e, '/explore')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.tripPlanner}
                 </a>
@@ -209,7 +209,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/dam-status"
                   onClick={(e) => handleLink(e, '/dam-status')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.damStatus}
                 </a>
@@ -218,7 +218,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/sightings"
                   onClick={(e) => handleLink(e, '/sightings')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.sightings}
                 </a>
@@ -227,7 +227,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/drivers"
                   onClick={(e) => handleLink(e, '/drivers')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.localDrivers}
                 </a>
@@ -236,7 +236,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/trip-pass"
                   onClick={(e) => handleLink(e, '/trip-pass')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.tripPass}
                 </a>
@@ -245,7 +245,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/rabari-heritage"
                   onClick={(e) => handleLink(e, '/rabari-heritage')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.rabariHeritage}
                 </a>
@@ -254,7 +254,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/day-trips"
                   onClick={(e) => handleLink(e, '/day-trips')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.dayTrips}
                 </a>
@@ -263,7 +263,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/essentials"
                   onClick={(e) => handleLink(e, '/essentials')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.essentials}
                 </a>
@@ -272,7 +272,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/reviews"
                   onClick={(e) => handleLink(e, '/reviews')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.reviews}
                 </a>
@@ -281,7 +281,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 <a
                   href="/articles"
                   onClick={(e) => handleLink(e, '/articles')}
-                  className="hover:text-[#FDFCF9] hover:underline transition-colors"
+                  className="jc-footer-link hover:underline"
                 >
                   {t.footer.travelArticles}
                 </a>
@@ -303,7 +303,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               key={edition.path}
               href={edition.path}
               onClick={(e) => handleLink(e, edition.path)}
-              className="text-[#D6A461] hover:text-[#FDFCF9] hover:underline transition-colors whitespace-nowrap"
+              className="jc-footer-link text-[#D6A461] hover:underline whitespace-nowrap"
             >
               {edition.label}
             </a>
@@ -318,7 +318,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               key={item.tag}
               href={item.path}
               onClick={(e) => handleLink(e, item.path)}
-              className="hover:text-[#FDFCF9] hover:underline transition-colors whitespace-nowrap"
+              className="jc-footer-link hover:underline whitespace-nowrap"
             >
               {item.tag}
             </a>

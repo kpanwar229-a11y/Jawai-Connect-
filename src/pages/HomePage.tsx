@@ -279,14 +279,14 @@ export function HomePage({
                   <button
                     type="submit"
                     disabled={heroSearching}
-                    className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap cursor-pointer flex-1 sm:flex-none"
+                    className="jc-btn-hover h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap cursor-pointer flex-1 sm:flex-none"
                   >
                     {heroSearching ? t.hero.searching : t.hero.searchBtn}
                   </button>
                   <button
                     type="button"
                     onClick={onFindHotelsNearMe}
-                    className="h-11 px-4 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-sm font-medium hover:bg-[#DCE7E0] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
+                    className="jc-btn-hover h-11 px-4 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-sm font-medium hover:bg-[#DCE7E0] hover:border-[#1C3B2E]/60 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
                   >
                     <LocateFixed className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{t.hero.findNearMe}</span>
@@ -306,14 +306,14 @@ export function HomePage({
             {/* Right Column: Generic Regional Landscape Hero */}
             <div className="lg:col-span-6 flex">
               <div className="w-full flex flex-col justify-between">
-                <div className="relative flex-1 min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#E8EFEA]">
+                <div className="group relative flex-1 min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#E8EFEA]">
                   <img
                     src={GENERIC_LANDSCAPE_IMAGES.damHero}
                     alt="Generic sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan"
                     fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className="jc-img-zoom w-full h-full object-cover"
                   />
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/35 to-transparent p-5">
                     <p className="text-xs text-[#EFEAE0]/90 font-mono tabular-nums">
@@ -359,10 +359,10 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate(country.path);
                   }}
-                  className="inline-flex items-center justify-between gap-1.5 px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap"
+                  className="group jc-btn-hover inline-flex items-center justify-between gap-1.5 px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] whitespace-nowrap"
                 >
                   <span>{country.label}</span>
-                  <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                  <ArrowRight className="jc-arrow w-3 h-3 shrink-0" aria-hidden="true" />
                 </a>
               ))}
             </div>
@@ -385,10 +385,10 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate(item.path);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors whitespace-nowrap"
+                className="group jc-chip-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] whitespace-nowrap"
               >
                 <span>{item.label}</span>
-                <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
+                <ArrowRight className="jc-arrow w-3 h-3 shrink-0" aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -416,10 +416,10 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/map');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             <span>{t.categories.openFullMap}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -431,9 +431,9 @@ export function HomePage({
                 key={category.id}
                 type="button"
                 onClick={() => onExploreCategory(category.id)}
-                className="group text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors cursor-pointer flex items-start gap-4"
+                className="group jc-card-hover text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 cursor-pointer flex items-start gap-4"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#EFEAE0] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center shrink-0 transition-colors">
+                <div className="w-12 h-12 rounded-xl bg-[#EFEAE0] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center shrink-0 transition-colors duration-200">
                   <CategoryIcon category={category.id} className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -442,7 +442,7 @@ export function HomePage({
                       {locCat.shortLabel}
                     </h3>
                     <ArrowRight
-                      className="w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] group-hover:translate-x-0.5 transition-transform shrink-0"
+                      className="jc-arrow w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] shrink-0"
                       aria-hidden="true"
                     />
                   </div>
@@ -486,10 +486,10 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/explore');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
             <span>{lang === 'hi' ? 'सभी 8 टूल्स खोलें' : 'Open all 8 tools'}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -569,10 +569,10 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate(`/explore?tab=${tool.tab}`);
                 }}
-                className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors flex flex-col justify-between gap-4"
+                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#E8EFEA] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center transition-colors">
+                  <div className="w-10 h-10 rounded-lg bg-[#E8EFEA] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center transition-colors duration-200">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
@@ -584,7 +584,7 @@ export function HomePage({
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
                   <span>{lang === 'hi' ? 'खोलें' : 'Explore'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>
             );
@@ -700,7 +700,7 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate(card.path);
                 }}
-                className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 hover:border-[#1C3B2E] transition-colors flex flex-col justify-between gap-4"
+                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -718,7 +718,7 @@ export function HomePage({
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
                   <span>{lang === 'hi' ? 'गाइड खोलें' : 'Open Guide'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>
             );
@@ -785,7 +785,7 @@ export function HomePage({
               <button
                 type="button"
                 onClick={() => setShouldLoadMap(true)}
-                className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
+                className="jc-btn-hover h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] cursor-pointer"
               >
                 {lang === 'hi' ? 'लाइव मैप अभी खोलें' : 'Load Live Map Now'}
               </button>
@@ -820,10 +820,10 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/guide/about-jawai');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
             <span>{t.guideSection.readAll}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -832,7 +832,7 @@ export function HomePage({
           {(() => {
             const leadGuide = getLocalizedGuide(TOURISM_GUIDES[0], lang);
             return (
-              <article className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+              <article className="group jc-card-hover lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
                 <LandscapeFigure
                   src={GENERIC_LANDSCAPE_IMAGES.graniteHills}
                   alt={
@@ -841,7 +841,7 @@ export function HomePage({
                       : 'Generic granite boulder hills and unpaved track in Jawai, Rajasthan'
                   }
                   aspectClass="aspect-[4/3]"
-                  className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
+                  className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9] [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.03]"
                 />
                 <div className="p-6 space-y-3">
                   <div className="text-xs text-[#4C524E]">
@@ -856,7 +856,7 @@ export function HomePage({
                         e.preventDefault();
                         onNavigate(`/guide/${leadGuide.slug}`);
                       }}
-                      className="hover:text-[#1C3B2E] transition-colors"
+                      className="group-hover:text-[#1C3B2E] transition-colors"
                     >
                       {leadGuide.title}
                     </a>
@@ -873,7 +873,7 @@ export function HomePage({
                     className="pt-1 inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
                   >
                     <span>{t.guideSection.readGuide}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -881,7 +881,7 @@ export function HomePage({
           })()}
 
           {/* Remaining Core Jawai Chapters in Clean Editorial Index */}
-          <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+          <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
             {TOURISM_GUIDES.slice(1)
               .filter(
                 (rawGuide) =>
@@ -892,7 +892,7 @@ export function HomePage({
                 return (
                   <div
                     key={guide.slug}
-                    className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/70 transition-colors"
+                    className="group p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/80 transition-colors"
                   >
                     <div className="space-y-1 max-w-xl">
                       <div className="text-xs text-[#4C524E]">
@@ -908,7 +908,7 @@ export function HomePage({
                             e.preventDefault();
                             onNavigate(`/guide/${guide.slug}`);
                           }}
-                          className="hover:text-[#1C3B2E] transition-colors"
+                          className="group-hover:text-[#1C3B2E] transition-colors"
                         >
                           {guide.title}
                         </a>
@@ -925,7 +925,7 @@ export function HomePage({
                       className="shrink-0 inline-flex items-center gap-1 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-center"
                     >
                       <span>{t.guideSection.read}</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
                 );
@@ -961,10 +961,10 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/guide/rajasthan-10-day-itinerary-jawai');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
             <span>Start 10-Day Route</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -974,7 +974,7 @@ export function HomePage({
           ).map((guide) => (
             <article
               key={guide.slug}
-              className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/50 transition-colors"
+              className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
             >
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
@@ -988,7 +988,7 @@ export function HomePage({
                       e.preventDefault();
                       onNavigate(`/guide/${guide.slug}`);
                     }}
-                    className="hover:text-[#1C3B2E] transition-colors"
+                    className="group-hover:text-[#1C3B2E] transition-colors"
                   >
                     {guide.title}
                   </a>
@@ -1006,10 +1006,10 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate(`/guide/${guide.slug}`);
                   }}
-                  className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] hover:underline whitespace-nowrap"
+                  className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline whitespace-nowrap"
                 >
                   <span>Read Guide</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -1044,7 +1044,7 @@ export function HomePage({
               return (
                 <div
                   key={village.slug}
-                  className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 p-5 flex flex-col justify-between gap-4"
+                  className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 hover:bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
@@ -1056,7 +1056,7 @@ export function HomePage({
                       </span>
                       <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
                     </div>
-                    <h3 className="font-serif text-xl font-medium text-[#1A1D1B] mt-1.5">
+                    <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1.5">
                       {locVillage?.name ?? village.name}
                     </h3>
                     <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
@@ -1074,7 +1074,7 @@ export function HomePage({
                         e.preventDefault();
                         onExploreVillage(village);
                       }}
-                      className="text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+                      className="text-xs font-medium text-[#1C3B2E] group-hover:underline whitespace-nowrap"
                     >
                       {t.villagesSection.exploreOnMap}
                     </a>
@@ -1111,14 +1111,14 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/gallery');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
             <span>
               {lang === 'hi'
                 ? `सभी ${JAWAI_GALLERY_PHOTOS.length} फ़ोटो देखें`
                 : `View all ${JAWAI_GALLERY_PHOTOS.length} photos`}
             </span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -1133,14 +1133,14 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate('/gallery');
                 }}
-                className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0] block"
+                className="group jc-card-hover relative aspect-[4/3] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0] block"
               >
                 <img
                   src={photo.src}
                   alt={lang === 'hi' ? photo.titleHi : photo.titleEn}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                  className="jc-img-zoom w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/85 via-[#1A1D1B]/35 to-transparent p-4">
                   <p className="text-[11px] text-[#D6A461] font-medium">
@@ -1176,10 +1176,10 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/articles');
             }}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
             <span>{t.articlesSection.viewAll}</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
@@ -1191,7 +1191,7 @@ export function HomePage({
               return (
                 <article
                   key={article.slug}
-                  className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4 hover:border-[#1C3B2E]/60 transition-colors"
+                  className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
                 >
                 <div className="space-y-2.5">
                   <div className="text-xs text-[#4C524E]">
@@ -1208,7 +1208,7 @@ export function HomePage({
                       e.preventDefault();
                       onNavigate(`/articles/${article.slug}`);
                     }}
-                    className="hover:text-[#1C3B2E] transition-colors"
+                    className="group-hover:text-[#1C3B2E] transition-colors"
                   >
                     {article.title}
                   </a>
@@ -1223,10 +1223,10 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate(`/articles/${article.slug}`);
                   }}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] group-hover:underline"
                 >
                   <span>{t.articlesSection.readArticle}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                 </a>
               </div>
             </article>
@@ -1253,13 +1253,13 @@ export function HomePage({
             </h2>
           </div>
 
-          <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
+          <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
             {HOME_FAQS.map((faq, idx) => (
-              <details key={idx} className="group p-5">
-                <summary className="flex items-center justify-between gap-4 list-none cursor-pointer font-serif text-base sm:text-lg font-medium text-[#1A1D1B] hover:text-[#1C3B2E] transition-colors">
+              <details key={idx} className="group p-5 hover:bg-[#F7F4EE]/70 transition-colors">
+                <summary className="flex items-center justify-between gap-4 list-none cursor-pointer font-serif text-base sm:text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
                   <span>{lang === 'hi' ? faq.questionHi : faq.questionEn}</span>
                   <ChevronDown
-                    className="w-4 h-4 text-[#4C524E] shrink-0 transition-transform group-open:rotate-180"
+                    className="w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] shrink-0 transition-transform duration-200 group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
@@ -1330,12 +1330,12 @@ export function HomePage({
                       e.preventDefault();
                       onNavigate('/list-property');
                     }}
-                    className="h-11 px-5 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-sm font-semibold hover:bg-[#EFEAE0] inline-flex items-center gap-2 whitespace-nowrap transition-colors"
+                    className="group jc-btn-hover h-11 px-5 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-sm font-semibold hover:bg-[#EFEAE0] inline-flex items-center gap-2 whitespace-nowrap"
                   >
                     <span>
                       {lang === 'hi' ? 'अपनी प्रॉपर्टी फ्री लिस्ट करें' : 'List Your Property Free'}
                     </span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                   </a>
                   <a
                     href="/map"
@@ -1343,7 +1343,7 @@ export function HomePage({
                       e.preventDefault();
                       onNavigate('/map');
                     }}
-                    className="h-11 px-4 rounded-lg border border-[#FDFCF9]/30 text-[#FDFCF9] text-sm font-medium hover:bg-[#FDFCF9]/10 inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                    className="jc-btn-hover h-11 px-4 rounded-lg border border-[#FDFCF9]/30 text-[#FDFCF9] text-sm font-medium hover:bg-[#FDFCF9]/12 hover:border-[#FDFCF9]/60 inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
                     <span>{lang === 'hi' ? 'मैप पर अपनी लिस्टिंग खोजें' : 'Find & Claim on Map'}</span>
                   </a>
@@ -1358,7 +1358,7 @@ export function HomePage({
                     e.preventDefault();
                     onNavigate('/list-property');
                   }}
-                  className="block rounded-xl border border-[#DDD6C9]/30 bg-[#FDFCF9] text-[#1A1D1B] overflow-hidden hover:border-[#D6A461] transition-colors"
+                  className="group jc-card-hover block rounded-xl border border-[#DDD6C9]/30 bg-[#FDFCF9] text-[#1A1D1B] overflow-hidden hover:border-[#D6A461]"
                 >
                   <div className="px-4 py-2 bg-[#EFEAE0] border-b border-[#DDD6C9] flex items-center justify-between text-[11px] font-medium text-[#1C3B2E]">
                     <span>
@@ -1375,7 +1375,7 @@ export function HomePage({
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover"
+                      className="jc-img-zoom w-full h-full object-cover"
                     />
                   </div>
                   <div className="p-4 space-y-2">
@@ -1387,7 +1387,7 @@ export function HomePage({
                       <span aria-hidden="true">·</span>
                       <span>{lang === 'hi' ? 'बेरा / जवाई बांध' : 'Bera · Jawai Bandh'}</span>
                     </div>
-                    <p className="font-serif text-lg font-medium text-[#1A1D1B]">
+                    <p className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
                       {lang === 'hi'
                         ? 'आपका होटल / लेपर्ड कैंप (उदाहरण)'
                         : 'Your Resort or Leopard Camp (Sample)'}
@@ -1399,7 +1399,7 @@ export function HomePage({
                       </span>
                       <span className="inline-flex items-center gap-1 underline">
                         {lang === 'hi' ? 'अभी जुड़ें' : 'Claim Spot'}
-                        <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                        <ArrowRight className="jc-arrow w-3 h-3" aria-hidden="true" />
                       </span>
                     </div>
                   </div>
@@ -1434,7 +1434,7 @@ export function HomePage({
               e.preventDefault();
               onNavigate('/contact');
             }}
-            className="px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 self-start lg:self-center"
+            className="jc-btn-hover px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap shrink-0 self-start lg:self-center"
           >
             {t.transparencyCallout.cta}
           </a>

@@ -65,10 +65,10 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               href={`/${item.slug}`}
               onClick={(e) => handleLink(e, `/${item.slug}`)}
               aria-current={active ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
                 active
-                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                  : 'bg-[#F7F4EE] text-[#4C524E] hover:text-[#1C3B2E] border border-[#DDD6C9]'
+                  ? 'bg-[#1C3B2E] text-[#FDFCF9] transition-colors'
+                  : 'jc-chip-hover bg-[#F7F4EE] text-[#4C524E] border border-[#DDD6C9]'
               }`}
             >
               {item.shortLabel} ({item.currencyCode})
@@ -112,7 +112,7 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               <a
                 key={anchor.id}
                 href={`#${anchor.id}`}
-                className="px-2.5 py-1 rounded-md border border-[#DDD6C9] bg-[#FDFCF9] text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+                className="jc-chip-hover px-2.5 py-1 rounded-md border border-[#DDD6C9] bg-[#FDFCF9] text-[#1C3B2E]"
               >
                 {anchor.label}
               </a>
@@ -189,7 +189,7 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
             {guide.budgetBands.map((band) => (
               <div
                 key={band.tier}
-                className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3"
+                className="jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-2">
                   <p className="text-xs font-semibold uppercase tracking-wide text-[#1C3B2E]">
@@ -210,15 +210,15 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
             <a
               href="/explore?tab=budget"
               onClick={(e) => handleLink(e, '/explore?tab=budget')}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] transition-colors"
+              className="group jc-btn-hover inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E]"
             >
               <span>Open Interactive {guide.currencyCode} Budget Calculator</span>
-              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
             </a>
             <a
               href="/guide/jawai-hotels-resorts-stay"
               onClick={(e) => handleLink(e, '/guide/jawai-hotels-resorts-stay')}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#1C3B2E]/30 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E] transition-colors"
+              className="jc-btn-hover inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-[#1C3B2E]/30 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E]"
             >
               <span>Compare Luxury Camps &amp; Boutique Resorts</span>
             </a>
@@ -271,7 +271,7 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {guide.bestWindows.map((w) => (
-              <div key={w.season} className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-2">
+              <div key={w.season} className="jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-2">
                 <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">{w.season}</h3>
                 <p className="text-xs font-medium text-[#1C3B2E]">{w.weather}</p>
                 <p className="text-sm text-[#4C524E] leading-relaxed">{w.whyItFits}</p>
@@ -292,7 +292,7 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
             {guide.sampleTenDayRoute.map((step) => (
               <div
                 key={step.days}
-                className="p-4 sm:px-5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline"
+                className="p-4 sm:px-5 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-4 items-baseline hover:bg-[#F7F4EE]/70 transition-colors"
               >
                 <span className="sm:col-span-2 text-xs font-mono font-semibold text-[#1C3B2E]">
                   {step.days}
@@ -310,10 +310,10 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
             <a
               href="/guide/jawai-3-day-itinerary"
               onClick={(e) => handleLink(e, '/guide/jawai-3-day-itinerary')}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
             >
               <span>Read Detailed Jawai 3-Day Itinerary</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
             </a>
             <span className="text-[#DDD6C9]" aria-hidden="true">|</span>
             <a
@@ -339,9 +339,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               <details
                 key={faq.question}
                 open
-                className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5"
+                className="group jc-faq-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5"
               >
-                <summary className="cursor-pointer list-none font-serif text-lg font-medium text-[#1A1D1B] flex items-center justify-between gap-4">
+                <summary className="cursor-pointer list-none font-serif text-lg font-medium text-[#1A1D1B] hover:text-[#1C3B2E] transition-colors flex items-center justify-between gap-4">
                   <span>{faq.question}</span>
                 </summary>
                 <p className="mt-2.5 text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
@@ -368,10 +368,10 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
                 key={item.path}
                 href={item.path}
                 onClick={(e) => handleLink(e, item.path)}
-                className="rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] px-4 py-3 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors flex items-center justify-between gap-2"
+                className="group jc-card-hover rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] px-4 py-3 text-xs font-medium text-[#1C3B2E] flex items-center justify-between gap-2"
               >
                 <span>{item.label}</span>
-                <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <ArrowRight className="jc-arrow w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               </a>
             ))}
           </div>

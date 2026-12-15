@@ -53,14 +53,14 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+          className="group inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] hover:text-[#274E3E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
         >
           <img
             src="/logo-64.png"
             alt=""
             width={30}
             height={30}
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-[#1C3B2E]/20 shrink-0"
+            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-[#1C3B2E]/20 group-hover:border-[#1C3B2E]/60 transition-colors shrink-0"
           />
           <span>JAWAI CONNECT</span>
         </a>
@@ -78,10 +78,10 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                 href={link.path}
                 onClick={(e) => handleLinkClick(e, link.path)}
                 aria-current={active ? 'page' : undefined}
-                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors ${
+                className={`jc-nav-link whitespace-nowrap shrink-0 py-1 ${
                   active
-                    ? 'text-[#1C3B2E] border-[#1C3B2E]'
-                    : 'border-transparent hover:text-[#1A1D1B] hover:border-[#DDD6C9]'
+                    ? 'text-[#1C3B2E]'
+                    : 'hover:text-[#1C3B2E]'
                 }`}
               >
                 {link.label}
@@ -95,7 +95,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
           <button
             type="button"
             onClick={() => onNavigate('/map')}
-            className="hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="jc-btn-hover hidden lg:inline-flex items-center justify-center px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap shrink-0 cursor-pointer"
           >
             {t.nav.exploreMap}
           </button>
@@ -105,7 +105,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] cursor-pointer"
+            className="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] hover:border-[#1C3B2E] hover:bg-[#EFEAE0] transition-colors cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -157,7 +157,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
                     className={`px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
                       active
                         ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                        : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9]'
+                        : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9] hover:border-[#1C3B2E] hover:bg-[#E8EFEA]'
                     }`}
                   >
                     {edition.label}

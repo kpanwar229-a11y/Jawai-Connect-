@@ -112,9 +112,9 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             e.preventDefault();
             onNavigate('/articles');
           }}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline mb-8"
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline mb-8"
         >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+          <ArrowLeft className="jc-arrow-left w-4 h-4" aria-hidden="true" />
           <span>{t.articlesSection.allArticles}</span>
         </a>
 
@@ -207,7 +207,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                     e.preventDefault();
                     onNavigate(`/guide/${relatedGuide.slug}`);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#1C3B2E]/30 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E] transition-colors whitespace-nowrap"
+                  className="jc-btn-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#1C3B2E]/30 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E] whitespace-nowrap"
                 >
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>{lang === 'hi' ? 'गाइड पढ़ें' : 'Read Guide'}</span>
@@ -219,7 +219,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   e.preventDefault();
                   onNavigate('/map');
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] transition-colors whitespace-nowrap"
+                className="jc-btn-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] whitespace-nowrap"
               >
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{t.nav.openLiveMap}</span>
@@ -244,7 +244,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                     e.preventDefault();
                     onNavigate(hub.path);
                   }}
-                  className="group rounded-lg border border-[#DDD6C9] bg-[#FAF7F2] px-4 py-3 hover:border-[#1C3B2E] transition-colors block"
+                  className="group jc-card-hover rounded-lg border border-[#DDD6C9] bg-[#FAF7F2] hover:bg-[#FDFCF9] px-4 py-3 block"
                 >
                   <p className="text-sm font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
                     {hub.label}
@@ -269,7 +269,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   e.preventDefault();
                   onNavigate(`/articles/${item.slug}`);
                 }}
-                className="text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 hover:border-[#1C3B2E] transition-colors block"
+                className="group jc-card-hover text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 block"
               >
                 <p className="text-xs text-[#4C524E]">
                   {item.topic} ·{' '}
@@ -277,7 +277,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                     {formatEditorialDate(item.publishedAt)}
                   </time>
                 </p>
-                <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-1">
+                <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1">
                   {item.title}
                 </h3>
               </a>
@@ -353,7 +353,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
         {publishedArticles.map((item) => (
           <article
             key={item.slug}
-            className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col justify-between"
+            className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col justify-between"
           >
             <div>
               {item.image && (
@@ -361,7 +361,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   src={item.image}
                   alt={`${item.title} — ${lang === 'hi' ? 'जवाई का क्षेत्रीय दृश्य' : 'generic regional Jawai landscape'}`}
                   aspectClass="aspect-[16/9]"
-                  className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9]"
+                  className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9] [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.03]"
                 />
               )}
               <div className="p-6 space-y-2.5">
@@ -381,7 +381,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                       e.preventDefault();
                       onNavigate(`/articles/${item.slug}`);
                     }}
-                    className="hover:text-[#1C3B2E] transition-colors"
+                    className="group-hover:text-[#1C3B2E] transition-colors"
                   >
                     {item.title}
                   </a>
@@ -397,10 +397,10 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   e.preventDefault();
                   onNavigate(`/articles/${item.slug}`);
                 }}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] group-hover:underline"
               >
                 <span>{t.articlesSection.readFull}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </article>

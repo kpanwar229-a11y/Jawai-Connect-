@@ -109,7 +109,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
               e.preventDefault();
               onNavigate('/map');
             }}
-            className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap shrink-0 self-start lg:self-end"
+            className="jc-btn-hover h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 self-start lg:self-end"
           >
             <MapPin className="w-4 h-4" aria-hidden="true" />
             <span>{isHi ? 'जवाई लाइव मैप देखें' : 'Explore Jawai Live Map'}</span>
@@ -132,10 +132,10 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
               role="tab"
               aria-selected={active}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`h-10 px-4 rounded-lg text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`h-10 px-4 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                 active
-                  ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                  : 'border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] hover:border-[#1C3B2E] hover:text-[#1A1D1B]'
+                  ? 'bg-[#1C3B2E] text-[#FDFCF9] transition-colors'
+                  : 'jc-chip-hover border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E]'
               }`}
             >
               {isHi ? cat.labelHi : cat.labelEn}{' '}
@@ -152,7 +152,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
         {filteredPhotos.map((photo, index) => (
           <figure
             key={photo.id}
-            className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col hover:border-[#1C3B2E] transition-colors"
+            className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col"
           >
             <button
               type="button"
@@ -167,9 +167,9 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
                 alt={isHi ? photo.titleHi : photo.titleEn}
                 loading={index < 6 ? 'eager' : 'lazy'}
                 decoding="async"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                className="jc-img-zoom w-full h-full object-cover"
               />
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#1A1D1B]/65 text-[#FDFCF9] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#1A1D1B]/70 text-[#FDFCF9] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                 <Expand className="w-4 h-4" aria-hidden="true" />
               </div>
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/75 via-[#1A1D1B]/25 to-transparent px-4 py-3">
@@ -182,7 +182,7 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
 
             <figcaption className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-2">
               <div className="space-y-1.5">
-                <h2 className="font-serif text-lg font-medium text-[#1A1D1B] leading-snug">
+                <h2 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors leading-snug">
                   {isHi ? photo.titleHi : photo.titleEn}
                 </h2>
                 <p className="text-sm text-[#4C524E] leading-relaxed">
