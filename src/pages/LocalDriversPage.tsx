@@ -6,6 +6,7 @@ import {
   Languages,
   LogIn,
   LogOut,
+  Mail,
   MapPin,
   MessageCircle,
   Phone,
@@ -19,6 +20,10 @@ import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
 import { DRIVERS_FAQS, getRouteSeoData } from '../data/seoRoutes';
+import {
+  OFFICIAL_INQUIRY_EMAIL,
+  submitInquiryWithFallback,
+} from '../services/inquiryDelivery';
 import {
   deleteLocalGuide,
   fetchAllLocalGuidesForAdmin,
@@ -65,11 +70,14 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
   const [experienceYears, setExperienceYears] = useState<number>(5);
   const [languages, setLanguages] = useState('Hindi, Marwari, English');
   const [businessPhone, setBusinessPhone] = useState('');
+  const [driverEmail, setDriverEmail] = useState('');
   const [whatsappEnabled, setWhatsappEnabled] = useState(true);
   const [bio, setBio] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [formSuccess, setFormSuccess] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -129,15 +137,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
     e.preventDefault();
     setFormError(null);
     setFormSuccess(null);
-
-    if (!user) {
-      setFormError(
-        isHi
-          ? 'प्रोफ़ाइल रजिस्टर करने के लिए कृपया Google से साइन इन करें।'
-          : 'Please sign in with Google to submit your driver/guide profile.'
-      );
-      return;
-    }
+    setFallbackMailto(null);
 
     const validationMsg = validateLocalGuideInput(
       {
@@ -158,39 +158,87 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       return;
     }
 
+    const trimmedEmail = (driverEmail || user?.email || '').trim();
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setFormError(
+        isHi ? 'कृपया सही ईमेल पता लिखें।' : 'Please enter a valid email address.'
+      );
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await submitLocalGuideProfile({
-        authorUid: user.uid,
-        fullName,
-        villageZone,
-        roleType,
-        vehicleModel,
+      let savedToDirectory = false;
+      if (user) {
+        try {
+          await submitLocalGuideProfile({
+            authorUid: user.uid,
+            fullName,
+            villageZone,
+            roleType,
+            vehicleModel,
+            experienceYears,
+            languages,
+            businessPhone,
+            whatsappEnabled,
+            bio,
+            autoApprove: isAdmin,
+          });
+          savedToDirectory = true;
+        } catch {
+          // Continue sending email notification to jawaiconnect@gmail.com
+        }
+      }
+
+      const emailResult = await submitInquiryWithFallback({
+        type: 'driver_registration',
+        name: fullName.trim(),
+        city: zoneLabel(villageZone),
+        locationArea: zoneLabel(villageZone),
+        mobile: businessPhone.trim(),
+        email: trimmedEmail || undefined,
+        driverRole: roleLabel(roleType),
+        vehicleModel: vehicleModel.trim(),
         experienceYears,
-        languages,
-        businessPhone,
+        languagesSpoken: languages.trim(),
         whatsappEnabled,
-        bio,
-        autoApprove: isAdmin,
+        query: bio.trim(),
+        lang,
+        company: honeypot,
       });
+
+      if (!emailResult.ok && !savedToDirectory) {
+        setFormError(
+          emailResult.error ||
+            'Could not send your driver listing right now. Please try again or send directly via email below.'
+        );
+        if (emailResult.mailtoHref) {
+          setFallbackMailto(emailResult.mailtoHref);
+        }
+        return;
+      }
+
+      if (!emailResult.ok && emailResult.mailtoHref) {
+        setFallbackMailto(emailResult.mailtoHref);
+      }
+
       setFullName('');
       setBusinessPhone('');
+      setDriverEmail('');
       setBio('');
+      setHoneypot('');
+      const refTag = emailResult.referenceId ? ` (Ref: ${emailResult.referenceId})` : '';
       setFormSuccess(
-        isAdmin
-          ? isHi
-            ? 'गाइड/ड्राइवर प्रोफ़ाइल सीधे डायरेक्टरी में लाइव हो गई है।'
-            : 'Driver/guide profile published live to the directory.'
-          : isHi
-            ? 'धन्यवाद! आपकी जानकारी प्राप्त हो गई है — एडमिन सत्यापन के बाद यह 0% कमीशन डायरेक्टरी में दिखेगी।'
-            : 'Thank you! Your profile has been submitted and will appear publicly after quick admin verification.'
+        isAdmin && savedToDirectory
+          ? `Driver/guide profile published live to the directory and emailed to ${OFFICIAL_INQUIRY_EMAIL}${refTag}.`
+          : `Thank you! Your driver/guide details have been sent to ${OFFICIAL_INQUIRY_EMAIL}${refTag} for quick verification and listing.`
       );
-      await loadData();
+      if (savedToDirectory) {
+        await loadData();
+      }
     } catch {
       setFormError(
-        isHi
-          ? 'जानकारी सेव नहीं हो सकी। कृपया मोबाइल नंबर व अन्य फ़ील्ड जाँचें।'
-          : 'Could not submit your profile. Please verify your mobile number and details.'
+        'Could not submit your profile. Please verify your mobile number and details and try again.'
       );
     } finally {
       setSubmitting(false);
@@ -505,28 +553,24 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
             </div>
           )}
 
-          {!user ? (
-            <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] p-5 space-y-3 text-center">
-              <p className="text-sm text-[#4C524E]">
-                {isHi
-                  ? 'फ्री लिस्टिंग सबमिट करने के लिए Google से साइन इन करें।'
-                  : 'Sign in with Google to register your local Gypsy or guide profile.'}
-              </p>
-              <button
-                type="button"
-                disabled={authBusy}
-                onClick={() => void signInWithGoogle()}
-                className="w-full h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" aria-hidden="true" />
-                <span>{isHi ? 'Google से साइन इन करें' : 'Sign in with Google'}</span>
-              </button>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            {/* Hidden spam honeypot */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="drv-company-hp">Company</label>
+              <input
+                id="drv-company-hp"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+              />
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4">
+
+            {user ? (
               <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E] pb-3 border-b border-[#EFEAE0]">
                 <span className="truncate">
-                  {isHi ? 'साइन इन:' : 'Signed in:'} <strong className="text-[#1A1D1B]">{user.email}</strong>
+                  Signed in: <strong className="text-[#1A1D1B]">{user.email}</strong>
                 </span>
                 <button
                   type="button"
@@ -534,9 +578,23 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   className="inline-flex items-center gap-1 text-[#1C3B2E] hover:underline shrink-0 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isHi ? 'खाता बदलें' : 'Switch'}</span>
+                  <span>Switch</span>
                 </button>
               </div>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3 py-2.5 text-xs text-[#4C524E]">
+                <span>Submissions go directly to <strong className="text-[#1A1D1B]">{OFFICIAL_INQUIRY_EMAIL}</strong>.</span>
+                <button
+                  type="button"
+                  disabled={authBusy}
+                  onClick={() => void signInWithGoogle()}
+                  className="inline-flex items-center gap-1 font-medium text-[#1C3B2E] hover:underline cursor-pointer"
+                >
+                  <LogIn className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Optional Google Sign-In</span>
+                </button>
+              </div>
+            )}
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
@@ -667,8 +725,23 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               </div>
 
               <div>
+                <label htmlFor="drv-email" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
+                  Email Address (optional)
+                </label>
+                <input
+                  id="drv-email"
+                  type="email"
+                  maxLength={120}
+                  value={driverEmail}
+                  onChange={(e) => setDriverEmail(e.target.value)}
+                  placeholder="driver@example.com"
+                  className="w-full h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
+                />
+              </div>
+
+              <div>
                 <label htmlFor="drv-bio" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                  {isHi ? 'सेवा का परिचय (पिकअप, सफारी क्षेत्र आदि)' : 'Short Bio (Safari zones, station pickup, etc.)'}
+                  Short Bio (Safari zones, station pickup, etc.)
                 </label>
                 <textarea
                   id="drv-bio"
@@ -678,11 +751,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   maxLength={LOCAL_GUIDE_BOUNDS.bioMax}
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
-                  placeholder={
-                    isHi
-                      ? 'जैसे: बेरा व पेरवा की पहाड़ियों में 8 साल का लेपर्ड ट्रैकिंग अनुभव, फालना स्टेशन पिकअप और सुबह-शाम 4x4 ओपन जिप्सी सफारी।'
-                      : 'e.g. 8 years tracking leopards across Bera & Perwa hills; Falna station pickup and private morning/evening 4x4 Gypsy safaris.'
-                  }
+                  placeholder="e.g. 8 years tracking leopards across Bera & Perwa hills; Falna station pickup and private morning/evening 4x4 Gypsy safaris."
                   className="w-full p-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                 />
                 <p className="text-[11px] text-[#4C524E] mt-1 tabular-nums text-right">
@@ -690,12 +759,36 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                 </p>
               </div>
 
-              {formError && <p className="text-xs text-[#7A3E2D]">{formError}</p>}
+              {formError && (
+                <div className="rounded-lg border border-[#7A3E2D]/30 bg-[#7A3E2D]/5 p-3 space-y-2" role="alert">
+                  <p className="text-xs text-[#7A3E2D]">{formError}</p>
+                  {fallbackMailto && (
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center gap-1.5 h-9 px-3 rounded-lg border border-[#1C3B2E] bg-[#FDFCF9] text-xs font-semibold text-[#1C3B2E] hover:bg-[#E8EFEA] transition-colors"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Send Directly via Email ({OFFICIAL_INQUIRY_EMAIL})</span>
+                    </a>
+                  )}
+                </div>
+              )}
               {formSuccess && (
-                <p className="text-xs text-[#1C3B2E] flex items-start gap-1.5">
-                  <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{formSuccess}</span>
-                </p>
+                <div className="rounded-lg border border-[#1C3B2E]/25 bg-[#E8EFEA]/60 p-3 space-y-2">
+                  <p className="text-xs text-[#1C3B2E] flex items-start gap-1.5">
+                    <Check className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{formSuccess}</span>
+                  </p>
+                  {fallbackMailto && (
+                    <a
+                      href={fallbackMailto}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E] underline underline-offset-4"
+                    >
+                      <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                      <span>Also send a copy via your email app ({OFFICIAL_INQUIRY_EMAIL})</span>
+                    </a>
+                  )}
+                </div>
               )}
 
               <button
@@ -703,16 +796,9 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                 disabled={submitting}
                 className="w-full h-11 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer disabled:opacity-60"
               >
-                {submitting
-                  ? isHi
-                    ? 'सबमिट हो रहा है…'
-                    : 'Submitting…'
-                  : isHi
-                    ? 'फ्री प्रोफ़ाइल सबमिट करें'
-                    : 'Submit Free Listing'}
+                {submitting ? 'Submitting…' : 'Submit Free Listing'}
               </button>
             </form>
-          )}
         </aside>
       </section>
 

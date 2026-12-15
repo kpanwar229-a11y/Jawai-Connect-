@@ -91,6 +91,7 @@ export function ListPropertyPage({
     claimedPlace ? inferAreaFromOsm(claimedPlace) : 'Bera'
   );
   const [ownerName, setOwnerName] = useState('');
+  const [ownerEmail, setOwnerEmail] = useState('');
   const [mobile, setMobile] = useState('');
   const [websiteOrSocial, setWebsiteOrSocial] = useState(claimedPlace?.website || '');
   const [osmUrl, setOsmUrl] = useState(claimedPlace?.osmUrl || '');
@@ -163,36 +164,29 @@ export function ListPropertyPage({
 
     const trimmedProp = propertyName.trim();
     const trimmedOwner = ownerName.trim();
+    const trimmedOwnerEmail = ownerEmail.trim();
     const trimmedMobile = mobile.trim();
     const trimmedDetails = details.trim();
     const digitsOnly = trimmedMobile.replace(/\D/g, '');
 
     if (trimmedProp.length < 2) {
-      setErrorMsg(
-        isHi
-          ? 'कृपया अपने होटल, रिसॉर्ट या कैंप का नाम लिखें।'
-          : 'Please enter your hotel, resort, camp, or business name.'
-      );
+      setErrorMsg('Please enter your hotel, resort, camp, or business name.');
       return;
     }
     if (trimmedOwner.length < 2) {
-      setErrorMsg(isHi ? 'कृपया अपना नाम लिखें।' : 'Please enter owner or manager name.');
+      setErrorMsg('Please enter owner or manager name.');
+      return;
+    }
+    if (trimmedOwnerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedOwnerEmail)) {
+      setErrorMsg('Please enter a valid email address.');
       return;
     }
     if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-      setErrorMsg(
-        isHi
-          ? 'कृपया 10 अंकों का सही मोबाइल या व्हाट्सएप नंबर लिखें।'
-          : 'Please enter a valid 10-digit mobile or WhatsApp number.'
-      );
+      setErrorMsg('Please enter a valid 10-digit mobile or WhatsApp number.');
       return;
     }
     if (trimmedDetails.length < 8) {
-      setErrorMsg(
-        isHi
-          ? 'कृपया अपनी प्रॉपर्टी के बारे में कम से कम 8 अक्षर लिखें।'
-          : 'Please write a short note about your property (at least 8 characters).'
-      );
+      setErrorMsg('Please write a short note about your property (at least 8 characters).');
       return;
     }
 
@@ -206,6 +200,7 @@ export function ListPropertyPage({
         locationArea,
         city: locationArea,
         name: trimmedOwner,
+        email: trimmedOwnerEmail || undefined,
         mobile: trimmedMobile,
         websiteOrSocial: websiteOrSocial.trim(),
         osmUrl: osmUrl.trim(),
@@ -217,9 +212,7 @@ export function ListPropertyPage({
       if (!result.ok) {
         setErrorMsg(
           result.error ||
-            (isHi
-              ? 'अनुरोध अभी भेजा नहीं जा सका। कृपया थोड़ी देर बाद फिर प्रयास करें।'
-              : 'Could not send your listing request right now. Please try again in a moment.')
+            'Could not send your listing request right now. Please try again in a moment.'
         );
         if (result.mailtoHref) {
           setFallbackMailto(result.mailtoHref);
@@ -230,6 +223,7 @@ export function ListPropertyPage({
       setReferenceId(result.referenceId || 'JP-OK');
       setPropertyName('');
       setOwnerName('');
+      setOwnerEmail('');
       setMobile('');
       setWebsiteOrSocial('');
       setOsmUrl('');
@@ -826,12 +820,28 @@ export function ListPropertyPage({
 
                   <div className="sm:col-span-2">
                     <label
+                      htmlFor="partner-email"
+                      className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                    >
+                      Owner / Booking Email (optional)
+                    </label>
+                    <input
+                      id="partner-email"
+                      type="email"
+                      maxLength={120}
+                      value={ownerEmail}
+                      onChange={(e) => setOwnerEmail(e.target.value)}
+                      placeholder="bookings@yourresort.com"
+                      className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label
                       htmlFor="partner-website"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi
-                        ? 'वेबसाइट, Google Maps या Instagram लिंक (वैकल्पिक)'
-                        : 'Website, Google Maps, or Instagram Link (optional)'}
+                      Website, Google Maps, or Instagram Link (optional)
                     </label>
                     <input
                       id="partner-website"

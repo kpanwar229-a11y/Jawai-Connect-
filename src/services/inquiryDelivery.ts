@@ -1,7 +1,7 @@
 export const OFFICIAL_INQUIRY_EMAIL = 'jawaiconnect@gmail.com';
 
 export interface InquirySubmissionPayload {
-  type?: 'visitor' | 'property_listing' | 'correction';
+  type?: 'visitor' | 'property_listing' | 'correction' | 'driver_registration';
   name: string;
   city?: string;
   mobile?: string;
@@ -16,6 +16,11 @@ export interface InquirySubmissionPayload {
   listingPlan?: 'free' | 'featured' | 'claim';
   websiteOrSocial?: string;
   osmUrl?: string;
+  driverRole?: string;
+  vehicleModel?: string;
+  experienceYears?: number;
+  languagesSpoken?: string;
+  whatsappEnabled?: boolean;
 }
 
 export interface InquiryDeliveryResult {
@@ -32,12 +37,25 @@ function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
   return 'Free Directory Listing';
 }
 
-function createReferenceId(type?: 'visitor' | 'property_listing' | 'correction'): string {
-  const prefix = type === 'property_listing' ? 'JP' : type === 'correction' ? 'CR' : 'JC';
+function createReferenceId(
+  type?: 'visitor' | 'property_listing' | 'correction' | 'driver_registration'
+): string {
+  const prefix =
+    type === 'driver_registration'
+      ? 'JD'
+      : type === 'property_listing'
+        ? 'JP'
+        : type === 'correction'
+          ? 'CR'
+          : 'JC';
   return `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 }
 
 function formatSubject(payload: InquirySubmissionPayload, referenceId: string): string {
+  if (payload.type === 'driver_registration') {
+    const areaTitle = payload.locationArea || payload.city || 'Jawai';
+    return `[JAWAI CONNECT DRIVER] ${payload.name} (${areaTitle}) - ${referenceId}`;
+  }
   if (payload.type === 'property_listing') {
     const tag = payload.listingPlan === 'claim' ? 'PROPERTY CLAIM' : 'HOTEL PARTNER';
     const propTitle = payload.propertyName || payload.name;
@@ -60,42 +78,61 @@ export function buildInquiryMailtoHref(
   const subject = formatSubject(payload, ref);
 
   const lines =
-    payload.type === 'property_listing'
+    payload.type === 'driver_registration'
       ? [
           `Reference ID: ${ref}`,
-          `Request Type: ${planLabel(payload.listingPlan)}`,
-          `Property Name: ${payload.propertyName || ''}`,
-          `Category: ${payload.propertyType || ''}`,
-          `Village / Area: ${payload.locationArea || payload.city || ''}`,
-          `Owner / Manager: ${payload.name}`,
-          `Mobile / WhatsApp: ${payload.mobile || ''}`,
-          ...(payload.websiteOrSocial ? [`Website / Social: ${payload.websiteOrSocial}`] : []),
-          ...(payload.osmUrl ? [`OSM Link: ${payload.osmUrl}`] : []),
+          `Request Type: Local Safari Driver / Guide Registration`,
+          `Driver Name: ${payload.name}`,
+          `Service Category: ${payload.driverRole || ''}`,
+          `Base Village / Zone: ${payload.locationArea || payload.city || ''}`,
+          `Vehicle / Specialty: ${payload.vehicleModel || ''}`,
+          `Experience: ${payload.experienceYears ?? 0} years`,
+          `Languages Spoken: ${payload.languagesSpoken || ''}`,
+          `Mobile / Phone: ${payload.mobile || ''}`,
+          `WhatsApp Available: ${payload.whatsappEnabled ? 'Yes' : 'No'}`,
+          ...(payload.email ? [`Email: ${payload.email}`] : []),
           '',
-          'Property Details:',
+          'Driver Bio & Safari Notes:',
           payload.query,
         ]
-      : payload.type === 'correction'
+      : payload.type === 'property_listing'
         ? [
             `Reference ID: ${ref}`,
-            `Request Type: ${payload.requestType || 'Map Correction'}`,
-            `Place Name: ${payload.propertyName || 'General Inquiry'}`,
-            `Name: ${payload.name}`,
-            `Email: ${payload.email || ''}`,
-            ...(payload.osmUrl ? [`OSM Reference: ${payload.osmUrl}`] : []),
+            `Request Type: ${planLabel(payload.listingPlan)}`,
+            `Property Name: ${payload.propertyName || ''}`,
+            `Category: ${payload.propertyType || ''}`,
+            `Village / Area: ${payload.locationArea || payload.city || ''}`,
+            `Owner / Manager: ${payload.name}`,
+            `Mobile / WhatsApp: ${payload.mobile || ''}`,
+            ...(payload.email ? [`Owner Email: ${payload.email}`] : []),
+            ...(payload.websiteOrSocial ? [`Website / Social: ${payload.websiteOrSocial}`] : []),
+            ...(payload.osmUrl ? [`OSM Link: ${payload.osmUrl}`] : []),
             '',
-            'Details:',
+            'Property Details:',
             payload.query,
           ]
-        : [
-            `Reference ID: ${ref}`,
-            `Name: ${payload.name}`,
-            `City: ${payload.city || ''}`,
-            `Mobile: ${payload.mobile || ''}`,
-            '',
-            'Query:',
-            payload.query,
-          ];
+        : payload.type === 'correction'
+          ? [
+              `Reference ID: ${ref}`,
+              `Request Type: ${payload.requestType || 'Map Correction'}`,
+              `Place Name: ${payload.propertyName || 'General Inquiry'}`,
+              `Name: ${payload.name}`,
+              `Email: ${payload.email || ''}`,
+              ...(payload.osmUrl ? [`OSM Reference: ${payload.osmUrl}`] : []),
+              '',
+              'Details:',
+              payload.query,
+            ]
+          : [
+              `Reference ID: ${ref}`,
+              `Name: ${payload.name}`,
+              `City / Country: ${payload.city || ''}`,
+              ...(payload.email ? [`Email: ${payload.email}`] : []),
+              `Mobile / WhatsApp: ${payload.mobile || ''}`,
+              '',
+              'Query:',
+              payload.query,
+            ];
 
   return `mailto:${OFFICIAL_INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
     lines.join('\n')
@@ -130,48 +167,69 @@ async function sendViaBrowserFormSubmit(
   const subject = formatSubject(payload, referenceId);
 
   const relayBody: Record<string, string> =
-    payload.type === 'property_listing'
+    payload.type === 'driver_registration'
       ? {
           _subject: subject,
           _template: 'table',
           _captcha: 'false',
           Reference_ID: referenceId,
-          Request_Type: planLabel(payload.listingPlan),
-          Property_Name: payload.propertyName || '',
-          Category: payload.propertyType || '',
-          Village_Area: payload.locationArea || payload.city || '',
-          Owner_Manager: payload.name,
-          Mobile_WhatsApp: payload.mobile || '',
-          ...(payload.websiteOrSocial ? { Website_Social: payload.websiteOrSocial } : {}),
-          ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
-          Details: payload.query,
+          Request_Type: 'Local Safari Driver / Guide Registration',
+          Driver_Name: payload.name,
+          Service_Category: payload.driverRole || '',
+          Base_Village: payload.locationArea || payload.city || '',
+          Vehicle_Model: payload.vehicleModel || '',
+          Experience_Years: String(payload.experienceYears ?? 0),
+          Languages_Spoken: payload.languagesSpoken || '',
+          Mobile_Phone: payload.mobile || '',
+          WhatsApp_Available: payload.whatsappEnabled ? 'Yes' : 'No',
+          ...(payload.email ? { Email: payload.email } : {}),
+          Bio_Details: payload.query,
           Submitted_IST: submittedAt,
         }
-      : payload.type === 'correction'
+      : payload.type === 'property_listing'
         ? {
             _subject: subject,
             _template: 'table',
             _captcha: 'false',
             Reference_ID: referenceId,
-            Request_Type: payload.requestType || 'Map Correction',
-            Place_Name: payload.propertyName || 'General Inquiry',
-            Name: payload.name,
-            Email: payload.email || '',
+            Request_Type: planLabel(payload.listingPlan),
+            Property_Name: payload.propertyName || '',
+            Category: payload.propertyType || '',
+            Village_Area: payload.locationArea || payload.city || '',
+            Owner_Manager: payload.name,
+            Mobile_WhatsApp: payload.mobile || '',
+            ...(payload.email ? { Owner_Email: payload.email } : {}),
+            ...(payload.websiteOrSocial ? { Website_Social: payload.websiteOrSocial } : {}),
             ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
             Details: payload.query,
             Submitted_IST: submittedAt,
           }
-        : {
-            _subject: subject,
-            _template: 'table',
-            _captcha: 'false',
-            Reference_ID: referenceId,
-            Name: payload.name,
-            City: payload.city || '',
-            Mobile: payload.mobile || '',
-            Query: payload.query,
-            Submitted_IST: submittedAt,
-          };
+        : payload.type === 'correction'
+          ? {
+              _subject: subject,
+              _template: 'table',
+              _captcha: 'false',
+              Reference_ID: referenceId,
+              Request_Type: payload.requestType || 'Map Correction',
+              Place_Name: payload.propertyName || 'General Inquiry',
+              Name: payload.name,
+              Email: payload.email || '',
+              ...(payload.osmUrl ? { OSM_Record: payload.osmUrl } : {}),
+              Details: payload.query,
+              Submitted_IST: submittedAt,
+            }
+          : {
+              _subject: subject,
+              _template: 'table',
+              _captcha: 'false',
+              Reference_ID: referenceId,
+              Name: payload.name,
+              City_Country: payload.city || '',
+              ...(payload.email ? { Email: payload.email } : {}),
+              Mobile_WhatsApp: payload.mobile || '',
+              Query: payload.query,
+              Submitted_IST: submittedAt,
+            };
 
   try {
     const res = await fetchJsonWithTimeout(

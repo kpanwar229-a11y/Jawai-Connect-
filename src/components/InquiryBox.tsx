@@ -20,6 +20,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
   const { lang } = useLanguage();
   const [name, setName] = useState('');
   const [city, setCity] = useState('');
+  const [email, setEmail] = useState('');
   const [mobile, setMobile] = useState('');
   const [query, setQuery] = useState('');
   // Hidden spam honeypot field — real users never interact with it
@@ -39,32 +40,29 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
 
     const trimmedName = name.trim();
     const trimmedCity = city.trim();
+    const trimmedEmail = email.trim();
     const trimmedMobile = mobile.trim();
     const digitsOnly = trimmedMobile.replace(/\D/g, '');
     const trimmedQuery = query.trim();
 
     if (trimmedName.length < 2) {
-      setError(isHi ? 'कृपया अपना पूरा नाम लिखें।' : 'Please enter your name.');
+      setError('Please enter your name.');
       return;
     }
     if (trimmedCity.length < 2) {
-      setError(isHi ? 'कृपया अपने शहर का नाम लिखें।' : 'Please enter your city.');
+      setError('Please enter your city or country.');
+      return;
+    }
+    if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
       return;
     }
     if (digitsOnly.length < 10 || digitsOnly.length > 15) {
-      setError(
-        isHi
-          ? 'कृपया सही 10 अंकों का मोबाइल नंबर लिखें।'
-          : 'Please enter a valid 10-digit mobile number.'
-      );
+      setError('Please enter a valid mobile or WhatsApp number (with country code if outside India).');
       return;
     }
     if (trimmedQuery.length < 8) {
-      setError(
-        isHi
-          ? 'कृपया अपना प्रश्न कम से कम 8 अक्षरों में लिखें।'
-          : 'Please describe your query in at least 8 characters.'
-      );
+      setError('Please describe your query in at least 8 characters.');
       return;
     }
 
@@ -74,6 +72,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
         type: 'visitor',
         name: trimmedName,
         city: trimmedCity,
+        email: trimmedEmail || undefined,
         mobile: trimmedMobile,
         query: trimmedQuery,
         lang,
@@ -83,9 +82,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
       if (!result.ok) {
         setError(
           result.error ||
-            (isHi
-              ? 'अभी आपकी पूछताछ भेजने में समस्या आई। कृपया थोड़ी देर बाद फिर कोशिश करें।'
-              : 'Could not send your inquiry right now. Please try again in a moment.')
+            'Could not send your inquiry right now. Please try again in a moment.'
         );
         if (result.mailtoHref) {
           setFallbackMailto(result.mailtoHref);
@@ -99,6 +96,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
       });
       setName('');
       setCity('');
+      setEmail('');
       setMobile('');
       setQuery('');
       setCompany('');
@@ -229,7 +227,7 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
                     htmlFor={`${id}-city`}
                     className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                   >
-                    {isHi ? 'शहर (City) *' : 'City *'}
+                    City / Country *
                   </label>
                   <input
                     id={`${id}-city`}
@@ -240,32 +238,54 @@ export function InquiryBox({ id = 'jawai-inquiry', compact = false }: InquiryBox
                     autoComplete="address-level2"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    placeholder={isHi ? 'जैसे: जयपुर, मुंबई, अहमदाबाद' : 'e.g., Jaipur, Mumbai, Ahmedabad'}
+                    placeholder="e.g., London, New York, Toronto, Sydney"
                     className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                   />
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor={`${id}-mobile`}
-                  className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
-                >
-                  {isHi ? 'मोबाइल नंबर (Mobile) *' : 'Mobile Number *'}
-                </label>
-                <input
-                  id={`${id}-mobile`}
-                  name="mobile"
-                  type="tel"
-                  required
-                  maxLength={20}
-                  autoComplete="tel"
-                  inputMode="tel"
-                  value={mobile}
-                  onChange={(e) => setMobile(e.target.value)}
-                  placeholder={isHi ? '10 अंकों का मोबाइल नंबर' : 'e.g., +91 98765 43210'}
-                  className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
-                />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor={`${id}-email`}
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    Email Address (optional)
+                  </label>
+                  <input
+                    id={`${id}-email`}
+                    name="email"
+                    type="email"
+                    maxLength={120}
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor={`${id}-mobile`}
+                    className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
+                  >
+                    Mobile / WhatsApp Number *
+                  </label>
+                  <input
+                    id={`${id}-mobile`}
+                    name="mobile"
+                    type="tel"
+                    required
+                    maxLength={24}
+                    autoComplete="tel"
+                    inputMode="tel"
+                    value={mobile}
+                    onChange={(e) => setMobile(e.target.value)}
+                    placeholder="e.g., +1 / +44 / +61 / +91 ..."
+                    className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                  />
+                </div>
               </div>
 
               <div>

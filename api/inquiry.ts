@@ -12,7 +12,7 @@ interface MinimalResponse {
 }
 
 interface ValidatedInquiry {
-  type: 'visitor' | 'property_listing' | 'correction';
+  type: 'visitor' | 'property_listing' | 'correction' | 'driver_registration';
   name: string;
   city: string;
   mobile: string;
@@ -26,6 +26,11 @@ interface ValidatedInquiry {
   listingPlan?: 'free' | 'featured' | 'claim';
   websiteOrSocial?: string;
   osmUrl?: string;
+  driverRole?: string;
+  vehicleModel?: string;
+  experienceYears?: number;
+  languagesSpoken?: string;
+  whatsappEnabled?: boolean;
 }
 
 // Recipient address is strictly server-side and NEVER returned to the browser.
@@ -110,11 +115,69 @@ function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
 }
 
 function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
-  const submittedAt = new Date().toLocaleString('en-IN', {
+  const submittedAt = new Date().toLocaleString('en-US', {
     timeZone: 'Asia/Kolkata',
     dateStyle: 'medium',
     timeStyle: 'short',
   });
+
+  if (inquiry.type === 'driver_registration') {
+    const areaTitle = inquiry.locationArea || inquiry.city || 'Jawai';
+    const roleTitle = inquiry.driverRole || 'Safari Driver / Guide';
+    const subject = `[JAWAI CONNECT DRIVER] ${inquiry.name} (${areaTitle}) - ${referenceId}`;
+
+    const textLines = [
+      'New Local Driver / Safari Guide Registration - JAWAI CONNECT',
+      '------------------------------------------------------------',
+      `Reference ID     : ${referenceId}`,
+      `Driver Name      : ${inquiry.name}`,
+      `Service Category : ${roleTitle}`,
+      `Base Village     : ${areaTitle}`,
+      `Vehicle / Model  : ${inquiry.vehicleModel || 'Not specified'}`,
+      `Experience       : ${inquiry.experienceYears ?? 0} years`,
+      `Languages        : ${inquiry.languagesSpoken || 'Not specified'}`,
+      `Mobile / Phone   : ${inquiry.mobile}`,
+      `WhatsApp Active  : ${inquiry.whatsappEnabled ? 'Yes' : 'No'}`,
+      ...(inquiry.email ? [`Email            : ${inquiry.email}`] : []),
+      `Submitted At     : ${submittedAt} IST`,
+      '',
+      'Driver Bio & Safari Notes:',
+      inquiry.query,
+    ];
+
+    const emailRow = inquiry.email
+      ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>Email</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.email)}</td></tr>`
+      : '';
+
+    const html = `
+      <div style="font-family: Arial, sans-serif; max-width: 620px; color: #1A1D1B; border: 1px solid #DDD6C9; border-radius: 12px; overflow: hidden;">
+        <div style="background: #1C3B2E; color: #FDFCF9; padding: 18px 22px;">
+          <h2 style="margin: 0; font-size: 18px;">New Safari Driver / Guide Registration</h2>
+          <p style="margin: 4px 0 0; font-size: 12px; opacity: 0.85;">JAWAI CONNECT Local Directory · Ref ${escapeHtml(referenceId)}</p>
+        </div>
+        <div style="padding: 20px 22px; background: #FDFCF9;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 6px 0; color: #4C524E; width: 150px;"><strong>Driver / Guide Name</strong></td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(inquiry.name)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Service Category</strong></td><td style="padding: 6px 0;">${escapeHtml(roleTitle)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Base Village / Zone</strong></td><td style="padding: 6px 0;">${escapeHtml(areaTitle)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Vehicle / Specialty</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.vehicleModel || 'Not specified')}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Experience</strong></td><td style="padding: 6px 0;">${escapeHtml(String(inquiry.experienceYears ?? 0))} years</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Languages</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.languagesSpoken || 'Not specified')}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Mobile / Phone</strong></td><td style="padding: 6px 0; font-weight: bold;">${escapeHtml(inquiry.mobile)}</td></tr>
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>WhatsApp</strong></td><td style="padding: 6px 0;">${inquiry.whatsappEnabled ? 'Available' : 'Calls only'}</td></tr>
+            ${emailRow}
+            <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Time (IST)</strong></td><td style="padding: 6px 0;">${escapeHtml(submittedAt)}</td></tr>
+          </table>
+          <div style="margin-top: 16px; padding: 14px; background: #F7F4EE; border: 1px solid #DDD6C9; border-radius: 8px;">
+            <p style="margin: 0 0 6px; font-size: 12px; font-weight: bold; color: #1C3B2E;">Driver Bio &amp; Routes</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-wrap;">${escapeHtml(inquiry.query)}</p>
+          </div>
+        </div>
+      </div>
+    `.trim();
+
+    return { subject, text: textLines.join('\n'), html, submittedAt };
+  }
 
   if (inquiry.type === 'property_listing') {
     const tag = inquiry.listingPlan === 'claim' ? 'PROPERTY CLAIM' : 'HOTEL PARTNER';
@@ -132,6 +195,7 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
       `Village/Area  : ${areaTitle}`,
       `Owner/Manager : ${inquiry.name}`,
       `Mobile/WA     : ${inquiry.mobile}`,
+      ...(inquiry.email ? [`Owner Email   : ${inquiry.email}`] : []),
       ...(inquiry.websiteOrSocial ? [`Website/Insta : ${inquiry.websiteOrSocial}`] : []),
       ...(inquiry.osmUrl ? [`OSM Record    : ${inquiry.osmUrl}`] : []),
       `Submitted At  : ${submittedAt} IST`,
@@ -141,6 +205,9 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
     ];
 
     const extraRows = [
+      inquiry.email
+        ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>Owner Email</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.email)}</td></tr>`
+        : '',
       inquiry.websiteOrSocial
         ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>Website / Social</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.websiteOrSocial)}</td></tr>`
         : '',
@@ -233,13 +300,18 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
     '-----------------------------------',
     `Reference ID : ${referenceId}`,
     `Name         : ${inquiry.name}`,
-    `City         : ${inquiry.city}`,
-    `Mobile       : ${inquiry.mobile}`,
+    `City/Country : ${inquiry.city}`,
+    ...(inquiry.email ? [`Email        : ${inquiry.email}`] : []),
+    `Mobile/WA    : ${inquiry.mobile}`,
     `Submitted At : ${submittedAt} IST`,
     '',
     'Query:',
     inquiry.query,
   ].join('\n');
+
+  const visitorEmailRow = inquiry.email
+    ? `<tr><td style="padding: 6px 0; color: #4C524E;"><strong>Email</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.email)}</td></tr>`
+    : '';
 
   const html = `
     <div style="font-family: Arial, sans-serif; max-width: 600px; color: #1A1D1B; border: 1px solid #DDD6C9; border-radius: 12px; overflow: hidden;">
@@ -249,9 +321,10 @@ function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
       </div>
       <div style="padding: 20px 22px; background: #FDFCF9;">
         <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-          <tr><td style="padding: 6px 0; color: #4C524E; width: 110px;"><strong>Name</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.name)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #4C524E;"><strong>City</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.city)}</td></tr>
-          <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Mobile</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.mobile)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #4C524E; width: 120px;"><strong>Name</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.name)}</td></tr>
+          <tr><td style="padding: 6px 0; color: #4C524E;"><strong>City / Country</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.city)}</td></tr>
+          ${visitorEmailRow}
+          <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Mobile / WA</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.mobile)}</td></tr>
           <tr><td style="padding: 6px 0; color: #4C524E;"><strong>Time (IST)</strong></td><td style="padding: 6px 0;">${escapeHtml(submittedAt)}</td></tr>
         </table>
         <div style="margin-top: 16px; padding: 14px; background: #F7F4EE; border: 1px solid #DDD6C9; border-radius: 8px;">
@@ -339,13 +412,28 @@ async function deliverInquiryEmail(
             subject,
             from_name: 'JAWAI CONNECT',
             request_type:
-              inquiry.type === 'property_listing'
-                ? planLabel(inquiry.listingPlan)
-                : inquiry.type === 'correction'
-                  ? inquiry.requestType || 'Map Correction'
-                  : 'Visitor Inquiry',
+              inquiry.type === 'driver_registration'
+                ? 'Local Safari Driver / Guide Registration'
+                : inquiry.type === 'property_listing'
+                  ? planLabel(inquiry.listingPlan)
+                  : inquiry.type === 'correction'
+                    ? inquiry.requestType || 'Map Correction'
+                    : 'Visitor Inquiry',
             property_name: inquiry.propertyName || undefined,
             property_category: inquiry.propertyType || undefined,
+            driver_role: inquiry.driverRole || undefined,
+            vehicle_model: inquiry.vehicleModel || undefined,
+            experience_years:
+              typeof inquiry.experienceYears === 'number'
+                ? String(inquiry.experienceYears)
+                : undefined,
+            languages_spoken: inquiry.languagesSpoken || undefined,
+            whatsapp_available:
+              typeof inquiry.whatsappEnabled === 'boolean'
+                ? inquiry.whatsappEnabled
+                  ? 'Yes'
+                  : 'No'
+                : undefined,
             name: inquiry.name,
             email: inquiry.email || undefined,
             city: inquiry.locationArea || inquiry.city || undefined,
@@ -413,12 +501,14 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     return;
   }
 
-  const type: 'visitor' | 'property_listing' | 'correction' =
-    rawBody.type === 'property_listing'
-      ? 'property_listing'
-      : rawBody.type === 'correction'
-        ? 'correction'
-        : 'visitor';
+  const type: 'visitor' | 'property_listing' | 'correction' | 'driver_registration' =
+    rawBody.type === 'driver_registration'
+      ? 'driver_registration'
+      : rawBody.type === 'property_listing'
+        ? 'property_listing'
+        : rawBody.type === 'correction'
+          ? 'correction'
+          : 'visitor';
   const lang: 'en' | 'hi' = rawBody.lang === 'hi' ? 'hi' : 'en';
   const name = cleanSingleLine(rawBody.name, 80);
   const locationArea = cleanSingleLine(rawBody.locationArea, 80);
@@ -431,6 +521,15 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   const propertyType = cleanSingleLine(rawBody.propertyType, 60);
   const websiteOrSocial = cleanOptionalUrl(rawBody.websiteOrSocial, 200);
   const osmUrl = cleanOptionalUrl(rawBody.osmUrl, 240);
+  const driverRole = cleanSingleLine(rawBody.driverRole, 80);
+  const vehicleModel = cleanSingleLine(rawBody.vehicleModel, 80);
+  const rawExp = Number(rawBody.experienceYears);
+  const experienceYears = Number.isFinite(rawExp)
+    ? Math.max(0, Math.min(50, Math.round(rawExp)))
+    : undefined;
+  const languagesSpoken = cleanSingleLine(rawBody.languagesSpoken, 100);
+  const whatsappEnabled =
+    typeof rawBody.whatsappEnabled === 'boolean' ? rawBody.whatsappEnabled : undefined;
   const listingPlan: 'free' | 'featured' | 'claim' =
     rawBody.listingPlan === 'featured' || rawBody.listingPlan === 'claim'
       ? rawBody.listingPlan
@@ -498,7 +597,22 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     return;
   }
 
-  const prefix = type === 'property_listing' ? 'JP' : type === 'correction' ? 'CR' : 'JC';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    res.status(400).json({
+      ok: false,
+      error: lang === 'hi' ? 'कृपया सही ईमेल पता लिखें।' : 'Please enter a valid email address.',
+    });
+    return;
+  }
+
+  const prefix =
+    type === 'driver_registration'
+      ? 'JD'
+      : type === 'property_listing'
+        ? 'JP'
+        : type === 'correction'
+          ? 'CR'
+          : 'JC';
   const referenceId = `${prefix}-${Date.now().toString(36).toUpperCase().slice(-6)}`;
   const delivery = await deliverInquiryEmail(
     {
@@ -516,6 +630,11 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       listingPlan: type === 'property_listing' ? listingPlan : undefined,
       websiteOrSocial: websiteOrSocial || undefined,
       osmUrl: osmUrl || undefined,
+      driverRole: driverRole || undefined,
+      vehicleModel: vehicleModel || undefined,
+      experienceYears: type === 'driver_registration' ? experienceYears : undefined,
+      languagesSpoken: languagesSpoken || undefined,
+      whatsappEnabled: type === 'driver_registration' ? whatsappEnabled : undefined,
     },
     referenceId
   );
