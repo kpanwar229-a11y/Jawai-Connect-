@@ -366,9 +366,9 @@ export const DRIVERS_FAQS: HomeFaqItem[] = [
 
 export const EXPLORE_FAQS: HomeFaqItem[] = [
   {
-    questionEn: 'How much does a 3-day Jawai leopard safari trip cost in INR and USD?',
+    questionEn: 'How much does a 3-day Jawai leopard safari trip cost in USD, GBP, or AUD?',
     answerEn:
-      'A 3-day Jawai trip typically costs ₹14,000–₹22,000 (~$170–$265) for budget stays plus shared/local safaris, ₹32,000–₹58,000 (~$385–$700) for boutique granite-hill lodges, or ₹95,000+ ($1,150+) for all-inclusive luxury tented camps.',
+      'A 3-day Jawai trip typically averages $170–$265 USD (£135–£210 / ₹14,000–₹22,000) for budget stays plus private 4x4 drives, $385–$700 USD for boutique granite-hill lodges, or $1,150+ USD for all-inclusive luxury tented camps.',
     questionHi: '3 दिन की जवाई लेपर्ड सफारी यात्रा का खर्च रुपये और डॉलर में कितना आता है?',
     answerHi:
       'बजट होटल व लोकल सफारी के साथ 3 दिन का खर्च लगभग ₹14,000–₹22,000, बुटीक रिसॉर्ट के साथ ₹32,000–₹58,000, और ऑल-इनक्लूसिव लग्ज़री टेंट कैंप के लिए ₹95,000+ होता है।',
@@ -593,9 +593,9 @@ export function getRouteSeoData(
 
   // 1. Home Page (Primary Keyword: Jawai Dam & Leopard Safari Guide)
   if (normalized === '/') {
-    const title = 'Jawai Dam & Leopard Safari (2026): Live Level, Costs & Map';
+    const title = 'Jawai Safari & Dam India (2026): Luxury Camps, Map & Costs';
     const description =
-      'Plan Jawai, Rajasthan smarter: check live Jawai Dam 61.25 ft water level, ₹3,800+ Gypsy safari costs, Udaipur–Jodhpur distances, luxury camps & free map.';
+      'International guide to Jawai, Rajasthan (India): private 4x4 leopard safaris ($45+), luxury tented camps, Jawai Dam level, Udaipur–Jodhpur route & free map.';
     const combinedKeywords = JAWAI_CORE_KEYWORDS.join(', ');
 
     return {
@@ -801,7 +801,7 @@ export function getRouteSeoData(
   if (normalized === '/explore') {
     const title = 'Jawai Trip Cost & Itinerary (2026): Free Budget Tool';
     const description =
-      'Free Jawai holiday toolkit: build a 1–4 day itinerary, calculate trip cost in INR/USD/GBP/AUD, check live °F/°C weather & 12-month safari calendar.';
+      'Free international Jawai planner: customize a 1–4 day safari itinerary, estimate costs in USD, GBP, CAD, AUD & EUR, live °F/°C weather & season calendar.';
 
     return {
       title,
@@ -1142,7 +1142,7 @@ export function getRouteSeoData(
     const description =
       lang === 'hi'
         ? 'आज जवाई बांध में कितना पानी है? लाइव 61.25 फीट गेज, 13 फाटक बोर्ड, 1957–2023 बाढ़ इतिहास, फ्री एंट्री, दूरी व आज की सफारी घड़ी देखें।'
-        : 'See live Jawai Dam water level today (61.25 ft / 7,327.5 MCFT), 13 spillway gates status, ₹0 entry timings, Udaipur/Ajmer distances & today’s safari clock.';
+        : 'See live Jawai Dam water level today (61.25 ft / 7,327.5 MCFT), 13 spillway gates, free entry timings, Udaipur/Jodhpur distances & today’s safari clock.';
 
     return {
       title,
@@ -2207,9 +2207,9 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
           <tr><th>River &amp; District</th><td>Jawai River (Luni tributary), Pali District, Rajasthan</td></tr>
           <tr><th>Built / Completed</th><td>1946 – 1957 (Maharaja Umaid Singh of Jodhpur)</td></tr>
           <tr><th>Full Water Level &amp; Capacity</th><td>61.25 ft · 7,327.5 MCFT · 13 Spillway Gates</td></tr>
-          <tr><th>Entry Fee &amp; Best Timings</th><td>Free (₹0) · 6:00–9:00 AM &amp; 4:00–6:30 PM</td></tr>
+          <tr><th>Entry Fee &amp; Best Timings</th><td>Free ($0 / ₹0) · 6:00–9:00 AM &amp; 4:00–6:30 PM</td></tr>
           <tr><th>Distance from Sumerpur / Falna</th><td>10 km from Sumerpur · 25 km from Falna Railway Station</td></tr>
-          <tr><th>Distance from Udaipur / Jodhpur / Ajmer</th><td>Udaipur 145 km (3 hrs) · Jodhpur 165 km (3 hrs) · Ajmer 240 km (4.5 hrs)</td></tr>
+          <tr><th>Nearest Airports &amp; Cities</th><td>Udaipur Airport (UDR) 145 km (3 hrs) · Jodhpur Airport (JDH) 165 km (3 hrs) · Jaipur 365 km</td></tr>
         </tbody>
       </table>
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>

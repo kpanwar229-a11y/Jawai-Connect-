@@ -369,9 +369,9 @@ export function HomePage({
           </div>
 
           <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#4C524E] mr-1">Core Travel Pillars:</span>
+            <span className="text-xs font-medium text-[#4C524E] mr-1">Essential Safari Guides:</span>
             {[
-              { label: 'Foreigners Guide', path: '/guide/international-travelers-jawai' },
+              { label: 'International Guide', path: '/guide/international-travelers-jawai' },
               { label: 'Leopard Safari', path: '/guide/leopard-safari-guide' },
               { label: 'Luxury Resorts & Camps', path: '/guide/jawai-hotels-resorts-stay' },
               { label: '3-Day Itinerary', path: '/guide/jawai-3-day-itinerary' },
@@ -476,8 +476,8 @@ export function HomePage({
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
             >
               {lang === 'hi'
-                ? 'जवाई ट्रिप, बजट, सीज़न कैलेंडर और ट्रेन तुरंत प्लान करें'
-                : 'Plan Your Trip, Budget, Season & Trains to Jawai'}
+                ? 'जवाई ट्रिप, बजट, सीज़न कैलेंडर और फ्लाइट/ट्रेन तुरंत प्लान करें'
+                : 'Plan Your Jawai Trip, Budget (USD/GBP), Season & Flights'}
             </h2>
           </div>
           <a
@@ -556,7 +556,7 @@ export function HomePage({
               icon: Route,
               titleEn: 'Road-Trip Routes',
               titleHi: 'रोड-ट्रिप रूट्स',
-              descEn: 'Udaipur, Jodhpur, Mount Abu, Ahmedabad & Falna route timelines.',
+              descEn: 'Udaipur (UDR), Jodhpur (JDH), Ranakpur, Jaipur & Delhi–Mumbai transfer timelines.',
               descHi: 'उदयपुर, जोधपुर, माउंट आबू, अहमदाबाद व फालना से रास्ते।',
             },
           ].map((tool) => {

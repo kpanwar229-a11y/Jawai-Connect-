@@ -81,6 +81,13 @@ export const EMERGENCY_CONTACTS: EmergencyContactItem[] = [
     noteEn: '24×7 Rajasthan Police women safety support',
     noteHi: '24×7 राजस्थान पुलिस महिला सहायता सेवा',
   },
+  {
+    labelEn: '24×7 International Tourist Helpline',
+    labelHi: '24×7 अंतर्राष्ट्रीय पर्यटक हेल्पलाइन',
+    number: '1363',
+    noteEn: 'Ministry of Tourism multilingual 24×7 helpline (toll-free 1800-11-1363)',
+    noteHi: 'पर्यटन मंत्रालय की 24×7 बहुभाषी पर्यटक सहायता सेवा',
+  },
 ];
 
 export const NEAREST_UTILITY_HUBS: UtilityHub[] = [
@@ -127,7 +134,7 @@ export const NEAREST_UTILITY_HUBS: UtilityHub[] = [
     distanceHi: '0–10 किमी (मुख्य सफारी क्षेत्र)',
     servicesEn: 'Small village shops for drinking water, tea, and basic snacks. Very limited ATM availability; UPI works where Jio/Airtel 4G signal is steady.',
     servicesHi: 'पीने का पानी, चाय व सामान्य सामान की छोटी दुकानें। एटीएम सीमित हैं; जियो/एयरटेल नेटवर्क वाले हिस्सों में UPI चलता है।',
-    tipEn: 'Carry ₹2,000–₹3,000 in small notes for local chai stops, temple offerings, and tips.',
+    tipEn: 'Carry ₹2,000–₹3,000 (~$25–$35 USD) in small INR notes for chai stops & tips; withdraw INR at Visa/Mastercard ATMs in Sumerpur or Udaipur/Jodhpur airports.',
     tipHi: 'स्थानीय चाय, मंदिर और छोटे खर्चों के लिए ₹2,000–₹3,000 नकद छोटे नोटों में रखें।',
     lat: 25.0528,
     lng: 73.1782,
@@ -136,14 +143,14 @@ export const NEAREST_UTILITY_HUBS: UtilityHub[] = [
 
 export const PACKING_CHECKLISTS: Record<PackingSeason, PackingItem[]> = {
   winter: [
-    { id: 'w1', textEn: 'Warm windproof jacket + thermal layer (5–8°C open-jeep mornings)', textHi: 'गर्म विंडप्रूफ जैकेट व इनर (सुबह खुली जीप में 5–8°C ठंड)' },
+    { id: 'w1', textEn: 'Warm windproof jacket + thermal layer (41–46°F / 5–8°C open-jeep mornings)', textHi: 'गर्म विंडप्रूफ जैकेट व इनर (सुबह खुली जीप में 5–8°C ठंड)' },
     { id: 'w2', textEn: 'Woollen cap, neck buff & light gloves for dawn drives', textHi: 'ऊनी टोपी, मफलर/नेक बफ और हल्के दस्ताने' },
     { id: 'w3', textEn: 'Earthy neutral clothes (olive, khaki, beige, brown — avoid bright neon)', textHi: 'मिट्टी/जंगल रंग के कपड़े (खाकी, ऑलिव, भूरा — चमकीले रंग से बचें)' },
     { id: 'w4', textEn: 'Closed walking shoes with grip for granite steps & temples', textHi: 'अच्छी ग्रिप वाले बंद जूते (चट्टानों व मंदिर सीढ़ियों के लिए)' },
     { id: 'w5', textEn: 'Polarized sunglasses, lip balm & SPF 50 sunscreen for bright afternoons', textHi: 'धूप का चश्मा, लिप बाम और SPF 50 सनस्क्रीन' },
     { id: 'w6', textEn: 'Binoculars (8×42 or 10×42) for spotting distant leopards & cranes', textHi: 'दूरबीन (8×42 या 10×42) — दूर पहाड़ी पर लेपर्ड व पक्षी देखने के लिए' },
     { id: 'w7', textEn: 'Power bank (10,000+ mAh) & offline map downloaded before arrival', textHi: 'पावर बैंक और पहले से डाउनलोड किया गया ऑफलाइन मैप' },
-    { id: 'w8', textEn: 'Government photo ID (Aadhaar / Passport) & small cash notes', textHi: 'सरकारी पहचान पत्र (आधार / पासपोर्ट) और छोटे नकद नोट' },
+    { id: 'w8', textEn: 'Passport & India e-Visa printout (for international travelers) or Gov ID + small INR cash', textHi: 'पासपोर्ट / सरकारी पहचान पत्र (आधार) और छोटे नकद नोट' },
   ],
   summer: [
     { id: 's1', textEn: 'Breathable cotton/linen full-sleeve shirts in khaki or beige', textHi: 'हल्के सूती/लिनन फुल-स्लीव कपड़े (खाकी या बेज रंग)' },
@@ -152,7 +159,7 @@ export const PACKING_CHECKLISTS: Record<PackingSeason, PackingItem[]> = {
     { id: 's4', textEn: 'High-SPF sunscreen & UV-protection sunglasses', textHi: 'हाई-SPF सनस्क्रीन और UV प्रोटेक्शन धूप का चश्मा' },
     { id: 's5', textEn: 'Light cotton wrap for breezy late-evening jeep rides', textHi: 'शाम की हवादार जीप सफारी के लिए हल्का सूती जैकेट/शॉल' },
     { id: 's6', textEn: 'Dust-proof zip pouch for camera lenses and smartphone', textHi: 'कैमरा लेंस और फोन को धूल से बचाने के लिए ज़िप पाउच' },
-    { id: 's7', textEn: 'Government photo ID & personal prescriptions', textHi: 'सरकारी पहचान पत्र और व्यक्तिगत दवाइयाँ' },
+    { id: 's7', textEn: 'Passport / Government photo ID, travel insurance & personal prescriptions', textHi: 'पासपोर्ट / सरकारी पहचान पत्र और व्यक्तिगत दवाइयाँ' },
   ],
   monsoon: [
     { id: 'm1', textEn: 'Compact rain poncho or breathable waterproof shell jacket', textHi: 'हल्का रेन पोंचो या वॉटरप्रूफ जैकेट' },

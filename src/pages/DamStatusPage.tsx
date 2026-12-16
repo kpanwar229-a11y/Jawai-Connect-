@@ -759,8 +759,8 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
                   {
                     kEn: 'Entry Fee & Best Timings',
                     kHi: 'एंट्री फीस व श्रेष्ठ समय',
-                    vEn: 'Free public viewpoints (₹0) · 6:00–9:00 AM & 4:00–6:30 PM',
-                    vHi: 'निःशुल्क (₹0) · सुबह 6:00–9:00 व शाम 4:00–6:30 बजे',
+                    vEn: 'Free public entry ($0 / ₹0) · 6:00–9:00 AM & 4:00–6:30 PM',
+                    vHi: 'निःशुल्क ($0 / ₹0) · सुबह 6:00–9:00 व शाम 4:00–6:30 बजे',
                   },
                   {
                     kEn: 'Nearest Town & Station',
@@ -769,10 +769,10 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
                     vHi: 'सुमेरपुर 10 किमी · जवाई बांध स्टेशन 5 किमी · फालना 25 किमी',
                   },
                   {
-                    kEn: 'Major City Distances',
-                    kHi: 'प्रमुख शहरों से दूरी',
-                    vEn: 'Udaipur 145 km (3 hrs) · Jodhpur 165 km (3 hrs) · Ajmer 240 km (4.5 hrs) · Jaipur 365 km',
-                    vHi: 'उदयपुर 145 किमी · जोधपुर 165 किमी · अजमेर 240 किमी · जयपुर 365 किमी',
+                    kEn: 'Nearest Airports & Cities',
+                    kHi: 'नज़दीकी एयरपोर्ट व प्रमुख शहर',
+                    vEn: 'Udaipur Airport (UDR) 145 km (3 hrs) · Jodhpur Airport (JDH) 165 km (3 hrs) · Jaipur 365 km',
+                    vHi: 'उदयपुर (UDR) 145 किमी · जोधपुर (JDH) 165 किमी · जयपुर 365 किमी',
                   },
                 ].map((item) => (
                   <tr key={item.kEn} className="hover:bg-[#F7F4EE]/60 transition-colors">

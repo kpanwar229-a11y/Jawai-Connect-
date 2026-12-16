@@ -106,7 +106,7 @@ export function ExploreHubPage({
     { id: 'planner', labelEn: 'Trip Planner', labelHi: 'ट्रिप प्लानर', icon: Calendar },
     { id: 'budget', labelEn: 'Budget Estimator', labelHi: 'बजट कैलकुलेटर', icon: Calculator },
     { id: 'calendar', labelEn: 'Season Calendar', labelHi: 'सीज़न कैलेंडर', icon: CalendarDays },
-    { id: 'trains', labelEn: 'Train Finder', labelHi: 'ट्रेन गाइड', icon: Train },
+    { id: 'trains', labelEn: 'Flights & Rail', labelHi: 'फ्लाइट व ट्रेन', icon: Train },
     { id: 'weather', labelEn: 'Live Weather', labelHi: 'लाइव मौसम', icon: CloudSun },
     { id: 'wildlife', labelEn: 'Wildlife Spotter', labelHi: 'वाइल्डलाइफ स्पॉटर', icon: Binoculars },
     { id: 'quiz', labelEn: 'Jawai Quiz', labelHi: 'जवाई क्विज़', icon: HelpCircle },

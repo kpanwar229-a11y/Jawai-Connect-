@@ -234,39 +234,33 @@ export function GuidePage({
             })}
           </div>
 
-          {/* Dedicated Country-Specific Planning Strip */}
-          {(guide.slug === 'international-travelers-jawai' ||
-            guide.slug === 'how-to-reach' ||
-            guide.slug === 'jawai-3-day-itinerary' ||
-            guide.eyebrow === 'Rajasthan Circuit' ||
-            guide.eyebrow === 'Wildlife Comparison') && (
-            <section className="mt-10 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-3">
-              <div className="flex items-center gap-2 text-[#1C3B2E]">
-                <Globe className="w-4 h-4" aria-hidden="true" />
-                <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                  Country-Specific Jawai Planning Guides (Flights, Visas &amp; Local Currency)
-                </h2>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                {COUNTRY_GUIDES.map((c) => (
-                  <a
-                    key={c.slug}
-                    href={`/${c.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate(`/${c.slug}`);
-                    }}
-                    className="group jc-chip-hover rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2.5 text-xs font-medium text-[#1C3B2E] flex items-center justify-between gap-2"
-                  >
-                    <span>
-                      {c.shortLabel} ({c.currencyCode})
-                    </span>
-                    <ArrowRight className="jc-arrow w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  </a>
-                ))}
-              </div>
-            </section>
-          )}
+          {/* Dedicated Country-Specific Planning Strip (All Guides) */}
+          <section className="mt-10 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-3">
+            <div className="flex items-center gap-2 text-[#1C3B2E]">
+              <Globe className="w-4 h-4" aria-hidden="true" />
+              <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                Country-Specific Jawai Planning Guides (Flights, Visas &amp; Local Currency)
+              </h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {COUNTRY_GUIDES.map((c) => (
+                <a
+                  key={c.slug}
+                  href={`/${c.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/${c.slug}`);
+                  }}
+                  className="group jc-chip-hover rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2.5 text-xs font-medium text-[#1C3B2E] flex items-center justify-between gap-2"
+                >
+                  <span>
+                    {c.shortLabel} ({c.currencyCode})
+                  </span>
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </section>
 
           <div className="mt-10">
             <AdsterraBannerSlot variant="responsive-leaderboard" />

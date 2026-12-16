@@ -28,39 +28,39 @@ const ORIGIN_INFO: Record<
   { labelEn: string; labelHi: string; routeNoteEn: string; routeNoteHi: string }
 > = {
   udaipur: {
-    labelEn: 'Udaipur (~145 km)',
-    labelHi: 'उदयपुर (~145 किमी)',
+    labelEn: 'Udaipur Airport (UDR · ~145 km)',
+    labelHi: 'उदयपुर एयरपोर्ट (~145 किमी)',
     routeNoteEn: '2.5–3 hr scenic drive via Ranakpur Jain Temple & Aravalli foothills.',
     routeNoteHi: 'रणकपुर जैन मंदिर व अरावली की पहाड़ियों से 2.5–3 घंटे का सुंदर सफर।',
   },
   jodhpur: {
-    labelEn: 'Jodhpur (~165 km)',
-    labelHi: 'जोधपुर (~165 किमी)',
+    labelEn: 'Jodhpur Airport (JDH · ~165 km)',
+    labelHi: 'जोधपुर एयरपोर्ट (~165 किमी)',
     routeNoteEn: '2.5–3 hr smooth four-lane highway drive via Pali & Sumerpur (NH 62).',
     routeNoteHi: 'पाली और सुमेरपुर (NH 62) से 2.5–3 घंटे का सीधा फोर-लेन सफर।',
   },
   ahmedabad: {
-    labelEn: 'Ahmedabad (~280 km)',
+    labelEn: 'Ahmedabad Airport (AMD · ~280 km)',
     labelHi: 'अहमदाबाद (~280 किमी)',
     routeNoteEn: '4.5–5 hr highway drive via Palanpur, Abu Road & Sirohi, or express train to Falna.',
     routeNoteHi: 'पालनपुर, आबू रोड व सिरोही होकर 4.5–5 घंटे ड्राइव, या फालना तक ट्रेन।',
   },
   jaipur: {
-    labelEn: 'Jaipur (~390 km)',
+    labelEn: 'Jaipur (JAI · ~390 km)',
     labelHi: 'जयपुर (~390 किमी)',
     routeNoteEn: '6 hr drive via Ajmer–Beawar–Pali, or ~5 hr direct train to Falna Junction (FA).',
     routeNoteHi: 'अजमेर–ब्यावर होकर 6 घंटे ड्राइव, या फालना (FA) तक ~5 घंटे की सीधी ट्रेन।',
   },
   mumbai: {
-    labelEn: 'Mumbai (Flight / Train)',
+    labelEn: 'Mumbai Int’l (BOM · Flight / Rail)',
     labelHi: 'मुंबई (फ्लाइट / ट्रेन)',
-    routeNoteEn: 'Overnight train directly to Falna (FA), or fly into Udaipur (UDR) + 2.5 hr cab.',
+    routeNoteEn: '1h15m flight into Udaipur (UDR) + 2.5 hr cab, or overnight 1A/2A train to Falna (FA).',
     routeNoteHi: 'फालना (FA) तक सीधी ओवरनाइट ट्रेन, या उदयपुर (UDR) फ्लाइट + 2.5 घंटे टैक्सी।',
   },
   delhi: {
-    labelEn: 'Delhi NCR (Flight / Train)',
-    labelHi: 'दिल्ली NCR (फ्लाइट / ट्रेन)',
-    routeNoteEn: 'Direct train to Falna (FA), or fly into Jodhpur (JDH) / Udaipur (UDR).',
+    labelEn: 'Delhi Int’l (DEL · Flight / Rail)',
+    labelHi: 'दिल्ली (फ्लाइट / ट्रेन)',
+    routeNoteEn: '1h15m flight into Udaipur (UDR) / Jodhpur (JDH), or overnight 1A/2A rail to Falna (FA).',
     routeNoteHi: 'फालना (FA) तक सीधी ट्रेन, या जोधपुर (JDH) / उदयपुर (UDR) फ्लाइट।',
   },
 };
@@ -79,7 +79,7 @@ function buildPackingItems(season: PlannerSeason, style: PlannerStyle) {
   if (season === 'winter') {
     base.push({
       id: 'winter-layer',
-      en: 'Warm windproof jacket & beanie (dawn rides drop to 6–10°C)',
+      en: 'Warm windproof jacket & beanie (dawn rides drop to 43–50°F / 6–10°C)',
       hi: 'गर्म विंडप्रूफ जैकेट और टोपी (सुबह 6–10°C ठंड रहती है)',
     });
   } else if (season === 'monsoon') {

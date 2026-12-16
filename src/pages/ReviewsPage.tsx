@@ -656,7 +656,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                       maxLength={REVIEW_BOUNDS.authorNameMax}
                       value={authorName}
                       onChange={(e) => setAuthorName(e.target.value)}
-                      placeholder={isHi ? 'जैसे: राहुल शर्मा' : 'e.g., Rahul Sharma'}
+                      placeholder={isHi ? 'जैसे: राहुल शर्मा' : 'e.g., Sarah Jenkins'}
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                     />
                   </div>
@@ -665,7 +665,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                       htmlFor="rev-city"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'आपका शहर *' : 'Your City *'}
+                      {isHi ? 'आपका शहर *' : 'Your City & Country *'}
                     </label>
                     <input
                       id="rev-city"
@@ -674,7 +674,7 @@ export function ReviewsPage({ onNavigate }: ReviewsPageProps) {
                       maxLength={REVIEW_BOUNDS.cityMax}
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder={isHi ? 'जैसे: जयपुर, अहमदाबाद, मुंबई' : 'e.g., Jaipur, Ahmedabad, Mumbai'}
+                      placeholder={isHi ? 'जैसे: जयपुर, अहमदाबाद, मुंबई' : 'e.g., London (UK), New York (USA), Sydney'}
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                     />
                   </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Info, MapPin, Train } from 'lucide-react';
+import { ArrowRight, Info, MapPin, Plane, Train } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 
 interface TrainCorridor {
@@ -25,106 +25,83 @@ interface TrainCorridor {
 const TRAIN_CORRIDORS: TrainCorridor[] = [
   {
     id: 'delhi',
-    cityEn: 'Delhi NCR',
+    cityEn: 'Delhi Int’l (DEL)',
     cityHi: 'दिल्ली NCR',
-    bestStationEn: 'Falna Junction',
+    bestStationEn: 'Falna Junction (or UDR/JDH Flight)',
     bestStationHi: 'फालना जंक्शन',
     stationCode: 'FA',
-    altStationEn: 'Jawai Bandh (JWB) on select mail/express trains',
+    altStationEn: 'Jawai Bandh (JWB) or 1h15m domestic flight to Udaipur (UDR) / Jodhpur (JDH)',
     altStationHi: 'जवाई बांध (JWB) — चुनिंदा एक्सप्रेस ट्रेनों से',
-    trainTimeEn: '9.5 – 12.5 hrs overnight',
+    trainTimeEn: '1h15m Flight + 2.5h drive · 9.5–12.5h Rail',
     trainTimeHi: '9.5 – 12.5 घंटे (रात की ट्रेन)',
     roadToDamKm: 23,
-    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeEn: '30–35 min cab from FA to Jawai Dam / Bera',
     cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
     corridorTrains: [
-      'Ashram Express (12916)',
+      'Ashram Express (12916) — 1A / 2A AC Sleepers with IRCTC Foreign Tourist Quota',
       'Swarna Jayanti Rajdhani / Delhi–Ahmedabad Corridor Expresses',
       'Yoga Express (19032) — stops at Falna & Jawai Bandh',
     ],
-    tipEn: 'Overnight trains from Old Delhi / Delhi Cantt reach Falna early morning—ideal for checking in before afternoon safari.',
+    tipEn: 'International arrivals at Delhi (DEL) can hop a 1h15m flight to Udaipur (UDR) or take an overnight 1A/2A sleeper directly into Falna.',
     tipHi: 'दिल्ली से रात की ट्रेन सुबह फालना पहुंचाती है — दोपहर की सफारी से पहले चेक-इन के लिए परफेक्ट।',
     mapQuery: '/map?village=falna',
   },
   {
     id: 'mumbai',
-    cityEn: 'Mumbai',
+    cityEn: 'Mumbai Int’l (BOM)',
     cityHi: 'मुंबई',
-    bestStationEn: 'Falna Junction',
+    bestStationEn: 'Falna Junction (or UDR/JDH Flight)',
     bestStationHi: 'फालना जंक्शन',
     stationCode: 'FA',
-    altStationEn: 'Jawai Bandh (JWB) via Aravali / Ranakpur Express',
+    altStationEn: 'Jawai Bandh (JWB) or 1h20m domestic flight to Udaipur (UDR)',
     altStationHi: 'जवाई बांध (JWB) — अरावली / रणकपुर एक्सप्रेस से',
-    trainTimeEn: '12 – 14.5 hrs overnight',
+    trainTimeEn: '1h20m Flight + 2.5h drive · 12–14.5h Rail',
     trainTimeHi: '12 – 14.5 घंटे (रात की ट्रेन)',
     roadToDamKm: 23,
-    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
+    cabTimeEn: '30–35 min cab from FA to Jawai Dam / Bera',
     cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
     corridorTrains: [
       'Ranakpur Express (14708) — stops at Jawai Bandh & Falna',
-      'Surya Nagari Express (12480) — stops at Falna',
+      'Surya Nagari Express (12480) — 1A/2A AC coaches to Falna',
       'Aravali Express (14702) — stops at Jawai Bandh & Falna',
     ],
-    tipEn: 'Bandra Terminus (BDTS) and Dadar offer direct overnight sleepers & AC coaches right into Falna and Jawai Bandh.',
+    tipEn: 'Fly from BOM to Udaipur (UDR) in 80 mins for a scenic Ranakpur drive, or take overnight 1A/2A sleepers from Bandra Terminus (BDTS).',
     tipHi: 'बांद्रा टर्मिनस (BDTS) और दादर से फालना और जवाई बांध के लिए सीधी ओवरनाइट ट्रेनें मिलती हैं।',
     mapQuery: '/map?village=jawai-bandh',
   },
   {
-    id: 'ahmedabad',
-    cityEn: 'Ahmedabad',
-    cityHi: 'अहमदाबाद',
-    bestStationEn: 'Jawai Bandh / Falna',
-    bestStationHi: 'जवाई बांध / फालना',
-    stationCode: 'JWB / FA',
-    altStationEn: 'Mori Bera (MOI) for Bera village stays on local passenger trains',
-    altStationHi: 'मोरी बेरा (MOI) — बेरा गांव के सबसे नज़दीक',
-    trainTimeEn: '4.5 – 6 hrs',
-    trainTimeHi: '4.5 – 6 घंटे',
-    roadToDamKm: 6,
-    cabTimeEn: '10–15 min from JWB (30 min from Falna)',
-    cabTimeHi: 'जवाई बांध स्टेशन से 10–15 मिनट (फालना से 30 मिनट)',
+    id: 'udaipur',
+    cityEn: 'Udaipur Airport (UDR)',
+    cityHi: 'उदयपुर एयरपोर्ट (UDR)',
+    bestStationEn: 'Udaipur Airport Transfer (Car/SUV)',
+    bestStationHi: 'उदयपुर एयरपोर्ट टैक्सी',
+    stationCode: 'UDR',
+    altStationEn: 'Private Innova / SUV highway transfer via Ranakpur Jain Temple (~145 km)',
+    altStationHi: 'रणकपुर जैन मंदिर होते हुए निजी कैब (~145 किमी)',
+    trainTimeEn: '2.5 – 3 hrs scenic road drive',
+    trainTimeHi: '2.5 – 3 घंटे का सुंदर रोड सफर',
+    roadToDamKm: 145,
+    cabTimeEn: 'Direct 2.5–3 hr chauffeur transfer ($45–$75 USD)',
+    cabTimeHi: 'सीधी 2.5–3 घंटे की ड्राइव',
     corridorTrains: [
-      'Ahmedabad–Jodhpur Vande Bharat / Express corridor (via Falna)',
-      'Ranakpur Express (14708)',
-      'Aravali Express (14702) & Yoga Express (19032)',
+      'Daily direct flights into UDR from Delhi (DEL), Mumbai (BOM), Jaipur & Bengaluru',
+      'Combine Ranakpur 15th-century Marble Jain Temple stopover en route to Bera',
+      'Most luxury camps & local drivers arrange direct UDR terminal meet-and-greet',
     ],
-    tipEn: 'Ahmedabad has the highest daily train frequency into Pali district—easy weekend getaway without driving.',
-    tipHi: 'अहमदाबाद से सबसे अधिक दैनिक ट्रेनें चलती हैं — बिना ड्राइविंग के शानदार वीकेंड ट्रिप।',
-    mapQuery: '/map?village=jawai-bandh',
-  },
-  {
-    id: 'jaipur',
-    cityEn: 'Jaipur',
-    cityHi: 'जयपुर',
-    bestStationEn: 'Falna Junction',
-    bestStationHi: 'फालना जंक्शन',
-    stationCode: 'FA',
-    altStationEn: 'Jawai Bandh (JWB) via Aravali & Yoga Express',
-    altStationHi: 'जवाई बांध (JWB) — अरावली और योगा एक्सप्रेस से',
-    trainTimeEn: '5 – 6.5 hrs',
-    trainTimeHi: '5 – 6.5 घंटे',
-    roadToDamKm: 23,
-    cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
-    cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
-    corridorTrains: [
-      'Ashram Express (12916)',
-      'Aravali Express (14702)',
-      'Jaipur–Ahmedabad / Sabarmati corridor trains via Ajmer & Marwar Jn',
-    ],
-    tipEn: 'Daytime trains via Ajmer & Marwar Junction make a comfortable half-day rail trip straight to Falna.',
-    tipHi: 'अजमेर और मारवाड़ जंक्शन के रास्ते दिन की ट्रेनें आरामदायक सफर देती हैं।',
-    mapQuery: '/map?village=falna',
+    tipEn: 'Closest airport to Jawai! Land at UDR before noon, visit Ranakpur Jain Temple for lunch, and reach Bera in time for sunset leopard safari.',
+    tipHi: 'जवाई के सबसे नज़दीक एयरपोर्ट — रणकपुर जैन मंदिर दर्शन करते हुए दोपहर तक जवाई पहुँचें।',
+    mapQuery: '/map?village=bera',
   },
   {
     id: 'jodhpur',
-    cityEn: 'Jodhpur',
+    cityEn: 'Jodhpur Airport (JDH)',
     cityHi: 'जोधपुर',
-    bestStationEn: 'Jawai Bandh / Falna',
+    bestStationEn: 'Jawai Bandh / Falna (or NH 62 Drive)',
     bestStationHi: 'जवाई बांध / फालना',
     stationCode: 'JWB / FA',
-    altStationEn: 'Mori Bera (MOI) on local Marwar–Abu Road trains',
+    altStationEn: 'Smooth 4-lane NH 62 highway drive (~165 km / 2.5–3 hrs) from JDH Airport',
     altStationHi: 'मोरी बेरा (MOI) — मारवाड़–आबू रोड लोकल ट्रेन से',
-    trainTimeEn: '2.5 – 3.5 hrs',
+    trainTimeEn: '2.5 – 3 hrs road · 2.5 – 3.5 hrs rail',
     trainTimeHi: '2.5 – 3.5 घंटे',
     roadToDamKm: 6,
     cabTimeEn: '10–15 min from Jawai Bandh station',
@@ -134,32 +111,55 @@ const TRAIN_CORRIDORS: TrainCorridor[] = [
       'Surya Nagari Express (12479) — stops at Falna',
       'Jodhpur–Sabarmati Vande Bharat / Expresses',
     ],
-    tipEn: 'Very short rail hop via Pali Marwar and Marwar Junction; morning trains let you arrive before lunch.',
+    tipEn: 'Ideal gateway for a Jodhpur Blue City → Jawai Leopards → Udaipur Lake City Rajasthan luxury loop.',
     tipHi: 'पाली मारवाड़ और मारवाड़ जंक्शन होकर छोटा और सस्ता रेल सफर।',
     mapQuery: '/map?village=jawai-bandh',
   },
   {
-    id: 'surat_vadodara',
-    cityEn: 'Surat / Vadodara',
-    cityHi: 'सूरत / वडोदरा',
+    id: 'jaipur',
+    cityEn: 'Jaipur (JAI)',
+    cityHi: 'जयपुर',
     bestStationEn: 'Falna Junction',
     bestStationHi: 'फालना जंक्शन',
     stationCode: 'FA',
-    altStationEn: 'Jawai Bandh (JWB) via Ranakpur & Aravali Express',
-    altStationHi: 'जवाई बांध (JWB) — रणकपुर व अरावली एक्सप्रेस से',
-    trainTimeEn: '7.5 – 10 hrs overnight',
-    trainTimeHi: '7.5 – 10 घंटे (रात की ट्रेन)',
+    altStationEn: 'Jawai Bandh (JWB) via Aravali & Yoga Express',
+    altStationHi: 'जवाई बांध (JWB) — अरावली और योगा एक्सप्रेस से',
+    trainTimeEn: '5 – 6.5 hrs daytime express',
+    trainTimeHi: '5 – 6.5 घंटे',
     roadToDamKm: 23,
     cabTimeEn: '30–35 min cab to Jawai Dam / Bera',
     cabTimeHi: 'जवाई बांध / बेरा तक 30–35 मिनट टैक्सी',
     corridorTrains: [
-      'Ranakpur Express (14708)',
-      'Surya Nagari Express (12480)',
-      'Bandra–Bhagat Ki Kothi / Bikaner corridor trains via Falna',
+      'Ashram Express (12916)',
+      'Aravali Express (14702)',
+      'Jaipur–Ahmedabad / Sabarmati corridor trains via Ajmer & Marwar Jn',
     ],
-    tipEn: 'South Gujarat travelers can board late evening trains and wake up directly in the Aravalli foothills.',
-    tipHi: 'दक्षिण गुजरात से रात में ट्रेन पकड़कर सीधे सुबह अरावली की वादियों में पहुंचें।',
+    tipEn: 'Connects the Golden Triangle (Delhi–Agra–Jaipur) directly south to Jawai via comfortable daytime AC Chair Car or 2A trains.',
+    tipHi: 'अजमेर और मारवाड़ जंक्शन के रास्ते दिन की ट्रेनें आरामदायक सफर देती हैं।',
     mapQuery: '/map?village=falna',
+  },
+  {
+    id: 'ahmedabad',
+    cityEn: 'Ahmedabad Int’l (AMD)',
+    cityHi: 'अहमदाबाद',
+    bestStationEn: 'Jawai Bandh / Falna',
+    bestStationHi: 'जवाई बांध / फालना',
+    stationCode: 'JWB / FA',
+    altStationEn: 'Direct international hub (Emirates/Qatar/Etihad) + 4.5h rail or highway drive',
+    altStationHi: 'मोरी बेरा (MOI) — बेरा गांव के सबसे नज़दीक',
+    trainTimeEn: '4.5 – 6 hrs rail or highway drive',
+    trainTimeHi: '4.5 – 6 घंटे',
+    roadToDamKm: 6,
+    cabTimeEn: '10–15 min from JWB (30 min from Falna)',
+    cabTimeHi: 'जवाई बांध स्टेशन से 10–15 मिनट (फालना से 30 मिनट)',
+    corridorTrains: [
+      'Ahmedabad–Jodhpur Vande Bharat / Express corridor (via Falna)',
+      'Ranakpur Express (14708)',
+      'Aravali Express (14702) & Yoga Express (19032)',
+    ],
+    tipEn: 'International flights arriving via Dubai/Doha into Ahmedabad (AMD) have the highest daily express train frequency straight to Jawai.',
+    tipHi: 'अहमदाबाद से सबसे अधिक दैनिक ट्रेनें चलती हैं — बिना ड्राइविंग के शानदार वीकेंड ट्रिप।',
+    mapQuery: '/map?village=jawai-bandh',
   },
 ];
 
@@ -176,14 +176,65 @@ export function TrainFinder({ onNavigate }: TrainFinderProps) {
 
   return (
     <div className="space-y-6">
+      {/* International Arrival Airports & Foreign Tourist Quota Strip */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-xl border border-[#1C3B2E]/25 bg-[#E8EFEA]/55 p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1C3B2E]">
+              <Plane className="w-3.5 h-3.5" aria-hidden="true" />
+              UDR · 145 km
+            </span>
+            <span className="text-[#4C524E]">2.5–3 hrs drive</span>
+          </div>
+          <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+            Udaipur Airport (UDR)
+          </h3>
+          <p className="text-xs text-[#4C524E] leading-relaxed">
+            Closest airport to Jawai. Fly 1h15m from Delhi (DEL) or Mumbai (BOM), then take a private SUV transfer via Ranakpur Jain Temple ($45–$75 USD).
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#1C3B2E]/25 bg-[#E8EFEA]/55 p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1C3B2E]">
+              <Plane className="w-3.5 h-3.5" aria-hidden="true" />
+              JDH · 165 km
+            </span>
+            <span className="text-[#4C524E]">2.5–3 hrs highway</span>
+          </div>
+          <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+            Jodhpur Airport (JDH)
+          </h3>
+          <p className="text-xs text-[#4C524E] leading-relaxed">
+            Ideal for a Blue City + Jawai + Udaipur Rajasthan triangle. Smooth 4-lane NH 62 highway straight into Bera and Jawai Dam.
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 space-y-1.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#1C3B2E]">
+              <Train className="w-3.5 h-3.5" aria-hidden="true" />
+              IRCTC FTQ · 1A / 2A
+            </span>
+            <span className="text-[#4C524E]">Foreign Tourist Quota</span>
+          </div>
+          <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
+            Overnight AC Sleeper Rail
+          </h3>
+          <p className="text-xs text-[#4C524E] leading-relaxed">
+            International passport holders can book reserved First AC (1A) or 2-Tier AC (2A) berths from Delhi, Mumbai, or Jaipur to Falna (FA) via IRCTC FTQ or 12Go.
+          </p>
+        </div>
+      </div>
+
       <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 sm:p-6 space-y-5">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
-            <Train className="w-4 h-4" aria-hidden="true" />
-            <span>{isHi ? 'रेलवे स्टेशन व ट्रेन गाइड' : 'Railway Station & Train Finder'}</span>
+            <Plane className="w-4 h-4" aria-hidden="true" />
+            <span>{isHi ? 'एयरपोर्ट, फ्लाइट और रेलवे गाइड' : 'Airports, Flights & Rail Connections'}</span>
           </div>
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]">
-            {isHi ? 'ट्रेन से जवाई कैसे पहुंचें?' : 'Reach Jawai by Train — Pick Your City'}
+            {isHi ? 'फ्लाइट और ट्रेन से जवाई कैसे पहुंचें?' : 'Reach Jawai by Air or Rail — Pick Your Gateway'}
           </h2>
         </div>
 
