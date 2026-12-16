@@ -40,10 +40,26 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => this.setState({ hasError: false, errorMessage: '' })}
+                onClick={() => {
+                  const isChunkError = /dynamically imported module|loading chunk/i.test(
+                    this.state.errorMessage
+                  );
+                  if (isChunkError) {
+                    window.location.reload();
+                    return;
+                  }
+                  this.setState({ hasError: false, errorMessage: '' });
+                }}
                 className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
               >
                 Try Again
+              </button>
+              <button
+                type="button"
+                onClick={() => window.location.reload()}
+                className="h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] transition-colors cursor-pointer"
+              >
+                Refresh Page
               </button>
               <a
                 href="/"

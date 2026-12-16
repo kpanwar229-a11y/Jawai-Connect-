@@ -14,9 +14,10 @@ import {
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { OfflinePocketCardGenerator } from '../components/OfflinePocketCardGenerator';
+import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { ESSENTIALS_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
   CAMERA_SETTINGS_TABLE,
   EMERGENCY_CONTACTS,
@@ -439,6 +440,12 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
           </button>
         </div>
       </section>
+
+      <SeoFaqSection
+        faqs={ESSENTIALS_FAQS}
+        titleEn="ATMs, Camera Lenses & Safari Packing FAQs"
+        titleHi="एटीएम, कैमरा लेंस और सफारी पैकिंग प्रश्न"
+      />
     </main>
   );
 }

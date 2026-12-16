@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState, type ComponentType } from 'react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
 import { JAWAI_DAM_CENTER } from './services/osm/overpass';
 import { JAWAI_VILLAGES } from './data/villages';
@@ -13,65 +13,104 @@ import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { FloatingHelpWidget } from './components/FloatingHelpWidget';
 import { NativeAdBanner } from './components/NativeAdBanner';
+import { AdsterraSocialBar } from './components/AdsterraSocialBar';
 
-const LiveMapPage = lazy(() =>
+function lazyWithRetry<T extends ComponentType<any>>(
+  factory: () => Promise<{ default: T }>
+) {
+  return lazy(async () => {
+    const retryDelays = [350, 900];
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= retryDelays.length; attempt++) {
+      try {
+        const mod = await factory();
+        try {
+          window.sessionStorage.removeItem('jc_chunk_reload_at');
+        } catch {
+          // ignore storage errors
+        }
+        return mod;
+      } catch (err) {
+        lastError = err;
+        if (attempt < retryDelays.length) {
+          await new Promise((resolve) => setTimeout(resolve, retryDelays[attempt]));
+        }
+      }
+    }
+
+    // If a new deployment replaced hashed chunks, perform at most one clean reload
+    try {
+      const lastReload = Number(window.sessionStorage.getItem('jc_chunk_reload_at') || '0');
+      if (Date.now() - lastReload > 15000) {
+        window.sessionStorage.setItem('jc_chunk_reload_at', String(Date.now()));
+        window.location.reload();
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    throw lastError;
+  });
+}
+
+const LiveMapPage = lazyWithRetry(() =>
   import('./pages/LiveMapPage').then((m) => ({ default: m.LiveMapPage }))
 );
-const GuidePage = lazy(() =>
+const GuidePage = lazyWithRetry(() =>
   import('./pages/GuidePage').then((m) => ({ default: m.GuidePage }))
 );
-const CountryGuidePage = lazy(() =>
+const CountryGuidePage = lazyWithRetry(() =>
   import('./pages/CountryGuidePage').then((m) => ({ default: m.CountryGuidePage }))
 );
-const ArticlesPage = lazy(() =>
+const ArticlesPage = lazyWithRetry(() =>
   import('./pages/ArticlesPage').then((m) => ({ default: m.ArticlesPage }))
 );
-const GalleryPage = lazy(() =>
+const GalleryPage = lazyWithRetry(() =>
   import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
 );
-const ExploreHubPage = lazy(() =>
+const ExploreHubPage = lazyWithRetry(() =>
   import('./pages/ExploreHubPage').then((m) => ({ default: m.ExploreHubPage }))
 );
-const ListPropertyPage = lazy(() =>
+const ListPropertyPage = lazyWithRetry(() =>
   import('./pages/ListPropertyPage').then((m) => ({ default: m.ListPropertyPage }))
 );
-const DayTripsPage = lazy(() =>
+const DayTripsPage = lazyWithRetry(() =>
   import('./pages/DayTripsPage').then((m) => ({ default: m.DayTripsPage }))
 );
-const EssentialsPage = lazy(() =>
+const EssentialsPage = lazyWithRetry(() =>
   import('./pages/EssentialsPage').then((m) => ({ default: m.EssentialsPage }))
 );
-const ReviewsPage = lazy(() =>
+const ReviewsPage = lazyWithRetry(() =>
   import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage }))
 );
-const DamStatusPage = lazy(() =>
+const DamStatusPage = lazyWithRetry(() =>
   import('./pages/DamStatusPage').then((m) => ({ default: m.DamStatusPage }))
 );
-const TripPassPage = lazy(() =>
+const TripPassPage = lazyWithRetry(() =>
   import('./pages/TripPassPage').then((m) => ({ default: m.TripPassPage }))
 );
-const RabariHeritagePage = lazy(() =>
+const RabariHeritagePage = lazyWithRetry(() =>
   import('./pages/RabariHeritagePage').then((m) => ({ default: m.RabariHeritagePage }))
 );
-const SightingsPage = lazy(() =>
+const SightingsPage = lazyWithRetry(() =>
   import('./pages/SightingsPage').then((m) => ({ default: m.SightingsPage }))
 );
-const LocalDriversPage = lazy(() =>
+const LocalDriversPage = lazyWithRetry(() =>
   import('./pages/LocalDriversPage').then((m) => ({ default: m.LocalDriversPage }))
 );
-const ContactCorrectionPage = lazy(() =>
+const ContactCorrectionPage = lazyWithRetry(() =>
   import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
 );
-const AboutPage = lazy(() =>
+const AboutPage = lazyWithRetry(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.AboutPage }))
 );
-const PrivacyPage = lazy(() =>
+const PrivacyPage = lazyWithRetry(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.PrivacyPage }))
 );
-const DisclaimerPage = lazy(() =>
+const DisclaimerPage = lazyWithRetry(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.DisclaimerPage }))
 );
-const AdminPanelPage = lazy(() =>
+const AdminPanelPage = lazyWithRetry(() =>
   import('./pages/AdminPanelPage').then((m) => ({ default: m.AdminPanelPage }))
 );
 
@@ -447,6 +486,7 @@ function AppContent() {
         </Suspense>
       </div>
       {currentPath !== '/admin' && <NativeAdBanner />}
+      <AdsterraSocialBar disabled={currentPath === '/admin'} />
       <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
       <OfflineIndicator />
       <FloatingHelpWidget

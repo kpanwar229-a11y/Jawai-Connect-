@@ -3,9 +3,10 @@ import type { OsmPlace, PlaceCategory, SearchArea } from '../types/osm';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { MAP_FAQS, getRouteSeoData } from '../data/seoRoutes';
 
 interface LiveMapPageProps {
   area: SearchArea;
@@ -208,6 +209,13 @@ export function LiveMapPage({
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </a>
       </section>
+
+      <SeoFaqSection
+        faqs={MAP_FAQS}
+        titleEn="Live Map, Railway Access & Free Property Listing FAQs"
+        titleHi="लाइव मैप, रेलवे स्टेशन और फ्री लिस्टिंग प्रश्न"
+        className="mt-10"
+      />
     </main>
   );
 }

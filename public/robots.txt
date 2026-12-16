@@ -1,24 +1,32 @@
 User-agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 User-agent: Googlebot
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Favicon
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
+Disallow: /admin
 
 Sitemap: https://jawaiconnect.vercel.app/sitemap.xml

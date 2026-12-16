@@ -88,7 +88,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/map" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/map" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/map" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/flamingos-dawn-inlet.jpg</image:loc>
+      <image:title>Interactive Jawai Live Travel Map, Hotels &amp; Near Me Zones</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -101,10 +105,10 @@
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/gallery" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/gallery" />
     <image:image>
-      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
-      <image:title>Jawai Leopard Hills &amp; Wildlife Photo Gallery, Rajasthan</image:title>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/leopard-sunrise-ridge.jpg</image:loc>
+      <image:title>24 Original Jawai Leopard Hills &amp; Wildlife Photos</image:title>
     </image:image>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -116,7 +120,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/explore" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/explore" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/explore" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/granite-hills-panorama.jpg</image:loc>
+      <image:title>Jawai Trip Planner, Budget Calculator &amp; Weather</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -128,7 +136,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/dam-status" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/dam-status" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/dam-status" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/jawai-dam-golden-hero.jpg</image:loc>
+      <image:title>Jawai Dam Live Water Level Gauge &amp; 13 Spillway Gates</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
   </url>
@@ -140,7 +152,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/trip-pass" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/trip-pass" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/trip-pass" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/wilderness-tents-dusk.jpg</image:loc>
+      <image:title>Jawai 5-Zone Stay Comparator &amp; Free Safari Trip Pass</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -152,7 +168,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/rabari-heritage" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/rabari-heritage" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/rabari-heritage" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/rabari-shepherd-heritage.jpg</image:loc>
+      <image:title>Rabari Shepherd Heritage &amp; Leopard Coexistence in Jawai</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -164,7 +184,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/day-trips" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/day-trips" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/day-trips" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/ranakpur-aravalli-road.jpg</image:loc>
+      <image:title>Ranakpur Temple &amp; Kumbhalgarh Day Trips from Jawai</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -176,7 +200,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/essentials" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/essentials" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/essentials" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/milky-way-granite.jpg</image:loc>
+      <image:title>Jawai Packing List, ATMs &amp; Wildlife Photography Settings</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -188,7 +216,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/reviews" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/reviews" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/reviews" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/bonfire-courtyard-dusk.jpg</image:loc>
+      <image:title>Verified Jawai Safari Traveler Reviews &amp; Photos</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -200,7 +232,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/sightings" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/sightings" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/sightings" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/leopard-golden-boulder.jpg</image:loc>
+      <image:title>Jawai Leopard &amp; Wildlife Sighting Zones (Bera, Perwa, Sena)</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
@@ -212,7 +248,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/drivers" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/drivers" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/drivers" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/safari-track-boulders.jpg</image:loc>
+      <image:title>Direct Jawai 4x4 Gypsy Safari Drivers (0% Commission)</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -224,7 +264,11 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/list-property" />
     <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/list-property" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/list-property" />
-    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/gallery-images/wilderness-tents-dusk.jpg</image:loc>
+      <image:title>List Your Jawai Hotel, Resort or Camp Free</image:title>
+    </image:image>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -254,7 +298,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide" />
     <image:image>
       <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
-      <image:title>Jawai Dam Travel Guide</image:title>
+      <image:title>Jawai Dam Rajasthan: Water Level, Timings, Distance &amp; Guide</image:title>
     </image:image>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -286,7 +330,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/how-to-reach" />
     <image:image>
       <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
-      <image:title>How to Reach Jawai Rajasthan</image:title>
+      <image:title>How to Reach Jawai Dam Rajasthan: Distance, Trains &amp; Flights</image:title>
     </image:image>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
@@ -511,6 +555,54 @@
     <image:image>
       <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
       <image:title>Jawai vs Ranthambore vs Bandhavgarh vs Kabini: Best India Safari</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_granite_hills_1796904786675.jpg</image:loc>
+      <image:title>India 2-Week Itinerary: Golden Triangle, Rajasthan &amp; Jawai Safari</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/src/assets/images/jawai_countryside_dusk_1796904786751.jpg</image:loc>
+      <image:title>Solo Female Travel in Rajasthan &amp; Jawai: Honest Safety Guide</image:title>
+    </image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives" />
+    <image:image>
+      <image:loc>https://jawaiconnect.vercel.app/hero-jawai-dam.jpg</image:loc>
+      <image:title>Best Luxury Safari Camps in India: Jawai Tented Camps &amp; Alternatives</image:title>
     </image:image>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>

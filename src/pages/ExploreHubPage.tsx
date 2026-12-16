@@ -10,13 +10,14 @@ import {
   Train,
 } from 'lucide-react';
 import type { ExploreTabId } from '../data/exploreData';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { EXPLORE_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { InquiryBox } from '../components/InquiryBox';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
+import { SeoFaqSection } from '../components/SeoFaqSection';
 import type { PlannerStyle } from '../components/explore/TripPlanner';
 
 const TripPlanner = lazy(() =>
@@ -204,6 +205,12 @@ export function ExploreHubPage({
       <AdsterraBannerSlot variant="responsive-leaderboard" />
 
       <SponsoredPartnerCard />
+
+      <SeoFaqSection
+        faqs={EXPLORE_FAQS}
+        titleEn="Jawai Trip Cost, 3-Day Itinerary & Season FAQs"
+        titleHi="जवाई यात्रा खर्च, 3-दिन का प्लान और मौसम FAQ"
+      />
 
       {/* Bottom Inquiry Box */}
       <div className="pt-6 border-t border-[#DDD6C9]">

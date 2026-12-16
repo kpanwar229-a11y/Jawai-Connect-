@@ -15,14 +15,15 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="JawaiConnect" />
+    <meta name="apple-mobile-web-app-title" content="JAWAI CONNECT" />
+    <meta name="application-name" content="JAWAI CONNECT" />
     <meta name="author" content="JAWAI CONNECT" />
     <meta name="msvalidate.01" content="841D6EC95FDD74ACBAD0C2BA47895510" />
     <meta name="content-language" content="en" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/logo.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link
       rel="alternate"
@@ -95,16 +96,30 @@
     <script id="jawai-dynamic-jsonld" type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "JAWAI CONNECT",
-        "alternateName": ["Jawai Connect", "Jawai Rajasthan International Travel Guide"],
-        "url": "https://jawaiconnect.vercel.app/",
-        "description": "Plan Jawai, Rajasthan smarter: check live Jawai Dam 61.25 ft water level, ₹3,800+ Gypsy safari costs, Udaipur–Jodhpur distances, luxury camps & free map.",
-        "inLanguage": ["en", "en-US", "en-GB", "en-CA", "en-AU"],
-        "audience": {
-          "@type": "Audience",
-          "audienceType": "International Wildlife & Luxury Travelers (USA, UK, Canada, Australia & Europe)"
-        }
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://jawaiconnect.vercel.app/#organization",
+            "name": "JAWAI CONNECT",
+            "url": "https://jawaiconnect.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://jawaiconnect.vercel.app/logo.png",
+              "width": 512,
+              "height": 512
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://jawaiconnect.vercel.app/#website",
+            "name": "JAWAI CONNECT",
+            "alternateName": ["Jawai Connect", "jawaiconnect.vercel.app"],
+            "url": "https://jawaiconnect.vercel.app/",
+            "description": "Plan Jawai, Rajasthan smarter: check live Jawai Dam 61.25 ft water level, ₹3,800+ Gypsy safari costs, Udaipur–Jodhpur distances, luxury camps & free map.",
+            "inLanguage": ["en", "en-US", "en-GB", "en-CA", "en-AU"],
+            "publisher": { "@id": "https://jawaiconnect.vercel.app/#organization" }
+          }
+        ]
       }
     </script>
     <!-- SEO_HEAD_END -->
@@ -193,6 +208,5 @@
       <!-- PRERENDER_NOSCRIPT -->
     </div>
     <script type="module" src="/src/main.tsx"></script>
-    <script data-cfasync="false" src="https://bauval.org/14/eb138cbfb7faea187ce6464d86445a13"></script>
   </body>
 </html>

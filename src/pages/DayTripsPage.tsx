@@ -11,9 +11,10 @@ import {
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
+import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
-import { getRouteSeoData } from '../data/seoRoutes';
+import { DAY_TRIPS_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
   NEARBY_DAY_TRIPS,
   ONE_DAY_CIRCUITS,
@@ -357,6 +358,12 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
           </button>
         </div>
       </section>
+
+      <SeoFaqSection
+        faqs={DAY_TRIPS_FAQS}
+        titleEn="Ranakpur, Kumbhalgarh & Nearby Temple Day-Trip FAQs"
+        titleHi="रणकपुर, कुंभलगढ़ और मंदिर डे-ट्रिप प्रश्न"
+      />
     </main>
   );
 }

@@ -364,6 +364,114 @@ export const DRIVERS_FAQS: HomeFaqItem[] = [
   },
 ];
 
+export const EXPLORE_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'How much does a 3-day Jawai leopard safari trip cost in INR and USD?',
+    answerEn:
+      'A 3-day Jawai trip typically costs ₹14,000–₹22,000 (~$170–$265) for budget stays plus shared/local safaris, ₹32,000–₹58,000 (~$385–$700) for boutique granite-hill lodges, or ₹95,000+ ($1,150+) for all-inclusive luxury tented camps.',
+    questionHi: '3 दिन की जवाई लेपर्ड सफारी यात्रा का खर्च रुपये और डॉलर में कितना आता है?',
+    answerHi:
+      'बजट होटल व लोकल सफारी के साथ 3 दिन का खर्च लगभग ₹14,000–₹22,000, बुटीक रिसॉर्ट के साथ ₹32,000–₹58,000, और ऑल-इनक्लूसिव लग्ज़री टेंट कैंप के लिए ₹95,000+ होता है।',
+  },
+  {
+    questionEn: 'What is the ideal 3-day Jawai itinerary from Udaipur or Jodhpur?',
+    answerEn:
+      'Day 1: Arrive via Ranakpur Jain Temple or NH 62 and take a sunset granite-hill 4x4 safari. Day 2: Morning leopard tracking in Bera/Perwa plus afternoon Jawai Dam crocodile & flamingo spotting. Day 3: Sunrise hill viewpoint and Rabari village walk before departure.',
+    questionHi: 'उदयपुर या जोधपुर से 3 दिन का सबसे अच्छा जवाई यात्रा कार्यक्रम क्या है?',
+    answerHi:
+      'पहला दिन: रणकपुर या NH 62 से पहुँचकर शाम की 4x4 लेपर्ड सफारी। दूसरा दिन: बेरा/पेरवा में सुबह की सफारी और दोपहर बाद जवाई बांध पर मगरमच्छ व पक्षी दर्शन। तीसरा दिन: सूर्योदय व्यूपॉइंट व रबारी गाँव की सैर।',
+  },
+  {
+    questionEn: 'Which months offer the best leopard sightings and weather in Jawai?',
+    answerEn:
+      'October to March gives cool 8–28°C days, peak winter flamingos (Nov–Feb), and active morning leopard basking on granite boulders. Summer (Apr–Jun) brings higher waterhole sightings, while Jawai remains open during Monsoon (Jul–Sep).',
+    questionHi: 'जवाई में लेपर्ड सफारी और मौसम के लिए कौन से महीने सबसे बेहतर हैं?',
+    answerHi:
+      'अक्टूबर से मार्च सबसे सुहावना मौसम (8–28°C) रहता है और नवंबर–फरवरी में फ्लेमिंगो पक्षी भी दिखते हैं। गर्मियों में जलस्रोतों के पास और मानसून (जुलाई–सितंबर) में भी जवाई सफारी खुली रहती है।',
+  },
+];
+
+export const MAP_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'How does the "Near Me" search work on the JAWAI CONNECT Live Map?',
+    answerEn:
+      'Tap "Near Me" to center the OpenStreetMap explorer on your current GPS location (or pick a village like Bera, Perwa, Sena, or Sumerpur) and filter publicly listed hotels, resorts, safari camps, restaurants, and railway stations within 10–50 km.',
+    questionHi: 'JAWAI CONNECT लाइव मैप पर "मेरे पास" (Near Me) खोज कैसे काम करती है?',
+    answerHi:
+      '"मेरे पास" बटन दबाने पर मैप आपकी वर्तमान GPS लोकेशन (या चुने गए गाँव जैसे बेरा, पेरवा, सेणा, सुमेरपुर) से 10–50 किमी दायरे के होटल, रिसॉर्ट, कैंप, रेस्टोरेंट और स्टेशन दिखाता है।',
+  },
+  {
+    questionEn: 'How far are Sumerpur and Falna Railway Station from Jawai Dam?',
+    answerEn:
+      'Sumerpur town (ATMs, fuel pumps, and budget stays) is ~10 km from Jawai Dam, Jawai Bandh station (JWB) is ~4 km, and Falna Junction (FA) express rail hub is ~25 km away.',
+    questionHi: 'सुमेरपुर और फालना रेलवे स्टेशन जवाई बांध से कितनी दूर हैं?',
+    answerHi:
+      'जवाई बांध से सुमेरपुर (एटीएम व बजट होटल) लगभग 10 किमी, जवाई बांध स्टेशन (JWB) ~4 किमी और फालना जंक्शन (FA) एक्सप्रेस स्टेशन ~25 किमी दूर है।',
+  },
+  {
+    questionEn: 'How can hotel or safari camp owners add their property to this map?',
+    answerEn:
+      'Use our free List Your Property form (/list-property) to submit verified location details or claim an existing OpenStreetMap entry and receive direct tourist calls and WhatsApp leads with 0% commission.',
+    questionHi: 'होटल या सफारी कैंप मालिक इस मैप पर अपनी प्रॉपर्टी मुफ़्त कैसे जोड़ सकते हैं?',
+    answerHi:
+      'आप "प्रॉपर्टी लिस्ट करें" (/list-property) फ़ॉर्म से मुफ़्त लिस्टिंग सबमिट कर सकते हैं या अपनी मौजूदा OpenStreetMap एंट्री क्लेम करके 0% कमीशन पर सीधे कॉल/व्हाट्सऐप बुकिंग पा सकते हैं।',
+  },
+];
+
+export const DAY_TRIPS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'How far is Ranakpur Jain Temple from Jawai Dam and Bera?',
+    answerEn:
+      'Ranakpur Chaumukha Jain Temple is roughly 45 km (1 hour by road) east of Jawai Dam through scenic Aravalli foothills—making it an ideal half-day excursion or en-route stop between Udaipur and Jawai.',
+    questionHi: 'जवाई बांध और बेरा से रणकपुर जैन मंदिर कितनी दूर है?',
+    answerHi:
+      'रणकपुर चौमुखा जैन मंदिर जवाई बांध से लगभग 45 किमी (लगभग 1 घंटे की ड्राइव) दूर है और उदयपुर–जवाई मार्ग पर सबसे प्रमुख दर्शनीय स्थल है।',
+  },
+  {
+    questionEn: 'Can you visit Kumbhalgarh Fort and Ranakpur in one day trip from Jawai?',
+    answerEn:
+      'Yes—leave Jawai around 8:00 AM, visit Ranakpur Jain Temple (45 km) in the morning, continue up the Aravalli ghat road to UNESCO-listed Kumbhalgarh Fort (80 km from Jawai), and return in time for an evening safari or sunset tea.',
+    questionHi: 'क्या जवाई से एक दिन में रणकपुर मंदिर और कुंभलगढ़ किला दोनों घूमे जा सकते हैं?',
+    answerHi:
+      'हाँ — सुबह 8 बजे निकलकर पहले रणकपुर जैन मंदिर (45 किमी) और फिर अरावली घाटी होते हुए यूनेस्को कुंभलगढ़ किला (80 किमी) देखकर शाम तक जवाई लौटा जा सकता है।',
+  },
+  {
+    questionEn: 'Which hill temples are closest to Bera and Jawai Bandh?',
+    answerEn:
+      'Devgiri Mata cave shrine (right inside the granite boulder hills), Kambeshwar Mahadev hill temple, and Abhinav Mahaveer Dham near Sumerpur are all within 15–30 minutes of Jawai Bandh.',
+    questionHi: 'बेरा और जवाई बांध के सबसे पास कौन से पहाड़ी मंदिर स्थित हैं?',
+    answerHi:
+      'ग्रेनाइट चट्टानों में बसा देवगिरी माता मंदिर, कांबेश्वर महादेव पहाड़ी मंदिर और सुमेरपुर के पास अभिनव महावीर धाम जवाई बांध से 15–30 मिनट की दूरी पर हैं।',
+  },
+];
+
+export const ESSENTIALS_FAQS: HomeFaqItem[] = [
+  {
+    questionEn: 'Where are the nearest ATMs, fuel stations, and hospitals to Jawai Dam?',
+    answerEn:
+      'Full ATM networks (SBI, HDFC, ICICI), petrol/diesel pumps, pharmacies, and clinics are located in Sumerpur (~10 km from Jawai Dam on NH 62) and Falna (~25 km). Carry modest cash INR for small village tea stalls and driver tips.',
+    questionHi: 'जवाई बांध के सबसे नज़दीक एटीएम, पेट्रोल पंप और अस्पताल कहाँ हैं?',
+    answerHi:
+      'जवाई बांध से ~10 किमी दूर सुमेरपुर (NH 62) और ~25 किमी दूर फालना में बैंक एटीएम, पेट्रोल पंप, दवा दुकानें और अस्पताल उपलब्ध हैं। गाँवों के लिए थोड़ा नकद साथ रखें।',
+  },
+  {
+    questionEn: 'What camera lens works best for Jawai leopard photography?',
+    answerEn:
+      'A 100–400mm or 150–600mm telephoto zoom is ideal for leopards perched on distant granite ridges, paired with a 24–70mm wide lens for Jawai Dam sunrises and Rabari pastoral scenes. Keep ISO flexible for pre-dawn golden light.',
+    questionHi: 'जवाई में लेपर्ड फ़ोटोग्राफ़ी के लिए कौन सा कैमरा लेंस सबसे सही रहता है?',
+    answerHi:
+      'ग्रेनाइट पहाड़ियों पर दूर बैठे तेंदुओं के लिए 100–400mm या 150–600mm टेलीफ़ोटो लेंस और जवाई बांध के सूर्योदय के लिए 24–70mm वाइड लेंस सबसे उपयुक्त है।',
+  },
+  {
+    questionEn: 'What clothes should I pack for a winter Jawai safari?',
+    answerEn:
+      'Winter open-top 4x4 Gypsy mornings (Dec–Feb) drop to 6–10°C with wind chill—pack a warm windproof jacket, fleece mid-layer, beanie, scarf, sunglasses, and neutral-toned comfortable walking shoes.',
+    questionHi: 'सर्दियों की जवाई जिप्सी सफारी के लिए कौन से कपड़े पैक करने चाहिए?',
+    answerHi:
+      'दिसंबर–फरवरी में सुबह की ओपन जिप्सी सफारी के दौरान तापमान 6–10°C तक गिर जाता है—विंडप्रूफ जैकेट, गर्म स्वेटर, टोपी, स्कार्फ, धूप का चश्मा और आरामदायक जूते ज़रूर रखें।',
+  },
+];
+
 function buildFaqPageNode(faqs: HomeFaqItem[], lang: 'en' | 'hi') {
   return {
     '@type': 'FAQPage',
@@ -508,7 +616,7 @@ export function getRouteSeoData(
             '@type': 'WebSite',
             '@id': `${cleanOrigin}/#website`,
             name: SITE_NAME,
-            alternateName: 'Jawai Rajasthan International Travel Guide',
+            alternateName: ['Jawai Connect', 'jawaiconnect.vercel.app'],
             url: `${cleanOrigin}/`,
             description,
             keywords: combinedKeywords,
@@ -598,8 +706,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/map',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: 'Interactive OpenStreetMap guide for Jawai Dam and Pali district',
+      ogImage: '/gallery-images/flamingos-dawn-inlet.jpg',
+      ogImageAlt: 'Flamingos and morning reflections along Jawai Dam reservoir map zone in Pali, Rajasthan',
       keywords:
         'Jawai live map, travel map, rajasthan map, live location, location map live, open map, camping map, village map, places nearby, popular places near me, map near me, your location, map in travel, railway station near me, near me railway station, train map, railway map, live map weather, 10 km, hotels near Jawai Dam, Bera resorts map, OpenStreetMap Jawai Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -630,6 +738,7 @@ export function getRouteSeoData(
             },
             publisher: { '@id': `${cleanOrigin}/#organization` },
           },
+          buildFaqPageNode(MAP_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Live Map', path: '/map' },
@@ -655,8 +764,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/gallery',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/leopard-sunrise-ridge.jpg',
+      ogImageAlt: 'Wild Indian leopard perched on a sunlit granite boulder ridge in Jawai, Rajasthan',
       keywords:
         'Jawai photos, Jawai gallery, Jawai Dam images, Bera leopard photos, Jawai wildlife photography, Rajasthan leopard hills pictures',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -690,7 +799,7 @@ export function getRouteSeoData(
 
   // 2C. Interactive Jawai Trip Planner, Budget Estimator, Season Calendar, Train Finder, Weather, Wildlife, Quiz & Routes
   if (normalized === '/explore') {
-    const title = 'Jawai Trip Planner (2026): Cost Calculator & Weather';
+    const title = 'Jawai Trip Cost & Itinerary (2026): Free Budget Tool';
     const description =
       'Free Jawai holiday toolkit: build a 1–4 day itinerary, calculate trip cost in INR/USD/GBP/AUD, check live °F/°C weather & 12-month safari calendar.';
 
@@ -699,8 +808,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/explore',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/granite-hills-panorama.jpg',
+      ogImageAlt: 'Panoramic granite boulder hills and safari trail across Jawai, Rajasthan',
       keywords:
         'Jawai trip planner, Jawai 3 day itinerary, Jawai travel cost, Jawai Rajasthan travel budget, best time to visit Jawai, Udaipur to Jawai, Jodhpur to Jawai, Rajasthan travel route, India wildlife holiday planner',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -731,6 +840,34 @@ export function getRouteSeoData(
             },
             publisher: { '@id': `${cleanOrigin}/#organization` },
           },
+          {
+            '@type': 'HowTo',
+            name: 'How to Plan a 3-Day Jawai Leopard Safari & Budget',
+            description:
+              'Step-by-step free toolkit to plan stays, 4x4 safaris, and airport transfers between Udaipur, Jawai Bandh, and Jodhpur.',
+            totalTime: 'PT5M',
+            step: [
+              {
+                '@type': 'HowToStep',
+                position: 1,
+                name: 'Pick Your Travel Season & Stay Zone',
+                text: 'Check the 12-month safari calendar and choose between Bera, Perwa, Sena, or budget-friendly Sumerpur.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 2,
+                name: 'Calculate Total Trip Budget in INR, USD, GBP, or AUD',
+                text: 'Select stay tier, number of nights, 4x4 Gypsy safaris, and airport/rail transfers to get an instant cost range.',
+              },
+              {
+                '@type': 'HowToStep',
+                position: 3,
+                name: 'Download Your 3-Day Route & Weather Plan',
+                text: 'Match Udaipur (UDR), Jodhpur (JDH), or Falna (FA) arrival times with sunrise and sunset golden hours.',
+              },
+            ],
+          },
+          buildFaqPageNode(EXPLORE_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Plan & Explore Jawai', path: '/explore' },
@@ -756,8 +893,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/list-property',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/wilderness-tents-dusk.jpg',
+      ogImageAlt: 'Boutique wilderness tented camp illuminated at dusk in Jawai, Rajasthan',
       keywords:
         'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai boutique hotel directory, international tourism listing Rajasthan, 0% commission hotel leads Jawai',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -798,8 +935,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/day-trips',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/ranakpur-aravalli-road.jpg',
+      ogImageAlt: 'Scenic Aravalli foothill road connecting Jawai Dam to Ranakpur and Kumbhalgarh',
       keywords:
         'Ranakpur Jain Temple from Jawai, Kumbhalgarh Fort from Jawai, Devgiri temple Bera, Kambeshwar Mahadev Pali, Parshuram Mahadev temple, Narlai village Jawai, places to visit near Jawai',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -815,6 +952,7 @@ export function getRouteSeoData(
             url: `${cleanOrigin}/day-trips`,
             inLanguage,
           },
+          buildFaqPageNode(DAY_TRIPS_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Nearby Day-Trips & Temples', path: '/day-trips' },
@@ -840,8 +978,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/essentials',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/milky-way-granite.jpg',
+      ogImageAlt: 'Starry night sky above granite boulders in Jawai, Rajasthan',
       keywords:
         'Jawai packing list, Jawai travel checklist, Jawai leopard photography tips, nearest ATM petrol pump Jawai Dam, Sumerpur hospital Falna ATM, wildlife telephoto lens Jawai safari',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -857,6 +995,7 @@ export function getRouteSeoData(
             url: `${cleanOrigin}/essentials`,
             inLanguage,
           },
+          buildFaqPageNode(ESSENTIALS_FAQS, lang),
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
             { name: 'Travel Essentials & Photo Guide', path: '/essentials' },
@@ -882,8 +1021,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/reviews',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/bonfire-courtyard-dusk.jpg',
+      ogImageAlt: 'Evening stone courtyard bonfire at a heritage Jawai safari lodge',
       keywords:
         'Jawai traveler reviews, Bera leopard safari experience, Jawai real visitor photos, Jawai safari tips, Jawai Dam reviews Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -912,8 +1051,8 @@ export function getRouteSeoData(
   if (normalized === '/sightings') {
     const title =
       lang === 'hi'
-        ? 'जवाई लेपर्ड साइटिंग्स लॉग (2026): बेरा, पेरवा व सेणा'
-        : 'Jawai Leopard Sightings Log (2026): Bera, Perwa & Sena';
+        ? 'जवाई लेपर्ड साइटिंग्स ज़ोन (2026): बेरा, पेरवा व मैप'
+        : 'Jawai Leopard Sighting Zones (2026): Bera, Perwa & Map';
     const description =
       lang === 'hi'
         ? 'बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी व जवाई बांध पर ताज़ा सत्यापित लेपर्ड, मगरमच्छ व पक्षी साइटिंग्स देखें — वन्यजीव सुरक्षा हेतु ज़ोन-वार लॉग।'
@@ -924,8 +1063,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/sightings',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/leopard-golden-boulder.jpg',
+      ogImageAlt: 'Wild leopard resting on sunlit granite boulders in Bera, Jawai',
       keywords:
         'Jawai leopard sightings today, Bera leopard sighting report, Jawai safari wildlife log, Perwa Sena leopard zone, Jawai crocodile bird sightings',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -967,8 +1106,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/drivers',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/safari-track-boulders.jpg',
+      ogImageAlt: '4x4 open-top safari track winding between granite hills in Jawai',
       keywords:
         'Jawai private jeep safari, Bera 4x4 Gypsy safari direct booking, local safari guide Jawai, private safari driver Bera Rajasthan',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -999,7 +1138,7 @@ export function getRouteSeoData(
     const title =
       lang === 'hi'
         ? 'जवाई बांध लाइव जलस्तर आज (61.25 फीट), 13 फाटक व समय'
-        : 'Jawai Dam Live Water Level Today (ft), 13 Gates & Timing';
+        : 'Jawai Dam Water Level Today (61.25 ft), 13 Gates & Map';
     const description =
       lang === 'hi'
         ? 'आज जवाई बांध में कितना पानी है? लाइव 61.25 फीट गेज, 13 फाटक बोर्ड, 1957–2023 बाढ़ इतिहास, फ्री एंट्री, दूरी व आज की सफारी घड़ी देखें।'
@@ -1010,8 +1149,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/dam-status',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/jawai-dam-golden-hero.jpg',
+      ogImageAlt: 'Golden sunrise over Jawai Dam reservoir and granite hills in Pali, Rajasthan',
       keywords:
         'Jawai Dam, Jawai Dam Rajasthan, Jawai Dam water level today, Jawai River, Jawai Dam distance, Jawai Bandh gauge feet, Jawai Dam 13 gates, Jawai Dam entry fee, Jawai Dam timings, Jawai safari timing today',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -1085,8 +1224,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/trip-pass',
       ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/wilderness-tents-dusk.jpg',
+      ogImageAlt: 'Luxury tented safari camps glowing at dusk in Bera, Jawai',
       keywords:
         'Jawai safari trip pass, best places to stay in Jawai, Bera vs Perwa vs Sena Jawai, Jawai luxury camps vs boutique resorts, Jawai accommodation guide',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -1136,8 +1275,8 @@ export function getRouteSeoData(
       description,
       canonicalPath: '/rabari-heritage',
       ogType: 'article',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
+      ogImage: '/gallery-images/rabari-shepherd-heritage.jpg',
+      ogImageAlt: 'Rabari shepherd heritage in granite boulder countryside of Jawai, Rajasthan',
       keywords:
         'Rabari village experience, Rabari tribe Jawai, Raika herders leopard coexistence, Bera Rabari culture, Jawai rural tourism, Jawai wildlife conservation',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
@@ -1186,7 +1325,7 @@ export function getRouteSeoData(
       description: matchedCountry.seoDescription,
       canonicalPath,
       ogType: 'article',
-      ogImage: DEFAULT_OG_IMAGE,
+      ogImage: matchedCountry.heroImage || DEFAULT_OG_IMAGE,
       ogImageAlt: matchedCountry.heroCaption,
       ogLocale: matchedCountry.ogLocale,
       hreflangAlternates: COUNTRY_CLUSTER_HREFLANGS,
@@ -1652,25 +1791,102 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
       imageTitle: c.h1,
       hreflangAlternates: countryClusterAlternates,
     })),
-    { path: '/map', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
+    {
+      path: '/map',
+      lastmod: safeToday,
+      changefreq: 'daily',
+      priority: '0.9',
+      image: '/gallery-images/flamingos-dawn-inlet.jpg',
+      imageTitle: 'Interactive Jawai Live Travel Map, Hotels & Near Me Zones',
+    },
     {
       path: '/gallery',
       lastmod: safeToday,
       changefreq: 'weekly',
       priority: '0.9',
-      image: GENERIC_LANDSCAPE_IMAGES.graniteHills,
-      imageTitle: 'Jawai Leopard Hills & Wildlife Photo Gallery, Rajasthan',
+      image: '/gallery-images/leopard-sunrise-ridge.jpg',
+      imageTitle: '24 Original Jawai Leopard Hills & Wildlife Photos',
     },
-    { path: '/explore', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
-    { path: '/dam-status', lastmod: safeToday, changefreq: 'daily', priority: '0.95' },
-    { path: '/trip-pass', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
-    { path: '/rabari-heritage', lastmod: safeToday, changefreq: 'monthly', priority: '0.9' },
-    { path: '/day-trips', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
-    { path: '/essentials', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
-    { path: '/reviews', lastmod: safeToday, changefreq: 'daily', priority: '0.85' },
-    { path: '/sightings', lastmod: safeToday, changefreq: 'daily', priority: '0.9' },
-    { path: '/drivers', lastmod: safeToday, changefreq: 'weekly', priority: '0.9' },
-    { path: '/list-property', lastmod: safeToday, changefreq: 'weekly', priority: '0.85' },
+    {
+      path: '/explore',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: '/gallery-images/granite-hills-panorama.jpg',
+      imageTitle: 'Jawai Trip Planner, Budget Calculator & Weather',
+    },
+    {
+      path: '/dam-status',
+      lastmod: safeToday,
+      changefreq: 'daily',
+      priority: '0.95',
+      image: '/gallery-images/jawai-dam-golden-hero.jpg',
+      imageTitle: 'Jawai Dam Live Water Level Gauge & 13 Spillway Gates',
+    },
+    {
+      path: '/trip-pass',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: '/gallery-images/wilderness-tents-dusk.jpg',
+      imageTitle: 'Jawai 5-Zone Stay Comparator & Free Safari Trip Pass',
+    },
+    {
+      path: '/rabari-heritage',
+      lastmod: safeToday,
+      changefreq: 'monthly',
+      priority: '0.9',
+      image: '/gallery-images/rabari-shepherd-heritage.jpg',
+      imageTitle: 'Rabari Shepherd Heritage & Leopard Coexistence in Jawai',
+    },
+    {
+      path: '/day-trips',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: '/gallery-images/ranakpur-aravalli-road.jpg',
+      imageTitle: 'Ranakpur Temple & Kumbhalgarh Day Trips from Jawai',
+    },
+    {
+      path: '/essentials',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.85',
+      image: '/gallery-images/milky-way-granite.jpg',
+      imageTitle: 'Jawai Packing List, ATMs & Wildlife Photography Settings',
+    },
+    {
+      path: '/reviews',
+      lastmod: safeToday,
+      changefreq: 'daily',
+      priority: '0.85',
+      image: '/gallery-images/bonfire-courtyard-dusk.jpg',
+      imageTitle: 'Verified Jawai Safari Traveler Reviews & Photos',
+    },
+    {
+      path: '/sightings',
+      lastmod: safeToday,
+      changefreq: 'daily',
+      priority: '0.9',
+      image: '/gallery-images/leopard-golden-boulder.jpg',
+      imageTitle: 'Jawai Leopard & Wildlife Sighting Zones (Bera, Perwa, Sena)',
+    },
+    {
+      path: '/drivers',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.9',
+      image: '/gallery-images/safari-track-boulders.jpg',
+      imageTitle: 'Direct Jawai 4x4 Gypsy Safari Drivers (0% Commission)',
+    },
+    {
+      path: '/list-property',
+      lastmod: safeToday,
+      changefreq: 'weekly',
+      priority: '0.85',
+      image: '/gallery-images/wilderness-tents-dusk.jpg',
+      imageTitle: 'List Your Jawai Hotel, Resort or Camp Free',
+    },
   ];
 
   const PILLAR_GUIDE_SLUGS = new Set([
@@ -1947,9 +2163,13 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <h2>Frequently Asked Questions for International Visitors</h2><dl>${faqList}</dl>
     `;
   } else if (normalized === '/map') {
+    const faqHtml = MAP_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Jawai Live Travel Map – Jawai Hotels, Jawai Safari Camp, Village Map &amp; Places Nearby</h1>
       <p>Explore the live Rajasthan map around Jawai Bandh, Jawai Dam, Bera leopard hills, Sena, Perwa, Bisalpur, Sumerpur (10 km from Jawai Dam), and Falna. Use live location (your location) as a map near me to find popular places near me, Jawai hotels, Jawai camp &amp; safari camps, wildlife Jawai viewpoints, and Jawai station / railway station near me on our open map in travel.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/gallery') {
     const galleryItems = JAWAI_GALLERY_PHOTOS.map(
@@ -1961,9 +2181,13 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <ul>${galleryItems}</ul>
     `;
   } else if (normalized === '/explore') {
+    const faqHtml = EXPLORE_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Jawai Travel Planner, 3-Day Itinerary, USD/GBP Budget &amp; Live Weather</h1>
       <p>Free international trip planning toolkit for Jawai, Rajasthan: customize a 1 to 4 day wildlife itinerary, estimate stay, private 4x4 safari, and airport transfer budgets in USD, GBP, CAD, AUD, or EUR, view the 12-month safari calendar, explore Udaipur/Jodhpur flight and express rail connections, check live °F/°C weather and golden hour, and track 12 wildlife species.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `
@@ -2027,14 +2251,22 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/day-trips') {
+    const faqHtml = DAY_TRIPS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Ranakpur Jain Temple, Kumbhalgarh Fort &amp; Day Trips From Jawai, Rajasthan</h1>
       <p>Plan scenic 1-day heritage excursions from Jawai Leopard Hills and Bera: visit the 15th-century marble Ranakpur Jain Temple (~45 km / 1 hr), UNESCO-listed Kumbhalgarh Fort (~80 km / 2 hrs), Devgiri Mata hill cave shrine, Kambeshwar Mahadev, Parshuram Mahadev, and Narlai heritage village.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/essentials') {
+    const faqHtml = ESSENTIALS_FAQS.map(
+      (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
+    ).join('');
     innerHtml = `
       <h1>Jawai Travel Essentials: Packing Checklist, ATMs, Fuel &amp; Wildlife Photography Settings</h1>
       <p>Practical preparation guide for international travelers visiting Jawai, Rajasthan: nearest ATMs, pharmacies, hospitals, and fuel stations in Sumerpur (~10 km) and Falna, seasonal winter/summer safari packing checklist, and telephoto camera lens settings for wild leopard photography.</p>
+      <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/reviews') {
     innerHtml = `
