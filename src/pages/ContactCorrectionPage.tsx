@@ -26,7 +26,7 @@ export function ContactCorrectionPage({
   onClearPrefill,
   onNavigate,
 }: ContactCorrectionPageProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [requestType, setRequestType] =
     useState<CorrectionRequestRecord['requestType']>('correction');
   const [placeName, setPlaceName] = useState('');
@@ -41,7 +41,7 @@ export function ContactCorrectionPage({
   const [emailDelivered, setEmailDelivered] = useState(false);
   const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
 
-  useSeo(getRouteSeoData('/contact', window.location.origin, lang));
+  useSeo(getRouteSeoData('/contact', window.location.origin));
 
   useEffect(() => {
     if (prefilledPlace) {
@@ -71,30 +71,23 @@ export function ContactCorrectionPage({
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!contactName.trim()) {
-      setFormError(lang === 'hi' ? 'कृपया अपना नाम लिखें।' : 'Please enter your name.');
+      setFormError('Please enter your name.');
       return;
     }
     if (!emailRegex.test(contactEmail.trim())) {
-      setFormError(
-        lang === 'hi'
-          ? 'कृपया सही ईमेल पता लिखें।'
-          : 'Please enter a valid email address so we can follow up.'
-      );
+      setFormError('Please enter a valid email address so we can follow up.');
       return;
     }
     if (!details.trim() || details.trim().length < 10) {
       setFormError(
-        lang === 'hi'
-          ? 'कृपया सुधार या अनुरोध का विवरण कम से कम 10 अक्षरों में लिखें।'
-          : 'Please describe the requested correction, removal, or message (at least 10 characters).'
+        'Please describe the requested correction, removal, or message (at least 10 characters).'
       );
       return;
     }
 
     setSubmitting(true);
     try {
-      const cleanPlaceName =
-        placeName.trim() || (lang === 'hi' ? 'सामान्य पूछताछ' : 'General Inquiry');
+      const cleanPlaceName = placeName.trim() || 'General Inquiry';
       const record = await submitCorrectionRequest({
         requestType,
         placeName: cleanPlaceName,
@@ -112,7 +105,7 @@ export function ContactCorrectionPage({
         requestType: requestTypeLabel(requestType),
         osmUrl: osmReference.trim() || undefined,
         query: details.trim(),
-        lang,
+        lang: 'en' as const,
       };
       const delivery = await submitInquiryWithFallback(inquiryPayload);
       setEmailDelivered(delivery.ok);
@@ -122,11 +115,7 @@ export function ContactCorrectionPage({
       setSubmittedRecord(record);
       onClearPrefill();
     } catch {
-      setFormError(
-        lang === 'hi'
-          ? 'आपका अनुरोध दर्ज करने में समस्या आई। कृपया पुनः प्रयास करें।'
-          : 'Something went wrong while recording your request. Please try again.'
-      );
+      setFormError('Something went wrong while recording your request. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -166,42 +155,25 @@ export function ContactCorrectionPage({
                 {t.contact.recordedTitle}
               </h2>
               <p className="text-sm text-[#4C524E] leading-relaxed">
-                {lang === 'hi' ? (
-                  <>
-                    धन्यवाद, {submittedRecord.contactName}।{' '}
-                    <strong>{submittedRecord.placeName}</strong> के लिए आपका{' '}
-                    <strong>{requestTypeLabel(submittedRecord.requestType)}</strong> अनुरोध संदर्भ
-                    आईडी{' '}
-                    <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>{' '}
-                    के साथ दर्ज कर लिया गया है।
-                  </>
-                ) : (
-                  <>
-                    Thank you, {submittedRecord.contactName}. Your{' '}
-                    <strong>{submittedRecord.requestType.replace('_', ' ')}</strong> request for{' '}
-                    <strong>{submittedRecord.placeName}</strong> has been logged with reference ID{' '}
-                    <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>.
-                  </>
-                )}
+                Thank you, {submittedRecord.contactName}. Your{' '}
+                <strong>{submittedRecord.requestType.replace('_', ' ')}</strong> request for{' '}
+                <strong>{submittedRecord.placeName}</strong> has been logged with reference ID{' '}
+                <span className="font-mono text-xs text-[#1A1D1B]">{submittedRecord.id}</span>.
               </p>
               <p className="text-xs text-[#4C524E] leading-relaxed bg-[#F7F4EE] border border-[#DDD6C9] rounded-lg p-3.5">
-                {lang === 'hi'
-                  ? 'चूँकि लाइव मैप के सभी स्थान सीधे OpenStreetMap से आते हैं, इसलिए OpenStreetMap.org पर मूल रिकॉर्ड अपडेट करना JAWAI CONNECT और अन्य सभी ओपन-मैप सेवाओं में बदलाव दिखने का सबसे तेज़ तरीका है।'
-                  : 'Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.'}
+                Because live map markers are fetched directly from OpenStreetMap, updating the source record on OpenStreetMap.org is the fastest way to reflect changes across JAWAI CONNECT and all OpenStreetMap-based maps.
               </p>
               {!emailDelivered && fallbackMailto && (
                 <div className="rounded-lg border border-[#D6A461]/60 bg-[#F7F4EE] p-3.5 space-y-2">
                   <p className="text-xs text-[#4C524E] leading-relaxed">
-                    {lang === 'hi'
-                      ? 'यदि आप सीधे ईमेल से भी तुरंत सूचना भेजना चाहते हैं, तो नीचे बटन पर क्लिक करें:'
-                      : 'Automatic mail delivery was busy. You can also send this correction straight to our team via your email app:'}
+                    Automatic mail delivery was busy. You can also send this correction straight to our team via your email app:
                   </p>
                   <a
                     href={fallbackMailto}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] hover:underline"
                   >
                     <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>{lang === 'hi' ? 'ईमेल ऐप से भेजें' : 'Send via Email App'}</span>
+                    <span>Send via Email App</span>
                   </a>
                 </div>
               )}
@@ -257,7 +229,7 @@ export function ContactCorrectionPage({
                     type="text"
                     value={placeName}
                     onChange={(e) => setPlaceName(e.target.value)}
-                    placeholder={lang === 'hi' ? 'जैसे: बेरा गेस्ट हाउस' : 'e.g., Bera Guest House'}
+                    placeholder="e.g., Bera Guest House"
                     className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                   />
                 </div>
@@ -358,14 +330,10 @@ export function ContactCorrectionPage({
               {t.contact.howOsmWorksTitle}
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
-                ? 'JAWAI CONNECT पर हर बिज़नेस पिन सीधे सार्वजनिक OpenStreetMap रिकॉर्ड से Overpass API द्वारा लाया जाता है। हम नकली होटल डेटाबेस नहीं बनाते और न ही पेड रैंकिंग बेचते हैं।'
-                : 'Every business pin on JAWAI CONNECT is fetched dynamically from public OpenStreetMap records via the Overpass API. We do not manually host scraped hotel databases or accept paid ranking placements.'}
+              Every business pin on JAWAI CONNECT is fetched dynamically from public OpenStreetMap records via the Overpass API. We do not manually host scraped hotel databases or accept paid ranking placements.
             </p>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
-                ? 'प्रॉपर्टी मालिक और स्थानीय निवासी सीधे OpenStreetMap पर भी पुरानी जानकारी संपादित या अपडेट कर सकते हैं:'
-                : 'Property owners and residents can also edit or flag outdated information directly on OpenStreetMap:'}
+              Property owners and residents can also edit or flag outdated information directly on OpenStreetMap:
             </p>
             <a
               href="https://www.openstreetmap.org/#map=12/25.0938/73.1518"
@@ -373,11 +341,7 @@ export function ContactCorrectionPage({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
             >
-              <span>
-                {lang === 'hi'
-                  ? 'OpenStreetMap.org पर जवाई खोलें'
-                  : 'Open Jawai on OpenStreetMap.org'}
-              </span>
+              <span>Open Jawai on OpenStreetMap.org</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           </div>
@@ -387,20 +351,16 @@ export function ContactCorrectionPage({
               {t.contact.noBookingTitle}
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
-                ? 'कृपया ध्यान दें कि JAWAI CONNECT कमरों की उपलब्धता नहीं जाँचता, सफ़ारी शुल्क तय नहीं करता और न ही ऑनलाइन बुकिंग लेता है। हमेशा होटल और स्थानीय संचालकों से सीधे उनके आधिकारिक फ़ोन या वेबसाइट पर संपर्क करें।'
-                : 'Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.'}
+              Please note that JAWAI CONNECT cannot check room availability, quote safari rates, or take reservations. Always contact stays and local operators directly using their publicly listed official phone or website.
             </p>
           </div>
 
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-3">
             <h2 className="font-serif text-lg font-medium text-[#1A1D1B]">
-              {lang === 'hi' ? 'सोशल मीडिया पर जुड़ें' : 'Follow JAWAI CONNECT'}
+              Follow JAWAI CONNECT
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
-                ? 'जवाई बांध के ताज़ा अपडेट, लेपर्ड सफ़ारी गाइड और ग्रामीण झलकियों के लिए हमारे आधिकारिक Instagram और Facebook पेज से जुड़ें।'
-                : 'Follow our official Instagram and Facebook pages for Jawai Dam updates, Bera wildlife stories, and seasonal travel notes.'}
+              Follow our official Instagram and Facebook pages for Jawai Dam updates, Bera wildlife stories, and seasonal travel notes.
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a

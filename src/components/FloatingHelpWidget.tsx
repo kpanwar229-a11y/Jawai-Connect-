@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Bot, Mail, Sparkles, X } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
 import { InquiryBox } from './InquiryBox';
 import { JawaiChatBot } from './JawaiChatBot';
 
@@ -19,8 +18,6 @@ export function FloatingHelpWidget({
   currentPath,
   onNavigate,
 }: FloatingHelpWidgetProps) {
-  const { lang } = useLanguage();
-  const isHi = lang === 'hi';
   const [activeTab, setActiveTab] = useState<'bot' | 'inquiry'>('bot');
 
   useEffect(() => {
@@ -37,7 +34,6 @@ export function FloatingHelpWidget({
     };
   }, [isOpen, onClose]);
 
-  // Keep launcher visible across pages except when modal is already open
   const hideTrigger = isOpen;
 
   return (
@@ -49,11 +45,11 @@ export function FloatingHelpWidget({
             setActiveTab('bot');
             onOpen();
           }}
-          aria-label={isHi ? 'जवाई AI ट्रिप गाइड खोलें' : 'Open Jawai AI Travel Guide'}
+          aria-label="Open Jawai AI Travel Guide"
           className="fixed bottom-4 right-4 z-40 h-11 px-4 rounded-xl bg-[#1C3B2E] text-[#FDFCF9] border border-[#D6A461]/55 shadow-lg hover:bg-[#274E3E] transition-colors inline-flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap cursor-pointer"
         >
           <Sparkles className="w-4 h-4 text-[#D6A461] shrink-0" aria-hidden="true" />
-          <span>{isHi ? 'जवाई AI गाइड' : 'Jawai AI Guide'}</span>
+          <span>Jawai AI Guide</span>
         </button>
       )}
 
@@ -62,7 +58,7 @@ export function FloatingHelpWidget({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-5 overflow-y-auto"
           role="dialog"
           aria-modal="true"
-          aria-label={isHi ? 'जवाई AI यात्रा सहायक व सहायता' : 'Jawai AI Travel Guide & Help'}
+          aria-label="Jawai AI Travel Guide & Help"
           onClick={onClose}
         >
           <div
@@ -74,15 +70,13 @@ export function FloatingHelpWidget({
               <div className="flex items-center gap-2 text-sm font-medium min-w-0">
                 <Bot className="w-4 h-4 text-[#D6A461] shrink-0" aria-hidden="true" />
                 <span className="truncate">
-                  {isHi
-                    ? 'जवाई AI गाइड — होटल, सफारी और रूट सहायता'
-                    : 'Jawai AI Guide — Stays, Safari & Route Assistant'}
+                  Jawai AI Guide — Stays, Safari & Route Assistant
                 </span>
               </div>
               <button
                 type="button"
                 onClick={onClose}
-                aria-label={isHi ? 'बंद करें' : 'Close assistant'}
+                aria-label="Close assistant"
                 className="w-9 h-9 rounded-lg border border-[#FDFCF9]/25 inline-flex items-center justify-center text-[#FDFCF9] hover:bg-[#FDFCF9]/10 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
@@ -106,7 +100,7 @@ export function FloatingHelpWidget({
                 }`}
               >
                 <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{isHi ? 'AI ट्रिप बोट (फ्री)' : 'AI Trip Bot (Free)'}</span>
+                <span>AI Trip Bot (Free)</span>
               </button>
               <button
                 type="button"
@@ -121,13 +115,7 @@ export function FloatingHelpWidget({
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>
-                  {currentPath === '/contact'
-                    ? isHi
-                      ? 'संपर्क फ़ॉर्म'
-                      : 'Inquiry Form'
-                    : isHi
-                      ? 'सीधा संदेश भेजें'
-                      : 'Send Direct Inquiry'}
+                  {currentPath === '/contact' ? 'Inquiry Form' : 'Send Direct Inquiry'}
                 </span>
               </button>
             </div>

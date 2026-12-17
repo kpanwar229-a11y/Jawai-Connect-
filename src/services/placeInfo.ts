@@ -43,10 +43,9 @@ const MAX_CLIENT_CACHE = 100;
 export async function fetchRichPlaceInfo(
   place: OsmPlace,
   signal?: AbortSignal,
-  forceRefresh = false,
-  lang: 'en' | 'hi' = 'en'
+  forceRefresh = false
 ): Promise<RichPlaceInfo> {
-  const key = `${place.id}_${lang}`;
+  const key = `${place.id}_en`;
   if (!forceRefresh) {
     const cached = clientCache.get(key);
     if (cached) return cached;
@@ -69,7 +68,7 @@ export async function fetchRichPlaceInfo(
       osmId: place.osmId,
       existingWebsite: place.website,
       existingPhone: place.phone,
-      lang,
+      lang: 'en',
     }),
     signal,
   });
@@ -84,10 +83,7 @@ export async function fetchRichPlaceInfo(
 
   if (!response.ok || !data || typeof data.overview !== 'string') {
     throw new Error(
-      data?.error ||
-        (lang === 'hi'
-          ? 'अभी अतिरिक्त सार्वजनिक जानकारी लोड नहीं हो सकी।'
-          : 'Could not load additional public information right now.')
+      data?.error || 'Could not load additional public information right now.'
     );
   }
 

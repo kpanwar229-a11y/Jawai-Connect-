@@ -279,7 +279,24 @@
         },
         "villageZone": {
           "type": "string",
-          "enum": ["bera", "perwa", "sena", "jawai-bandh", "sumerpur", "falna"]
+          "enum": [
+            "bera",
+            "perwa",
+            "sena",
+            "jawai-bandh",
+            "sumerpur",
+            "falna",
+            "bijapur",
+            "jeewada",
+            "bhagli",
+            "bhatund",
+            "sokda",
+            "velar",
+            "kothar",
+            "chamundery",
+            "varaval",
+            "nana"
+          ]
         },
         "roleType": {
           "type": "string",

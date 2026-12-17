@@ -364,7 +364,6 @@ export function JawaiLeafletMap({
   heightClass = 'h-[480px] lg:h-[620px]',
   isVisible = true,
 }: JawaiLeafletMapProps) {
-  const { lang } = useLanguage();
 
   const validPlaces = useMemo(
     () => places.filter((p) => isValidLatLng(p.lat, p.lng)),
@@ -408,9 +407,7 @@ export function JawaiLeafletMap({
           <Marker position={[userLocation.lat, userLocation.lng]} icon={USER_LOCATION_ICON}>
             <Popup>
               <div className="p-3 text-xs text-[#1A1D1B]">
-                <p className="font-semibold">
-                  {lang === 'hi' ? 'आपका वर्तमान स्थान' : 'Your current location'}
-                </p>
+                <p className="font-semibold">Your current location</p>
                 <p className="font-mono text-[11px] text-[#4C524E] mt-1 tabular-nums">
                   {userLocation.lat.toFixed(5)}, {userLocation.lng.toFixed(5)}
                 </p>

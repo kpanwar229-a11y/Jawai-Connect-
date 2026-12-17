@@ -40,29 +40,28 @@ const IMAGE_MAP: Record<DayTripSpot['imageKey'], string> = {
 };
 
 export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
   const [activeFilter, setActiveFilter] = useState<DayTripCategory>('all');
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
-  useSeo(getRouteSeoData('/day-trips', window.location.origin, lang));
+  useSeo(getRouteSeoData('/day-trips', window.location.origin));
 
   const filteredSpots =
     activeFilter === 'all'
       ? NEARBY_DAY_TRIPS
       : NEARBY_DAY_TRIPS.filter((s) => s.category === activeFilter);
 
-  const filterButtons: { id: DayTripCategory; en: string; hi: string }[] = [
-    { id: 'all', en: 'All Destinations', hi: 'सभी स्थान' },
-    { id: 'temples', en: 'Temples & Shrines', hi: 'मंदिर व तीर्थ' },
-    { id: 'heritage', en: 'Forts & Heritage', hi: 'किले व विरासत' },
-    { id: 'scenic', en: 'Villages & Drives', hi: 'गांव व दर्शनीय मार्ग' },
+  const filterButtons: { id: DayTripCategory; label: string }[] = [
+    { id: 'all', label: 'All Destinations' },
+    { id: 'temples', label: 'Temples & Shrines' },
+    { id: 'heritage', label: 'Forts & Heritage' },
+    { id: 'scenic', label: 'Villages & Drives' },
   ];
 
   const categoryLabel = (cat: DayTripSpot['category']) => {
-    if (cat === 'temples') return isHi ? 'मंदिर व तीर्थ' : 'Temple & Shrine';
-    if (cat === 'heritage') return isHi ? 'किला व विरासत' : 'UNESCO Heritage';
-    return isHi ? 'ग्रामीण विरासत' : 'Heritage Village';
+    if (cat === 'temples') return 'Temple & Shrine';
+    if (cat === 'heritage') return 'UNESCO Heritage';
+    return 'Heritage Village';
   };
 
   return (
@@ -70,7 +69,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          { label: isHi ? 'आसपास के दर्शनीय स्थल व मंदिर' : 'Nearby Day-Trips & Temples' },
+          { label: 'Nearby Day-Trips & Temples' },
         ]}
         onNavigate={onNavigate}
       />
@@ -79,34 +78,26 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DDD6C9] pb-10">
         <div className="lg:col-span-8 space-y-4">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi ? 'पाली · मेवाड़ · मारवाड़ सर्किट' : 'Pali · Mewar · Marwar Circuit'}
+            Pali · Mewar · Marwar Circuit
           </p>
           <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            {isHi
-              ? 'जवाई के आसपास 1-दिन की यात्राएं और प्रसिद्ध मंदिर सर्किट'
-              : 'Nearby Day-Trips & Sacred Temple Circuits From Jawai'}
+            Nearby Day-Trips &amp; Sacred Temple Circuits From Jawai
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            {isHi
-              ? 'बेरा लेपर्ड सफारी और जवाई बांध के साथ रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी माता, कांबेश्वर महादेव, परशुराम महादेव और नारलाई गांव की दूरी, दर्शन समय और 1-दिन के तैयार रूट देखें।'
-              : 'Pair your Jawai leopard safaris with Rajasthan’s finest marble temples, hill forts, and Aravalli mountain shrines—complete with road distances from Jawai Dam, visiting hours, and ready 1-day loops.'}
+            Pair your Jawai leopard safaris with Rajasthan’s finest marble temples, hill forts, and Aravalli mountain shrines—complete with road distances from Jawai Dam, visiting hours, and ready 1-day loops.
           </p>
         </div>
 
         <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3">
           <dl className="grid grid-cols-2 gap-6 text-left lg:text-right w-full lg:w-auto">
             <div>
-              <dt className="text-xs text-[#4C524E]">
-                {isHi ? 'प्रमुख दर्शनीय स्थल' : 'Curated Stops'}
-              </dt>
+              <dt className="text-xs text-[#4C524E]">Curated Stops</dt>
               <dd className="font-serif text-2xl font-medium text-[#1A1D1B] tabular-nums mt-0.5">
                 {NEARBY_DAY_TRIPS.length}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-[#4C524E]">
-                {isHi ? 'दूरी का दायरा' : 'Drive Radius'}
-              </dt>
+              <dt className="text-xs text-[#4C524E]">Drive Radius</dt>
               <dd className="font-serif text-2xl font-medium text-[#1C3B2E] tabular-nums mt-0.5">
                 11–92 km
               </dd>
@@ -116,7 +107,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
       </section>
 
       {/* Interactive Filter Tabs */}
-      <section aria-label={isHi ? 'स्थान फ़िल्टर करें' : 'Filter destinations'} className="space-y-8">
+      <section aria-label="Filter destinations" className="space-y-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70">
             {filterButtons.map((btn) => {
@@ -132,16 +123,14 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? btn.hi : btn.en}
+                  {btn.label}
                 </button>
               );
             })}
           </div>
 
           <p className="text-xs text-[#4C524E] tabular-nums">
-            {isHi
-              ? `${filteredSpots.length} स्थान दिखाए जा रहे हैं · दूरी जवाई बांध केंद्र से`
-              : `Showing ${filteredSpots.length} destinations · Distances from Jawai Dam`}
+            Showing {filteredSpots.length} destinations · Distances from Jawai Dam
           </p>
         </div>
 
@@ -161,7 +150,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                   {!imgFailed ? (
                     <img
                       src={imgSrc}
-                      alt={isHi ? spot.imageAltHi : spot.imageAltEn}
+                      alt={spot.imageAltEn}
                       loading="lazy"
                       referrerPolicy="no-referrer"
                       onError={() =>
@@ -172,15 +161,13 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#1C3B2E] bg-[#E8EFEA]">
                       <Compass className="w-8 h-8 mb-2 opacity-75" aria-hidden="true" />
-                      <p className="font-serif text-lg font-medium">
-                        {isHi ? spot.nameHi : spot.nameEn}
-                      </p>
+                      <p className="font-serif text-lg font-medium">{spot.nameEn}</p>
                     </div>
                   )}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/25 to-transparent px-5 py-3.5 flex items-center justify-between text-xs text-[#FDFCF9]">
                     <span className="font-medium">{categoryLabel(spot.category)}</span>
                     <span className="font-mono tabular-nums">
-                      ~{spot.distanceKm} km · {isHi ? spot.driveTimeHi : spot.driveTimeEn}
+                      ~{spot.distanceKm} km · {spot.driveTimeEn}
                     </span>
                   </div>
                 </div>
@@ -189,44 +176,36 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                   <div className="space-y-3">
                     <div>
                       <h2 className="font-serif text-2xl font-medium text-[#1A1D1B] leading-snug">
-                        {isHi ? spot.nameHi : spot.nameEn}
+                        {spot.nameEn}
                       </h2>
                       <p className="text-xs text-[#1C3B2E] font-medium mt-1">
-                        {isHi ? spot.subtitleHi : spot.subtitleEn}
+                        {spot.subtitleEn}
                       </p>
                     </div>
 
                     <p className="text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? spot.summaryHi : spot.summaryEn}
+                      {spot.summaryEn}
                     </p>
 
                     <dl className="pt-3 border-t border-[#EFEAE0] space-y-2 text-xs">
                       <div className="flex items-start gap-2">
                         <Clock className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                         <div>
-                          <dt className="inline font-semibold text-[#1A1D1B]">
-                            {isHi ? 'समय: ' : 'Hours: '}
-                          </dt>
-                          <dd className="inline text-[#4C524E]">
-                            {isHi ? spot.timingsHi : spot.timingsEn}
-                          </dd>
+                          <dt className="inline font-semibold text-[#1A1D1B]">Hours: </dt>
+                          <dd className="inline text-[#4C524E]">{spot.timingsEn}</dd>
                         </div>
                       </div>
                       <div className="flex items-start gap-2">
                         <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                         <div>
-                          <dt className="inline font-semibold text-[#1A1D1B]">
-                            {isHi ? 'श्रेष्ठ समय: ' : 'Best Time: '}
-                          </dt>
-                          <dd className="inline text-[#4C524E]">
-                            {isHi ? spot.bestTimeHi : spot.bestTimeEn}
-                          </dd>
+                          <dt className="inline font-semibold text-[#1A1D1B]">Best Time: </dt>
+                          <dd className="inline text-[#4C524E]">{spot.bestTimeEn}</dd>
                         </div>
                       </div>
                     </dl>
 
                     <ul className="pt-2 space-y-1.5 text-xs text-[#4C524E] list-disc pl-4">
-                      {(isHi ? spot.highlightsHi : spot.highlightsEn).map((tip) => (
+                      {spot.highlightsEn.map((tip) => (
                         <li key={tip}>{tip}</li>
                       ))}
                     </ul>
@@ -240,7 +219,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                       className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
                     >
                       <Navigation className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isHi ? 'गूगल मैप रूट' : 'Get Directions'}</span>
+                      <span>Get Directions</span>
                       <ExternalLink className="w-3 h-3 opacity-80" aria-hidden="true" />
                     </a>
 
@@ -248,7 +227,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                       type="button"
                       onClick={() =>
                         onOpenMapFocus({
-                          label: isHi ? spot.nameHi : spot.nameEn,
+                          label: spot.nameEn,
                           lat: spot.lat,
                           lng: spot.lng,
                           zoom: 12,
@@ -258,7 +237,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                       className="h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       <MapPin className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                      <span>{isHi ? 'लाइव मैप पर देखें' : 'View on Live Map'}</span>
+                      <span>View on Live Map</span>
                     </button>
                   </div>
                 </div>
@@ -274,15 +253,13 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
       <section aria-labelledby="circuits-heading" className="border-t border-[#DDD6C9] pt-12 space-y-7">
         <div className="max-w-2xl space-y-2">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi ? 'तैयार 1-दिवसीय यात्रा क्रम' : 'Suggested 1-Day Road Circuits'}
+            Suggested 1-Day Road Circuits
           </p>
           <h2
             id="circuits-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]"
           >
-            {isHi
-              ? 'जवाई से आसानी से जुड़ने वाले 3 संपूर्ण डे-ट्रिप रूट'
-              : '3 Practical One-Day Loops Starting From Jawai'}
+            3 Practical One-Day Loops Starting From Jawai
           </h2>
         </div>
 
@@ -300,14 +277,14 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
                   <span className="font-mono tabular-nums">{circuit.totalKm}</span>
                 </div>
                 <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                  {isHi ? circuit.titleHi : circuit.titleEn}
+                  {circuit.titleEn}
                 </h3>
                 <p className="text-xs text-[#1C3B2E] font-medium">
-                  {isHi ? circuit.durationHi : circuit.durationEn}
+                  {circuit.durationEn}
                 </p>
 
                 <ol className="space-y-2 pt-2 border-t border-[#EFEAE0]">
-                  {(isHi ? circuit.stopsHi : circuit.stopsEn).map((stop, idx) => (
+                  {circuit.stopsEn.map((stop, idx) => (
                     <li key={stop} className="flex items-start gap-2 text-xs text-[#1A1D1B]">
                       <span className="font-mono text-[#4C524E] tabular-nums">{idx + 1}.</span>
                       <span>{stop}</span>
@@ -317,7 +294,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
               </div>
 
               <p className="text-xs text-[#4C524E] leading-relaxed pt-3 border-t border-[#EFEAE0]">
-                {isHi ? circuit.noteHi : circuit.noteEn}
+                {circuit.noteEn}
               </p>
             </div>
           ))}
@@ -331,12 +308,10 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
             <Route className="w-4 h-4" aria-hidden="true" />
-            <span>{isHi ? 'आगे की तैयारी' : 'Continue Planning'}</span>
+            <span>Continue Planning</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
-            {isHi
-              ? 'पैकिंग लिस्ट, नज़दीकी पेट्रोल पंप और फ़ोटोग्राफ़ी टिप्स भी देखें'
-              : 'Check Fuel Stops, ATMs, Packing List & Photography Settings'}
+            Check Fuel Stops, ATMs, Packing List &amp; Photography Settings
           </h2>
         </div>
 
@@ -346,7 +321,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
             onClick={() => onNavigate('/essentials')}
             className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 whitespace-nowrap transition-colors cursor-pointer"
           >
-            <span>{isHi ? 'यात्रा आवश्यक व फ़ोटोग्राफ़ी गाइड' : 'Travel Essentials Guide'}</span>
+            <span>Travel Essentials Guide</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
@@ -354,7 +329,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
             onClick={() => onNavigate('/reviews')}
             className="h-11 px-5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] whitespace-nowrap transition-colors cursor-pointer"
           >
-            {isHi ? 'यात्रियों के अनुभव पढ़ें' : 'Read Traveler Reviews'}
+            Read Traveler Reviews
           </button>
         </div>
       </section>
@@ -362,7 +337,6 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
       <SeoFaqSection
         faqs={DAY_TRIPS_FAQS}
         titleEn="Ranakpur, Kumbhalgarh & Nearby Temple Day-Trip FAQs"
-        titleHi="रणकपुर, कुंभलगढ़ और मंदिर डे-ट्रिप प्रश्न"
       />
     </main>
   );

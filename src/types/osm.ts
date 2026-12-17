@@ -101,14 +101,11 @@ export interface VillageArea {
   slug: string;
   name: string;
   district: string;
-  districtHi?: string;
   lat: number;
   lng: number;
   zoom: number;
   summary: string;
-  summaryHi?: string;
   distanceFromDam: string;
-  distanceFromDamHi?: string;
 }
 
 export interface GuidePageData {

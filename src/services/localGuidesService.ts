@@ -19,7 +19,17 @@ export type GuideVillageZone =
   | 'sena'
   | 'jawai-bandh'
   | 'sumerpur'
-  | 'falna';
+  | 'falna'
+  | 'bijapur'
+  | 'jeewada'
+  | 'bhagli'
+  | 'bhatund'
+  | 'sokda'
+  | 'velar'
+  | 'kothar'
+  | 'chamundery'
+  | 'varaval'
+  | 'nana';
 
 export type GuideRoleType =
   | 'gypsy-driver'
@@ -77,20 +87,30 @@ export const LOCAL_GUIDE_BOUNDS = {
   adminNoteMax: 200,
 } as const;
 
-export const GUIDE_VILLAGE_ZONES: { id: GuideVillageZone; en: string; hi: string }[] = [
-  { id: 'bera', en: 'Bera', hi: 'बेरा' },
-  { id: 'perwa', en: 'Perwa', hi: 'पेरवा' },
-  { id: 'sena', en: 'Sena', hi: 'सेणा' },
-  { id: 'jawai-bandh', en: 'Jawai Bandh', hi: 'जवाई बांध' },
-  { id: 'sumerpur', en: 'Sumerpur', hi: 'सुमेरपुर' },
-  { id: 'falna', en: 'Falna Station', hi: 'फालना स्टेशन' },
+export const GUIDE_VILLAGE_ZONES: { id: GuideVillageZone; en: string }[] = [
+  { id: 'bera', en: 'Bera' },
+  { id: 'perwa', en: 'Perwa' },
+  { id: 'sena', en: 'Sena' },
+  { id: 'jawai-bandh', en: 'Jawai Bandh' },
+  { id: 'sumerpur', en: 'Sumerpur' },
+  { id: 'falna', en: 'Falna Station' },
+  { id: 'bijapur', en: 'Bijapur' },
+  { id: 'jeewada', en: 'Jeewada' },
+  { id: 'bhagli', en: 'Bhagli' },
+  { id: 'bhatund', en: 'Bhatund' },
+  { id: 'sokda', en: 'Sokda' },
+  { id: 'velar', en: 'Velar' },
+  { id: 'kothar', en: 'Kothar' },
+  { id: 'chamundery', en: 'Chamundery' },
+  { id: 'varaval', en: 'Varaval' },
+  { id: 'nana', en: 'Nana' },
 ];
 
-export const GUIDE_ROLE_TYPES: { id: GuideRoleType; en: string; hi: string }[] = [
-  { id: 'gypsy-driver', en: '4x4 Open Gypsy Driver', hi: '4x4 ओपन जिप्सी ड्राइवर' },
-  { id: 'thar-driver', en: 'Mahindra Thar 4x4 Driver', hi: 'महिंद्रा थार 4x4 ड्राइवर' },
-  { id: 'bolero-driver', en: '4x4 Bolero / Safari Jeep', hi: '4x4 बोलेरो / सफारी जीप' },
-  { id: 'village-naturalist', en: 'Village Guide & Naturalist', hi: 'ग्रामीण गाइड व नेचुरलिस्ट' },
+export const GUIDE_ROLE_TYPES: { id: GuideRoleType; en: string }[] = [
+  { id: 'gypsy-driver', en: '4x4 Open Gypsy Driver' },
+  { id: 'thar-driver', en: 'Mahindra Thar 4x4 Driver' },
+  { id: 'bolero-driver', en: '4x4 Bolero / Safari Jeep' },
+  { id: 'village-naturalist', en: 'Village Guide & Naturalist' },
 ];
 
 function timestampToMs(value: unknown): number {
@@ -142,8 +162,7 @@ export function normalizeIndianPhone(raw: string): string {
 }
 
 export function validateLocalGuideInput(
-  input: Omit<NewLocalGuideInput, 'authorUid' | 'autoApprove'>,
-  isHi: boolean
+  input: Omit<NewLocalGuideInput, 'authorUid' | 'autoApprove'>
 ): string | null {
   const fullName = cleanText(input.fullName, LOCAL_GUIDE_BOUNDS.fullNameMax);
   const vehicleModel = cleanText(input.vehicleModel, LOCAL_GUIDE_BOUNDS.vehicleModelMax);
@@ -152,38 +171,26 @@ export function validateLocalGuideInput(
   const phone = normalizeIndianPhone(input.businessPhone);
 
   if (fullName.length < LOCAL_GUIDE_BOUNDS.fullNameMin) {
-    return isHi
-      ? 'कृपया अपना पूरा नाम लिखें (कम से कम 2 अक्षर)।'
-      : 'Please enter your full name (at least 2 characters).';
+    return 'Please enter your full name (at least 2 characters).';
   }
   if (vehicleModel.length < LOCAL_GUIDE_BOUNDS.vehicleModelMin) {
-    return isHi
-      ? 'कृपया वाहन या सेवा का नाम लिखें (जैसे: 4x4 Open Gypsy)।'
-      : 'Please enter your vehicle model or guide specialty.';
+    return 'Please enter your vehicle model or guide specialty.';
   }
   if (
     !Number.isInteger(input.experienceYears) ||
     input.experienceYears < LOCAL_GUIDE_BOUNDS.experienceMin ||
     input.experienceYears > LOCAL_GUIDE_BOUNDS.experienceMax
   ) {
-    return isHi
-      ? 'अनुभव 0 से 50 वर्ष के बीच होना चाहिए।'
-      : 'Experience must be a whole number between 0 and 50 years.';
+    return 'Experience must be a whole number between 0 and 50 years.';
   }
   if (languages.length < LOCAL_GUIDE_BOUNDS.languagesMin) {
-    return isHi
-      ? 'कृपया बोली जाने वाली भाषाएँ लिखें (जैसे: Hindi, Marwari, English)।'
-      : 'Please list spoken languages (e.g., Hindi, Marwari, English).';
+    return 'Please list spoken languages (e.g., English, Marwari).';
   }
   if (!LOCAL_GUIDE_BOUNDS.phoneRegex.test(phone)) {
-    return isHi
-      ? 'कृपया सही 10 अंकों का भारतीय मोबाइल नंबर डालें (6–9 से शुरू)।'
-      : 'Please enter a valid 10-digit Indian mobile number starting with 6–9.';
+    return 'Please enter a valid 10-digit Indian mobile number starting with 6–9.';
   }
   if (bio.length < LOCAL_GUIDE_BOUNDS.bioMin) {
-    return isHi
-      ? 'कृपया अपनी सफारी सेवा और अनुभव के बारे में कम से कम 15 अक्षर लिखें।'
-      : 'Please write a short introduction (at least 15 characters).';
+    return 'Please write a short introduction (at least 15 characters).';
   }
   return null;
 }

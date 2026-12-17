@@ -32,10 +32,8 @@ import {
   RAJASTHAN_CIRCUIT_GUIDE_SLUGS,
   TOURISM_GUIDES,
 } from '../data/guides';
-import { getLocalizedGuide } from '../data/guidesHi';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticles } from '../data/articles';
-import { getLocalizedArticle } from '../data/articlesHi';
 import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
 import { searchLocationsNominatim } from '../services/osm/nominatim';
@@ -78,7 +76,7 @@ export function HomePage({
   onClaimProperty,
   triggerNearMeCounter,
 }: HomePageProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [heroQuery, setHeroQuery] = useState('');
   const [heroCategory, setHeroCategory] = useState<PlaceCategory>('all');
   const [heroSearching, setHeroSearching] = useState(false);
@@ -87,7 +85,7 @@ export function HomePage({
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
-  useSeo(getRouteSeoData('/', window.location.origin, lang));
+  useSeo(getRouteSeoData('/', window.location.origin));
 
   useEffect(() => {
     if (triggerNearMeCounter > 0) {
@@ -129,15 +127,9 @@ export function HomePage({
       return;
     }
 
-    // Check if query matches one of the known local villages (English or Hindi name)
+    // Check if query matches one of the known local villages
     const lower = trimmed.toLowerCase();
-    const matchedVillage = JAWAI_VILLAGES.find((v) => {
-      const hiName = t.villageNamesHi[v.slug]?.name ?? '';
-      return (
-        v.name.toLowerCase().includes(lower) ||
-        (hiName && hiName.toLowerCase().includes(lower))
-      );
-    });
+    const matchedVillage = JAWAI_VILLAGES.find((v) => v.name.toLowerCase().includes(lower));
     if (matchedVillage) {
       onAreaChange({
         label: `${matchedVillage.name}, ${matchedVillage.district}`,
@@ -151,38 +143,38 @@ export function HomePage({
       return;
     }
 
-    // Check if query is a category keyword (English or Hindi)
-    if (/hotel|guest|motel|stay|होटल|गेस्ट/.test(lower)) {
+    // Check if query is a category keyword
+    if (/hotel|guest|motel|stay/.test(lower)) {
       onCategoryChange('hotels');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (/resort|lodge|रिसॉर्ट|लॉज/.test(lower)) {
+    if (/resort|lodge/.test(lower)) {
       onCategoryChange('resorts');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (/safari|leopard|wildlife|सफारी|तेंदुआ|लेपर्ड/.test(lower)) {
+    if (/safari|leopard|wildlife/.test(lower)) {
       onCategoryChange('safari');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (/camp|tent|कैंप|टेंट/.test(lower)) {
+    if (/camp|tent/.test(lower)) {
       onCategoryChange('camping');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (/restaurant|food|cafe|dining|रेस्टोरेंट|खाना|भोजनालय/.test(lower)) {
+    if (/restaurant|food|cafe|dining/.test(lower)) {
       onCategoryChange('restaurants');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
-    if (/dam|viewpoint|attraction|temple|बांध|पर्यटन|मंदिर/.test(lower)) {
+    if (/dam|viewpoint|attraction|temple/.test(lower)) {
       onCategoryChange('tourist_places');
       setHeroKeywordFilter('');
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
@@ -208,11 +200,7 @@ export function HomePage({
       }
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
     } catch {
-      setHeroError(
-        lang === 'hi'
-          ? 'अभी स्थान खोज उपलब्ध नहीं है। वर्तमान मैप पर फ़िल्टर कर रहे हैं।'
-          : 'Could not reach location search right now. Filtering current map instead.'
-      );
+      setHeroError('Could not reach location search right now. Filtering current map instead.');
       setHeroKeywordFilter(trimmed);
       document.getElementById('live-map-preview')?.scrollIntoView({ behavior: 'smooth' });
     } finally {
@@ -467,17 +455,13 @@ export function HomePage({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-[#1C3B2E]">
-              {lang === 'hi'
-                ? '8 निःशुल्क इंटरैक्टिव यात्रा टूल्स'
-                : '8 Free Interactive Travel Tools'}
+              8 Free Interactive Travel Tools
             </p>
             <h2
               id="interactive-toolkit-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
             >
-              {lang === 'hi'
-                ? 'जवाई ट्रिप, बजट, सीज़न कैलेंडर और फ्लाइट/ट्रेन तुरंत प्लान करें'
-                : 'Plan Your Jawai Trip, Budget (USD/GBP), Season & Flights'}
+              Plan Your Jawai Trip, Budget (USD/GBP), Season &amp; Flights
             </h2>
           </div>
           <a
@@ -488,7 +472,7 @@ export function HomePage({
             }}
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
-            <span>{lang === 'hi' ? 'सभी 8 टूल्स खोलें' : 'Open all 8 tools'}</span>
+            <span>Open all 8 tools</span>
             <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -498,66 +482,50 @@ export function HomePage({
             {
               tab: 'planner',
               icon: Calendar,
-              titleEn: 'Trip Planner',
-              titleHi: 'ट्रिप प्लानर',
-              descEn: 'Custom 1–4 day Jawai itinerary, packing checklist & WhatsApp share.',
-              descHi: '1 से 4 दिन का कस्टम प्लान, पैकिंग लिस्ट और WhatsApp शेयर।',
+              title: 'Trip Planner',
+              desc: 'Custom 1–4 day Jawai itinerary, packing checklist & WhatsApp share.',
             },
             {
               tab: 'budget',
               icon: Calculator,
-              titleEn: 'Budget Estimator (USD / GBP)',
-              titleHi: 'Budget Estimator (USD / GBP)',
-              descEn: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
-              descHi: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
+              title: 'Budget Estimator (USD / GBP)',
+              desc: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
             },
             {
               tab: 'calendar',
               icon: CalendarDays,
-              titleEn: '12-Month Safari Calendar',
-              titleHi: '12-Month Safari Calendar',
-              descEn: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
-              descHi: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
+              title: '12-Month Safari Calendar',
+              desc: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
             },
             {
               tab: 'trains',
               icon: Train,
-              titleEn: 'Airports, Flights & Trains',
-              titleHi: 'Airports, Flights & Trains',
-              descEn: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
-              descHi: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
+              title: 'Airports, Flights & Trains',
+              desc: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
             },
             {
               tab: 'weather',
               icon: CloudSun,
-              titleEn: 'Live Weather (°F & °C)',
-              titleHi: 'Live Weather (°F & °C)',
-              descEn: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
-              descHi: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
+              title: 'Live Weather (°F & °C)',
+              desc: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
             },
             {
               tab: 'wildlife',
               icon: Binoculars,
-              titleEn: 'Wildlife Spotter',
-              titleHi: 'वाइल्डलाइफ स्पॉटर',
-              descEn: '12 Jawai animals & migratory birds with interactive spotting log.',
-              descHi: 'लेपर्ड, मगरमच्छ व प्रवासी पक्षियों की इंटरैक्टिव चेकलिस्ट।',
+              title: 'Wildlife Spotter',
+              desc: '12 Jawai animals & migratory birds with interactive spotting log.',
             },
             {
               tab: 'quiz',
               icon: HelpCircle,
-              titleEn: 'Jawai Quiz',
-              titleHi: 'जवाई क्विज़',
-              descEn: '10-question Jawai challenge & 5-step trip style matcher.',
-              descHi: '10 सवालों का जवाई चैलेंज और ट्रिप स्टाइल टेस्ट।',
+              title: 'Jawai Quiz',
+              desc: '10-question Jawai challenge & 5-step trip style matcher.',
             },
             {
               tab: 'routes',
               icon: Route,
-              titleEn: 'Road-Trip Routes',
-              titleHi: 'रोड-ट्रिप रूट्स',
-              descEn: 'Udaipur (UDR), Jodhpur (JDH), Ranakpur, Jaipur & Delhi–Mumbai transfer timelines.',
-              descHi: 'उदयपुर, जोधपुर, माउंट आबू, अहमदाबाद व फालना से रास्ते।',
+              title: 'Road-Trip Routes',
+              desc: 'Udaipur (UDR), Jodhpur (JDH), Ranakpur, Jaipur & Delhi–Mumbai transfer timelines.',
             },
           ].map((tool) => {
             const Icon = tool.icon;
@@ -576,14 +544,12 @@ export function HomePage({
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                    {lang === 'hi' ? tool.titleHi : tool.titleEn}
+                    {tool.title}
                   </h3>
-                  <p className="text-xs text-[#4C524E] leading-relaxed">
-                    {lang === 'hi' ? tool.descHi : tool.descEn}
-                  </p>
+                  <p className="text-xs text-[#4C524E] leading-relaxed">{tool.desc}</p>
                 </div>
                 <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
-                  <span>{lang === 'hi' ? 'खोलें' : 'Explore'}</span>
+                  <span>Explore</span>
                   <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>
@@ -597,98 +563,58 @@ export function HomePage({
             {
               path: '/dam-status',
               icon: Droplets,
-              kickerEn: '61.25 ft Gauge · 13 Gates · Live Clock',
-              kickerHi: '61.25 फीट गेज · 13 फाटक · सफारी घड़ी',
-              titleEn: 'Dam Water Level & Safari Clock',
-              titleHi: 'जवाई बांध जलस्तर व लाइव सफारी घड़ी',
-              descEn:
-                'Track Jawai Dam water gauge (ft & MCFT), 13 spillway gates, historical flood years (1957–2023), plus today’s safari golden hour & moon phase.',
-              descHi:
-                'जवाई बांध का जलस्तर, 13 फाटकों की स्थिति, 1957 से इतिहास, और आज की सुबह-शाम सफारी व गोल्डन आवर घड़ी देखें।',
+              kicker: '61.25 ft Gauge · 13 Gates · Live Clock',
+              title: 'Dam Water Level & Safari Clock',
+              desc: 'Track Jawai Dam water gauge (ft & MCFT), 13 spillway gates, historical flood years (1957–2023), plus today’s safari golden hour & moon phase.',
             },
             {
               path: '/trip-pass',
               icon: Ticket,
-              kickerEn: 'PNG Story Maker · 5-Zone Table',
-              kickerHi: 'PNG कार्ड मेकर · 5-ज़ोन तुलना',
-              titleEn: 'Trip Pass Maker & Zone Compare',
-              titleHi: 'सफारी ट्रिप पास व स्टे ज़ोन तुलना',
-              descEn:
-                'Create a vintage Jawai Safari Trip Pass PNG for Instagram/Pinterest, and compare Bera, Perwa, Sena, Bisalpur & Sumerpur side by side.',
-              descHi:
-                'इंस्टाग्राम व पिनटेरेस्ट के लिए जवाई सफारी ट्रिप पास PNG बनाएं और बेरा, पेरवा, सेना, बीसलपुर व सुमेरपुर की तुलना करें।',
+              kicker: 'PNG Story Maker · 5-Zone Table',
+              title: 'Trip Pass Maker & Zone Compare',
+              desc: 'Create a vintage Jawai Safari Trip Pass PNG for Instagram/Pinterest, and compare Bera, Perwa, Sena, Bisalpur & Sumerpur side by side.',
             },
             {
               path: '/rabari-heritage',
               icon: Volume2,
-              kickerEn: 'Coexistence Archive · Marwari Audio',
-              kickerHi: 'सह-अस्तित्व विरासत · मारवाड़ी ऑडियो',
-              titleEn: 'Rabari Heritage & Marwari Voice',
-              titleHi: 'रबारी संस्कृति व बोलता मारवाड़ी शब्दकोश',
-              descEn:
-                'Discover why leopards and Rabari herders share Jawai’s hills peacefully, plus 14 tap-to-listen Marwari phrases for warm local greetings.',
-              descHi:
-                'जानें जवाई में तेंदुए और रबारी समाज का अनोखा सह-अस्तित्व, साथ ही 14 मारवाड़ी वाक्य सुनकर स्थानीय अंदाज़ में बोलें।',
+              kicker: 'Coexistence Archive · Marwari Audio',
+              title: 'Rabari Heritage & Marwari Voice',
+              desc: 'Discover why leopards and Rabari herders share Jawai’s hills peacefully, plus 14 tap-to-listen Marwari phrases for warm local greetings.',
             },
             {
               path: '/day-trips',
               icon: Compass,
-              kickerEn: 'Temple & Heritage Circuit',
-              kickerHi: 'मंदिर व विरासत सर्किट',
-              titleEn: 'Nearby Day-Trips & Temples',
-              titleHi: 'आसपास के मंदिर व 1-दिन ट्रिप्स',
-              descEn:
-                'Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar & Parshuram Mahadev with distances & 1-day loops.',
-              descHi:
-                'रणकपुर जैन मंदिर, कुंभलगढ़ किला, देवगिरी माता, कांबेश्वर व परशुराम महादेव की दूरी, समय और 1-दिन के रूट।',
+              kicker: 'Temple & Heritage Circuit',
+              title: 'Nearby Day-Trips & Temples',
+              desc: 'Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar & Parshuram Mahadev with distances & 1-day loops.',
             },
             {
               path: '/essentials',
               icon: Camera,
-              kickerEn: 'Safety · Packing · Optics',
-              kickerHi: 'सुरक्षा · पैकिंग · कैमरा गाइड',
-              titleEn: 'Travel Essentials & Photo Guide',
-              titleHi: 'यात्रा आवश्यक व फ़ोटोग्राफ़ी गाइड',
-              descEn:
-                'Nearest ATMs, fuel pumps, hospitals (Sumerpur/Falna), emergency helplines, season packing checklist & camera settings.',
-              descHi:
-                'नज़दीकी एटीएम, पेट्रोल पंप, अस्पताल, हेल्पलाइन नंबर, मौसम पैकिंग चेकलिस्ट और लेपर्ड फ़ोटोग्राफ़ी टिप्स।',
+              kicker: 'Safety · Packing · Optics',
+              title: 'Travel Essentials & Photo Guide',
+              desc: 'Nearest ATMs, fuel pumps, hospitals (Sumerpur/Falna), emergency helplines, season packing checklist & camera settings.',
             },
             {
               path: '/reviews',
               icon: MessageSquareText,
-              kickerEn: 'Admin-Verified Community',
-              kickerHi: 'एडमिन सत्यापित यात्री समुदाय',
-              titleEn: 'Traveler Reviews & Photo Wall',
-              titleHi: 'यात्री अनुभव और फ़ोटो वॉल',
-              descEn:
-                'Read authentic safari tips and photos from Jawai visitors, or sign in to submit your own story for admin approval.',
-              descHi:
-                'जवाई घूमकर लौटे यात्रियों के असली सफारी टिप्स और फ़ोटो पढ़ें, या अपना अनुभव एडमिन अनुमोदन के लिए भेजें।',
+              kicker: 'Admin-Verified Community',
+              title: 'Traveler Reviews & Photo Wall',
+              desc: 'Read authentic safari tips and photos from Jawai visitors, or sign in to submit your own story for admin approval.',
             },
             {
               path: '/sightings',
               icon: Binoculars,
-              kickerEn: 'Zone-Only · Wildlife Safe',
-              kickerHi: 'ज़ोन-वार · सुरक्षित वन्यजीव लॉग',
-              titleEn: 'Zone-Wise Wildlife Sightings',
-              titleHi: 'जवाई वाइल्डलाइफ साइटिंग्स बोर्ड',
-              descEn:
-                'Check recent verified leopard, crocodile & bird sightings across Bera, Perwa, Sena, Devgiri & Jawai Dam with zero GPS den exposure.',
-              descHi:
-                'बेरा, पेरवा, सेणा, देवगिरी और जवाई बांध ज़ोन में हालिया सत्यापित लेपर्ड, मगरमच्छ व पक्षी साइटिंग्स देखें।',
+              kicker: 'Zone-Only · Wildlife Safe',
+              title: 'Zone-Wise Wildlife Sightings',
+              desc: 'Check recent verified leopard, crocodile & bird sightings across Bera, Perwa, Sena, Devgiri & Jawai Dam with zero GPS den exposure.',
             },
             {
               path: '/drivers',
               icon: Car,
-              kickerEn: '0% Commission · Direct Call',
-              kickerHi: '0% कमीशन · सीधा संपर्क',
-              titleEn: 'Local 4x4 Gypsy Drivers & Guides',
-              titleHi: 'स्थानीय 4x4 जिप्सी ड्राइवर व गाइड',
-              descEn:
-                'Call or WhatsApp verified local Bera, Sena, Jawai Bandh & Falna Gypsy drivers directly without middlemen or booking fees.',
-              descHi:
-                'बेरा, सेणा, जवाई बांध और फालना के स्थानीय 4x4 जिप्सी ड्राइवरों व ग्राम गाइड से सीधे कॉल/व्हाट्सऐप पर जुड़ें।',
+              kicker: '0% Commission · Direct Call',
+              title: 'Local 4x4 Gypsy Drivers & Guides',
+              desc: 'Call or WhatsApp verified local Bera, Sena, Jawai Bandh & Falna Gypsy drivers directly without middlemen or booking fees.',
             },
           ].map((card) => {
             const Icon = card.icon;
@@ -704,20 +630,16 @@ export function HomePage({
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[#1C3B2E]">
-                      {lang === 'hi' ? card.kickerHi : card.kickerEn}
-                    </span>
+                    <span className="text-xs font-medium text-[#1C3B2E]">{card.kicker}</span>
                     <Icon className="w-4 h-4 text-[#1C3B2E] shrink-0" aria-hidden="true" />
                   </div>
                   <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                    {lang === 'hi' ? card.titleHi : card.titleEn}
+                    {card.title}
                   </h3>
-                  <p className="text-xs text-[#4C524E] leading-relaxed">
-                    {lang === 'hi' ? card.descHi : card.descEn}
-                  </p>
+                  <p className="text-xs text-[#4C524E] leading-relaxed">{card.desc}</p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
-                  <span>{lang === 'hi' ? 'गाइड खोलें' : 'Open Guide'}</span>
+                  <span>Open Guide</span>
                   <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>
@@ -758,7 +680,7 @@ export function HomePage({
             <Suspense
               fallback={
                 <div className="min-h-[520px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex items-center justify-center text-sm text-[#4C524E]">
-                  {lang === 'hi' ? 'जवाई लाइव मैप लोड हो रहा है…' : 'Loading Jawai Live Map…'}
+                  Loading Jawai Live Map…
                 </div>
               }
             >
@@ -778,16 +700,14 @@ export function HomePage({
           ) : (
             <div className="min-h-[520px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex flex-col items-center justify-center gap-3 p-6 text-center">
               <p className="text-sm text-[#4C524E]">
-                {lang === 'hi'
-                  ? 'जवाई बांध और बेरा का लाइव मैप देखने के लिए नीचे स्क्रॉल करें या बटन दबाएं।'
-                  : 'Interactive Jawai Dam & Bera OpenStreetMap loads automatically as you scroll.'}
+                Interactive Jawai Dam &amp; Bera OpenStreetMap loads automatically as you scroll.
               </p>
               <button
                 type="button"
                 onClick={() => setShouldLoadMap(true)}
                 className="jc-btn-hover h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] cursor-pointer"
               >
-                {lang === 'hi' ? 'लाइव मैप अभी खोलें' : 'Load Live Map Now'}
+                Load Live Map Now
               </button>
             </div>
           )}
@@ -830,16 +750,12 @@ export function HomePage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Featured Lead Chapter */}
           {(() => {
-            const leadGuide = getLocalizedGuide(TOURISM_GUIDES[0], lang);
+            const leadGuide = TOURISM_GUIDES[0];
             return (
               <article className="group jc-card-hover lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
                 <LandscapeFigure
                   src={GENERIC_LANDSCAPE_IMAGES.graniteHills}
-                  alt={
-                    lang === 'hi'
-                      ? 'जवाई, राजस्थान की ग्रेनाइट पहाड़ियाँ और ग्रामीण मार्ग'
-                      : 'Generic granite boulder hills and unpaved track in Jawai, Rajasthan'
-                  }
+                  alt="Generic granite boulder hills and unpaved track in Jawai, Rajasthan"
                   aspectClass="aspect-[4/3]"
                   className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9] [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.03]"
                 />
@@ -884,12 +800,10 @@ export function HomePage({
           <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
             {TOURISM_GUIDES.slice(1)
               .filter(
-                (rawGuide) =>
-                  !(RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
+                (guide) =>
+                  !(RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(guide.slug)
               )
-              .map((rawGuide, index) => {
-                const guide = getLocalizedGuide(rawGuide, lang);
-                return (
+              .map((guide, index) => (
                   <div
                     key={guide.slug}
                     className="group p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F7F4EE]/80 transition-colors"
@@ -928,8 +842,7 @@ export function HomePage({
                       <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                     </a>
                   </div>
-                );
-              })}
+                ))}
           </div>
         </div>
       </section>
@@ -1039,49 +952,41 @@ export function HomePage({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {JAWAI_VILLAGES.map((village) => {
-              const locVillage = lang === 'hi' ? t.villageNamesHi[village.slug] : undefined;
-              return (
-                <div
-                  key={village.slug}
-                  className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 hover:bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
-                      <span>
-                        {locVillage?.distance ??
-                          (lang === 'hi' && village.distanceFromDamHi
-                            ? village.distanceFromDamHi
-                            : village.distanceFromDam)}
-                      </span>
-                      <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
-                    </div>
-                    <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1.5">
-                      {locVillage?.name ?? village.name}
-                    </h3>
-                    <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
-                      {lang === 'hi' && village.summaryHi ? village.summaryHi : village.summary}
-                    </p>
+            {JAWAI_VILLAGES.map((village) => (
+              <div
+                key={village.slug}
+                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 hover:bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
+                    <span>{village.distanceFromDam}</span>
+                    <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
                   </div>
-
-                  <div className="pt-3 border-t border-[#DDD6C9]/80 flex items-center justify-between gap-2">
-                    <span className="font-mono text-[11px] text-[#4C524E] tabular-nums">
-                      {village.lat.toFixed(3)}°N, {village.lng.toFixed(3)}°E
-                    </span>
-                    <a
-                      href={`/map?village=${village.slug}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        onExploreVillage(village);
-                      }}
-                      className="text-xs font-medium text-[#1C3B2E] group-hover:underline whitespace-nowrap"
-                    >
-                      {t.villagesSection.exploreOnMap}
-                    </a>
-                  </div>
+                  <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1.5">
+                    {village.name}
+                  </h3>
+                  <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
+                    {village.summary}
+                  </p>
                 </div>
-              );
-            })}
+
+                <div className="pt-3 border-t border-[#DDD6C9]/80 flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-[#4C524E] tabular-nums">
+                    {village.lat.toFixed(3)}°N, {village.lng.toFixed(3)}°E
+                  </span>
+                  <a
+                    href={`/map?village=${village.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onExploreVillage(village);
+                    }}
+                    className="text-xs font-medium text-[#1C3B2E] group-hover:underline whitespace-nowrap"
+                  >
+                    {t.villagesSection.exploreOnMap}
+                  </a>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -1094,15 +999,13 @@ export function HomePage({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
             <p className="text-xs font-medium text-[#1C3B2E]">
-              {lang === 'hi'
-                ? `${JAWAI_GALLERY_PHOTOS.length} मूल क्षेत्रीय फ़ोटो`
-                : `${JAWAI_GALLERY_PHOTOS.length} Original Regional Visuals`}
+              {JAWAI_GALLERY_PHOTOS.length} Original Regional Visuals
             </p>
             <h2
               id="jawai-gallery-preview-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
             >
-              {lang === 'hi' ? 'जवाई फोटो गैलरी' : 'Explore Jawai Photo Gallery'}
+              Explore Jawai Photo Gallery
             </h2>
           </div>
           <a
@@ -1113,11 +1016,7 @@ export function HomePage({
             }}
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
-            <span>
-              {lang === 'hi'
-                ? `सभी ${JAWAI_GALLERY_PHOTOS.length} फ़ोटो देखें`
-                : `View all ${JAWAI_GALLERY_PHOTOS.length} photos`}
-            </span>
+            <span>View all {JAWAI_GALLERY_PHOTOS.length} photos</span>
             <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
@@ -1137,17 +1036,15 @@ export function HomePage({
               >
                 <img
                   src={photo.src}
-                  alt={lang === 'hi' ? photo.titleHi : photo.titleEn}
+                  alt={photo.titleEn}
                   loading="lazy"
                   decoding="async"
                   className="jc-img-zoom w-full h-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/85 via-[#1A1D1B]/35 to-transparent p-4">
-                  <p className="text-[11px] text-[#D6A461] font-medium">
-                    {lang === 'hi' ? photo.locationHi : photo.locationEn}
-                  </p>
+                  <p className="text-[11px] text-[#D6A461] font-medium">{photo.locationEn}</p>
                   <p className="font-serif text-base text-[#FDFCF9] mt-0.5 leading-snug">
-                    {lang === 'hi' ? photo.titleHi : photo.titleEn}
+                    {photo.titleEn}
                   </p>
                 </div>
               </a>
@@ -1186,13 +1083,11 @@ export function HomePage({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {getPublishedArticles()
             .slice(0, 4)
-            .map((rawArticle) => {
-              const article = getLocalizedArticle(rawArticle, lang);
-              return (
-                <article
-                  key={article.slug}
-                  className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
-                >
+            .map((article) => (
+              <article
+                key={article.slug}
+                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
+              >
                 <div className="space-y-2.5">
                   <div className="text-xs text-[#4C524E]">
                     <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
@@ -1201,37 +1096,36 @@ export function HomePage({
                     <span className="mx-1.5" aria-hidden="true">·</span>
                     <span>{article.readingTime}</span>
                   </div>
-                <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
+                  <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
+                    <a
+                      href={`/articles/${article.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/articles/${article.slug}`);
+                      }}
+                      className="group-hover:text-[#1C3B2E] transition-colors"
+                    >
+                      {article.title}
+                    </a>
+                  </h3>
+                  <p className="text-sm text-[#4C524E] leading-relaxed">{article.excerpt}</p>
+                </div>
+
+                <div>
                   <a
                     href={`/articles/${article.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/articles/${article.slug}`);
                     }}
-                    className="group-hover:text-[#1C3B2E] transition-colors"
+                    className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] group-hover:underline"
                   >
-                    {article.title}
+                    <span>{t.articlesSection.readArticle}</span>
+                    <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                   </a>
-                </h3>
-                <p className="text-sm text-[#4C524E] leading-relaxed">{article.excerpt}</p>
-              </div>
-
-              <div>
-                <a
-                  href={`/articles/${article.slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/articles/${article.slug}`);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] group-hover:underline"
-                >
-                  <span>{t.articlesSection.readArticle}</span>
-                  <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-              );
-            })}
+                </div>
+              </article>
+            ))}
         </div>
 
         {/* 7. FREQUENTLY ASKED QUESTIONS (Matches FAQPage Schema.org structured data) */}
@@ -1240,16 +1134,12 @@ export function HomePage({
           className="mt-16 pt-12 border-t border-[#DDD6C9]"
         >
           <div className="max-w-2xl mb-7">
-            <p className="text-xs font-medium text-[#1C3B2E]">
-              {lang === 'hi' ? 'यात्री प्रश्नोत्तर' : 'Visitor Questions'}
-            </p>
+            <p className="text-xs font-medium text-[#1C3B2E]">Visitor Questions</p>
             <h2
               id="jawai-faq-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
             >
-              {lang === 'hi'
-                ? 'जवाई यात्रा से जुड़े सामान्य प्रश्न'
-                : 'Frequently Asked Questions About Jawai'}
+              Frequently Asked Questions About Jawai
             </h2>
           </div>
 
@@ -1257,14 +1147,14 @@ export function HomePage({
             {HOME_FAQS.map((faq, idx) => (
               <details key={idx} className="group p-5 hover:bg-[#F7F4EE]/70 transition-colors">
                 <summary className="flex items-center justify-between gap-4 list-none cursor-pointer font-serif text-base sm:text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                  <span>{lang === 'hi' ? faq.questionHi : faq.questionEn}</span>
+                  <span>{faq.questionEn}</span>
                   <ChevronDown
                     className="w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] shrink-0 transition-transform duration-200 group-open:rotate-180"
                     aria-hidden="true"
                   />
                 </summary>
                 <p className="mt-3 text-sm text-[#4C524E] leading-relaxed max-w-3xl">
-                  {lang === 'hi' ? faq.answerHi : faq.answerEn}
+                  {faq.answerEn}
                 </p>
               </details>
             ))}
@@ -1287,26 +1177,20 @@ export function HomePage({
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D6A461]">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
-                  <span>
-                    {lang === 'hi'
-                      ? 'जवाई, बेरा, सुमेरपुर व फालना होटल-कैंप संचालकों के लिए'
-                      : 'For Jawai, Bera, Sumerpur & Falna Property Owners'}
-                  </span>
+                  <span>For Jawai, Bera, Sumerpur &amp; Falna Property Owners</span>
                 </div>
 
                 <h2
                   id="partner-showcase-heading"
                   className="font-serif text-2xl sm:text-3xl font-medium text-[#FDFCF9] leading-tight [text-wrap:balance]"
                 >
-                  {lang === 'hi'
-                    ? 'आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? 0% कमीशन में सीधे यात्री पाएं'
-                    : 'Own a Hotel, Resort, Homestay, or Safari Camp Near Jawai?'}
+                  Own a Hotel, Resort, Homestay, or Safari Camp Near Jawai?
                 </h2>
 
                 <p className="text-sm sm:text-[15px] text-[#E5E0D5] leading-relaxed max-w-2xl">
-                  {lang === 'hi'
-                    ? 'OTA ऐप्स को 15–25% कमीशन देने के बजाय JAWAI CONNECT पर अपनी प्रॉपर्टी बिल्कुल फ्री लिस्ट करें या वेरिफाइड पार्टनर बनें। यात्री सीधे आपके फ़ोन, व्हाट्सएप और वेबसाइट पर संपर्क करेंगे।'
-                    : 'List your stay free or become a Verified Featured Partner on JAWAI CONNECT. Travelers exploring our Live Map, Trip Planner, and Travel Guides contact your desk directly—no 15–25% booking portal commission.'}
+                  List your stay free or become a Verified Featured Partner on JAWAI CONNECT.
+                  Travelers exploring our Live Map, Trip Planner, and Travel Guides contact your
+                  desk directly—no 15–25% booking portal commission.
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F7F4EE] pt-1">
@@ -1332,9 +1216,7 @@ export function HomePage({
                     }}
                     className="group jc-btn-hover h-11 px-5 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-sm font-semibold hover:bg-[#EFEAE0] inline-flex items-center gap-2 whitespace-nowrap"
                   >
-                    <span>
-                      {lang === 'hi' ? 'अपनी प्रॉपर्टी फ्री लिस्ट करें' : 'List Your Property Free'}
-                    </span>
+                    <span>List Your Property Free</span>
                     <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                   </a>
                   <a
@@ -1345,7 +1227,7 @@ export function HomePage({
                     }}
                     className="jc-btn-hover h-11 px-4 rounded-lg border border-[#FDFCF9]/30 text-[#FDFCF9] text-sm font-medium hover:bg-[#FDFCF9]/12 hover:border-[#FDFCF9]/60 inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
-                    <span>{lang === 'hi' ? 'मैप पर अपनी लिस्टिंग खोजें' : 'Find & Claim on Map'}</span>
+                    <span>Find &amp; Claim on Map</span>
                   </a>
                 </div>
               </div>
@@ -1361,12 +1243,8 @@ export function HomePage({
                   className="group jc-card-hover block rounded-xl border border-[#DDD6C9]/30 bg-[#FDFCF9] text-[#1A1D1B] overflow-hidden hover:border-[#D6A461]"
                 >
                   <div className="px-4 py-2 bg-[#EFEAE0] border-b border-[#DDD6C9] flex items-center justify-between text-[11px] font-medium text-[#1C3B2E]">
-                    <span>
-                      {lang === 'hi' ? 'सैंपल पार्टनर कार्ड' : 'Sample Featured Stay Card'}
-                    </span>
-                    <span className="text-[#4C524E]">
-                      {lang === 'hi' ? 'आपकी प्रॉपर्टी यहाँ' : 'Your Property Here'}
-                    </span>
+                    <span>Sample Featured Stay Card</span>
+                    <span className="text-[#4C524E]">Your Property Here</span>
                   </div>
                   <div className="relative aspect-[16/9] bg-[#E8EFEA] overflow-hidden">
                     <img
@@ -1382,23 +1260,21 @@ export function HomePage({
                     <div className="flex items-center gap-2 text-[11px] text-[#4C524E]">
                       <span className="inline-flex items-center gap-1 font-semibold text-[#1C3B2E]">
                         <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                        {lang === 'hi' ? 'वेरिफाइड पार्टनर' : 'Verified Partner'}
+                        Verified Partner
                       </span>
                       <span aria-hidden="true">·</span>
-                      <span>{lang === 'hi' ? 'बेरा / जवाई बांध' : 'Bera · Jawai Bandh'}</span>
+                      <span>Bera · Jawai Bandh</span>
                     </div>
                     <p className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                      {lang === 'hi'
-                        ? 'आपका होटल / लेपर्ड कैंप (उदाहरण)'
-                        : 'Your Resort or Leopard Camp (Sample)'}
+                      Your Resort or Leopard Camp (Sample)
                     </p>
                     <div className="pt-1 flex items-center justify-between text-xs font-medium text-[#1C3B2E]">
                       <span className="inline-flex items-center gap-1">
                         <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                        {lang === 'hi' ? 'सीधा कॉल व WhatsApp' : 'Direct Call & WhatsApp'}
+                        Direct Call &amp; WhatsApp
                       </span>
                       <span className="inline-flex items-center gap-1 underline">
-                        {lang === 'hi' ? 'अभी जुड़ें' : 'Claim Spot'}
+                        Claim Spot
                         <ArrowRight className="jc-arrow w-3 h-3" aria-hidden="true" />
                       </span>
                     </div>

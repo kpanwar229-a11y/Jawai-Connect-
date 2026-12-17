@@ -280,8 +280,8 @@ export const ALL_ARTICLES: ArticleData[] = [
       'Jawai dam gate open news',
       'Jawai bandh water level feet',
       'Jawai dam capacity MCFT',
-      'जवाई बांध आज का जलस्तर',
-      'जवाई बांध फाटक',
+      'Jawai Dam safari viewpoint',
+      'Jawai reservoir water gauge',
     ],
     relatedGuideSlug: 'jawai-dam-travel-guide',
     excerpt:

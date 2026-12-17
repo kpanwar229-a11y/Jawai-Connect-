@@ -67,15 +67,14 @@ export function ExploreHubPage({
   onNavigate,
   onOpenHelp,
 }: ExploreHubPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
 
   const [activeTab, setActiveTab] = useState<ExploreTabId>(
     VALID_TABS.includes(initialTab) ? initialTab : 'planner'
   );
   const [plannerStyle, setPlannerStyle] = useState<PlannerStyle>('wildlife');
 
-  useSeo(getRouteSeoData('/explore', window.location.origin, lang));
+  useSeo(getRouteSeoData('/explore', window.location.origin));
 
   useEffect(() => {
     if (VALID_TABS.includes(initialTab)) {
@@ -99,18 +98,17 @@ export function ExploreHubPage({
 
   const tabItems: {
     id: ExploreTabId;
-    labelEn: string;
-    labelHi: string;
+    label: string;
     icon: typeof Calendar;
   }[] = [
-    { id: 'planner', labelEn: 'Trip Planner', labelHi: 'ट्रिप प्लानर', icon: Calendar },
-    { id: 'budget', labelEn: 'Budget Estimator', labelHi: 'बजट कैलकुलेटर', icon: Calculator },
-    { id: 'calendar', labelEn: 'Season Calendar', labelHi: 'सीज़न कैलेंडर', icon: CalendarDays },
-    { id: 'trains', labelEn: 'Flights & Rail', labelHi: 'फ्लाइट व ट्रेन', icon: Train },
-    { id: 'weather', labelEn: 'Live Weather', labelHi: 'लाइव मौसम', icon: CloudSun },
-    { id: 'wildlife', labelEn: 'Wildlife Spotter', labelHi: 'वाइल्डलाइफ स्पॉटर', icon: Binoculars },
-    { id: 'quiz', labelEn: 'Jawai Quiz', labelHi: 'जवाई क्विज़', icon: HelpCircle },
-    { id: 'routes', labelEn: 'Road-Trip Routes', labelHi: 'रोड-ट्रिप रूट्स', icon: Route },
+    { id: 'planner', label: 'Trip Planner', icon: Calendar },
+    { id: 'budget', label: 'Budget Estimator', icon: Calculator },
+    { id: 'calendar', label: 'Season Calendar', icon: CalendarDays },
+    { id: 'trains', label: 'Flights & Rail', icon: Train },
+    { id: 'weather', label: 'Live Weather', icon: CloudSun },
+    { id: 'wildlife', label: 'Wildlife Spotter', icon: Binoculars },
+    { id: 'quiz', label: 'Jawai Quiz', icon: HelpCircle },
+    { id: 'routes', label: 'Road-Trip Routes', icon: Route },
   ];
 
   return (
@@ -120,21 +118,17 @@ export function ExploreHubPage({
         <Breadcrumbs
           items={[
             { label: t.nav.home, path: '/' },
-            { label: isHi ? 'जवाई ट्रिप प्लानर व टूल्स' : 'Plan & Explore Jawai' },
+            { label: 'Plan & Explore Jawai' },
           ]}
           onNavigate={onNavigate}
         />
 
         <div className="max-w-3xl space-y-2.5">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi
-              ? '8 इंटरैक्टिव जवाई टूल्स · निःशुल्क यात्रा साथी'
-              : '8 Interactive Jawai Tools · Free Travel Companion'}
+            8 Interactive Jawai Tools · Free Travel Companion
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-medium text-[#1A1D1B] leading-tight">
-            {isHi
-              ? 'अपनी जवाई यात्रा की पूरी योजना बनाएं'
-              : 'Plan Your Jawai Journey, Step by Step'}
+            Plan Your Jawai Journey, Step by Step
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
             Your international Rajasthan travel planner &amp; day-by-day itinerary builder: estimate your trip budget in USD, GBP, CAD, AUD, or EUR, inspect the 12-month leopard season calendar, plan Udaipur &amp; Jodhpur airport transfers, check live °F/°C weather, and track 12 wildlife species.
@@ -145,7 +139,7 @@ export function ExploreHubPage({
       {/* 8-Tab Interactive Switcher */}
       <div
         role="tablist"
-        aria-label={isHi ? 'जवाई इंटरैक्टिव टूल्स' : 'Interactive Jawai tools'}
+        aria-label="Interactive Jawai tools"
         className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#DDD6C9]"
       >
         {tabItems.map((tab) => {
@@ -165,7 +159,7 @@ export function ExploreHubPage({
               }`}
             >
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>{isHi ? tab.labelHi : tab.labelEn}</span>
+              <span>{tab.label}</span>
             </button>
           );
         })}
@@ -176,7 +170,7 @@ export function ExploreHubPage({
         <Suspense
           fallback={
             <div className="min-h-[320px] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] flex items-center justify-center text-sm text-[#4C524E]">
-              {isHi ? 'टूल लोड हो रहा है…' : 'Loading tool…'}
+              Loading tool…
             </div>
           }
         >
@@ -209,7 +203,6 @@ export function ExploreHubPage({
       <SeoFaqSection
         faqs={EXPLORE_FAQS}
         titleEn="Jawai Trip Cost, 3-Day Itinerary & Season FAQs"
-        titleHi="जवाई यात्रा खर्च, 3-दिन का प्लान और मौसम FAQ"
       />
 
       {/* Bottom Inquiry Box */}

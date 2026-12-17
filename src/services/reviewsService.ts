@@ -73,13 +73,13 @@ export const REVIEW_BOUNDS = {
   photoUrlRegex: /^(|https:\/\/[^\s]+)$/,
 } as const;
 
-export const SPOT_TAGS: { id: ReviewSpotTag; en: string; hi: string }[] = [
-  { id: 'leopard-safari', en: 'Leopard Safari', hi: 'लेपर्ड सफारी' },
-  { id: 'jawai-dam', en: 'Jawai Dam', hi: 'जवाई बांध' },
-  { id: 'bera-hills', en: 'Bera Granite Hills', hi: 'बेरा पहाड़ियां' },
-  { id: 'ranakpur-circuit', en: 'Ranakpur & Temples', hi: 'रणकपुर व मंदिर' },
-  { id: 'migratory-birds', en: 'Birds & Crocodiles', hi: 'पक्षी व मगरमच्छ' },
-  { id: 'village-culture', en: 'Rabari & Villages', hi: 'रबारी व गांव' },
+export const SPOT_TAGS: { id: ReviewSpotTag; en: string }[] = [
+  { id: 'leopard-safari', en: 'Leopard Safari' },
+  { id: 'jawai-dam', en: 'Jawai Dam' },
+  { id: 'bera-hills', en: 'Bera Granite Hills' },
+  { id: 'ranakpur-circuit', en: 'Ranakpur & Temples' },
+  { id: 'migratory-birds', en: 'Birds & Crocodiles' },
+  { id: 'village-culture', en: 'Rabari & Villages' },
 ];
 
 function timestampToMs(value: unknown): number {
@@ -126,8 +126,7 @@ function cleanMultiLine(raw: string, maxLen: number): string {
 }
 
 export function validateReviewInput(
-  input: Omit<NewReviewInput, 'authorUid' | 'autoApprove'>,
-  isHi: boolean
+  input: Omit<NewReviewInput, 'authorUid' | 'autoApprove'>
 ): string | null {
   const name = cleanText(input.authorName, REVIEW_BOUNDS.authorNameMax);
   const city = cleanText(input.city, REVIEW_BOUNDS.cityMax);
@@ -137,30 +136,28 @@ export function validateReviewInput(
   const photoUrl = input.photoUrl.trim();
 
   if (name.length < REVIEW_BOUNDS.authorNameMin) {
-    return isHi ? 'कृपया अपना नाम लिखें (कम से कम 2 अक्षर)।' : 'Please enter your name (at least 2 characters).';
+    return 'Please enter your name (at least 2 characters).';
   }
   if (city.length < REVIEW_BOUNDS.cityMin) {
-    return isHi ? 'कृपया अपने शहर का नाम लिखें।' : 'Please enter your city.';
+    return 'Please enter your city.';
   }
   if (visitMonth.length < REVIEW_BOUNDS.visitMonthMin) {
-    return isHi ? 'कृपया यात्रा का महीना व वर्ष लिखें (जैसे: नवंबर 2026)।' : 'Please enter your visit month & year (e.g., November 2026).';
+    return 'Please enter your visit month & year (e.g., November 2026).';
   }
   if (!Number.isInteger(input.rating) || input.rating < 1 || input.rating > 5) {
-    return isHi ? 'कृपया 1 से 5 के बीच रेटिंग चुनें।' : 'Please select a rating between 1 and 5.';
+    return 'Please select a rating between 1 and 5.';
   }
   if (safariTip.length < REVIEW_BOUNDS.safariTipMin) {
-    return isHi ? 'कृपया आने वाले यात्रियों के लिए कम से कम एक छोटा सफारी सुझाव लिखें।' : 'Please share a short safari or travel tip (at least 5 characters).';
+    return 'Please share a short safari or travel tip (at least 5 characters).';
   }
   if (story.length < REVIEW_BOUNDS.storyMin) {
-    return isHi ? 'कृपया अपना अनुभव कम से कम 15 अक्षरों में लिखें।' : 'Please write your Jawai experience (at least 15 characters).';
+    return 'Please write your Jawai experience (at least 15 characters).';
   }
   if (photoUrl.length > REVIEW_BOUNDS.photoUrlMax) {
-    return isHi ? 'फ़ोटो लिंक 500 अक्षरों से छोटा होना चाहिए।' : 'Photo URL must be 500 characters or shorter.';
+    return 'Photo URL must be 500 characters or shorter.';
   }
   if (photoUrl && !REVIEW_BOUNDS.photoUrlRegex.test(photoUrl)) {
-    return isHi
-      ? 'कृपया केवल सुरक्षित https:// से शुरू होने वाला फ़ोटो लिंक डालें (या खाली छोड़ दें)।'
-      : 'Photo link must start with https:// (or leave blank).';
+    return 'Photo link must start with https:// (or leave blank).';
   }
   return null;
 }

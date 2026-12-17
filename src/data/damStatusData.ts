@@ -25,7 +25,6 @@ export interface GateHistoryRow {
   year: number;
   maxGatesOpened: string;
   noteEn: string;
-  noteHi: string;
 }
 
 export const JAWAI_GATE_HISTORY: GateHistoryRow[] = [
@@ -33,43 +32,36 @@ export const JAWAI_GATE_HISTORY: GateHistoryRow[] = [
     year: 2023,
     maxGatesOpened: '6 Gates',
     noteEn: 'Heavy Aravalli & Biporjoy-linked catchment inflow filled Jawai Dam near 61 ft; spillway gates released water into Jawai River.',
-    noteHi: 'अरावली व चक्रवाती वर्षा से भारी आवक के बाद जवाई बांध लगभग 61 फीट तक भर गया और 6 फाटक खोले गए।',
   },
   {
     year: 2017,
     maxGatesOpened: '11 Gates',
     noteEn: 'Exceptionally intense July–August monsoon rainfall across Pali & Sirohi led to wide spillway discharge.',
-    noteHi: 'पाली और सिरोही में अतिवृष्टि के चलते जुलाई–अगस्त में बांध के 11 फाटक खोलने पड़े।',
   },
   {
     year: 2016,
     maxGatesOpened: '7 Gates',
     noteEn: 'Strong late-monsoon catchment surge filled the reservoir and triggered scenic gate release.',
-    noteHi: 'मानसून के उत्तरार्ध में अच्छी आवक से बांध लबालब हुआ और 7 फाटक खोले गए।',
   },
   {
     year: 2006,
     maxGatesOpened: '10 Gates',
     noteEn: 'Historic western Rajasthan monsoon rainfall brought the reservoir to full 61.25 ft capacity.',
-    noteHi: 'पश्चिमी राजस्थान में ऐतिहासिक बारिश के बाद बांध अपनी पूर्ण भराव क्षमता 61.25 फीट तक पहुंचा।',
   },
   {
     year: 1992,
     maxGatesOpened: '9 Gates',
     noteEn: 'Major inflow via Jawai River & Sai Dam feeder tunnel filled the dam to spillway overflow.',
-    noteHi: 'जवाई नदी व सेई बांध सुरंग से लगातार आवक के कारण 9 फाटक खोले गए।',
   },
   {
     year: 1990,
     maxGatesOpened: '13 Gates',
     noteEn: 'One of the rarest full-spillway events in Jawai Dam history following extreme Aravalli rains.',
-    noteHi: 'अरावली क्षेत्र में मूसलाधार बारिश के बाद बांध के सभी 13 फाटक खुलने की दुर्लभ घटना।',
   },
   {
     year: 1973,
     maxGatesOpened: '13 Gates',
     noteEn: 'First recorded all-13-gates flood discharge since the dam was completed in 1957.',
-    noteHi: '1957 में निर्माण पूर्ण होने के बाद पहली बार सभी 13 फाटक खोले गए थे।',
   },
 ];
 
@@ -82,11 +74,9 @@ export function estimateMcftFromFeet(feet: number): number {
 
 export interface MoonInfo {
   phaseNameEn: string;
-  phaseNameHi: string;
   illuminationPct: number;
   ageDays: number;
   stargazingEn: string;
-  stargazingHi: string;
 }
 
 export function getMoonPhaseForDate(date: Date): MoonInfo {
@@ -99,31 +89,22 @@ export function getMoonPhaseForDate(date: Date): MoonInfo {
   const illuminationPct = Math.round(((1 - Math.cos(fraction * 2 * Math.PI)) / 2) * 100);
 
   let phaseNameEn = 'New Moon';
-  let phaseNameHi = 'अमावस्या (न्यू मून)';
   if (fraction < 0.03 || fraction > 0.97) {
     phaseNameEn = 'New Moon';
-    phaseNameHi = 'अमावस्या (न्यू मून)';
   } else if (fraction < 0.22) {
     phaseNameEn = 'Waxing Crescent';
-    phaseNameHi = 'शुक्ल पक्ष (बढ़ता चंद्रमा)';
   } else if (fraction < 0.28) {
     phaseNameEn = 'First Quarter';
-    phaseNameHi = 'शुक्ल अष्टमी (अर्ध चंद्र)';
   } else if (fraction < 0.47) {
     phaseNameEn = 'Waxing Gibbous';
-    phaseNameHi = 'पूर्णिमा की ओर बढ़ता चंद्रमा';
   } else if (fraction < 0.53) {
     phaseNameEn = 'Full Moon';
-    phaseNameHi = 'पूर्णिमा (फुल मून)';
   } else if (fraction < 0.72) {
     phaseNameEn = 'Waning Gibbous';
-    phaseNameHi = 'कृष्ण पक्ष (घटता चंद्रमा)';
   } else if (fraction < 0.78) {
     phaseNameEn = 'Last Quarter';
-    phaseNameHi = 'कृष्ण अष्टमी (अर्ध चंद्र)';
   } else {
     phaseNameEn = 'Waning Crescent';
-    phaseNameHi = 'अमावस्या की ओर घटता चंद्रमा';
   }
 
   const stargazingEn =
@@ -133,20 +114,11 @@ export function getMoonPhaseForDate(date: Date): MoonInfo {
         ? 'Balanced moonlight — good for star trails and moonlit silhouette hills.'
         : 'Bright moonlit granite ridges — natural night visibility across Jawai hills.';
 
-  const stargazingHi =
-    illuminationPct <= 25
-      ? 'बेरा की पहाड़ियों पर तारों और मिल्की-वे फ़ोटोग्राफ़ी के लिए सर्वोत्तम अंधेरा आकाश।'
-      : illuminationPct <= 65
-        ? 'संतुलित चांदनी — स्टार ट्रेल्स और पहाड़ी सिल्हूट फ़ोटो के लिए अच्छा समय।'
-        : 'तेज़ चांदनी रात — जवाई की ग्रेनाइट चट्टानों पर प्राकृतिक रोशनी का सुंदर दृश्य।';
-
   return {
     phaseNameEn,
-    phaseNameHi,
     illuminationPct,
     ageDays: Math.round(ageDays * 10) / 10,
     stargazingEn,
-    stargazingHi,
   };
 }
 

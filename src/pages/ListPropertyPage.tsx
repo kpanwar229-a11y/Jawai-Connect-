@@ -34,24 +34,24 @@ interface ListPropertyPageProps {
 type ListingPlan = 'free' | 'featured' | 'claim';
 
 const PROPERTY_CATEGORIES = [
-  { id: 'Luxury Leopard Camp', en: 'Luxury Leopard Camp', hi: 'लक्ज़री लेपर्ड कैंप' },
-  { id: 'Resort / Lodge', en: 'Resort / Lodge', hi: 'रिसॉर्ट / लॉज' },
-  { id: 'Hotel / Guest House', en: 'Hotel / Guest House', hi: 'होटल / गेस्ट हाउस' },
-  { id: 'Homestay / Farm Stay', en: 'Homestay / Farm Stay', hi: 'होमस्टे / फार्म स्टे' },
-  { id: 'Safari / Jeep Operator', en: 'Safari / Jeep Operator', hi: 'सफारी / जीप ऑपरेटर' },
-  { id: 'Restaurant / Cafe', en: 'Restaurant / Cafe', hi: 'रेस्टोरेंट / कैफ़े' },
+  'Luxury Leopard Camp',
+  'Resort / Lodge',
+  'Hotel / Guest House',
+  'Homestay / Farm Stay',
+  'Safari / Jeep Operator',
+  'Restaurant / Cafe',
 ];
 
 const JAWAI_AREAS = [
-  { id: 'Bera', en: 'Bera', hi: 'बेरा' },
-  { id: 'Jawai Bandh', en: 'Jawai Bandh', hi: 'जवाई बांध' },
-  { id: 'Sena', en: 'Sena', hi: 'सेना' },
-  { id: 'Perwa', en: 'Perwa', hi: 'परवा' },
-  { id: 'Bisalpur', en: 'Bisalpur', hi: 'बिसलपुर' },
-  { id: 'Sumerpur', en: 'Sumerpur', hi: 'सुमेरपुर' },
-  { id: 'Falna', en: 'Falna', hi: 'फालना' },
-  { id: 'Bijapur', en: 'Bijapur', hi: 'बीजापुर' },
-  { id: 'Nearby Pali / Sirohi', en: 'Nearby Pali / Sirohi Area', hi: 'आसपास का पाली / सिरोही क्षेत्र' },
+  { id: 'Bera', label: 'Bera' },
+  { id: 'Jawai Bandh', label: 'Jawai Bandh' },
+  { id: 'Sena', label: 'Sena' },
+  { id: 'Perwa', label: 'Perwa' },
+  { id: 'Bisalpur', label: 'Bisalpur' },
+  { id: 'Sumerpur', label: 'Sumerpur' },
+  { id: 'Falna', label: 'Falna' },
+  { id: 'Bijapur', label: 'Bijapur' },
+  { id: 'Nearby Pali / Sirohi', label: 'Nearby Pali / Sirohi Area' },
 ];
 
 function inferCategoryFromOsm(place: OsmPlace): string {
@@ -77,10 +77,9 @@ export function ListPropertyPage({
   onClearClaim,
   onNavigate,
 }: ListPropertyPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
 
-  useSeo(getRouteSeoData('/list-property', window.location.origin, lang));
+  useSeo(getRouteSeoData('/list-property', window.location.origin));
 
   const [listingPlan, setListingPlan] = useState<ListingPlan>(claimedPlace ? 'claim' : 'free');
   const [propertyName, setPropertyName] = useState(claimedPlace?.name || '');
@@ -135,9 +134,7 @@ export function ListPropertyPage({
       ? `${window.location.origin}/list-property`
       : 'https://jawaiconnect.vercel.app/list-property';
 
-  const whatsappShareText = isHi
-    ? `जवाई, बेरा, सुमेरपुर या फालना में आपका होटल, रिसॉर्ट, होमस्टे या सफारी कैंप है? JAWAI CONNECT पर बिल्कुल फ्री लिस्ट करें और 0% कमीशन में सीधे यात्रियों से संपर्क पाएं: ${partnerPageUrl}`
-    : `Own a hotel, resort, homestay, or safari camp near Jawai, Bera, Sumerpur, or Falna? List it free on JAWAI CONNECT and receive direct tourist inquiries with 0% commission: ${partnerPageUrl}`;
+  const whatsappShareText = `Own a hotel, resort, homestay, or safari camp near Jawai, Bera, Sumerpur, or Falna? List it free on JAWAI CONNECT and receive direct tourist inquiries with 0% commission: ${partnerPageUrl}`;
 
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(whatsappShareText)}`;
 
@@ -205,7 +202,7 @@ export function ListPropertyPage({
         websiteOrSocial: websiteOrSocial.trim(),
         osmUrl: osmUrl.trim(),
         query: trimmedDetails,
-        lang,
+        lang: 'en',
         company: honeypot,
       });
 
@@ -231,11 +228,7 @@ export function ListPropertyPage({
       setFallbackMailto(null);
       if (onClearClaim) onClearClaim();
     } catch {
-      setErrorMsg(
-        isHi
-          ? 'नेटवर्क समस्या के कारण अनुरोध नहीं जा सका। कृपया पुनः प्रयास करें।'
-          : 'Network error while sending your listing request. Please try again.'
-      );
+      setErrorMsg('Network error while sending your listing request. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -247,7 +240,7 @@ export function ListPropertyPage({
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          { label: isHi ? 'प्रॉपर्टी लिस्ट करें' : 'List Your Property' },
+          { label: 'List Your Property' },
         ]}
         onNavigate={onNavigate}
       />
@@ -257,21 +250,17 @@ export function ListPropertyPage({
         {/* Left: Editorial Proposition */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#1C3B2E]">
-            <span>{isHi ? 'होटल, रिसॉर्ट, कैंप व सफारी संचालकों के लिए' : 'For Jawai Hotels, Resorts, Camps & Safari Operators'}</span>
+            <span>For Jawai Hotels, Resorts, Camps &amp; Safari Operators</span>
             <span aria-hidden="true">·</span>
-            <span>{isHi ? '0% कमीशन' : '0% Booking Commission'}</span>
+            <span>0% Booking Commission</span>
           </div>
 
           <h1 className="font-serif text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.12] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            {isHi
-              ? 'जवाई आने वाले यात्रियों से सीधे जुड़ें — बिना किसी कमीशन के'
-              : 'Get Direct Jawai Tourist Inquiries With Zero Commission'}
+            Get Direct Jawai Tourist Inquiries With Zero Commission
           </h1>
 
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            {isHi
-              ? 'यदि आपका बेरा, जवाई बांध, सेना, परवा, बिसलपुर, सुमेरपुर या फालना में होटल, लेपर्ड कैंप, होमस्टे, रिसॉर्ट या सफारी सेवा है, तो JAWAI CONNECT पर अपनी प्रॉपर्टी लिस्ट करें। यात्री लाइव मैप, ट्रिप प्लानर और गाइड के ज़रिए सीधे आपके नंबर या वेबसाइट पर संपर्क करेंगे।'
-              : 'If you run a hotel, leopard camp, resort, homestay, or safari service around Bera, Jawai Bandh, Sena, Perwa, Sumerpur, or Falna, list your property on JAWAI CONNECT. Travelers planning their trip via our Live Map, Trip Planner, and Travel Guides reach your desk directly—no 15–25% OTA commission.'}
+            If you run a hotel, leopard camp, resort, homestay, or safari service around Bera, Jawai Bandh, Sena, Perwa, Sumerpur, or Falna, list your property on JAWAI CONNECT. Travelers planning their trip via our Live Map, Trip Planner, and Travel Guides reach your desk directly—no 15–25% OTA commission.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -280,7 +269,7 @@ export function ListPropertyPage({
               onClick={() => scrollToFormWithPlan('free')}
               className="h-12 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              <span>{isHi ? 'अपनी प्रॉपर्टी फ्री लिस्ट करें' : 'List Your Property Free'}</span>
+              <span>List Your Property Free</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
 
@@ -291,14 +280,14 @@ export function ListPropertyPage({
               className="h-12 px-5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors inline-flex items-center gap-2 whitespace-nowrap"
             >
               <Share2 className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
-              <span>{isHi ? 'WhatsApp पर शेयर करें' : 'Share via WhatsApp'}</span>
+              <span>Share via WhatsApp</span>
             </a>
           </div>
 
-          {/* Honest, Verifiable Platform Facts (Zero Fabricated Numbers) */}
+          {/* Honest, Verifiable Platform Facts */}
           <dl className="grid grid-cols-3 gap-4 pt-4 border-t border-[#DDD6C9] max-w-xl">
             <div>
-              <dt className="text-xs text-[#4C524E]">{isHi ? 'कमीशन शुल्क' : 'Commission'}</dt>
+              <dt className="text-xs text-[#4C524E]">Commission</dt>
               <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1C3B2E] tabular-nums mt-0.5">
                 0%
               </dd>
@@ -322,12 +311,8 @@ export function ListPropertyPage({
         <div className="lg:col-span-5 flex flex-col">
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col h-full">
             <div className="px-4 py-2.5 border-b border-[#DDD6C9] bg-[#EFEAE0]/70 flex items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-[#1C3B2E]">
-                {isHi ? 'सैंपल प्रीव्यू — आपकी प्रॉपर्टी ऐसी दिखेगी' : 'Example Partner Preview'}
-              </span>
-              <span className="text-[#4C524E]">
-                {isHi ? 'वेरिफाइड लेआउट' : 'Verified Layout'}
-              </span>
+              <span className="font-medium text-[#1C3B2E]">Example Partner Preview</span>
+              <span className="text-[#4C524E]">Verified Layout</span>
             </div>
 
             <div className="relative aspect-[16/10] bg-[#1C3B2E]/10 overflow-hidden">
@@ -348,7 +333,7 @@ export function ListPropertyPage({
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/30 to-transparent px-4 py-3">
                 <p className="text-[11px] text-[#D6A461] font-medium">
-                  {isHi ? 'आपका होटल / रिसॉर्ट यहाँ दिख सकता है' : 'Your Resort or Camp Could Appear Here'}
+                  Your Resort or Camp Could Appear Here
                 </p>
               </div>
             </div>
@@ -358,20 +343,18 @@ export function ListPropertyPage({
                 <div className="flex items-center gap-2 text-xs text-[#4C524E]">
                   <span className="inline-flex items-center gap-1 font-medium text-[#1C3B2E]">
                     <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    {isHi ? 'वेरिफाइड पार्टनर' : 'Verified Owner'}
+                    Verified Owner
                   </span>
                   <span aria-hidden="true">·</span>
-                  <span>{isHi ? 'बेरा / जवाई बांध क्षेत्र' : 'Bera · Jawai Bandh Belt'}</span>
+                  <span>Bera · Jawai Bandh Belt</span>
                 </div>
 
                 <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                  {isHi ? 'आपकी प्रॉपर्टी का नाम (उदाहरण)' : 'Your Property Name (Sample)'}
+                  Your Property Name (Sample)
                 </h2>
 
                 <p className="text-xs text-[#4C524E] leading-relaxed">
-                  {isHi
-                    ? 'ग्रेनाइट पहाड़ियों के पास स्थित बुटीक स्टे — जवाई बांध से कुछ मिनट की दूरी पर। सीधे फ़ोन, व्हाट्सएप और आधिकारिक वेबसाइट लिंक के साथ।'
-                    : 'Granite-hill wilderness stay minutes from Jawai Dam. Direct reception phone, WhatsApp inquiry link, and official website preview—zero third-party middlemen.'}
+                  Granite-hill wilderness stay minutes from Jawai Dam. Direct reception phone, WhatsApp inquiry link, and official website preview—zero third-party middlemen.
                 </p>
               </div>
 
@@ -382,7 +365,7 @@ export function ListPropertyPage({
                   className="px-3 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] font-medium inline-flex items-center gap-1.5 hover:bg-[#274E3E] transition-colors cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isHi ? 'अपना नंबर जुड़वाएं' : 'Add Your Direct Call'}</span>
+                  <span>Add Your Direct Call</span>
                 </button>
                 <button
                   type="button"
@@ -390,7 +373,7 @@ export function ListPropertyPage({
                   className="px-3 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] font-medium inline-flex items-center gap-1.5 hover:border-[#1C3B2E] transition-colors cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                  <span>{isHi ? 'वेबसाइट / Instagram' : 'Website & Insta'}</span>
+                  <span>Website &amp; Insta</span>
                 </button>
               </div>
             </div>
@@ -398,19 +381,15 @@ export function ListPropertyPage({
         </div>
       </section>
 
-      {/* 2. WHY LIST ON JAWAI CONNECT (Editorial Numbered Strip) */}
+      {/* 2. WHY LIST ON JAWAI CONNECT */}
       <section aria-labelledby="partner-benefits-heading" className="border-y border-[#DDD6C9] py-12">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi ? 'होटल और कैंप संचालकों को सीधा लाभ' : 'Built for Local Hospitality Owners'}
-          </p>
+          <p className="text-xs font-medium text-[#1C3B2E]">Built for Local Hospitality Owners</p>
           <h2
             id="partner-benefits-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
           >
-            {isHi
-              ? 'JAWAI CONNECT पर लिस्टिंग क्यों ज़रूरी है?'
-              : 'Why Jawai Stays & Safari Operators Connect Here'}
+            Why Jawai Stays &amp; Safari Operators Connect Here
           </h2>
         </div>
 
@@ -418,30 +397,18 @@ export function ListPropertyPage({
           {[
             {
               num: '01.',
-              titleEn: 'Save 15–25% OTA Commissions',
-              titleHi: '15–25% OTA कमीशन बचाएं',
-              bodyEn:
-                'Booking portals take a heavy cut from every room night. On JAWAI CONNECT, guests discover your stay and contact your phone, WhatsApp, or website directly.',
-              bodyHi:
-                'बुकिंग ऐप्स हर कमरे पर भारी कमीशन लेते हैं। JAWAI CONNECT पर यात्री आपकी प्रॉपर्टी देखकर सीधे आपके फ़ोन, व्हाट्सएप या वेबसाइट पर संपर्क करते हैं।',
+              title: 'Save 15–25% OTA Commissions',
+              body: 'Booking portals take a heavy cut from every room night. On JAWAI CONNECT, guests discover your stay and contact your phone, WhatsApp, or website directly.',
             },
             {
               num: '02.',
-              titleEn: 'Global High-Value Traveler Reach',
-              titleHi: 'Global High-Value Traveler Reach',
-              bodyEn:
-                'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
-              bodyHi:
-                'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
+              title: 'Global High-Value Traveler Reach',
+              body: 'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
             },
             {
               num: '03.',
-              titleEn: 'High-Intent Trip Planners',
-              titleHi: 'गंभीर यात्रा प्लान करने वाले दर्शक',
-              bodyEn:
-                'Visitors spend time using our Interactive 1–4 Day Trip Planner, Live Weather, Live Map, and 24-Photo Gallery right before finalizing where to stay.',
-              bodyHi:
-                'वेबसाइट पर आने वाले यात्री लाइव मैप, 1–4 दिन के ट्रिप प्लानर, लाइव मौसम और फोटो गैलरी देखकर अपनी जवाई यात्रा तय करते हैं।',
+              title: 'High-Intent Trip Planners',
+              body: 'Visitors spend time using our Interactive 1–4 Day Trip Planner, Live Weather, Live Map, and 24-Photo Gallery right before finalizing where to stay.',
             },
           ].map((item) => (
             <div
@@ -452,10 +419,10 @@ export function ListPropertyPage({
                 {item.num}
               </p>
               <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                {isHi ? item.titleHi : item.titleEn}
+                {item.title}
               </h3>
               <p className="text-sm text-[#4C524E] leading-relaxed">
-                {isHi ? item.bodyHi : item.bodyEn}
+                {item.body}
               </p>
             </div>
           ))}
@@ -465,16 +432,12 @@ export function ListPropertyPage({
       {/* 3. FREE DIRECTORY LISTING vs VERIFIED FEATURED PARTNER */}
       <section aria-labelledby="listing-options-heading" className="space-y-7">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi ? 'पारदर्शी विकल्प' : 'Clear Listing Options'}
-          </p>
+          <p className="text-xs font-medium text-[#1C3B2E]">Clear Listing Options</p>
           <h2
             id="listing-options-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
           >
-            {isHi
-              ? 'फ्री लिस्टिंग से शुरुआत करें या वेरिफाइड पार्टनर बनें'
-              : 'Start With a Free Listing or Request Featured Visibility'}
+            Start With a Free Listing or Request Featured Visibility
           </h2>
         </div>
 
@@ -483,9 +446,7 @@ export function ListPropertyPage({
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-7 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div>
-                <p className="text-xs font-medium text-[#4C524E]">
-                  {isHi ? 'बिल्कुल निःशुल्क' : 'Standard Open Directory'}
-                </p>
+                <p className="text-xs font-medium text-[#4C524E]">Standard Open Directory</p>
                 <h3 className="font-serif text-2xl font-medium text-[#1A1D1B] mt-1">
                   Free Directory Listing ($0)
                 </h3>
@@ -514,7 +475,7 @@ export function ListPropertyPage({
               onClick={() => scrollToFormWithPlan('free')}
               className="w-full h-11 rounded-lg border border-[#1C3B2E] text-[#1C3B2E] bg-[#FDFCF9] hover:bg-[#E8EFEA] text-sm font-medium transition-colors cursor-pointer"
             >
-              {isHi ? 'फ्री लिस्टिंग के लिए आवेदन करें' : 'Choose Free Listing'}
+              Choose Free Listing
             </button>
           </div>
 
@@ -523,33 +484,23 @@ export function ListPropertyPage({
             <div className="space-y-4">
               <div>
                 <p className="text-xs font-medium text-[#D6A461]">
-                  {isHi ? 'अधिक सीधी पूछताछ के लिए अनुशंसित' : 'Recommended for Higher Direct Inquiries'}
+                  Recommended for Higher Direct Inquiries
                 </p>
                 <h3 className="font-serif text-2xl font-medium text-[#FDFCF9] mt-1">
-                  {isHi ? 'वेरिफाइड फीचर्ड पार्टनर' : 'Verified Featured Partner'}
+                  Verified Featured Partner
                 </h3>
                 <p className="text-sm text-[#E5E0D5] mt-1.5 leading-relaxed">
-                  {isHi
-                    ? 'उन प्रॉपर्टीज़ के लिए जो जवाई आने वाले यात्रियों को सबसे पहले दिखना चाहती हैं।'
-                    : 'For Jawai resorts, leopard camps, and boutique stays seeking priority visibility and direct guest leads.'}
+                  For Jawai resorts, leopard camps, and boutique stays seeking priority visibility and direct guest leads.
                 </p>
               </div>
 
               <ul className="space-y-2.5 text-sm text-[#F7F4EE]">
-                {(isHi
-                  ? [
-                      'फ्री लिस्टिंग के सभी फायदे + "Verified Owner" पहचान',
-                      'होम पेज, संबंधित गांव गाइड और ट्रिप प्लानर सेक्शन में प्रमुख स्थान',
-                      'सीधा Call और WhatsApp पूछताछ बटन (0% कमीशन)',
-                      'मौसमी ऑफर, सफारी जानकारी या फ़ोटो अपडेट के लिए प्राथमिकता सहायता',
-                    ]
-                  : [
-                      'Everything in Free Listing plus a Verified Owner distinction',
-                      'Priority placement across Home, Village Guides, and Trip Planner pages',
-                      'Direct Call, WhatsApp, and Official Website action buttons (0% commission)',
-                      'Fast priority updates whenever your seasonal details or contact numbers change',
-                    ]
-                ).map((point) => (
+                {[
+                  'Everything in Free Listing plus a Verified Owner distinction',
+                  'Priority placement across Home, Village Guides, and Trip Planner pages',
+                  'Direct Call, WhatsApp, and Official Website action buttons (0% commission)',
+                  'Fast priority updates whenever your seasonal details or contact numbers change',
+                ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#D6A461] shrink-0 mt-0.5" aria-hidden="true" />
                     <span>{point}</span>
@@ -563,7 +514,7 @@ export function ListPropertyPage({
               onClick={() => scrollToFormWithPlan('featured')}
               className="w-full h-11 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] hover:bg-[#EFEAE0] text-sm font-semibold transition-colors cursor-pointer"
             >
-              {isHi ? 'फीचर्ड पार्टनर के लिए संपर्क करें' : 'Inquire for Featured Partner'}
+              Inquire for Featured Partner
             </button>
           </div>
         </div>
@@ -580,46 +531,37 @@ export function ListPropertyPage({
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
               <Building2 className="w-4 h-4" aria-hidden="true" />
-              <span>{isHi ? 'पार्टनर और लिस्टिंग डेस्क' : 'Partner & Listing Desk'}</span>
+              <span>Partner &amp; Listing Desk</span>
             </div>
 
             <h2
               id="property-form-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] leading-tight"
             >
-              {isHi
-                ? 'अपनी प्रॉपर्टी जोड़ें या मौजूदा लिस्टिंग क्लेम करें'
-                : 'Submit Your Property or Claim a Map Listing'}
+              Submit Your Property or Claim a Map Listing
             </h2>
 
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              {isHi
-                ? 'नीचे दिया गया 1-मिनट का फॉर्म भरें। आपकी जानकारी सीधे हमारे एडमिन डेस्क तक निजी रूप से पहुंचेगी और हम आपसे व्हाट्सएप या कॉल पर संपर्क करेंगे।'
-                : 'Fill out this 1-minute form. Your property details are routed privately to our JAWAI CONNECT coordinator so we can verify your listing and reach back on your mobile or WhatsApp.'}
+              Fill out this 1-minute form. Your property details are routed privately to our JAWAI CONNECT coordinator so we can verify your listing and reach out on your mobile or WhatsApp.
             </p>
 
             {/* Plan / Mode Selector */}
             <div className="space-y-2 pt-1">
-              <p className="text-xs font-semibold text-[#1A1D1B]">
-                {isHi ? 'अनुरोध का प्रकार चुनें:' : 'Select request type:'}
-              </p>
+              <p className="text-xs font-semibold text-[#1A1D1B]">Select request type:</p>
               <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Listing type">
                 {(
                   [
                     {
                       id: 'free',
-                      en: 'Free Directory Listing (New Property)',
-                      hi: 'फ्री डायरेक्टरी लिस्टिंग (नई प्रॉपर्टी)',
+                      label: 'Free Directory Listing (New Property)',
                     },
                     {
                       id: 'claim',
-                      en: 'Claim & Verify Existing Map Listing',
-                      hi: 'मौजूदा मैप लिस्टिंग क्लेम व अपडेट करें',
+                      label: 'Claim & Verify Existing Map Listing',
                     },
                     {
                       id: 'featured',
-                      en: 'Featured Partner Placement Inquiry',
-                      hi: 'फीचर्ड पार्टनर बनने के लिए पूछताछ',
+                      label: 'Featured Partner Placement Inquiry',
                     },
                   ] as const
                 ).map((option) => (
@@ -635,7 +577,7 @@ export function ListPropertyPage({
                         : 'border-[#DDD6C9] bg-[#F7F4EE]/70 text-[#4C524E] hover:border-[#1C3B2E]/60 hover:text-[#1A1D1B]'
                     }`}
                   >
-                    <span>{isHi ? option.hi : option.en}</span>
+                    <span>{option.label}</span>
                     {listingPlan === option.id && (
                       <Check className="w-4 h-4 shrink-0 text-[#1C3B2E]" aria-hidden="true" />
                     )}
@@ -647,12 +589,10 @@ export function ListPropertyPage({
             <div className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-4 space-y-1.5 text-xs text-[#4C524E]">
               <div className="flex items-center gap-1.5 font-semibold text-[#1A1D1B]">
                 <ShieldCheck className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
-                <span>{isHi ? 'निजी और सीधा संपर्क' : 'Private & Direct Verification'}</span>
+                <span>Private &amp; Direct Verification</span>
               </div>
               <p className="leading-relaxed">
-                {isHi
-                  ? 'आपका विवरण केवल लिस्टिंग सत्यापन और आपसे संपर्क करने के लिए उपयोग किया जाता है।'
-                  : 'Your owner contact details are transmitted privately through our server strictly to verify your listing and coordinate with you.'}
+                Your owner contact details are transmitted privately through our server strictly to verify your listing and coordinate with you.
               </p>
             </div>
           </div>
@@ -669,15 +609,13 @@ export function ListPropertyPage({
                   <CheckCircle2 className="w-6 h-6 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-1">
                     <h3 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                      {isHi ? 'आपका लिस्टिंग अनुरोध प्राप्त हो गया!' : 'Property Listing Request Received'}
+                      Property Listing Request Received
                     </h3>
                     <p className="text-sm text-[#4C524E] leading-relaxed">
-                      {isHi
-                        ? 'धन्यवाद! आपकी प्रॉपर्टी की जानकारी हमारे पार्टनर डेस्क को सफलतापूर्वक मिल गई है। हम जल्द ही आपके मोबाइल या व्हाट्सएप नंबर पर संपर्क करेंगे।'
-                        : 'Thank you! Your property details have been delivered to our partner desk. We will review your listing and reach out on your mobile or WhatsApp shortly.'}
+                      Thank you! Your property details have been delivered to our partner desk. We will review your listing and reach out on your mobile or WhatsApp shortly.
                     </p>
                     <p className="text-xs font-mono text-[#1C3B2E] pt-1 tabular-nums">
-                      {isHi ? 'संदर्भ संख्या:' : 'Reference ID:'} {referenceId}
+                      Reference ID: {referenceId}
                     </p>
                   </div>
                 </div>
@@ -688,14 +626,14 @@ export function ListPropertyPage({
                     onClick={() => setReferenceId(null)}
                     className="h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
                   >
-                    {isHi ? 'एक और प्रॉपर्टी जोड़ें' : 'Submit Another Property'}
+                    Submit Another Property
                   </button>
                   <button
                     type="button"
                     onClick={() => onNavigate('/map')}
                     className="h-11 px-4 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] transition-colors cursor-pointer"
                   >
-                    {isHi ? 'लाइव मैप देखें' : 'View Live Map'}
+                    View Live Map
                   </button>
                 </div>
               </div>
@@ -720,7 +658,7 @@ export function ListPropertyPage({
                       htmlFor="partner-property-name"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'होटल / रिसॉर्ट / कैंप का नाम *' : 'Property / Business Name *'}
+                      Property / Business Name *
                     </label>
                     <input
                       id="partner-property-name"
@@ -729,11 +667,7 @@ export function ListPropertyPage({
                       maxLength={120}
                       value={propertyName}
                       onChange={(e) => setPropertyName(e.target.value)}
-                      placeholder={
-                        isHi
-                          ? 'जैसे: जवाई हेरिटेज कैंप / बेरा सफारी लॉज'
-                          : 'e.g., Jawai Heritage Camp / Bera Safari Lodge'
-                      }
+                      placeholder="e.g., Jawai Heritage Camp / Bera Safari Lodge"
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                     />
                   </div>
@@ -743,7 +677,7 @@ export function ListPropertyPage({
                       htmlFor="partner-category"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'श्रेणी *' : 'Property Category *'}
+                      Property Category *
                     </label>
                     <select
                       id="partner-category"
@@ -752,8 +686,8 @@ export function ListPropertyPage({
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9] cursor-pointer"
                     >
                       {PROPERTY_CATEGORIES.map((cat) => (
-                        <option key={cat.id} value={cat.id}>
-                          {isHi ? cat.hi : cat.en}
+                        <option key={cat} value={cat}>
+                          {cat}
                         </option>
                       ))}
                     </select>
@@ -764,7 +698,7 @@ export function ListPropertyPage({
                       htmlFor="partner-area"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'गांव / क्षेत्र *' : 'Village / Area *'}
+                      Village / Area *
                     </label>
                     <select
                       id="partner-area"
@@ -774,7 +708,7 @@ export function ListPropertyPage({
                     >
                       {JAWAI_AREAS.map((area) => (
                         <option key={area.id} value={area.id}>
-                          {isHi ? area.hi : area.en}
+                          {area.label}
                         </option>
                       ))}
                     </select>
@@ -785,7 +719,7 @@ export function ListPropertyPage({
                       htmlFor="partner-owner-name"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'मालिक / मैनेजर का नाम *' : 'Owner / Manager Name *'}
+                      Owner / Manager Name *
                     </label>
                     <input
                       id="partner-owner-name"
@@ -794,7 +728,7 @@ export function ListPropertyPage({
                       maxLength={80}
                       value={ownerName}
                       onChange={(e) => setOwnerName(e.target.value)}
-                      placeholder={isHi ? 'आपका पूरा नाम' : 'Your full name'}
+                      placeholder="Your full name"
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                     />
                   </div>
@@ -804,7 +738,7 @@ export function ListPropertyPage({
                       htmlFor="partner-mobile"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi ? 'मोबाइल / व्हाट्सएप नंबर *' : 'Mobile / WhatsApp Number *'}
+                      Mobile / WhatsApp Number *
                     </label>
                     <input
                       id="partner-mobile"
@@ -860,7 +794,7 @@ export function ListPropertyPage({
                         htmlFor="partner-osm"
                         className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                       >
-                        {isHi ? 'OpenStreetMap लिंक (क्लेम के लिए)' : 'OpenStreetMap Listing URL (Claiming)'}
+                        OpenStreetMap Listing URL (Claiming)
                       </label>
                       <input
                         id="partner-osm"
@@ -878,9 +812,7 @@ export function ListPropertyPage({
                       htmlFor="partner-details"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      {isHi
-                        ? 'प्रॉपर्टी की विशेषताएं या अपडेट विवरण *'
-                        : 'About Your Property / What You Want Listed *'}
+                      About Your Property / What You Want Listed *
                     </label>
                     <textarea
                       id="partner-details"
@@ -889,11 +821,7 @@ export function ListPropertyPage({
                       maxLength={1400}
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
-                      placeholder={
-                        isHi
-                          ? 'जैसे: 8 लक्ज़री टेंट, जवाई बांध से 5 किमी, सुबह-शाम सफारी व्यवस्था, शुद्ध शाकाहारी मारवाड़ी भोजन...'
-                          : 'e.g., 8 luxury tents near Bera granite hills, 5 km from Jawai Dam, morning/evening safari coordination, family dining...'
-                      }
+                      placeholder="e.g., 8 luxury tents near Bera granite hills, 5 km from Jawai Dam, morning/evening safari coordination, family dining..."
                       className="w-full p-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9] resize-y"
                     />
                   </div>
@@ -913,11 +841,7 @@ export function ListPropertyPage({
                         className="inline-flex items-center gap-2 h-9 px-3.5 rounded-lg border border-[#1C3B2E] bg-[#FDFCF9] text-xs font-semibold text-[#1C3B2E] hover:bg-[#E8EFEA] transition-colors"
                       >
                         <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                        <span>
-                          {isHi
-                            ? `ईमेल ऐप से सीधे भेजें (${OFFICIAL_INQUIRY_EMAIL})`
-                            : `Send Directly via Email App (${OFFICIAL_INQUIRY_EMAIL})`}
-                        </span>
+                        <span>Send Directly via Email App ({OFFICIAL_INQUIRY_EMAIL})</span>
                       </a>
                     )}
                   </div>
@@ -931,23 +855,17 @@ export function ListPropertyPage({
                   {submitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                      <span>{isHi ? 'भेजा जा रहा है...' : 'Submitting Listing...'}</span>
+                      <span>Submitting Listing...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" aria-hidden="true" />
                       <span>
                         {listingPlan === 'claim'
-                          ? isHi
-                            ? 'लिस्टिंग क्लेम अनुरोध भेजें'
-                            : 'Submit Listing Claim'
+                          ? 'Submit Listing Claim'
                           : listingPlan === 'featured'
-                            ? isHi
-                              ? 'फीचर्ड पार्टनर अनुरोध भेजें'
-                              : 'Send Featured Partner Inquiry'
-                            : isHi
-                              ? 'फ्री लिस्टिंग सबमिट करें'
-                              : 'Submit Free Property Listing'}
+                            ? 'Send Featured Partner Inquiry'
+                            : 'Submit Free Property Listing'}
                       </span>
                     </>
                   )}
@@ -963,17 +881,13 @@ export function ListPropertyPage({
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
             <MapPin className="w-4 h-4" aria-hidden="true" />
-            <span>{isHi ? 'स्थानीय जवाई नेटवर्क' : 'Local Jawai Hospitality Network'}</span>
+            <span>Local Jawai Hospitality Network</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
-            {isHi
-              ? 'क्या आप किसी अन्य जवाई होटल या सफारी ऑपरेटर को जानते हैं?'
-              : 'Know a Hotel, Homestay, or Safari Operator Around Jawai?'}
+            Know a Hotel, Homestay, or Safari Operator Around Jawai?
           </h2>
           <p className="text-sm text-[#4C524E] leading-relaxed">
-            {isHi
-              ? 'इस पेज का लिंक सीधे WhatsApp पर शेयर करें ताकि बेरा, जवाई बांध, सुमेरपुर और फालना के स्थानीय व्यवसाय भी फ्री में जुड़ सकें।'
-              : 'Forward this partner page directly on WhatsApp so local stays and jeep operators across Bera, Jawai Bandh, Sumerpur, and Falna can list for free.'}
+            Forward this partner page directly on WhatsApp so local stays and jeep operators across Bera, Jawai Bandh, Sumerpur, and Falna can list for free.
           </p>
         </div>
 
@@ -985,7 +899,7 @@ export function ListPropertyPage({
             className="h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 whitespace-nowrap transition-colors"
           >
             <Share2 className="w-4 h-4" aria-hidden="true" />
-            <span>{isHi ? 'WhatsApp पर भेजें' : 'Send on WhatsApp'}</span>
+            <span>Send on WhatsApp</span>
           </a>
 
           <button
@@ -996,12 +910,12 @@ export function ListPropertyPage({
             {copiedLink ? (
               <>
                 <Check className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
-                <span>{isHi ? 'लिंक कॉपी हुआ' : 'Link Copied'}</span>
+                <span>Link Copied</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
-                <span>{isHi ? 'लिंक कॉपी करें' : 'Copy Partner Link'}</span>
+                <span>Copy Partner Link</span>
               </>
             )}
           </button>

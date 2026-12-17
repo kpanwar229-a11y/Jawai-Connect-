@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLanguage } from '../context/LanguageContext';
 
 export type AdsterraBannerVariant =
   | 'banner-320x50'
@@ -148,7 +147,6 @@ interface AdsterraBannerSlotProps {
 }
 
 export function AdsterraBannerSlot({ variant, className = '' }: AdsterraBannerSlotProps) {
-  const { lang } = useLanguage();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const slotRef = useRef<HTMLDivElement | null>(null);
   const [isOnline, setIsOnline] = useState<boolean>(() =>
@@ -319,12 +317,12 @@ export function AdsterraBannerSlot({ variant, className = '' }: AdsterraBannerSl
   return (
     <aside
       ref={hostRef}
-      aria-label={lang === 'hi' ? 'प्रायोजित विज्ञापन' : 'Sponsored advertisement'}
+      aria-label="Sponsored advertisement"
       className={`w-full flex flex-col items-center justify-center ${className}`}
     >
       <div className="max-w-full rounded-xl border border-[#E3DDD1] bg-[#EFECE5]/65 px-1.5 sm:px-3 py-2 flex flex-col items-center gap-1.5">
         <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#6B706B]">
-          {lang === 'hi' ? 'प्रायोजित' : 'Sponsored'}
+          Sponsored
         </span>
         <div
           ref={slotRef}

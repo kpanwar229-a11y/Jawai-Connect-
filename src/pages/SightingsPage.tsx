@@ -50,12 +50,11 @@ function getTodayIso(): string {
 }
 
 export function SightingsPage({ onNavigate }: SightingsPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
   const { user, isAdmin, authReady, authBusy, authError, signInWithGoogle, signOutUser } =
     useAuth();
 
-  useSeo(getRouteSeoData('/sightings', window.location.origin, lang));
+  useSeo(getRouteSeoData('/sightings', window.location.origin));
 
   const [approvedSightings, setApprovedSightings] = useState<WildlifeSighting[]>([]);
   const [mySightings, setMySightings] = useState<WildlifeSighting[]>([]);
@@ -107,15 +106,11 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
         setAdminSightings([]);
       }
     } catch {
-      setLoadError(
-        isHi
-          ? 'अभी साइटिंग्स डेटा लोड नहीं हो सका। कृपया थोड़ी देर बाद पुनः प्रयास करें।'
-          : 'Could not load sightings right now. Please try again in a moment.'
-      );
+      setLoadError('Could not load sightings right now. Please try again in a moment.');
     } finally {
       setLoading(false);
     }
-  }, [user, isAdmin, isHi]);
+  }, [user, isAdmin]);
 
   useEffect(() => {
     if (!authReady) return;
@@ -152,17 +147,17 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
 
   const zoneLabel = (id: SightingZone) => {
     const match = SIGHTING_ZONES.find((z) => z.id === id);
-    return match ? (isHi ? match.hi : match.en) : id;
+    return match ? match.en : id;
   };
 
   const speciesLabel = (id: SightingSpecies) => {
     const match = SIGHTING_SPECIES.find((s) => s.id === id);
-    return match ? (isHi ? match.hi : match.en) : id;
+    return match ? match.en : id;
   };
 
   const roleLabel = (id: SightingReporterRole) => {
     const match = REPORTER_ROLES.find((r) => r.id === id);
-    return match ? (isHi ? match.hi : match.en) : id;
+    return match ? match.en : id;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -171,25 +166,20 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
     setFormSuccess(null);
 
     if (!user) {
-      setFormError(
-        isHi ? 'साइटिंग लॉग करने के लिए कृपया Google से साइन इन करें।' : 'Please sign in with Google to log a sighting.'
-      );
+      setFormError('Please sign in with Google to log a sighting.');
       return;
     }
 
-    const validationMsg = validateSightingInput(
-      {
-        reporterName,
-        reporterRole,
-        zone,
-        species,
-        session,
-        sightingDate,
-        count,
-        note,
-      },
-      isHi
-    );
+    const validationMsg = validateSightingInput({
+      reporterName,
+      reporterRole,
+      zone,
+      species,
+      session,
+      sightingDate,
+      count,
+      note,
+    });
     if (validationMsg) {
       setFormError(validationMsg);
       return;
@@ -213,20 +203,12 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
       setCount(1);
       setFormSuccess(
         isAdmin
-          ? isHi
-            ? 'साइटिंग सीधे लाइव बोर्ड पर प्रकाशित हो गई है।'
-            : 'Sighting published directly to the live board.'
-          : isHi
-            ? 'धन्यवाद! आपकी साइटिंग प्राप्त हुई है और एडमिन सत्यापन के बाद सार्वजनिक बोर्ड पर दिखेगी।'
-            : 'Thank you! Your sighting has been submitted and will appear publicly after quick admin verification.'
+          ? 'Sighting published directly to the live board.'
+          : 'Thank you! Your sighting has been submitted and will appear publicly after quick admin verification.'
       );
       await loadData();
     } catch {
-      setFormError(
-        isHi
-          ? 'साइटिंग सेव नहीं हो सकी। कृपया जानकारी जाँचकर पुनः प्रयास करें।'
-          : 'Could not save your sighting. Please check your details and try again.'
-      );
+      setFormError('Could not save your sighting. Please check your details and try again.');
     } finally {
       setSubmitting(false);
     }
@@ -239,11 +221,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
       await moderateWildlifeSighting(id, nextStatus);
       await loadData();
     } catch {
-      setActionError(
-        isHi
-          ? 'साइटिंग स्टेटस अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।'
-          : 'Could not update sighting status. Please try again.'
-      );
+      setActionError('Could not update sighting status. Please try again.');
     } finally {
       setBusyId(null);
     }
@@ -256,11 +234,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
       await deleteWildlifeSighting(id);
       await loadData();
     } catch {
-      setActionError(
-        isHi
-          ? 'साइटिंग हटाई नहीं जा सकी। कृपया पुनः प्रयास करें।'
-          : 'Could not delete this sighting entry. Please try again.'
-      );
+      setActionError('Could not delete this sighting entry. Please try again.');
     } finally {
       setBusyId(null);
     }
@@ -273,7 +247,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          { label: isHi ? 'जवाई वाइल्डलाइफ साइटिंग्स बोर्ड' : 'Zone-Wise Wildlife Sightings' },
+          { label: 'Zone-Wise Wildlife Sightings' },
         ]}
         onNavigate={onNavigate}
       />
@@ -282,19 +256,13 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
       <section className="border-b border-[#DDD6C9] pb-10 space-y-5">
         <div className="max-w-3xl space-y-3">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi
-              ? 'ज़ोन-वार सामुदायिक लॉग · वन्यजीव सुरक्षा हेतु कोई सटीक GPS नहीं'
-              : 'Zone-Wise Community Log · Zero Exact GPS for Wildlife Safety'}
+            Zone-Wise Community Log · Zero Exact GPS for Wildlife Safety
           </p>
           <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            {isHi
-              ? 'जवाई में हालिया लेपर्ड व वाइल्डलाइफ साइटिंग्स बोर्ड'
-              : 'Recent Jawai Leopard & Wildlife Sightings by Hill Zone'}
+            Recent Jawai Leopard &amp; Wildlife Sightings by Hill Zone
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
-            {isHi
-              ? 'यात्रियों और स्थानीय गाइड्स द्वारा साझा किए गए सत्यापित ज़ोन-वार अनुभव देखें — बेरा, पेरवा, सेणा, कांबेश्वर, देवगिरी और जवाई बांध किनारों पर सुबह या शाम की हालिया गतिविधियां।'
-              : 'Track admin-verified community sightings across Bera, Perwa, Sena, Kambeshwar, Devgiri, and Jawai Dam banks—strictly aggregated by broad zone and morning/evening session so granite dens stay undisturbed.'}
+            Track admin-verified community sightings across Bera, Perwa, Sena, Kambeshwar, Devgiri, and Jawai Dam banks—strictly aggregated by broad zone and morning/evening session so granite dens stay undisturbed.
           </p>
         </div>
 
@@ -303,12 +271,8 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
           <div className="flex items-start gap-3">
             <Shield className="w-5 h-5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-              <strong className="text-[#1A1D1B]">
-                {isHi ? 'ज़िम्मेदार वन्यजीव नियम: ' : 'Wildlife Protection Policy: '}
-              </strong>
-              {isHi
-                ? 'तेंदुओं और शावकों की सुरक्षा के लिए यहाँ केवल बड़े ज़ोन का नाम और समय (सुबह/शाम) दिखाया जाता है — सटीक गुफा या GPS पिन कभी प्रकाशित नहीं किए जाते।'
-                : 'To protect leopards and cubs from crowding, only broad hill zones and session windows are published—never exact den pins or live GPS.'}
+              <strong className="text-[#1A1D1B]">Wildlife Protection Policy: </strong>
+              To protect leopards and cubs from crowding, only broad hill zones and session windows are published—never exact den pins or live GPS.
             </p>
           </div>
           <a
@@ -319,7 +283,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
             }}
             className="text-xs font-semibold text-[#1C3B2E] hover:underline whitespace-nowrap shrink-0"
           >
-            {isHi ? 'स्थानीय जिप्सी गाइड देखें →' : 'Meet Local Safari Guides →'}
+            Meet Local Safari Guides →
           </a>
         </div>
       </section>
@@ -329,16 +293,14 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p className="text-xs font-medium text-[#1C3B2E]">
-              {isHi ? '6 प्रमुख जवाई क्षेत्र · सत्यापित लॉग सारांश' : '6 Jawai Wildlife Zones · Verified Log Summary'}
+              6 Jawai Wildlife Zones · Verified Log Summary
             </p>
             <h2 id="zone-board-heading" className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1">
-              {isHi ? 'किस ज़ोन में कितनी साइटिंग्स दर्ज हैं' : 'Zone-Wise Sighting Activity'}
+              Zone-Wise Sighting Activity
             </h2>
           </div>
           <p className="text-xs text-[#4C524E] tabular-nums">
-            {isHi
-              ? `कुल सत्यापित रिपोर्ट: ${approvedSightings.length}`
-              : `Total verified reports: ${approvedSightings.length}`}
+            Total verified reports: {approvedSightings.length}
           </p>
         </div>
 
@@ -360,10 +322,10 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                      {isHi ? z.hi : z.en}
+                      {z.en}
                     </h3>
                     <p className="text-xs text-[#4C524E] mt-0.5">
-                      {isHi ? z.habitatHi : z.habitatEn}
+                      {z.habitatEn}
                     </p>
                   </div>
                   <span className="font-mono text-xl font-semibold text-[#1C3B2E] tabular-nums shrink-0">
@@ -379,18 +341,8 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                 </div>
 
                 <div className="flex items-center justify-between text-xs text-[#4C524E] tabular-nums">
-                  <span>
-                    {isHi ? `लेपर्ड: ${z.leopardCount}` : `Leopards: ${z.leopardCount}`}
-                  </span>
-                  <span>
-                    {z.latestDate
-                      ? isHi
-                        ? `अंतिम: ${z.latestDate}`
-                        : `Latest: ${z.latestDate}`
-                      : isHi
-                        ? 'फ़िल्टर करने के लिए टैप करें'
-                        : 'Tap to filter'}
-                  </span>
+                  <span>Leopards: {z.leopardCount}</span>
+                  <span>{z.latestDate ? `Latest: ${z.latestDate}` : 'Tap to filter'}</span>
                 </div>
               </button>
             );
@@ -414,7 +366,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                     : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? 'सभी वन्यजीव' : 'All Wildlife'}
+                All Wildlife
               </button>
               {SIGHTING_SPECIES.map((sp) => (
                 <button
@@ -427,7 +379,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                       : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? sp.hi : sp.en}
+                  {sp.en}
                 </button>
               ))}
             </div>
@@ -446,16 +398,10 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                     }`}
                   >
                     {sess === 'all'
-                      ? isHi
-                        ? 'सुबह व शाम दोनों'
-                        : 'Both Sessions'
+                      ? 'Both Sessions'
                       : sess === 'morning'
-                        ? isHi
-                          ? 'सुबह की सफारी'
-                          : 'Morning Drive'
-                        : isHi
-                          ? 'शाम की सफारी'
-                          : 'Evening Drive'}
+                        ? 'Morning Drive'
+                        : 'Evening Drive'}
                   </button>
                 ))}
               </div>
@@ -465,7 +411,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   onClick={() => setZoneFilter('all')}
                   className="text-xs font-medium text-[#1C3B2E] hover:underline cursor-pointer"
                 >
-                  {isHi ? `ज़ोन फ़िल्टर हटाएँ (${zoneLabel(zoneFilter)})` : `Clear zone (${zoneLabel(zoneFilter)})`}
+                  Clear zone ({zoneLabel(zoneFilter)})
                 </button>
               )}
             </div>
@@ -479,18 +425,16 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
 
           {loading ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-10 text-center text-sm text-[#4C524E]">
-              {isHi ? 'सत्यापित साइटिंग्स लोड हो रही हैं…' : 'Loading verified sightings…'}
+              Loading verified sightings…
             </div>
           ) : filteredSightings.length === 0 ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-8 space-y-2 text-center">
               <Binoculars className="w-7 h-7 text-[#1C3B2E] mx-auto opacity-75" aria-hidden="true" />
               <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                {isHi ? 'इस फ़िल्टर में अभी कोई सत्यापित साइटिंग नहीं है' : 'No Verified Sightings in This Filter Yet'}
+                No Verified Sightings in This Filter Yet
               </h3>
               <p className="text-sm text-[#4C524E] max-w-md mx-auto leading-relaxed">
-                {isHi
-                  ? 'यदि आप अभी जवाई सफारी करके लौटे हैं या स्थानीय गाइड हैं, तो दाईं ओर दिए फॉर्म से पहली वास्तविक साइटिंग लॉग करें।'
-                  : 'Just returned from a Jawai drive or guiding locally? Use the form beside this feed to submit the first verified zone report.'}
+                Just returned from a Jawai drive or guiding locally? Use the form beside this feed to submit the first verified zone report.
               </p>
             </div>
           ) : (
@@ -511,13 +455,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                       <span aria-hidden="true">·</span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                        {item.session === 'morning'
-                          ? isHi
-                            ? 'सुबह सफारी'
-                            : 'Morning'
-                          : isHi
-                            ? 'शाम सफारी'
-                            : 'Evening'}
+                        {item.session === 'morning' ? 'Morning' : 'Evening'}
                       </span>
                     </div>
                     <time className="font-mono tabular-nums text-[#1A1D1B]" dateTime={item.sightingDate}>
@@ -532,7 +470,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                       {item.reporterName} · {roleLabel(item.reporterRole)}
                     </span>
                     <span className="font-mono tabular-nums text-[#1C3B2E]">
-                      {isHi ? `संख्या: ${item.count}` : `Observed: ${item.count}`}
+                      Observed: {item.count}
                     </span>
                   </div>
                 </article>
@@ -544,7 +482,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
           {user && mySightings.some((s) => s.status !== 'approved') && (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/50 p-5 space-y-3">
               <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                {isHi ? 'आपकी सबमिट की गई रिपोर्ट्स' : 'Your Submitted Sightings'}
+                Your Submitted Sightings
               </h3>
               <div className="space-y-2.5">
                 {mySightings
@@ -559,13 +497,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                           <strong className="text-[#1A1D1B]">{speciesLabel(s.species)}</strong> · {zoneLabel(s.zone)} ·{' '}
                           <span className="font-mono tabular-nums">{s.sightingDate}</span> ·{' '}
                           <span className="text-[#7A3E2D] font-medium">
-                            {s.status === 'pending'
-                              ? isHi
-                                ? 'सत्यापन लंबित'
-                                : 'Pending Review'
-                              : isHi
-                                ? 'अस्वीकृत'
-                                : 'Rejected'}
+                            {s.status === 'pending' ? 'Pending Review' : 'Rejected'}
                           </span>
                         </p>
                         <p className="text-xs text-[#4C524E]">{s.note}</p>
@@ -578,7 +510,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                           className="text-xs text-[#7A3E2D] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isHi ? 'हटाएँ' : 'Remove'}</span>
+                          <span>Remove</span>
                         </button>
                       )}
                     </div>
@@ -591,16 +523,12 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
         {/* Submission Form Column */}
         <aside className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-5">
           <div className="space-y-1">
-            <p className="text-xs font-medium text-[#1C3B2E]">
-              {isHi ? 'समुदाय में योगदान दें' : 'Log a Verified Sighting'}
-            </p>
+            <p className="text-xs font-medium text-[#1C3B2E]">Log a Verified Sighting</p>
             <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-              {isHi ? 'आज जवाई में क्या देखा? रिपोर्ट करें' : 'Report a Recent Jawai Sighting'}
+              Report a Recent Jawai Sighting
             </h2>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              {isHi
-                ? 'स्पैम रोकने और वन्यजीव सुरक्षा के लिए सभी रिपोर्ट्स एडमिन जाँच के बाद लाइव होती हैं।'
-                : 'To keep sightings authentic and wildlife safe, entries are reviewed briefly by our admin before publishing.'}
+              To keep sightings authentic and wildlife safe, entries are reviewed briefly by our admin before publishing.
             </p>
           </div>
 
@@ -613,9 +541,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
           {!user ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] p-5 space-y-3 text-center">
               <p className="text-sm text-[#4C524E]">
-                {isHi
-                  ? 'साइटिंग दर्ज करने के लिए अपने Google खाते से साइन इन करें।'
-                  : 'Sign in with Google to log your zone-wise wildlife observation.'}
+                Sign in with Google to log your zone-wise wildlife observation.
               </p>
               <button
                 type="button"
@@ -624,14 +550,14 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                 className="w-full h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <LogIn className="w-4 h-4" aria-hidden="true" />
-                <span>{isHi ? 'Google से साइन इन करें' : 'Sign in with Google'}</span>
+                <span>Sign in with Google</span>
               </button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E] pb-3 border-b border-[#EFEAE0]">
                 <span className="truncate">
-                  {isHi ? 'साइन इन:' : 'Signed in:'} <strong className="text-[#1A1D1B]">{user.email}</strong>
+                  Signed in: <strong className="text-[#1A1D1B]">{user.email}</strong>
                 </span>
                 <button
                   type="button"
@@ -639,14 +565,14 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   className="inline-flex items-center gap-1 text-[#1C3B2E] hover:underline shrink-0 cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{isHi ? 'खाता बदलें' : 'Switch'}</span>
+                  <span>Switch</span>
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="sgt-name" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'आपका नाम' : 'Your Name'}
+                    Your Name
                   </label>
                   <input
                     id="sgt-name"
@@ -655,13 +581,13 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                     maxLength={SIGHTING_BOUNDS.reporterNameMax}
                     value={reporterName}
                     onChange={(e) => setReporterName(e.target.value)}
-                    placeholder={isHi ? 'जैसे: राकेश सिंह' : 'e.g. Rakesh Singh'}
+                    placeholder="e.g. Rakesh Singh"
                     className="w-full h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                   />
                 </div>
                 <div>
                   <label htmlFor="sgt-role" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'आपकी भूमिका' : 'Your Role'}
+                    Your Role
                   </label>
                   <select
                     id="sgt-role"
@@ -671,7 +597,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   >
                     {REPORTER_ROLES.map((r) => (
                       <option key={r.id} value={r.id}>
-                        {isHi ? r.hi : r.en}
+                        {r.en}
                       </option>
                     ))}
                   </select>
@@ -681,7 +607,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="sgt-zone" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'जवाई ज़ोन (केवल क्षेत्र)' : 'Broad Hill Zone'}
+                    Broad Hill Zone
                   </label>
                   <select
                     id="sgt-zone"
@@ -691,14 +617,14 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   >
                     {SIGHTING_ZONES.map((z) => (
                       <option key={z.id} value={z.id}>
-                        {isHi ? z.hi : z.en}
+                        {z.en}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="sgt-species" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'वन्यजीव' : 'Species Observed'}
+                    Species Observed
                   </label>
                   <select
                     id="sgt-species"
@@ -708,7 +634,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   >
                     {SIGHTING_SPECIES.map((s) => (
                       <option key={s.id} value={s.id}>
-                        {isHi ? s.hi : s.en}
+                        {s.en}
                       </option>
                     ))}
                   </select>
@@ -718,7 +644,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="sgt-session" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'सत्र' : 'Session'}
+                    Session
                   </label>
                   <select
                     id="sgt-session"
@@ -726,13 +652,13 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                     onChange={(e) => setSession(e.target.value as SightingSession)}
                     className="w-full h-10 px-2.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                   >
-                    <option value="morning">{isHi ? 'सुबह' : 'Morning'}</option>
-                    <option value="evening">{isHi ? 'शाम' : 'Evening'}</option>
+                    <option value="morning">Morning</option>
+                    <option value="evening">Evening</option>
                   </select>
                 </div>
                 <div>
                   <label htmlFor="sgt-date" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'तारीख' : 'Date'}
+                    Date
                   </label>
                   <input
                     id="sgt-date"
@@ -746,7 +672,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                 </div>
                 <div>
                   <label htmlFor="sgt-count" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'संख्या' : 'Count'}
+                    Count
                   </label>
                   <input
                     id="sgt-count"
@@ -762,7 +688,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
 
               <div>
                 <label htmlFor="sgt-note" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                  {isHi ? 'संक्षिप्त अवलोकन (सटीक गुफा/GPS न लिखें)' : 'Observation Note (No Exact GPS/Den Details)'}
+                  Observation Note (No Exact GPS/Den Details)
                 </label>
                 <textarea
                   id="sgt-note"
@@ -772,11 +698,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                   maxLength={SIGHTING_BOUNDS.noteMax}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  placeholder={
-                    isHi
-                      ? 'जैसे: सुबह हल्की धूप में ग्रेनाइट चट्टान पर आराम करता हुआ तेंदुआ दिखा, लगभग 20 मिनट शांत दृश्य रहा।'
-                      : 'e.g. Calm adult leopard basking on high granite ridge in early golden light for about 20 minutes.'
-                  }
+                  placeholder="e.g. Calm adult leopard basking on high granite ridge in early golden light for about 20 minutes."
                   className="w-full p-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                 />
                 <p className="text-[11px] text-[#4C524E] mt-1 tabular-nums text-right">
@@ -797,13 +719,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                 disabled={submitting}
                 className="w-full h-11 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer disabled:opacity-60"
               >
-                {submitting
-                  ? isHi
-                    ? 'सेव हो रहा है…'
-                    : 'Submitting…'
-                  : isHi
-                    ? 'साइटिंग लॉग भेजें'
-                    : 'Submit Sighting Report'}
+                {submitting ? 'Submitting…' : 'Submit Sighting Report'}
               </button>
             </form>
           )}
@@ -817,9 +733,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
             <div className="flex items-center gap-2 text-[#1C3B2E]">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                {isHi
-                  ? `एडमिन मॉडरेशन पैनल (लंबित: ${pendingAdminCount})`
-                  : `Admin Moderation Queue (Pending: ${pendingAdminCount})`}
+                Admin Moderation Queue (Pending: {pendingAdminCount})
               </h2>
             </div>
             <span className="text-xs text-[#4C524E] font-mono tabular-nums">
@@ -834,9 +748,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
           )}
 
           {adminSightings.length === 0 ? (
-            <p className="text-sm text-[#4C524E]">
-              {isHi ? 'अभी कोई साइटिंग रिपोर्ट नहीं आई है।' : 'No sightings submitted yet.'}
-            </p>
+            <p className="text-sm text-[#4C524E]">No sightings submitted yet.</p>
           ) : (
             <div className="space-y-3">
               {adminSightings.map((item) => (
@@ -861,7 +773,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                         className="h-9 px-3 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'स्वीकृत' : 'Approve'}</span>
+                        <span>Approve</span>
                       </button>
                     )}
                     {item.status !== 'rejected' && (
@@ -872,7 +784,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                         className="h-9 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'अस्वीकृत' : 'Reject'}</span>
+                        <span>Reject</span>
                       </button>
                     )}
                     <button
@@ -882,7 +794,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
                       className="h-9 px-3 rounded-lg border border-[#7A3E2D]/30 text-[#7A3E2D] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isHi ? 'हटाएँ' : 'Delete'}</span>
+                      <span>Delete</span>
                     </button>
                   </div>
                 </div>
@@ -894,22 +806,22 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
 
       <AdsterraBannerSlot variant="responsive-leaderboard" />
 
-      {/* Bilingual SEO FAQ */}
+      {/* FAQ */}
       <section className="border-t border-[#DDD6C9] pt-10 space-y-4">
         <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-          {isHi ? 'जवाई लेपर्ड साइटिंग्स से जुड़े सामान्य प्रश्न' : 'Frequently Asked Questions About Jawai Sightings'}
+          Frequently Asked Questions About Jawai Sightings
         </h2>
         <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
           {SIGHTINGS_FAQS.map((faq, idx) => (
             <details key={idx} className="group p-5">
               <summary className="cursor-pointer list-none font-medium text-sm sm:text-base text-[#1A1D1B] flex items-center justify-between gap-4">
-                <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                <span>{faq.questionEn}</span>
                 <span className="text-[#1C3B2E] font-mono text-sm shrink-0 group-open:rotate-45 transition-transform">
                   +
                 </span>
               </summary>
               <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
-                {isHi ? faq.answerHi : faq.answerEn}
+                {faq.answerEn}
               </p>
             </details>
           ))}

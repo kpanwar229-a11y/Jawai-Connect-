@@ -77,66 +77,52 @@ export const SIGHTING_BOUNDS = {
 export const SIGHTING_ZONES: {
   id: SightingZone;
   en: string;
-  hi: string;
   habitatEn: string;
-  habitatHi: string;
 }[] = [
   {
     id: 'bera',
     en: 'Bera Granite Hills',
-    hi: 'बेरा ग्रेनाइट पहाड़ियां',
     habitatEn: 'High granite domes & cave ridges',
-    habitatHi: 'ऊंची ग्रेनाइट चट्टानें और गुफाएं',
   },
   {
     id: 'perwa',
     en: 'Perwa Ridge',
-    hi: 'पेरवा पहाड़ी क्षेत्र',
     habitatEn: 'Quiet boulder outcrops & scrub valleys',
-    habitatHi: 'शांत चट्टानी ढलान और झाड़ियां',
   },
   {
     id: 'sena',
     en: 'Sena Hills',
-    hi: 'सेणा पहाड़ियां',
     habitatEn: 'Village border hills & grazing lanes',
-    habitatHi: 'ग्रामीण सीमा की पहाड़ियां',
   },
   {
     id: 'kambeshwar',
     en: 'Kambeshwar Corridor',
-    hi: 'कांबेश्वर क्षेत्र',
     habitatEn: 'Steep rocky slopes & temple hillside',
-    habitatHi: 'खड़ी चट्टानी ढलान और मंदिर पहाड़ी',
   },
   {
     id: 'devgiri',
     en: 'Devgiri Hill Zone',
-    hi: 'देवगिरी पहाड़ी क्षेत्र',
     habitatEn: 'Sacred cave hill & open boulder ledges',
-    habitatHi: 'पवित्र गुफा पहाड़ी और खुली चट्टानें',
   },
   {
     id: 'dam-banks',
     en: 'Jawai Dam Banks',
-    hi: 'जवाई बांध किनारा',
     habitatEn: 'Reservoir shores, islets & basking rocks',
-    habitatHi: 'जलाशय तट, टापू और मगरमच्छ चट्टानें',
   },
 ];
 
-export const SIGHTING_SPECIES: { id: SightingSpecies; en: string; hi: string }[] = [
-  { id: 'leopard', en: 'Indian Leopard', hi: 'भारतीय तेंदुआ (लेपर्ड)' },
-  { id: 'crocodile', en: 'Marsh Crocodile', hi: 'मगरमच्छ (क्रोकोडाइल)' },
-  { id: 'migratory-birds', en: 'Flamingos & Migratory Birds', hi: 'फ्लेमिंगो व प्रवासी पक्षी' },
-  { id: 'hyena', en: 'Striped Hyena / Jungle Cat', hi: 'लकड़बग्घा / जंगली बिल्ली' },
-  { id: 'sloth-bear-other', en: 'Sloth Bear / Nilgai / Other', hi: 'भालू / नीलगाय / अन्य वन्यजीव' },
+export const SIGHTING_SPECIES: { id: SightingSpecies; en: string }[] = [
+  { id: 'leopard', en: 'Indian Leopard' },
+  { id: 'crocodile', en: 'Marsh Crocodile' },
+  { id: 'migratory-birds', en: 'Flamingos & Migratory Birds' },
+  { id: 'hyena', en: 'Striped Hyena / Jungle Cat' },
+  { id: 'sloth-bear-other', en: 'Sloth Bear / Nilgai / Other' },
 ];
 
-export const REPORTER_ROLES: { id: SightingReporterRole; en: string; hi: string }[] = [
-  { id: 'traveler', en: 'Traveler / Photographer', hi: 'यात्री / फ़ोटोग्राफ़र' },
-  { id: 'local-guide', en: 'Local Safari Driver / Guide', hi: 'स्थानीय सफारी ड्राइवर / गाइड' },
-  { id: 'camp-host', en: 'Camp / Homestay Host', hi: 'कैंप / होमस्टे होस्ट' },
+export const REPORTER_ROLES: { id: SightingReporterRole; en: string }[] = [
+  { id: 'traveler', en: 'Traveler / Photographer' },
+  { id: 'local-guide', en: 'Local Safari Driver / Guide' },
+  { id: 'camp-host', en: 'Camp / Homestay Host' },
 ];
 
 function timestampToMs(value: unknown): number {
@@ -176,31 +162,22 @@ function cleanText(raw: string, maxLen: number): string {
 }
 
 export function validateSightingInput(
-  input: Omit<NewSightingInput, 'authorUid' | 'autoApprove'>,
-  isHi: boolean
+  input: Omit<NewSightingInput, 'authorUid' | 'autoApprove'>
 ): string | null {
   const reporterName = cleanText(input.reporterName, SIGHTING_BOUNDS.reporterNameMax);
   const note = cleanText(input.note, SIGHTING_BOUNDS.noteMax);
 
   if (reporterName.length < SIGHTING_BOUNDS.reporterNameMin) {
-    return isHi
-      ? 'कृपया अपना नाम लिखें (कम से कम 2 अक्षर)।'
-      : 'Please enter your name (at least 2 characters).';
+    return 'Please enter your name (at least 2 characters).';
   }
   if (!SIGHTING_BOUNDS.dateRegex.test(input.sightingDate)) {
-    return isHi
-      ? 'कृपया सही तारीख चुनें (YYYY-MM-DD)।'
-      : 'Please choose a valid sighting date.';
+    return 'Please choose a valid sighting date.';
   }
   if (!Number.isInteger(input.count) || input.count < SIGHTING_BOUNDS.countMin || input.count > SIGHTING_BOUNDS.countMax) {
-    return isHi
-      ? 'संख्या 1 से 20 के बीच होनी चाहिए।'
-      : 'Count must be a whole number between 1 and 20.';
+    return 'Count must be a whole number between 1 and 20.';
   }
   if (note.length < SIGHTING_BOUNDS.noteMin) {
-    return isHi
-      ? 'कृपया संक्षिप्त विवरण कम से कम 10 अक्षरों में लिखें (सटीक गुफा/जीपीएस न लिखें)।'
-      : 'Please add a short observation note (at least 10 characters, without exact GPS or den pinpoints).';
+    return 'Please add a short observation note (at least 10 characters, without exact GPS or den pinpoints).';
   }
   return null;
 }

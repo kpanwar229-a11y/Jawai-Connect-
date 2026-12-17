@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ExternalLink, Loader2, MapPin, RotateCcw } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea } from '../../types/osm';
-import { useLanguage } from '../../context/LanguageContext';
 
 interface JawaiFreeGoogleMapEmbedProps {
   centerArea: SearchArea;
@@ -17,15 +16,13 @@ function cleanAreaNameForGoogle(label: string): string {
   if (
     !trimmed ||
     /^map area\s*\(/i.test(trimmed) ||
-    /^मैप क्षेत्र/i.test(trimmed) ||
-    /^near your location/i.test(trimmed) ||
-    /^जवाई में आपके पास/i.test(trimmed)
+    /^near your location/i.test(trimmed)
   ) {
     return 'Jawai, Pali, Rajasthan';
   }
-  const hasRajasthan = /rajasthan|राजस्थान/i.test(trimmed);
+  const hasRajasthan = /rajasthan/i.test(trimmed);
   if (hasRajasthan) return trimmed;
-  const hasPali = /pali|पाली/i.test(trimmed);
+  const hasPali = /pali/i.test(trimmed);
   return hasPali ? `${trimmed}, Rajasthan` : `${trimmed}, Pali, Rajasthan`;
 }
 
@@ -64,8 +61,6 @@ export function JawaiFreeGoogleMapEmbed({
   onClearSelectedPlace,
   heightClass = 'h-[480px] lg:h-[620px]',
 }: JawaiFreeGoogleMapEmbedProps) {
-  const { lang } = useLanguage();
-  const isHi = lang === 'hi';
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
 
   const areaClean = useMemo(
@@ -116,11 +111,11 @@ export function JawaiFreeGoogleMapEmbed({
       q: query,
       ll: `${lat.toFixed(5)},${lng.toFixed(5)}`,
       z: String(zoom),
-      hl: isHi ? 'hi' : 'en',
+      hl: 'en',
       output: 'embed',
     });
     return `https://maps.google.com/maps?${params.toString()}`;
-  }, [query, lat, lng, zoom, isHi]);
+  }, [query, lat, lng, zoom]);
 
   const openInMapsUrl = useMemo(
     () => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
@@ -144,22 +139,14 @@ export function JawaiFreeGoogleMapEmbed({
         {isLoading && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-[#F7F4EE]/90 text-xs text-[#4C524E] pointer-events-none">
             <Loader2 className="w-5 h-5 animate-spin text-[#1C3B2E]" aria-hidden="true" />
-            <span>
-              {isHi
-                ? 'Google Maps लोड हो रहा है...'
-                : 'Loading Google Maps...'}
-            </span>
+            <span>Loading Google Maps...</span>
           </div>
         )}
 
         <iframe
           key={embedUrl}
           src={embedUrl}
-          title={
-            isHi
-              ? `Google Maps — ${displayLabel}`
-              : `Google Maps — ${displayLabel}`
-          }
+          title={`Google Maps — ${displayLabel}`}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           onLoad={() => setLoadedSrc(embedUrl)}
@@ -168,7 +155,6 @@ export function JawaiFreeGoogleMapEmbed({
         />
       </div>
 
-      {/* Compact Footer Strip inside the Map Frame */}
       <div className="px-3 py-2 bg-[#FDFCF9] border-t border-[#DDD6C9] flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex items-center gap-1.5 min-w-0 text-[#4C524E]">
           <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
@@ -185,7 +171,7 @@ export function JawaiFreeGoogleMapEmbed({
               className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] hover:border-[#1C3B2E] font-medium cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3 h-3" aria-hidden="true" />
-              <span>{isHi ? 'पूरा क्षेत्र देखें' : 'Show Area'}</span>
+              <span>Show Area</span>
             </button>
           )}
           <a
@@ -194,7 +180,7 @@ export function JawaiFreeGoogleMapEmbed({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
           >
-            <span>{isHi ? 'Google Maps में खोलें' : 'Open in Google Maps'}</span>
+            <span>Open in Google Maps</span>
             <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
         </div>

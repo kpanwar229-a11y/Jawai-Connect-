@@ -352,7 +352,6 @@ export async function fetchGooglePlacesNearby(
     lng: number;
     radiusMeters: number;
     areaLabel: string;
-    lang?: 'en' | 'hi';
     forceRefresh?: boolean;
   }
 ): Promise<OsmPlace[]> {
@@ -360,9 +359,9 @@ export async function fetchGooglePlacesNearby(
     return [];
   }
 
-  const { lat, lng, radiusMeters, areaLabel, lang = 'en', forceRefresh = false } = options;
+  const { lat, lng, radiusMeters, areaLabel, forceRefresh = false } = options;
   const safeRadius = Math.max(2000, Math.min(radiusMeters, 50000));
-  const requestKey = `gnearby_${lat.toFixed(2)}_${lng.toFixed(2)}_${Math.round(safeRadius / 1000)}_${lang}`;
+  const requestKey = `gnearby_${lat.toFixed(2)}_${lng.toFixed(2)}_${Math.round(safeRadius / 1000)}_en`;
 
   if (latchedFailedKeys.has(requestKey) && !forceRefresh) {
     return [];
@@ -377,7 +376,7 @@ export async function fetchGooglePlacesNearby(
 
   const promise = (async (): Promise<OsmPlace[]> => {
     const { Place } = placesLib;
-    const language = lang === 'hi' ? 'hi' : 'en';
+    const language = 'en';
     const shortArea = areaLabel.split(',')[0]?.trim() || 'Jawai';
     const maxAllowedKm = (safeRadius / 1000) * 1.25;
 
@@ -589,58 +588,57 @@ export function mergeOsmAndGooglePlaces(
   });
 }
 
-function buildAmenitiesList(place: google.maps.places.Place, lang: 'en' | 'hi'): string[] {
+function buildAmenitiesList(place: google.maps.places.Place): string[] {
   const amenities: string[] = [];
-  const isHi = lang === 'hi';
 
   const parking = place.parkingOptions;
   if (parking) {
     if (parking.hasFreeParkingLot || parking.hasFreeStreetParking || parking.hasFreeGarageParking) {
-      amenities.push(isHi ? 'निःशुल्क पार्किंग उपलब्ध' : 'Free parking available');
+      amenities.push('Free parking available');
     } else if (parking.hasValetParking || parking.hasPaidParkingLot) {
-      amenities.push(isHi ? 'पार्किंग सुविधा उपलब्ध' : 'Parking available');
+      amenities.push('Parking available');
     }
   }
 
   const acc = place.accessibilityOptions;
   if (acc) {
     if (acc.hasWheelchairAccessibleEntrance) {
-      amenities.push(isHi ? 'व्हीलचेयर सुलभ प्रवेश' : 'Wheelchair-accessible entrance');
+      amenities.push('Wheelchair-accessible entrance');
     }
     if (acc.hasWheelchairAccessibleParking) {
-      amenities.push(isHi ? 'व्हीलचेयर पार्किंग' : 'Wheelchair-accessible parking');
+      amenities.push('Wheelchair-accessible parking');
     }
   }
 
   if (place.isGoodForChildren) {
-    amenities.push(isHi ? 'परिवार और बच्चों के लिए उपयुक्त' : 'Family & kid friendly');
+    amenities.push('Family & kid friendly');
   }
   if (place.isGoodForGroups) {
-    amenities.push(isHi ? 'समूहों (Groups) के लिए उपयुक्त' : 'Good for groups');
+    amenities.push('Good for groups');
   }
   if (place.hasOutdoorSeating) {
-    amenities.push(isHi ? 'खुले में बैठने की व्यवस्था (Outdoor seating)' : 'Outdoor seating');
+    amenities.push('Outdoor seating');
   }
   if (place.isReservable) {
-    amenities.push(isHi ? 'एडवांस बुकिंग / रिज़र्वेशन उपलब्ध' : 'Accepts reservations');
+    amenities.push('Accepts reservations');
   }
   if (place.hasDineIn) {
-    amenities.push(isHi ? 'डाइन-इन (Dine-in) सुविधा' : 'Dine-in available');
+    amenities.push('Dine-in available');
   }
   if (place.servesBreakfast) {
-    amenities.push(isHi ? 'नाश्ता (Breakfast) उपलब्ध' : 'Serves breakfast');
+    amenities.push('Serves breakfast');
   }
   if (place.servesLunch) {
-    amenities.push(isHi ? 'लंच उपलब्ध' : 'Serves lunch');
+    amenities.push('Serves lunch');
   }
   if (place.servesDinner) {
-    amenities.push(isHi ? 'डिनर उपलब्ध' : 'Serves dinner');
+    amenities.push('Serves dinner');
   }
   if (place.servesVegetarianFood) {
-    amenities.push(isHi ? 'शाकाहारी भोजन (Vegetarian) उपलब्ध' : 'Vegetarian food options');
+    amenities.push('Vegetarian food options');
   }
   if (place.allowsDogs) {
-    amenities.push(isHi ? 'पेट-फ्रेंडली (Pets allowed)' : 'Pet-friendly');
+    amenities.push('Pet-friendly');
   }
 
   return amenities;
@@ -704,7 +702,6 @@ const BASIC_DETAIL_FIELDS = [
 export async function fetchGooglePlaceDetails(
   placesLib: google.maps.PlacesLibrary,
   place: OsmPlace,
-  lang: 'en' | 'hi' = 'en',
   forceRefresh = false
 ): Promise<GooglePlaceRichDetails | null> {
   if (
@@ -716,7 +713,7 @@ export async function fetchGooglePlaceDetails(
     return null;
   }
 
-  const cacheKey = `gdetail_${place.googlePlaceId || place.id}_${lang}`;
+  const cacheKey = `gdetail_${place.googlePlaceId || place.id}_en`;
   if (latchedFailedKeys.has(cacheKey) && !forceRefresh) {
     return null;
   }
@@ -731,7 +728,7 @@ export async function fetchGooglePlaceDetails(
 
   const promise = (async (): Promise<GooglePlaceRichDetails | null> => {
     const { Place } = placesLib;
-    const language = lang === 'hi' ? 'hi' : 'en';
+    const language = 'en';
 
     try {
       let targetPlace: google.maps.places.Place | null = null;
@@ -829,7 +826,7 @@ export async function fetchGooglePlaceDetails(
             const text = (rev.text || '').trim();
             if (!text) continue;
             reviews.push({
-              authorName: rev.authorAttribution?.displayName || (lang === 'hi' ? 'यात्री' : 'Guest'),
+              authorName: rev.authorAttribution?.displayName || 'Guest',
               authorUri: sanitizeExternalUrl(rev.authorAttribution?.uri || undefined),
               rating: typeof rev.rating === 'number' ? rev.rating : undefined,
               relativeTime: rev.relativePublishTimeDescription || undefined,
@@ -863,7 +860,7 @@ export async function fetchGooglePlaceDetails(
           ? [...targetPlace.regularOpeningHours.weekdayDescriptions]
           : undefined,
         isOpenNow,
-        amenities: buildAmenitiesList(targetPlace, lang),
+        amenities: buildAmenitiesList(targetPlace),
         photos,
         reviews,
       };

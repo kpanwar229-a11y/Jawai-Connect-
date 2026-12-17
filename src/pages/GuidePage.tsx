@@ -2,13 +2,12 @@ import { ArrowLeft, ArrowRight, Globe, MapPin, ShieldCheck } from 'lucide-react'
 import { TOURISM_GUIDES, getGuideBySlug } from '../data/guides';
 import { GUIDE_FAQS_BY_SLUG } from '../data/guideFaqs';
 import { COUNTRY_GUIDES } from '../data/countryGuides';
-import { getLocalizedGuide } from '../data/guidesHi';
 import { getPublishedArticles } from '../data/articles';
-import { getLocalizedArticle } from '../data/articlesHi';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getRouteSeoData } from '../data/seoRoutes';
+import { getGuideSlides } from '../data/guideSlides';
 import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
-import { LandscapeFigure } from '../components/LandscapeFigure';
+import { GuidePhotoSlider } from '../components/GuidePhotoSlider';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
@@ -34,18 +33,14 @@ export function GuidePage({
   onOpenMapFocus,
   onExploreVillage,
 }: GuidePageProps) {
-  const { lang, t } = useLanguage();
-  const rawGuide = getGuideBySlug(slug || 'about-jawai') ?? TOURISM_GUIDES[0];
-  const guide = getLocalizedGuide(rawGuide, lang);
-  const currentIndex = TOURISM_GUIDES.findIndex((g) => g.slug === rawGuide.slug);
-  const prevGuide =
-    currentIndex > 0 ? getLocalizedGuide(TOURISM_GUIDES[currentIndex - 1], lang) : null;
+  const { t } = useLanguage();
+  const guide = getGuideBySlug(slug || 'about-jawai') ?? TOURISM_GUIDES[0];
+  const currentIndex = TOURISM_GUIDES.findIndex((g) => g.slug === guide.slug);
+  const prevGuide = currentIndex > 0 ? TOURISM_GUIDES[currentIndex - 1] : null;
   const nextGuide =
-    currentIndex < TOURISM_GUIDES.length - 1
-      ? getLocalizedGuide(TOURISM_GUIDES[currentIndex + 1], lang)
-      : null;
+    currentIndex < TOURISM_GUIDES.length - 1 ? TOURISM_GUIDES[currentIndex + 1] : null;
 
-  useSeo(getRouteSeoData(`/guide/${guide.slug}`, window.location.origin, lang));
+  useSeo(getRouteSeoData(`/guide/${guide.slug}`, window.location.origin));
 
   const chapterCurrent = String(currentIndex + 1).padStart(2, '0');
   const chapterTotal = String(TOURISM_GUIDES.length).padStart(2, '0');
@@ -72,8 +67,7 @@ export function GuidePage({
               {t.guideSection.sidebarTitle}
             </h2>
             <nav className="space-y-1">
-              {TOURISM_GUIDES.map((rawItem, idx) => {
-                const item = getLocalizedGuide(rawItem, lang);
+              {TOURISM_GUIDES.map((item, idx) => {
                 const active = item.slug === guide.slug;
                 return (
                   <a
@@ -103,9 +97,8 @@ export function GuidePage({
           <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-4 space-y-3">
             <p className="text-xs font-medium text-[#1C3B2E]">{t.guideSection.exploreLiveMap}</p>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              {lang === 'hi'
-                ? `${guide.mapFocus.label} के पास OpenStreetMap पर उपलब्ध होटल, रिसॉर्ट, कैंप और सफारी स्थान देखें।`
-                : `Inspect publicly listed hotels, camps, restaurants, and landmarks near ${guide.mapFocus.label}.`}
+              Inspect publicly listed hotels, camps, restaurants, and landmarks near{' '}
+              {guide.mapFocus.label}.
             </p>
             <button
               type="button"
@@ -184,16 +177,12 @@ export function GuidePage({
             )}
           </div>
 
-          {guide.heroImage && (
-            <LandscapeFigure
-              src={guide.heroImage}
-              alt={`${guide.title} — ${lang === 'hi' ? 'जवाई, राजस्थान का क्षेत्रीय दृश्य' : 'generic regional landscape of Jawai, Rajasthan'}`}
-              caption={guide.heroCaption}
-              aspectClass="aspect-[16/9]"
-              className="mt-8"
-              priority
-            />
-          )}
+          <GuidePhotoSlider
+            guideSlug={guide.slug}
+            guideTitle={guide.title}
+            slides={getGuideSlides(guide.slug)}
+            className="mt-8"
+          />
 
           {guide.practicalNotes && guide.practicalNotes.length > 0 && (
             <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5">
@@ -305,52 +294,43 @@ export function GuidePage({
                 {t.guideSection.jumpToVillages}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {JAWAI_VILLAGES.map((village) => {
-                  const locV = lang === 'hi' ? t.villageNamesHi[village.slug] : undefined;
-                  const vName = locV?.name ?? village.name;
-                  return (
-                    <div
-                      key={village.slug}
-                      className="jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 flex flex-col justify-between gap-3"
-                    >
-                      <div>
-                        <p className="text-xs text-[#4C524E]">
-                          {locV?.distance ??
-                            (lang === 'hi' && village.distanceFromDamHi
-                              ? village.distanceFromDamHi
-                              : village.distanceFromDam)}
-                        </p>
-                        <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-0.5">
-                          {vName}
-                        </h3>
-                        <p className="text-sm text-[#4C524E] mt-1 leading-relaxed">
-                          {lang === 'hi' && village.summaryHi ? village.summaryHi : village.summary}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => onExploreVillage(village)}
-                        className="text-xs font-medium text-[#1C3B2E] hover:underline self-start cursor-pointer"
-                      >
-                        {t.guideSection.searchOsmNear} {vName}
-                      </button>
+                {JAWAI_VILLAGES.map((village) => (
+                  <div
+                    key={village.slug}
+                    className="jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 flex flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <p className="text-xs text-[#4C524E]">{village.distanceFromDam}</p>
+                      <h3 className="font-serif text-lg font-medium text-[#1A1D1B] mt-0.5">
+                        {village.name}
+                      </h3>
+                      <p className="text-sm text-[#4C524E] mt-1 leading-relaxed">
+                        {village.summary}
+                      </p>
                     </div>
-                  );
-                })}
+                    <button
+                      type="button"
+                      onClick={() => onExploreVillage(village)}
+                      className="text-xs font-medium text-[#1C3B2E] hover:underline self-start cursor-pointer"
+                    >
+                      {t.guideSection.searchOsmNear} {village.name}
+                    </button>
+                  </div>
+                ))}
               </div>
             </section>
           )}
 
           {/* Related Travel Articles (Internal Topic-Cluster Linking) */}
           {(() => {
-            const matchingArticles = getPublishedArticles()
-              .filter((a) => a.relatedGuideSlug === guide.slug)
-              .map((a) => getLocalizedArticle(a, lang));
+            const matchingArticles = getPublishedArticles().filter(
+              (a) => a.relatedGuideSlug === guide.slug
+            );
             if (matchingArticles.length === 0) return null;
             return (
               <section className="mt-10 pt-8 border-t border-[#DDD6C9] space-y-4">
                 <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                  {lang === 'hi' ? 'संबंधित यात्रा लेख' : 'Related Travel Articles'}
+                  Related Travel Articles
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {matchingArticles.map((art) => (

@@ -79,7 +79,7 @@ export function MapExplorer({
   mode = 'full',
   triggerNearMeCounter = 0,
 }: MapExplorerProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const {
     isConfigured: isGoogleConfigured,
     placesLib,
@@ -133,7 +133,7 @@ export function MapExplorer({
   quotaExceededRef.current = quotaExceeded;
   const autoEnrichedAreaKeyRef = useRef<string | null>(null);
 
-  const currentAreaKey = `${area.lat.toFixed(3)}_${area.lng.toFixed(3)}_${area.radiusMeters}_${lang}`;
+  const currentAreaKey = `${area.lat.toFixed(3)}_${area.lng.toFixed(3)}_${area.radiusMeters}_en`;
 
   useEffect(() => {
     setKeyword(initialKeyword);
@@ -156,7 +156,6 @@ export function MapExplorer({
           lng: target.lng,
           radiusMeters: target.radiusMeters,
           areaLabel: target.label,
-          lang,
           forceRefresh,
         });
         autoEnrichedAreaKeyRef.current = areaKey;
@@ -175,7 +174,7 @@ export function MapExplorer({
         setLoadingGoogle(false);
       }
     },
-    [lang]
+    []
   );
 
   const loadPlaces = useCallback(
@@ -184,7 +183,7 @@ export function MapExplorer({
       const controller = new AbortController();
       abortRef.current = controller;
 
-      const areaKey = `${target.lat.toFixed(3)}_${target.lng.toFixed(3)}_${target.radiusMeters}_${lang}`;
+      const areaKey = `${target.lat.toFixed(3)}_${target.lng.toFixed(3)}_${target.radiusMeters}_en`;
       if (forceRefresh) {
         autoEnrichedAreaKeyRef.current = null;
         setGoogleEnrichedKey(null);
@@ -263,7 +262,7 @@ export function MapExplorer({
         setPlaces([]);
       }
     },
-    [enrichWithGooglePlaces, isGoogleConfigured, lang, requestGoogleMapsLoad]
+    [enrichWithGooglePlaces, isGoogleConfigured, requestGoogleMapsLoad]
   );
 
   useEffect(() => {
@@ -316,9 +315,7 @@ export function MapExplorer({
     () => {
       if (!navigator.geolocation) {
         setGeoNotice(
-          lang === 'hi'
-            ? 'इस ब्राउज़र में लोकेशन सेवा उपलब्ध नहीं है। पास के होटल, रिज़ॉर्ट और सफ़ारी खोजने के लिए नीचे अपने गाँव या शहर का नाम लिखें।'
-            : 'Location services are unavailable in this browser. Search your village or town name below to find nearby hotels, resorts, and safaris.'
+          'Location services are unavailable in this browser. Search your village or town name below to find nearby hotels, resorts, and safaris.'
         );
         return;
       }
@@ -345,7 +342,7 @@ export function MapExplorer({
 
           if (distToJawai <= 100) {
             onAreaChange({
-              label: lang === 'hi' ? 'जवाई में आपके पास' : 'Near Your Location (Jawai)',
+              label: 'Near Your Location (Jawai)',
               lat,
               lng,
               zoom: 12,
@@ -365,22 +362,18 @@ export function MapExplorer({
           setLocatingUser(false);
           if (geoErr.code === geoErr.PERMISSION_DENIED) {
             setGeoNotice(
-              lang === 'hi'
-                ? 'लोकेशन अनुमति अस्वीकार की गई। ऊपर सर्च बॉक्स में अपने गांव या शहर का नाम लिखें (जैसे बेरा, सुमेरपुर, जवाई बांध)।'
-                : 'Location permission was blocked or declined. Type your village, town, or city name in the search box above (e.g., Bera, Sumerpur, Jawai Bandh) to load nearby hotels, resorts, and safaris.'
+              'Location permission was blocked or declined. Type your village, town, or city name in the search box above (e.g., Bera, Sumerpur, Jawai Bandh) to load nearby hotels, resorts, and safaris.'
             );
           } else {
             setGeoNotice(
-              lang === 'hi'
-                ? 'आपकी GPS लोकेशन नहीं मिल सकी। ऊपर सर्च बॉक्स में अपने क्षेत्र का नाम लिखें।'
-                : 'Could not determine your GPS location automatically. Type your area name in the search box above to discover nearby places.'
+              'Could not determine your GPS location automatically. Type your area name in the search box above to discover nearby places.'
             );
           }
         },
         { enableHighAccuracy: false, timeout: 9000, maximumAge: 60000 }
       );
     },
-    [lang, onAreaChange, onCategoryChange]
+    [onAreaChange, onCategoryChange]
   );
 
   // Triggered when homepage "Find Hotels Near Me" CTA is clicked
@@ -422,19 +415,11 @@ export function MapExplorer({
       const results = await searchLocationsNominatim(trimmed, { biasRajasthan: true });
       setLocationResults(results);
       if (results.length === 0) {
-        setLocationError(
-          lang === 'hi'
-            ? 'OpenStreetMap पर इस नाम से कोई स्थान नहीं मिला।'
-            : 'No matching places found in OpenStreetMap Nominatim.'
-        );
+        setLocationError('No matching places found in OpenStreetMap Nominatim.');
       }
     } catch (err) {
       setLocationError(
-        err instanceof Error
-          ? err.message
-          : lang === 'hi'
-            ? 'अभी स्थान खोजने में समस्या आ रही है।'
-            : 'Unable to search locations right now.'
+        err instanceof Error ? err.message : 'Unable to search locations right now.'
       );
       setLocationResults([]);
     } finally {
@@ -470,10 +455,7 @@ export function MapExplorer({
   const handleSearchPannedArea = () => {
     if (!pannedCenter) return;
     onAreaChange({
-      label:
-        lang === 'hi'
-          ? `मैप क्षेत्र (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`
-          : `Map Area (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`,
+      label: `Map Area (${pannedCenter.lat.toFixed(3)}°N, ${pannedCenter.lng.toFixed(3)}°E)`,
       lat: pannedCenter.lat,
       lng: pannedCenter.lng,
       zoom: pannedCenter.zoom,
@@ -558,13 +540,11 @@ export function MapExplorer({
     const cleanArea =
       !area.label ||
       /^map area\s*\(/i.test(area.label) ||
-      /^मैप क्षेत्र/i.test(area.label) ||
-      /^near your location/i.test(area.label) ||
-      /^जवाई में आपके पास/i.test(area.label)
+      /^near your location/i.test(area.label)
         ? 'Jawai, Pali, Rajasthan'
-        : /rajasthan|राजस्थान/i.test(area.label)
+        : /rajasthan/i.test(area.label)
           ? area.label
-          : /pali|पाली/i.test(area.label)
+          : /pali/i.test(area.label)
             ? `${area.label}, Rajasthan`
             : `${area.label}, Pali, Rajasthan`;
     const catTerm =
@@ -654,9 +634,7 @@ export function MapExplorer({
                 {searchingLocation && (
                   <div className="px-4 py-3 text-xs text-[#4C524E] flex items-center gap-2">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1C3B2E]" />
-                    {lang === 'hi'
-                      ? 'OpenStreetMap पर खोजा जा रहा है...'
-                      : 'Searching OpenStreetMap Nominatim...'}
+                    Searching OpenStreetMap Nominatim...
                   </div>
                 )}
 
@@ -693,33 +671,27 @@ export function MapExplorer({
                     {t.mapExplorer.quickJump}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {JAWAI_VILLAGES.map((village) => {
-                      const displayName =
-                        lang === 'hi'
-                          ? t.villageNamesHi[village.slug]?.name ?? village.name
-                          : village.name;
-                      return (
-                        <button
-                          key={village.slug}
-                          type="button"
-                          onClick={() => {
-                            onAreaChange({
-                              label: `${displayName}, ${village.district}`,
-                              lat: village.lat,
-                              lng: village.lng,
-                              zoom: village.zoom,
-                              radiusMeters: area.radiusMeters,
-                            });
-                            setLocationQuery(displayName);
-                            setShowDropdown(false);
-                            setGeoNotice(null);
-                          }}
-                          className="px-2.5 py-1.5 text-xs font-medium rounded-md bg-[#FDFCF9] border border-[#DDD6C9] text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors whitespace-nowrap cursor-pointer"
-                        >
-                          {displayName}
-                        </button>
-                      );
-                    })}
+                    {JAWAI_VILLAGES.map((village) => (
+                      <button
+                        key={village.slug}
+                        type="button"
+                        onClick={() => {
+                          onAreaChange({
+                            label: `${village.name}, ${village.district}`,
+                            lat: village.lat,
+                            lng: village.lng,
+                            zoom: village.zoom,
+                            radiusMeters: area.radiusMeters,
+                          });
+                          setLocationQuery(village.name);
+                          setShowDropdown(false);
+                          setGeoNotice(null);
+                        }}
+                        className="px-2.5 py-1.5 text-xs font-medium rounded-md bg-[#FDFCF9] border border-[#DDD6C9] text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        {village.name}
+                      </button>
+                    ))}
                   </div>
                 </div>
               </div>
@@ -758,7 +730,7 @@ export function MapExplorer({
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {lang === 'hi' ? `${opt.meters / 1000} किमी` : opt.label}
+                  {opt.label}
                 </button>
               ))}
             </div>
@@ -846,11 +818,7 @@ export function MapExplorer({
         {/* Status / Geolocation Notice */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C524E]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-medium text-[#1A1D1B]">
-              {lang === 'hi' && area.label === JAWAI_DAM_CENTER.label
-                ? 'जवाई बांध, पाली (राजस्थान)'
-                : area.label}
-            </span>
+            <span className="font-medium text-[#1A1D1B]">{area.label}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">
               {Math.round(area.radiusMeters / 1000)} {t.mapExplorer.radiusSuffix}
@@ -871,9 +839,7 @@ export function MapExplorer({
                 <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
                   <Loader2 className="w-3 h-3 animate-spin" aria-hidden="true" />
                   {loadingGoogle
-                    ? lang === 'hi'
-                      ? 'Google Maps से और होटल व कैंप लाए जा रहे हैं...'
-                      : 'Loading more stays & camps from Google Maps...'
+                    ? 'Loading more stays & camps from Google Maps...'
                     : t.mapExplorer.checkingMore}
                 </span>
               </>
@@ -887,14 +853,10 @@ export function MapExplorer({
                     : dataSource === 'google'
                       ? 'Google Maps'
                       : fromCache
-                        ? lang === 'hi'
-                          ? 'कैश्ड OSM'
-                          : 'Cached OSM'
+                        ? 'Cached OSM'
                         : dataSource === 'nominatim'
                           ? 'OpenStreetMap Nominatim'
-                          : lang === 'hi'
-                            ? 'लाइव OpenStreetMap'
-                            : 'OpenStreetMap Live'}
+                          : 'OpenStreetMap Live'}
                 </span>
               </>
             )}
@@ -918,7 +880,7 @@ export function MapExplorer({
                   }}
                   className="px-2.5 py-1 rounded-md border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] hover:bg-[#DCE7E0] text-xs font-medium whitespace-nowrap cursor-pointer transition-colors"
                 >
-                  {lang === 'hi' ? '+ Google Maps से और जोड़ें' : '+ Load More from Google Maps'}
+                  + Load More from Google Maps
                 </button>
               )}
             {onOpenFullMap && (
@@ -953,22 +915,14 @@ export function MapExplorer({
         {isDemoMode && (
           <div className="rounded-lg border border-[#7A3E2D]/30 bg-[#FAF1ED] px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#7A3E2D]">
             <span>
-              {lang === 'hi' ? (
-                <>
-                  <strong>डेमो प्रीव्यू सक्रिय:</strong> लाइव OpenStreetMap से संपर्क नहीं हो पाने के कारण केवल नमूना भौगोलिक बिंदु दिखाए जा रहे हैं।
-                </>
-              ) : (
-                <>
-                  <strong>Demo Preview Active:</strong> Showing clearly labeled sample geographic markers because live OpenStreetMap data could not be reached.
-                </>
-              )}
+              <strong>Demo Preview Active:</strong> Showing clearly labeled sample geographic markers because live OpenStreetMap data could not be reached.
             </span>
             <button
               type="button"
               onClick={() => loadPlaces(area, true)}
               className="font-semibold underline whitespace-nowrap cursor-pointer"
             >
-              {lang === 'hi' ? 'लाइव OpenStreetMap पुनः आज़माएँ' : 'Retry Live OpenStreetMap'}
+              Retry Live OpenStreetMap
             </button>
           </div>
         )}
@@ -1017,7 +971,7 @@ export function MapExplorer({
             <div
               className="inline-flex items-center rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-0.5"
               role="group"
-              aria-label={lang === 'hi' ? 'मैप चुनें' : 'Select map source'}
+              aria-label="Select map source"
             >
               <button
                 type="button"
@@ -1043,7 +997,7 @@ export function MapExplorer({
                     : 'text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {lang === 'hi' ? 'Google Maps (लाइव)' : 'Google Maps (Live)'}
+                Google Maps (Live)
               </button>
               <button
                 type="button"
@@ -1060,16 +1014,10 @@ export function MapExplorer({
 
             <p className="text-[11px] text-[#4C524E]">
               {activeMapEngine === 'google_free'
-                ? lang === 'hi'
-                  ? 'इस क्षेत्र के Google पर लिस्टेड सभी होटल्स, रिसॉर्ट्स व कैंप्स — पिन पर टैप करें'
-                  : 'All Google-listed hotels, resorts & camps in this area — tap any pin for info'
+                ? 'All Google-listed hotels, resorts & camps in this area — tap any pin for info'
                 : activeMapEngine === 'google_js'
-                  ? lang === 'hi'
-                    ? 'OpenStreetMap + Google Maps इंटरैक्टिव व्यू'
-                    : 'Interactive OpenStreetMap + Google Maps view'
-                  : lang === 'hi'
-                    ? 'ओपनस्ट्रीमैप इंटरैक्टिव पिन और डायरेक्ट लिस्ट'
-                    : 'Interactive OpenStreetMap pins synced with results'}
+                  ? 'Interactive OpenStreetMap + Google Maps view'
+                  : 'Interactive OpenStreetMap pins synced with results'}
             </p>
           </div>
 
@@ -1142,14 +1090,10 @@ export function MapExplorer({
             <div className="rounded-xl border border-[#1C3B2E]/30 bg-[#E8EFEA]/70 p-3.5 space-y-2.5">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[#1C3B2E]">
-                  {lang === 'hi'
-                    ? `Google Maps लिस्ट — ${area.label}`
-                    : `Google Maps Results — ${area.label}`}
+                  {`Google Maps Results — ${area.label}`}
                 </p>
                 <p className="text-xs text-[#1A1D1B]/85 leading-relaxed">
-                  {lang === 'hi'
-                    ? 'फ्री (बिना कार्ड) मोड में Google पर लिस्टेड सभी होटल्स व रिसॉर्ट्स Map View के अंदर दिखते हैं; नीचे OpenStreetMap से मिली जगहें दिखाई जा रही हैं।'
-                    : 'In free no-card mode, all Google-listed hotels & resorts appear inside Map View (Google Maps Live); OpenStreetMap places are listed below.'}
+                  In free no-card mode, all Google-listed hotels &amp; resorts appear inside Map View (Google Maps Live); OpenStreetMap places are listed below.
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -1159,7 +1103,7 @@ export function MapExplorer({
                   className="lg:hidden px-3 py-1.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <MapIcon className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'मैप पर Google होटल्स देखें' : 'View on Google Map'}</span>
+                  <span>View on Google Map</span>
                 </button>
                 <a
                   href={googleFreeSearchUrl}
@@ -1167,9 +1111,7 @@ export function MapExplorer({
                   rel="noopener noreferrer"
                   className="px-3 py-1.5 rounded-lg border border-[#1C3B2E]/35 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:bg-[#F7F4EE] inline-flex items-center gap-1.5 transition-colors"
                 >
-                  <span>
-                    {lang === 'hi' ? 'Google Maps में पूरी लिस्ट खोलें' : 'Open Full Google List'}
-                  </span>
+                  <span>Open Full Google List</span>
                   <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                 </a>
               </div>

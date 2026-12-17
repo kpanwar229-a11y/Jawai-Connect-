@@ -53,11 +53,9 @@ function drawPosterCanvas(params: {
   const muted = isDark ? '#C5D3CA' : '#4C524E';
   const accent = isDark ? '#D6A461' : '#1C3B2E';
 
-  // Background
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, width, height);
 
-  // Subtle archival topographic contour lines
   ctx.strokeStyle = isDark ? 'rgba(214, 164, 97, 0.12)' : 'rgba(28, 59, 46, 0.08)';
   ctx.lineWidth = 2;
   for (let i = 0; i < 6; i++) {
@@ -87,7 +85,6 @@ function drawPosterCanvas(params: {
     ctx.stroke();
   }
 
-  // Outer Ticket Frame
   const pad = 74;
   const cardX = pad;
   const cardY = params.format === 'story' ? 140 : 88;
@@ -102,14 +99,12 @@ function drawPosterCanvas(params: {
   ctx.fill();
   ctx.stroke();
 
-  // Inner editorial hairline frame
   ctx.strokeStyle = isDark ? 'rgba(214, 164, 97, 0.28)' : 'rgba(28, 59, 46, 0.16)';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.roundRect(cardX + 24, cardY + 24, cardW - 48, cardH - 48, 22);
   ctx.stroke();
 
-  // Header kicker
   const innerX = cardX + 76;
   let y = cardY + 115;
 
@@ -122,7 +117,6 @@ function drawPosterCanvas(params: {
   ctx.font = '500 23px "IBM Plex Mono", monospace';
   ctx.fillText('25.0938° N  ·  73.1518° E  ·  PALI, RAJASTHAN', innerX, y);
 
-  // Divider
   y += 46;
   ctx.strokeStyle = border;
   ctx.lineWidth = 2;
@@ -131,7 +125,6 @@ function drawPosterCanvas(params: {
   ctx.lineTo(cardX + cardW - 76, y);
   ctx.stroke();
 
-  // Main Headline
   y += 94;
   ctx.fillStyle = ink;
   ctx.font = '600 66px Georgia, serif';
@@ -142,7 +135,6 @@ function drawPosterCanvas(params: {
   ctx.font = 'italic 40px Georgia, serif';
   ctx.fillText(params.zoneLabel, innerX, y);
 
-  // Traveler Details Grid
   y += 96;
   const col2X = innerX + 410;
 
@@ -170,7 +162,6 @@ function drawPosterCanvas(params: {
   ctx.font = '500 30px "IBM Plex Mono", monospace';
   ctx.fillText('JC-RJ22-BERA', col2X, y);
 
-  // Perforation Divider with Ticket Notches
   y += params.format === 'story' ? 110 : 72;
   ctx.save();
   ctx.setLineDash([12, 10]);
@@ -182,7 +173,6 @@ function drawPosterCanvas(params: {
   ctx.stroke();
   ctx.restore();
 
-  // Semi-circle ticket punch notches
   ctx.fillStyle = bg;
   ctx.beginPath();
   ctx.arc(cardX, y, 26, -Math.PI / 2, Math.PI / 2);
@@ -191,7 +181,6 @@ function drawPosterCanvas(params: {
   ctx.arc(cardX + cardW, y, 26, Math.PI / 2, (Math.PI * 3) / 2);
   ctx.fill();
 
-  // Selected Highlights Checklist
   y += params.format === 'story' ? 92 : 68;
   ctx.fillStyle = accent;
   ctx.font = '600 24px "Plus Jakarta Sans", sans-serif';
@@ -209,7 +198,6 @@ function drawPosterCanvas(params: {
     ctx.fillText(item.slice(0, 34), innerX + 70, y);
   });
 
-  // Footer Attribution Band
   const footerY = cardY + cardH - 84;
   ctx.strokeStyle = border;
   ctx.lineWidth = 1.5;
@@ -230,10 +218,9 @@ function drawPosterCanvas(params: {
 }
 
 export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
 
-  useSeo(getRouteSeoData('/trip-pass', window.location.origin, lang));
+  useSeo(getRouteSeoData('/trip-pass', window.location.origin));
 
   // Trip Pass Builder State
   const [travelerName, setTravelerName] = useState('');
@@ -310,9 +297,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
   };
 
   const handleCopyCaption = async () => {
-    const caption = isHi
-      ? `मेरा जवाई लेपर्ड सफारी पास तैयार है! 🐆 ${activeZone.nameHi}, जवाई बांध (राजस्थान) · ${travelDates || 'आगामी ट्रिप'}। लाइव मैप और फ्री ट्रिप प्लानर: https://jawaiconnect.vercel.app #Jawai #JawaiLeopardSafari #RajasthanTravel`
-      : `My Jawai Safari Pass is ready! Exploring ${activeZone.nameEn}, Jawai Dam (Rajasthan) · ${travelDates || 'Upcoming Trip'}. Live map, dam gauge & free planner: https://jawaiconnect.vercel.app #Jawai #JawaiLeopardSafari #RajasthanTravel`;
+    const caption = `My Jawai Safari Pass is ready! Exploring ${activeZone.nameEn}, Jawai Dam (Rajasthan) · ${travelDates || 'Upcoming Trip'}. Live map, dam gauge & free planner: https://jawaiconnect.vercel.app #Jawai #JawaiLeopardSafari #RajasthanTravel`;
     try {
       await navigator.clipboard.writeText(caption);
       setCopiedCaption(true);
@@ -329,11 +314,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          {
-            label: isHi
-              ? 'जवाई ट्रिप पास व स्टे ज़ोन तुलना'
-              : 'Jawai Safari Trip Pass & Stay Zone Comparator',
-          },
+          { label: 'Jawai Safari Trip Pass & Stay Zone Comparator' },
         ]}
         onNavigate={onNavigate}
       />
@@ -341,19 +322,13 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
       {/* Editorial Header */}
       <section className="max-w-3xl space-y-4 border-b border-[#DDD6C9] pb-10">
         <p className="text-xs font-medium text-[#1C3B2E]">
-          {isHi
-            ? 'शेयर करने योग्य पोस्टर मेकर · स्टे ज़ोन मैट्रिक्स'
-            : 'Shareable Safari Poster Maker · Stay Zone Comparator'}
+          Shareable Safari Poster Maker · Stay Zone Comparator
         </p>
         <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-          {isHi
-            ? 'अपना जवाई सफारी ट्रिप पास बनाएं और ठहरने का बेस्ट ज़ोन चुनें'
-            : 'Design Your Jawai Safari Trip Pass & Compare Where to Stay'}
+          Design Your Jawai Safari Trip Pass &amp; Compare Where to Stay
         </h1>
         <p className="text-base text-[#4C524E] leading-relaxed">
-          {isHi
-            ? 'इंस्टाग्राम स्टोरी, व्हाट्सएप स्टेटस और पिनटेरेस्ट के लिए 1 क्लिक में अपना कस्टम जवाई सफारी पोस्टर डाउनलोड करें — और बेरा, पेरवा, सेना, बिसलपुर व जवाई बांध की सीधी तुलना देखें।'
-            : 'Generate a vintage-style downloadable PNG Jawai Safari Pass ready for Instagram Stories, WhatsApp Status, or Pinterest—then compare Bera, Perwa, Sena, Bisalpur, and Jawai Bandh side-by-side.'}
+          Generate a vintage-style downloadable PNG Jawai Safari Pass ready for Instagram Stories, WhatsApp Status, or Pinterest—then compare Bera, Perwa, Sena, Bisalpur, and Jawai Bandh side-by-side.
         </p>
       </section>
 
@@ -363,30 +338,30 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
         <div className="lg:col-span-7 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-7 space-y-6">
           <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
             <Ticket className="w-4 h-4" aria-hidden="true" />
-            <span>{isHi ? 'कस्टम सफारी पास स्टूडियो' : 'Custom Safari Pass Studio'}</span>
+            <span>Custom Safari Pass Studio</span>
           </div>
           <h2
             id="pass-builder-heading"
             className="font-serif text-2xl font-medium text-[#1A1D1B] -mt-3"
           >
-            {isHi ? 'अपने ट्रिप की जानकारी भरें' : 'Personalize Your Jawai Pass'}
+            Personalize Your Jawai Pass
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block space-y-1.5 text-xs font-medium text-[#1A1D1B]">
-              <span>{isHi ? 'आपका नाम / ग्रुप नाम' : 'Traveler / Group Name'}</span>
+              <span>Traveler / Group Name</span>
               <input
                 type="text"
                 maxLength={28}
                 value={travelerName}
                 onChange={(e) => setTravelerName(e.target.value)}
-                placeholder={isHi ? 'उदा: आरव एंड फैमिली' : 'e.g. Aarav & Family'}
+                placeholder="e.g. Liam & Sarah"
                 className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm focus:outline-none focus:border-[#1C3B2E]"
               />
             </label>
 
             <label className="block space-y-1.5 text-xs font-medium text-[#1A1D1B]">
-              <span>{isHi ? 'यात्रा की तारीखें' : 'Trip Dates'}</span>
+              <span>Trip Dates</span>
               <input
                 type="text"
                 maxLength={24}
@@ -398,7 +373,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
             </label>
 
             <label className="block space-y-1.5 text-xs font-medium text-[#1A1D1B]">
-              <span>{isHi ? 'पसंदीदा जवाई ज़ोन' : 'Preferred Stay Zone'}</span>
+              <span>Preferred Stay Zone</span>
               <select
                 value={zoneId}
                 onChange={(e) => setZoneId(e.target.value as StayZoneProfile['id'])}
@@ -406,31 +381,23 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
               >
                 {JAWAI_STAY_ZONES.map((z) => (
                   <option key={z.id} value={z.id}>
-                    {isHi ? `${z.nameHi} (${z.nameEn})` : z.nameEn}
+                    {z.nameEn}
                   </option>
                 ))}
               </select>
             </label>
 
             <label className="block space-y-1.5 text-xs font-medium text-[#1A1D1B]">
-              <span>{isHi ? 'ट्रिप स्टाइल' : 'Expedition Style'}</span>
+              <span>Expedition Style</span>
               <select
                 value={tripStyle}
                 onChange={(e) => setTripStyle(e.target.value)}
                 className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm focus:outline-none focus:border-[#1C3B2E]"
               >
-                <option value="Wildlife Photography">
-                  {isHi ? 'वाइल्डलाइफ फ़ोटोग्राफ़ी' : 'Wildlife Photography'}
-                </option>
-                <option value="Family Safari Escape">
-                  {isHi ? 'फैमिली सफारी ट्रिप' : 'Family Safari Escape'}
-                </option>
-                <option value="Weekend Road-Trip">
-                  {isHi ? 'वीकेंड रोड-ट्रिप' : 'Weekend Road-Trip'}
-                </option>
-                <option value="Solo Heritage Trail">
-                  {isHi ? 'सोलो हेरिटेज यात्रा' : 'Solo Heritage Trail'}
-                </option>
+                <option value="Wildlife Photography">Wildlife Photography</option>
+                <option value="Family Safari Escape">Family Safari Escape</option>
+                <option value="Weekend Road-Trip">Weekend Road-Trip</option>
+                <option value="Solo Heritage Trail">Solo Heritage Trail</option>
               </select>
             </label>
           </div>
@@ -438,9 +405,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
           {/* Highlight Pickers */}
           <div className="space-y-2.5">
             <p className="text-xs font-medium text-[#1A1D1B]">
-              {isHi
-                ? 'अपने पास के लिए 1 से 4 प्रमुख अनुभव चुनें:'
-                : 'Select 1 to 4 highlights for your pass:'}
+              Select 1 to 4 highlights for your pass:
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {TRIP_PASS_HIGHLIGHTS.map((opt) => {
@@ -457,7 +422,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                         : 'border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:border-[#1C3B2E]/50'
                     }`}
                   >
-                    <span className="truncate">{isHi ? opt.hi : opt.en}</span>
+                    <span className="truncate">{opt.en}</span>
                     {active && <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />}
                   </button>
                 );
@@ -468,9 +433,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
           {/* Format & Theme Segmented Controls */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#1A1D1B]">
-                {isHi ? 'पोस्टर साइज' : 'Export Aspect Ratio'}
-              </p>
+              <p className="text-xs font-medium text-[#1A1D1B]">Export Aspect Ratio</p>
               <div className="inline-flex w-full rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-1">
                 <button
                   type="button"
@@ -481,7 +444,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? 'स्टोरी (9:16)' : 'Story (9:16)'}
+                  Story (9:16)
                 </button>
                 <button
                   type="button"
@@ -492,15 +455,13 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? 'पोस्ट / पिन (4:5)' : 'Pin / Card (4:5)'}
+                  Pin / Card (4:5)
                 </button>
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-xs font-medium text-[#1A1D1B]">
-                {isHi ? 'कलर थीम' : 'Card Aesthetic'}
-              </p>
+              <p className="text-xs font-medium text-[#1A1D1B]">Card Aesthetic</p>
               <div className="inline-flex w-full rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-1">
                 <button
                   type="button"
@@ -511,7 +472,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? 'फ़ॉरेस्ट ग्रीन' : 'Forest Archival'}
+                  Forest Archival
                 </button>
                 <button
                   type="button"
@@ -522,7 +483,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                       : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? 'वॉर्म पार्चमेंट' : 'Desert Parchment'}
+                  Desert Parchment
                 </button>
               </div>
             </div>
@@ -540,13 +501,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                 <Download className="w-4 h-4" aria-hidden="true" />
               )}
               <span>
-                {downloaded
-                  ? isHi
-                    ? 'PNG डाउनलोड हो गया!'
-                    : 'PNG Pass Downloaded!'
-                  : isHi
-                    ? 'हाई-क्वालिटी PNG डाउनलोड करें'
-                    : 'Download High-Res PNG'}
+                {downloaded ? 'PNG Pass Downloaded!' : 'Download High-Res PNG'}
               </span>
             </button>
 
@@ -561,13 +516,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                 <Copy className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
               )}
               <span>
-                {copiedCaption
-                  ? isHi
-                    ? 'कैप्शन कॉपी हुआ'
-                    : 'Caption Copied'
-                  : isHi
-                    ? 'शेयर कैप्शन कॉपी करें'
-                    : 'Copy Share Caption'}
+                {copiedCaption ? 'Caption Copied' : 'Copy Share Caption'}
               </span>
             </button>
           </div>
@@ -652,7 +601,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
             </div>
 
             <div className="border-t border-current/15 pt-3 flex items-center justify-between text-[11px]">
-              <span className="opacity-75">Free Live Map & Guide</span>
+              <span className="opacity-75">Free Live Map &amp; Guide</span>
               <span
                 className={`font-mono font-semibold ${
                   posterTheme === 'forest' ? 'text-[#D6A461]' : 'text-[#1C3B2E]'
@@ -676,22 +625,16 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
               <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {isHi ? 'कहाँ रुकें? सीधी तुलना' : 'Where Should You Stay in Jawai?'}
-              </span>
+              <span>Where Should You Stay in Jawai?</span>
             </div>
             <h2
               id="zone-comparator-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]"
             >
-              {isHi
-                ? 'बेरा vs पेरवा vs सेना vs बिसलपुर vs जवाई बांध — स्टे ज़ोन तुलना'
-                : 'Bera vs Perwa vs Sena vs Bisalpur vs Jawai Bandh Comparator'}
+              Bera vs Perwa vs Sena vs Bisalpur vs Jawai Bandh Comparator
             </h2>
             <p className="text-sm text-[#4C524E]">
-              {isHi
-                ? 'नीचे से कोई भी 2 या 3 क्षेत्र चुनें और लेपर्ड पहाड़ियों, जवाई बांध दृश्य, रेलवे स्टेशन व सड़क पहुंच की तुलना करें।'
-                : 'Select any 2 or 3 Jawai areas below to compare leopard hill proximity, dam shoreline access, railway stations, and road quality side-by-side.'}
+              Select any 2 or 3 Jawai areas below to compare leopard hill proximity, dam shoreline access, railway stations, and road quality side-by-side.
             </p>
           </div>
 
@@ -710,7 +653,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                       : 'border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] hover:border-[#1C3B2E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? zone.nameHi : zone.nameEn}
+                  {zone.nameEn}
                 </button>
               );
             })}
@@ -724,15 +667,15 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
               <thead>
                 <tr className="border-b border-[#DDD6C9] bg-[#EFEAE0]/70">
                   <th className="py-4 px-5 text-xs font-semibold text-[#4C524E] w-48">
-                    {isHi ? 'तुलना मानदंड' : 'Comparison Factor'}
+                    Comparison Factor
                   </th>
                   {comparedZones.map((z) => (
                     <th key={z.id} className="py-4 px-5 align-top">
                       <div className="font-serif text-lg font-medium text-[#1A1D1B]">
-                        {isHi ? z.nameHi : z.nameEn}
+                        {z.nameEn}
                       </div>
                       <p className="text-xs font-normal text-[#4C524E] mt-0.5">
-                        {isHi ? z.taglineHi : z.taglineEn}
+                        {z.taglineEn}
                       </p>
                     </th>
                   ))}
@@ -741,7 +684,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
               <tbody className="divide-y divide-[#EFEAE0] text-sm">
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'जवाई बांध से दूरी' : 'Distance to Jawai Dam'}
+                    Distance to Jawai Dam
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 font-mono text-xs text-[#1C3B2E] tabular-nums">
@@ -751,67 +694,67 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'लेपर्ड पहाड़ियों से निकटता' : 'Leopard Hill Proximity'}
+                    Leopard Hill Proximity
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? z.leopardProximityHi : z.leopardProximityEn}
+                      {z.leopardProximityEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'जलाशय / बांध दृश्य' : 'Dam & Birding Access'}
+                    Dam &amp; Birding Access
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? z.damViewHi : z.damViewEn}
+                      {z.damViewEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'नज़दीकी रेलवे स्टेशन' : 'Nearest Railway Station'}
+                    Nearest Railway Station
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? z.nearestStationHi : z.nearestStationEn}
+                      {z.nearestStationEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'सड़क स्थिति' : 'Road Access'}
+                    Road Access
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? z.roadAccessHi : z.roadAccessEn}
+                      {z.roadAccessEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'माहौल व भीड़' : 'Vibe & Atmosphere'}
+                    Vibe &amp; Atmosphere
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {isHi ? z.crowdVibeHi : z.crowdVibeEn}
+                      {z.crowdVibeEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'किसके लिए सर्वश्रेष्ठ' : 'Best Suited For'}
+                    Best Suited For
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5 text-xs sm:text-sm font-medium text-[#1A1D1B] leading-relaxed">
-                      {isHi ? z.bestForHi : z.bestForEn}
+                      {z.bestForEn}
                     </td>
                   ))}
                 </tr>
                 <tr>
                   <td className="py-4 px-5 text-xs font-semibold text-[#1A1D1B]">
-                    {isHi ? 'लाइव मैप खोज' : 'Inspect Listings'}
+                    Inspect Listings
                   </td>
                   {comparedZones.map((z) => (
                     <td key={z.id} className="py-4 px-5">
@@ -829,7 +772,7 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
                         className="h-9 px-3.5 rounded-lg border border-[#1C3B2E]/35 bg-[#F7F4EE] text-[#1C3B2E] text-xs font-medium hover:bg-[#1C3B2E] hover:text-[#FDFCF9] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
                       >
                         <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'मैप पर देखें' : 'Open on Live Map'}</span>
+                        <span>Open on Live Map</span>
                       </button>
                     </td>
                   ))}
@@ -847,36 +790,33 @@ export function TripPassPage({ onNavigate, onOpenMapFocus }: TripPassPageProps) 
             className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 cursor-pointer"
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>
-              {isHi
-                ? 'जवाई बांध जलस्तर व आज का सफारी समय देखें'
-                : 'Check Jawai Dam Water Level & Safari Clock'}
-            </span>
+            <span>Check Jawai Dam Water Level &amp; Safari Clock</span>
           </button>
           <button
             type="button"
             onClick={() => onNavigate('/rabari-heritage')}
             className="h-11 px-5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] cursor-pointer"
           >
-            {isHi ? 'रबारी विरासत व मारवाड़ी शब्दकोश' : 'Rabari Heritage & Marwari Phrasebook'}
+            Rabari Heritage &amp; Marwari Phrasebook
           </button>
         </div>
-        {/* Visible Bilingual FAQs matching FAQPage JSON-LD */}
+
+        {/* Visible FAQs matching FAQPage JSON-LD */}
         <div className="pt-8 border-t border-[#DDD6C9] space-y-4">
           <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-            {isHi ? 'जवाई में ठहरने से जुड़े प्रमुख सवाल' : 'Where to Stay in Jawai – Common Questions'}
+            Where to Stay in Jawai – Common Questions
           </h3>
           <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
             {TRIP_PASS_FAQS.map((faq) => (
               <details key={faq.questionEn} className="group p-5">
                 <summary className="list-none flex items-center justify-between gap-4 cursor-pointer text-sm font-medium text-[#1A1D1B]">
-                  <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                  <span>{faq.questionEn}</span>
                   <span className="font-mono text-xs text-[#1C3B2E] shrink-0 group-open:rotate-45 transition-transform">
                     +
                   </span>
                 </summary>
                 <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
-                  {isHi ? faq.answerHi : faq.answerEn}
+                  {faq.answerEn}
                 </p>
               </details>
             ))}

@@ -69,7 +69,7 @@ export function PlaceDetailModal({
   onReportCorrection,
   onClaimProperty,
 }: PlaceDetailModalProps) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const { isConfigured, placesLib, quotaExceeded, requestGoogleMapsLoad } = useGoogleMaps();
   const [activeTab, setActiveTab] = useState<'website' | 'info'>(initialTab);
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -105,7 +105,7 @@ export function PlaceDetailModal({
     setInfoError(null);
     setRichInfo(null);
 
-    fetchRichPlaceInfo(place, controller.signal, reloadNonce > 0, lang)
+    fetchRichPlaceInfo(place, controller.signal, reloadNonce > 0)
       .then((data) => {
         if (!controller.signal.aborted) {
           setRichInfo(data);
@@ -116,9 +116,7 @@ export function PlaceDetailModal({
           setInfoError(
             err instanceof Error
               ? err.message
-              : lang === 'hi'
-                ? 'अतिरिक्त सार्वजनिक जानकारी अभी उपलब्ध नहीं है।'
-                : 'Additional public information is temporarily unavailable.'
+              : 'Additional public information is temporarily unavailable.'
           );
         }
       })
@@ -129,7 +127,7 @@ export function PlaceDetailModal({
       });
 
     return () => controller.abort();
-  }, [place, reloadNonce, lang]);
+  }, [place, reloadNonce]);
 
   // 2. Fetch rich Google Places details (rating, hours, amenities, phone, website, photos, reviews)
   useEffect(() => {
@@ -152,7 +150,7 @@ export function PlaceDetailModal({
     setLoadingGoogleDetails(true);
     setGoogleDetails(null);
 
-    fetchGooglePlaceDetails(placesLib, place, lang, reloadNonce > 0)
+    fetchGooglePlaceDetails(placesLib, place, reloadNonce > 0)
       .then((details) => {
         if (!cancelled) {
           setGoogleDetails(details);
@@ -172,7 +170,7 @@ export function PlaceDetailModal({
     return () => {
       cancelled = true;
     };
-  }, [place, placesLib, isConfigured, quotaExceeded, requestGoogleMapsLoad, lang, reloadNonce]);
+  }, [place, placesLib, isConfigured, quotaExceeded, requestGoogleMapsLoad, reloadNonce]);
 
   useEffect(() => {
     if (!place) return;
@@ -202,7 +200,6 @@ export function PlaceDetailModal({
 
   if (!place) return null;
 
-  const isHi = lang === 'hi';
   const categoryMeta = CATEGORY_MAP[place.primaryCategory];
   const resolvedWebsite =
     googleDetails?.websiteUri || place.website || richInfo?.officialWebsite;
@@ -245,19 +242,11 @@ export function PlaceDetailModal({
   const combinedAmenities = Array.from(
     new Set([
       ...(googleDetails?.amenities || []),
-      ...(richInfo?.osmExtra?.rooms
-        ? [isHi ? `कमरे: ${richInfo.osmExtra.rooms}` : `Rooms: ${richInfo.osmExtra.rooms}`]
-        : []),
+      ...(richInfo?.osmExtra?.rooms ? [`Rooms: ${richInfo.osmExtra.rooms}`] : []),
       ...(richInfo?.osmExtra?.internetAccess
-        ? [
-            isHi
-              ? `इंटरनेट: ${richInfo.osmExtra.internetAccess}`
-              : `Internet: ${richInfo.osmExtra.internetAccess}`,
-          ]
+        ? [`Internet: ${richInfo.osmExtra.internetAccess}`]
         : []),
-      ...(richInfo?.osmExtra?.wheelchair === 'yes'
-        ? [isHi ? 'व्हीलचेयर सुलभ' : 'Wheelchair accessible']
-        : []),
+      ...(richInfo?.osmExtra?.wheelchair === 'yes' ? ['Wheelchair accessible'] : []),
     ])
   );
 
@@ -332,19 +321,11 @@ export function PlaceDetailModal({
                       googleDetails.isOpenNow ? 'text-[#1C3B2E]' : 'text-[#7A3E2D]'
                     }`}
                   >
-                    {googleDetails.isOpenNow
-                      ? isHi
-                        ? '• अभी खुला है'
-                        : '• Open Now'
-                      : isHi
-                        ? '• अभी बंद है'
-                        : '• Closed Now'}
+                    {googleDetails.isOpenNow ? '• Open Now' : '• Closed Now'}
                   </span>
                 )}
                 {resolvedBusinessStatus === 'CLOSED_TEMPORARILY' && (
-                  <span className="font-medium text-[#7A3E2D]">
-                    {isHi ? '• अस्थायी रूप से बंद' : '• Temporarily Closed'}
-                  </span>
+                  <span className="font-medium text-[#7A3E2D]">• Temporarily Closed</span>
                 )}
               </div>
             </div>
@@ -448,15 +429,7 @@ export function PlaceDetailModal({
             <div className="p-5 sm:p-7 space-y-6">
               {place.isDemo && (
                 <div className="rounded-xl border border-[#7A3E2D]/30 bg-[#FAF1ED] p-4 text-xs text-[#7A3E2D]">
-                  {isHi ? (
-                    <>
-                      <strong>डेमो नमूना प्रविष्टि:</strong> यह केवल एक भौगोलिक प्रीव्यू है, लाइव बिज़नेस रिकॉर्ड नहीं।
-                    </>
-                  ) : (
-                    <>
-                      <strong>Demo Sample Entry:</strong> This entry is a clearly labeled geographic preview, not a live business record.
-                    </>
-                  )}
+                  <strong>Demo Sample Entry:</strong> This entry is a clearly labeled geographic preview, not a live business record.
                 </div>
               )}
 
@@ -469,7 +442,7 @@ export function PlaceDetailModal({
                       className="px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isHi ? `कॉल करें: ${resolvedPhone}` : `Call ${resolvedPhone}`}</span>
+                      <span>{`Call ${resolvedPhone}`}</span>
                     </a>
                   )}
                   {whatsappUrl && (
@@ -503,7 +476,7 @@ export function PlaceDetailModal({
                     className="px-3.5 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                   >
                     <Navigation className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                    <span>{isHi ? 'रास्ता देखें (Directions)' : 'Get Directions'}</span>
+                    <span>Get Directions</span>
                   </a>
                 </div>
               )}
@@ -512,7 +485,7 @@ export function PlaceDetailModal({
               {googleDetails && googleDetails.photos.length > 0 && (
                 <section className="space-y-2.5">
                   <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                    {isHi ? 'स्थान की तस्वीरें' : 'Place Photos'}
+                    Place Photos
                   </h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     {googleDetails.photos.map((photo, idx) => (
@@ -528,7 +501,7 @@ export function PlaceDetailModal({
                         />
                         {photo.authorName && (
                           <figcaption className="px-2.5 py-1.5 text-[11px] text-[#4C524E] truncate bg-[#FDFCF9] border-t border-[#EFEAE0]">
-                            {isHi ? 'फ़ोटो: ' : 'Photo: '}
+                            {'Photo: '}
                             {photo.authorUri ? (
                               <a
                                 href={photo.authorUri}
@@ -592,19 +565,9 @@ export function PlaceDetailModal({
                     <p className="text-sm sm:text-[15px] text-[#1A1D1B]/90 leading-[1.75]">
                       {richInfo?.overview ||
                         place.description ||
-                        (isHi
-                          ? `${place.name} जवाई क्षेत्र में ${
-                              t.categories.items[place.primaryCategory]?.shortLabel ??
-                              place.osmTagLabel
-                            } श्रेणी के अंतर्गत${
-                              resolvedAddress ? ` (${resolvedAddress})` : ''
-                            } सूचीबद्ध है। ${
-                              t.categories.items[place.primaryCategory]?.description ??
-                              categoryMeta.description
-                            }`
-                          : `${place.name} is listed under ${place.osmTagLabel}${
-                              resolvedAddress ? ` at ${resolvedAddress}` : ''
-                            }. ${categoryMeta.description}`)}
+                        `${place.name} is listed under ${place.osmTagLabel}${
+                          resolvedAddress ? ` at ${resolvedAddress}` : ''
+                        }. ${categoryMeta.description}`}
                     </p>
 
                     {infoError && !googleDetails && (
@@ -617,7 +580,7 @@ export function PlaceDetailModal({
                     {combinedAmenities.length > 0 && (
                       <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5 space-y-3">
                         <h4 className="text-xs font-semibold text-[#1C3B2E] tracking-wide">
-                          {isHi ? 'सुविधाएँ और विशेषताएँ' : 'Amenities & Features'}
+                          Amenities &amp; Features
                         </h4>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                           {combinedAmenities.map((amenity) => (
@@ -655,7 +618,7 @@ export function PlaceDetailModal({
                       <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 sm:p-5 space-y-2.5">
                         <div className="flex items-center gap-2 text-xs font-semibold text-[#1C3B2E]">
                           <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isHi ? 'साप्ताहिक खुलने का समय' : 'Weekly Opening Hours'}</span>
+                          <span>Weekly Opening Hours</span>
                         </div>
                         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#1A1D1B]/90">
                           {resolvedWeekdayHours.map((dayLine) => (
@@ -675,7 +638,7 @@ export function PlaceDetailModal({
                       <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 p-4 sm:p-5 space-y-3">
                         <div className="flex items-center justify-between gap-2">
                           <h4 className="text-xs font-semibold text-[#1C3B2E] tracking-wide">
-                            {isHi ? 'यात्रियों की समीक्षाएँ (Guest Reviews)' : 'Recent Guest Reviews'}
+                            Recent Guest Reviews
                           </h4>
                           {resolvedGoogleMapsUrl && (
                             <a
@@ -684,7 +647,7 @@ export function PlaceDetailModal({
                               rel="noopener noreferrer"
                               className="text-xs text-[#1C3B2E] hover:underline inline-flex items-center gap-1"
                             >
-                              <span>{isHi ? 'सभी समीक्षाएँ देखें' : 'All on Google Maps'}</span>
+                              <span>All on Google Maps</span>
                               <ExternalLink className="w-3 h-3" aria-hidden="true" />
                             </a>
                           )}
@@ -774,7 +737,7 @@ export function PlaceDetailModal({
                             >
                               <dt className="text-[#4C524E] truncate">{item.label}</dt>
                               <dd className="font-mono font-medium text-[#1A1D1B] tabular-nums shrink-0">
-                                {item.distanceKm.toFixed(1)} {isHi ? 'किमी' : 'km'}
+                                {item.distanceKm.toFixed(1)} km
                               </dd>
                             </div>
                           ))}
@@ -952,7 +915,7 @@ export function PlaceDetailModal({
                 <section className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                      {isHi ? 'Google Maps पर लोकेशन' : 'Location on Google Maps'}
+                      Location on Google Maps
                     </h3>
                     <a
                       href={
@@ -965,7 +928,7 @@ export function PlaceDetailModal({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
                     >
-                      <span>{isHi ? 'रिव्यू व फ़ोटो Google Maps में देखें' : 'Reviews & Photos on Google Maps'}</span>
+                      <span>Reviews &amp; Photos on Google Maps</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -973,7 +936,7 @@ export function PlaceDetailModal({
                     <iframe
                       src={`https://maps.google.com/maps?q=${encodeURIComponent(
                         resolvedAddress ? `${place.name}, ${resolvedAddress}` : place.name
-                      )}&ll=${place.lat.toFixed(5)},${place.lng.toFixed(5)}&z=15&hl=${isHi ? 'hi' : 'en'}&output=embed`}
+                      )}&ll=${place.lat.toFixed(5)},${place.lng.toFixed(5)}&z=15&hl=en&output=embed`}
                       title={`${place.name} Google Maps location`}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
@@ -1004,7 +967,7 @@ export function PlaceDetailModal({
                               other.osmTagLabel}{' '}
                             ·{' '}
                             <span className="tabular-nums">
-                              {dist.toFixed(1)} {isHi ? 'किमी' : 'km'}
+                              {dist.toFixed(1)} km
                             </span>
                           </span>
                           {typeof other.rating === 'number' && (
@@ -1081,7 +1044,7 @@ export function PlaceDetailModal({
                   className="px-4 py-2.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-xs font-medium hover:border-[#1C3B2E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                 >
                   <Navigation className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
-                  <span>{isHi ? 'नेविगेशन / रास्ता' : 'Directions'}</span>
+                  <span>Directions</span>
                 </a>
 
                 {place.source !== 'google' && (
@@ -1103,7 +1066,7 @@ export function PlaceDetailModal({
                     rel="noopener noreferrer"
                     className="px-3.5 py-2.5 rounded-lg text-xs font-medium text-[#1C3B2E] hover:underline inline-flex items-center gap-1 whitespace-nowrap"
                   >
-                    <span>{isHi ? 'Google Maps पर देखें' : 'View on Google Maps'}</span>
+                    <span>View on Google Maps</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 )}

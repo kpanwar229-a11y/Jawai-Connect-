@@ -169,7 +169,7 @@ function GooglePlaceMarkerItem({
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
   onReportCorrection: (place: OsmPlace) => void;
 }) {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   const [markerRef, marker] = useAdvancedMarkerRef();
   const meta = CATEGORY_MAP[place.primaryCategory];
   const bg = isSelected ? '#1A1D1B' : meta.markerBg;
@@ -330,7 +330,6 @@ export function JawaiGoogleMap({
   userLocation,
   heightClass = 'h-[480px] lg:h-[620px]',
 }: JawaiGoogleMapProps) {
-  const { lang } = useLanguage();
   const countedLoadRef = useRef(false);
 
   useEffect(() => {
@@ -383,7 +382,7 @@ export function JawaiGoogleMap({
         {userLocation && isValidLatLng(userLocation.lat, userLocation.lng) && (
           <AdvancedMarker
             position={{ lat: userLocation.lat, lng: userLocation.lng }}
-            title={lang === 'hi' ? 'आपका वर्तमान स्थान' : 'Your current location'}
+            title="Your current location"
             zIndex={900}
           >
             <div

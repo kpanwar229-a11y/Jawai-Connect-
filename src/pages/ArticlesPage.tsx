@@ -4,9 +4,7 @@ import {
   getPublishedArticles,
   getUpcomingWeeklyArticles,
 } from '../data/articles';
-import { getLocalizedArticle } from '../data/articlesHi';
 import { getGuideBySlug } from '../data/guides';
-import { getLocalizedGuide } from '../data/guidesHi';
 import { getRouteSeoData } from '../data/seoRoutes';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { Breadcrumbs } from '../components/Breadcrumbs';
@@ -34,17 +32,15 @@ function formatEditorialDate(isoDate: string): string {
 }
 
 export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
-  const { lang, t } = useLanguage();
-  const publishedArticles = getPublishedArticles().map((a) => getLocalizedArticle(a, lang));
-  const upcomingArticles = getUpcomingWeeklyArticles().map((a) => getLocalizedArticle(a, lang));
-  const rawArticle = slug ? getArticleBySlug(slug) : undefined;
-  const article = rawArticle ? getLocalizedArticle(rawArticle, lang) : undefined;
+  const { t } = useLanguage();
+  const publishedArticles = getPublishedArticles();
+  const upcomingArticles = getUpcomingWeeklyArticles();
+  const article = slug ? getArticleBySlug(slug) : undefined;
 
   useSeo(
     getRouteSeoData(
       article ? `/articles/${article.slug}` : '/articles',
-      window.location.origin,
-      lang
+      window.location.origin
     )
   );
 
@@ -56,41 +52,40 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
     const remaining = others.filter((a) => !sameGuideOrTopic.some((s) => s.slug === a.slug));
     const related = [...sameGuideOrTopic, ...remaining].slice(0, 4);
 
-    const rawRelatedGuide = article.relatedGuideSlug
+    const relatedGuide = article.relatedGuideSlug
       ? getGuideBySlug(article.relatedGuideSlug)
       : undefined;
-    const relatedGuide = rawRelatedGuide ? getLocalizedGuide(rawRelatedGuide, lang) : undefined;
 
     const topicHubLinks = [
       {
         path: '/dam-status',
-        label: lang === 'hi' ? 'जवाई बांध जलस्तर व सफारी घड़ी' : 'Dam Water Level & Safari Clock',
-        sub: lang === 'hi' ? '61.25 फीट गेज और 13 फाटक' : '61.25 ft gauge & 13 gates',
+        label: 'Dam Water Level & Safari Clock',
+        sub: '61.25 ft gauge & 13 gates',
       },
       {
         path: '/trip-pass',
-        label: lang === 'hi' ? 'कहाँ रुकें (बेरा/पेरवा/सेणा) + पास' : 'Where to Stay & Trip Pass',
-        sub: lang === 'hi' ? '5 ज़ोन तुलना और PNG पास' : '5-zone comparison & PNG card',
+        label: 'Where to Stay & Trip Pass',
+        sub: '5-zone comparison & PNG card',
       },
       {
         path: '/rabari-heritage',
-        label: lang === 'hi' ? 'रबारी विरासत और मारवाड़ी बोली' : 'Rabari Heritage & Marwari Audio',
-        sub: lang === 'hi' ? 'सह-अस्तित्व और 14 वाक्य' : 'Coexistence & 14 voice phrases',
+        label: 'Rabari Heritage & Marwari Audio',
+        sub: 'Coexistence & 14 voice phrases',
       },
       {
         path: '/day-trips',
-        label: lang === 'hi' ? 'रणकपुर, कुंभलगढ़ व मंदिर रूट' : 'Ranakpur, Kumbhalgarh & Temples',
-        sub: lang === 'hi' ? 'आसपास के 1-दिन के सर्किट' : '1-day circuits around Jawai',
+        label: 'Ranakpur, Kumbhalgarh & Temples',
+        sub: '1-day circuits around Jawai',
       },
       {
         path: '/essentials',
-        label: lang === 'hi' ? 'एटीएम, पेट्रोल पंप व पैकिंग गाइड' : 'ATMs, Fuel & Photography Tips',
-        sub: lang === 'hi' ? 'आपातकालीन नंबर व चेकलिस्ट' : 'Helplines & gear checklist',
+        label: 'ATMs, Fuel & Photography Tips',
+        sub: 'Helplines & gear checklist',
       },
       {
         path: '/map',
-        label: lang === 'hi' ? 'जवाई लाइव मैप और होटल खोजें' : 'Jawai Live Interactive Map',
-        sub: lang === 'hi' ? 'बेरा, कैंप व रेलवे स्टेशन' : 'Bera camps & rail stations',
+        label: 'Jawai Live Interactive Map',
+        sub: 'Bera camps & rail stations',
       },
     ];
 
@@ -145,7 +140,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           {article.image && (
             <LandscapeFigure
               src={article.image}
-              alt={`${article.title} — ${lang === 'hi' ? 'जवाई का क्षेत्रीय दृश्य' : 'generic regional Jawai scenery'}`}
+              alt={`${article.title} — generic regional Jawai scenery`}
               caption={article.imageCaption}
               aspectClass="aspect-[16/9]"
               className="mt-8"
@@ -187,16 +182,12 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
           <aside className="mt-12 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-xs font-medium text-[#1C3B2E]">
-                {lang === 'hi' ? 'संबंधित गाइड और लाइव मैप' : 'Continue Planning Your Jawai Trip'}
+                Continue Planning Your Jawai Trip
               </p>
               <p className="text-sm text-[#4C524E]">
                 {relatedGuide
-                  ? lang === 'hi'
-                    ? `पूरा अध्याय पढ़ें: ${relatedGuide.title}`
-                    : `Read the full regional guide: ${relatedGuide.title}`
-                  : lang === 'hi'
-                    ? 'जवाई के आसपास उपलब्ध स्थान लाइव मैप पर देखें।'
-                    : 'Explore publicly mapped hotels, camps, and landmarks on the Live Map.'}
+                  ? `Read the full regional guide: ${relatedGuide.title}`
+                  : 'Explore publicly mapped hotels, camps, and landmarks on the Live Map.'}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -210,7 +201,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   className="jc-btn-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#1C3B2E]/30 bg-[#FDFCF9] text-[#1C3B2E] text-xs font-medium hover:border-[#1C3B2E] whitespace-nowrap"
                 >
                   <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'गाइड पढ़ें' : 'Read Guide'}</span>
+                  <span>Read Guide</span>
                 </a>
               )}
               <a
@@ -229,11 +220,11 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
 
           {/* Internal Topic-Hub Strip across Core Interactive Jawai Tools */}
           <nav
-            aria-label={lang === 'hi' ? 'जवाई के प्रमुख टूल और गाइड' : 'Explore Live Jawai Tools & Guides'}
+            aria-label="Explore Live Jawai Tools & Guides"
             className="mt-8 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6"
           >
             <h2 className="font-serif text-lg font-medium text-[#1A1D1B] mb-4">
-              {lang === 'hi' ? 'जवाई के लाइव टूल और आवश्यक गाइड' : 'Explore Live Jawai Tools & Guides'}
+              Explore Live Jawai Tools & Guides
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {topicHubLinks.map((hub) => (
@@ -322,9 +313,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E]">
               <Calendar className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
-                {lang === 'hi'
-                  ? `जवाई ट्रैवल जर्नल · ${publishedArticles.length} गाइड उपलब्ध`
-                  : `Jawai Travel Journal · ${publishedArticles.length} Guides Live`}
+                Jawai Travel Journal · {publishedArticles.length} Guides Live
               </span>
             </span>
             <a
@@ -359,7 +348,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
               {item.image && (
                 <LandscapeFigure
                   src={item.image}
-                  alt={`${item.title} — ${lang === 'hi' ? 'जवाई का क्षेत्रीय दृश्य' : 'generic regional Jawai landscape'}`}
+                  alt={`${item.title} — generic regional Jawai landscape`}
                   aspectClass="aspect-[16/9]"
                   className="[&>div]:rounded-none [&>div]:border-0 [&>div]:border-b [&>div]:border-[#DDD6C9] [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.03]"
                 />

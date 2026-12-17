@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Check, Copy, Download, WifiOff } from 'lucide-react';
 import { EMERGENCY_CONTACTS, NEAREST_UTILITY_HUBS } from '../data/essentialsData';
-import { useLanguage } from '../context/LanguageContext';
 
 const OFFLINE_GPS_PINS = [
   { name: 'Jawai Dam Main Embankment', coords: '25.0938° N, 73.1518° E', note: 'Main reservoir viewpoint' },
@@ -41,8 +40,6 @@ function wrapText(
 }
 
 export function OfflinePocketCardGenerator() {
-  const { lang } = useLanguage();
-  const isHi = lang === 'hi';
   const [downloaded, setDownloaded] = useState(false);
   const [copiedNote, setCopiedNote] = useState(false);
 
@@ -53,11 +50,9 @@ export function OfflinePocketCardGenerator() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Archival warm paper background
     ctx.fillStyle = '#F7F4EE';
     ctx.fillRect(0, 0, 1080, 1920);
 
-    // Outer frame
     ctx.strokeStyle = '#1C3B2E';
     ctx.lineWidth = 6;
     ctx.strokeRect(36, 36, 1008, 1848);
@@ -65,7 +60,6 @@ export function OfflinePocketCardGenerator() {
     ctx.lineWidth = 2;
     ctx.strokeRect(52, 52, 976, 1816);
 
-    // Top Forest Banner
     ctx.fillStyle = '#1C3B2E';
     ctx.fillRect(52, 52, 976, 198);
 
@@ -83,7 +77,6 @@ export function OfflinePocketCardGenerator() {
 
     let y = 300;
 
-    // Section 1: Emergency Numbers
     ctx.fillStyle = '#1C3B2E';
     ctx.font = '700 29px Georgia, serif';
     ctx.fillText('1. EMERGENCY & ROADSIDE HELPLINES', 92, y);
@@ -116,7 +109,6 @@ export function OfflinePocketCardGenerator() {
 
     y += Math.ceil(EMERGENCY_CONTACTS.length / 2) * 98 + 42;
 
-    // Section 2: Fuel, ATM & Hospitals
     ctx.fillStyle = '#1C3B2E';
     ctx.font = '700 29px Georgia, serif';
     ctx.fillText('2. NEAREST PETROL PUMPS, ATMs & HOSPITALS', 92, y);
@@ -138,7 +130,6 @@ export function OfflinePocketCardGenerator() {
 
     y += 18;
 
-    // Section 3: Exact GPS & Railway Codes
     ctx.fillStyle = '#1C3B2E';
     ctx.font = '700 29px Georgia, serif';
     ctx.fillText('3. EXACT GPS COORDINATES & RAILWAY CODES', 92, y);
@@ -164,7 +155,6 @@ export function OfflinePocketCardGenerator() {
       y += 34;
     }
 
-    // Footer Strip
     ctx.fillStyle = '#EFEAE0';
     ctx.fillRect(52, 1768, 976, 100);
     ctx.fillStyle = '#1C3B2E';
@@ -216,24 +206,16 @@ export function OfflinePocketCardGenerator() {
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
             <WifiOff className="w-4 h-4" aria-hidden="true" />
-            <span>
-              {isHi
-                ? 'बिना नेटवर्क के काम करने वाला कार्ड · फ़ोन गैलरी में सेव करें'
-                : 'Works Without 4G/5G Signal · Save Directly to Phone Photos'}
-            </span>
+            <span>Works Without 4G/5G Signal · Save Directly to Phone Photos</span>
           </div>
           <h2
             id="offline-pocket-card-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]"
           >
-            {isHi
-              ? '1-टैप ऑफ़लाइन जवाई पॉकेट सर्वाइवल कार्ड'
-              : '1-Tap Offline Jawai Pocket Survival Card'}
+            1-Tap Offline Jawai Pocket Survival Card
           </h2>
           <p className="text-sm text-[#4C524E] leading-relaxed">
-            {isHi
-              ? 'बेरा और पेरवा की ग्रेनाइट पहाड़ियों में मोबाइल नेटवर्क कमज़ोर हो सकता है। इस एक PNG कार्ड में सभी आपातकालीन नंबर, सुमेरपुर/फालना पेट्रोल पंप-अस्पताल, रेलवे स्टेशन कोड (FA / JWB / MOI) और सटीक GPS पिन सेव हो जाते हैं।'
-              : 'Mobile signal often drops inside Bera and Perwa granite hills. Download this single 1080×1920 phone card to keep emergency helplines, Sumerpur & Falna fuel/hospital hubs, rail station codes (FA / JWB / MOI), and GPS coordinates right inside your phone Photos.'}
+            Mobile signal often drops inside Bera and Perwa granite hills. Download this single 1080×1920 phone card to keep emergency helplines, Sumerpur & Falna fuel/hospital hubs, rail station codes (FA / JWB / MOI), and GPS coordinates right inside your phone Photos.
           </p>
         </div>
 
@@ -244,15 +226,7 @@ export function OfflinePocketCardGenerator() {
             className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
           >
             {downloaded ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-            <span>
-              {downloaded
-                ? isHi
-                  ? 'कार्ड डाउनलोड हो गया'
-                  : 'Pocket Card Saved'
-                : isHi
-                  ? 'ऑफ़लाइन कार्ड PNG डाउनलोड करें'
-                  : 'Download Offline PNG Card'}
-            </span>
+            <span>{downloaded ? 'Pocket Card Saved' : 'Download Offline PNG Card'}</span>
           </button>
           <button
             type="button"
@@ -260,20 +234,11 @@ export function OfflinePocketCardGenerator() {
             className="h-11 px-4 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] inline-flex items-center gap-2 transition-colors whitespace-nowrap cursor-pointer"
           >
             {copiedNote ? <Check className="w-4 h-4 text-[#1C3B2E]" /> : <Copy className="w-4 h-4" />}
-            <span>
-              {copiedNote
-                ? isHi
-                  ? 'नोट कॉपी हो गया'
-                  : 'Copied to Notes'
-                : isHi
-                  ? 'नोट्स के लिए टेक्स्ट कॉपी करें'
-                  : 'Copy Offline Note'}
-            </span>
+            <span>{copiedNote ? 'Copied to Notes' : 'Copy Offline Note'}</span>
           </button>
         </div>
       </div>
 
-      {/* Compact GPS & Station Reference Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-4 border-t border-[#EFEAE0]">
         {OFFLINE_GPS_PINS.map((pin) => (
           <div key={pin.name} className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE]/70 px-3.5 py-2.5">

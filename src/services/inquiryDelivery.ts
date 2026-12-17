@@ -10,7 +10,7 @@ export interface InquirySubmissionPayload {
   email?: string;
   requestType?: string;
   query: string;
-  lang: 'en' | 'hi';
+  lang: 'en';
   company?: string;
   propertyName?: string;
   propertyType?: string;
@@ -266,7 +266,6 @@ async function sendViaBrowserFormSubmit(
 export async function submitInquiryWithFallback(
   payload: InquirySubmissionPayload
 ): Promise<InquiryDeliveryResult> {
-  const isHi = payload.lang === 'hi';
   let referenceId = createReferenceId(payload.type);
   let serverNeedsActivation = false;
   let savedToAdminInbox = false;
@@ -301,9 +300,7 @@ export async function submitInquiryWithFallback(
         ok: false,
         error:
           (typeof serverRes.data.error === 'string' && serverRes.data.error) ||
-          (isHi
-            ? 'कृपया सभी आवश्यक जानकारी सही से भरें।'
-            : 'Please check your entered details and try again.'),
+          'Please check your entered details and try again.',
       };
     }
 
@@ -351,9 +348,7 @@ export async function submitInquiryWithFallback(
       needsActivation: true,
       referenceId,
       mailtoHref,
-      error: isHi
-        ? `${OFFICIAL_INQUIRY_EMAIL} पर नया एक्टिवेशन ईमेल भेजा गया है। कृपया पुराने FormSubmit ईमेल डिलीट करके सबसे नए ईमेल में 'Activate Form' पर क्लिक करें (लाइव साइट jawaiconnect.vercel.app से)। तब तक नीचे दिए बटन से सीधे ईमेल भेजें।`
-        : `A fresh activation email was sent to ${OFFICIAL_INQUIRY_EMAIL}. Delete any older FormSubmit emails and click 'Activate Form' in the newest email from your live domain, or send directly via email below.`,
+      error: `A fresh activation email was sent to ${OFFICIAL_INQUIRY_EMAIL}. Delete any older FormSubmit emails and click 'Activate Form' in the newest email from your live domain, or send directly via email below.`,
     };
   }
 
@@ -361,8 +356,7 @@ export async function submitInquiryWithFallback(
     ok: false,
     referenceId,
     mailtoHref,
-    error: isHi
-      ? 'ऑटोमैटिक मेल सेवा अभी व्यस्त है। आप नीचे दिए बटन से सीधे ईमेल ऐप द्वारा अपनी पूछताछ भेज सकते हैं।'
-      : 'Automatic mail delivery is temporarily busy. You can send your inquiry directly via your email app using the button below.',
+    error:
+      'Automatic mail delivery is temporarily busy. You can send your inquiry directly via your email app using the button below.',
   };
 }

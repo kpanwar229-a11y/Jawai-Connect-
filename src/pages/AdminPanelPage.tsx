@@ -114,6 +114,16 @@ function mapAreaToGuideZone(area: string): GuideVillageZone {
   if (lower.includes('jawai') || lower.includes('bandh') || lower.includes('dam')) return 'jawai-bandh';
   if (lower.includes('sumerpur')) return 'sumerpur';
   if (lower.includes('falna')) return 'falna';
+  if (lower.includes('bijapur')) return 'bijapur';
+  if (lower.includes('jeewada')) return 'jeewada';
+  if (lower.includes('bhagli')) return 'bhagli';
+  if (lower.includes('bhatund')) return 'bhatund';
+  if (lower.includes('sokda')) return 'sokda';
+  if (lower.includes('velar')) return 'velar';
+  if (lower.includes('kothar')) return 'kothar';
+  if (lower.includes('chamundery')) return 'chamundery';
+  if (lower.includes('varaval')) return 'varaval';
+  if (lower.includes('nana')) return 'nana';
   return 'bera';
 }
 
@@ -372,7 +382,7 @@ export function AdminPanelPage({ onNavigate }: AdminPanelPageProps) {
         roleType: mapRoleToGuideRole(item.driverRole),
         vehicleModel: item.vehicleModel || '4x4 Open Gypsy',
         experienceYears: item.experienceYears || 2,
-        languages: item.languagesSpoken || 'Hindi, Marwari, English',
+        languages: item.languagesSpoken || 'English, Marwari',
         businessPhone: phone,
         whatsappEnabled: item.whatsappEnabled,
         bio: safeBio,

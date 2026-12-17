@@ -246,7 +246,24 @@ service cloud.firestore {
     }
 
     function isValidGuideZone(zone) {
-      return zone in ['bera', 'perwa', 'sena', 'jawai-bandh', 'sumerpur', 'falna'];
+      return zone in [
+        'bera',
+        'perwa',
+        'sena',
+        'jawai-bandh',
+        'sumerpur',
+        'falna',
+        'bijapur',
+        'jeewada',
+        'bhagli',
+        'bhatund',
+        'sokda',
+        'velar',
+        'kothar',
+        'chamundery',
+        'varaval',
+        'nana'
+      ];
     }
 
     function isValidGuideRole(roleType) {

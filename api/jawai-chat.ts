@@ -171,7 +171,6 @@ export default async function handler(
 
   const body = (req.body && typeof req.body === 'object' ? req.body : {}) as {
     message?: unknown;
-    lang?: unknown;
     history?: unknown;
   };
 
@@ -180,8 +179,6 @@ export default async function handler(
     res.status(400).json({ error: 'Message is required.' });
     return;
   }
-
-  const lang: 'en' | 'hi' = body.lang === 'hi' ? 'hi' : 'en';
 
   const state = syncQuotaPeriod();
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -229,7 +226,7 @@ export default async function handler(
 
   const prompt = [
     conversationTranscript ? `Recent conversation:\n${conversationTranscript}\n` : '',
-    `Site UI language preference: ${lang === 'hi' ? 'Hindi' : 'English'} (still match the user's message language/script).`,
+    'Respond strictly in International English.',
     `Traveler question: ${message}`,
   ]
     .filter(Boolean)

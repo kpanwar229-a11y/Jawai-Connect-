@@ -31,7 +31,6 @@ interface PlaceInfoRequest {
   osmId?: number;
   existingWebsite?: string;
   existingPhone?: string;
-  lang?: 'en' | 'hi';
 }
 
 interface PlaceInfoResponse {
@@ -311,8 +310,7 @@ async function fetchWikipediaByTitle(
 }
 
 async function fetchWikipediaFromWikidata(
-  wikidataId?: string,
-  preferredLang: 'en' | 'hi' = 'en'
+  wikidataId?: string
 ): Promise<{ title: string; extract: string; url: string } | null> {
   if (!wikidataId || !/^Q\d+$/i.test(wikidataId)) return null;
   const controller = new AbortController();
@@ -329,14 +327,10 @@ async function fetchWikipediaFromWikidata(
     const data = (await res.json()) as {
       entities?: Record<
         string,
-        { sitelinks?: { hiwiki?: { title?: string }; enwiki?: { title?: string } } }
+        { sitelinks?: { enwiki?: { title?: string } } }
       >;
     };
     const sitelinks = data.entities?.[wikidataId.toUpperCase()]?.sitelinks;
-    if (preferredLang === 'hi' && sitelinks?.hiwiki?.title) {
-      const hiResult = await fetchWikipediaByTitle('hi', sitelinks.hiwiki.title);
-      if (hiResult) return hiResult;
-    }
     const enTitle = sitelinks?.enwiki?.title;
     if (!enTitle) return null;
     return fetchWikipediaByTitle('en', enTitle);
@@ -349,22 +343,23 @@ async function fetchWikipediaFromWikidata(
 
 async function fetchBestWikipediaContext(
   name: string,
-  osm: OsmLookupResult | null,
-  preferredLang: 'en' | 'hi' = 'en'
+  osm: OsmLookupResult | null
 ): Promise<{ title: string; extract: string; url: string; scope: 'place' | 'locality' } | null> {
-  // 1. Direct OSM wikidata ID (supports preferred Hindi or English Wikipedia)
+  // 1. Direct OSM wikidata ID (English Wikipedia)
   if (osm?.wikidataId) {
-    const fromWd = await fetchWikipediaFromWikidata(osm.wikidataId, preferredLang);
+    const fromWd = await fetchWikipediaFromWikidata(osm.wikidataId);
     if (fromWd) return { ...fromWd, scope: 'place' };
   }
 
-  // 2. Direct OSM wikipedia tag
+  // 2. Direct OSM wikipedia tag (English Wikipedia only)
   if (osm?.wikipediaTag) {
     const parts = osm.wikipediaTag.split(':');
-    const tagLang = parts.length > 1 ? parts[0] : 'en';
+    const tagLang = parts.length > 1 ? parts[0].toLowerCase() : 'en';
     const title = parts.length > 1 ? parts.slice(1).join(':') : parts[0];
-    const direct = await fetchWikipediaByTitle(tagLang, title);
-    if (direct) return { ...direct, scope: 'place' };
+    if (tagLang === 'en') {
+      const direct = await fetchWikipediaByTitle('en', title);
+      if (direct) return { ...direct, scope: 'place' };
+    }
   }
 
   // 3. Wikipedia search for the exact place name
@@ -419,31 +414,20 @@ async function fetchBestWikipediaContext(
 
 function buildTravelDistances(
   lat?: number,
-  lng?: number,
-  lang: 'en' | 'hi' = 'en'
+  lng?: number
 ): { label: string; distanceKm: number }[] | undefined {
   if (lat === undefined || lng === undefined) return undefined;
 
   const jawaiDamDist = haversineKm(lat, lng, 25.0938, 73.1518);
   if (jawaiDamDist <= 120) {
-    const anchors =
-      lang === 'hi'
-        ? [
-            { label: 'जवाई बांध (Jawai Dam)', lat: 25.0938, lng: 73.1518 },
-            { label: 'जवाई बांध रेलवे स्टेशन (JWB)', lat: 25.1098, lng: 73.1282 },
-            { label: 'सुमेरपुर कस्बा (NH 62)', lat: 25.1544, lng: 73.0815 },
-            { label: 'फालना रेलवे जंक्शन (FA)', lat: 25.2422, lng: 73.2371 },
-            { label: 'उदयपुर एयरपोर्ट (UDR)', lat: 24.6177, lng: 73.8961 },
-            { label: 'जोधपुर एयरपोर्ट (JDH)', lat: 26.2511, lng: 73.0489 },
-          ]
-        : [
-            { label: 'Jawai Dam Embankment', lat: 25.0938, lng: 73.1518 },
-            { label: 'Jawai Bandh Railway Station (JWB)', lat: 25.1098, lng: 73.1282 },
-            { label: 'Sumerpur Town (NH 62)', lat: 25.1544, lng: 73.0815 },
-            { label: 'Falna Railway Junction (FA)', lat: 25.2422, lng: 73.2371 },
-            { label: 'Udaipur Airport (UDR)', lat: 24.6177, lng: 73.8961 },
-            { label: 'Jodhpur Airport (JDH)', lat: 26.2511, lng: 73.0489 },
-          ];
+    const anchors = [
+      { label: 'Jawai Dam Embankment', lat: 25.0938, lng: 73.1518 },
+      { label: 'Jawai Bandh Railway Station (JWB)', lat: 25.1098, lng: 73.1282 },
+      { label: 'Sumerpur Town (NH 62)', lat: 25.1544, lng: 73.0815 },
+      { label: 'Falna Railway Junction (FA)', lat: 25.2422, lng: 73.2371 },
+      { label: 'Udaipur Airport (UDR)', lat: 24.6177, lng: 73.8961 },
+      { label: 'Jodhpur Airport (JDH)', lat: 26.2511, lng: 73.0489 },
+    ];
     return anchors
       .map((a) => ({
         label: a.label,
@@ -455,29 +439,8 @@ function buildTravelDistances(
   return undefined;
 }
 
-function buildCategoryVisitorTip(
-  category: string,
-  locality?: string,
-  lang: 'en' | 'hi' = 'en'
-): string {
+function buildCategoryVisitorTip(category: string, locality?: string): string {
   const lower = category.toLowerCase();
-  if (lang === 'hi') {
-    const areaHi = locality ? ` (${locality} क्षेत्र)` : '';
-    if (/safari|reserve|wildlife|leopard/.test(lower)) {
-      return `जवाई में वाइल्डलाइफ सफारी${areaHi} सामान्यतः सुबह सूर्योदय और शाम के समय होती है। अधिकृत सफारी वाहन व समय की पुष्टि सीधे करें और वन्यजीवों से सुरक्षित दूरी बनाए रखें।`;
-    }
-    if (/camp|wilderness/.test(lower)) {
-      return `ग्रामीण कैंप साइट्स${areaHi} में नवंबर से फरवरी तक रातें ठंडी होती हैं। यात्रा से पहले सड़क मार्ग और चेक-इन समय की पुष्टि सीधे कैंप से करें।`;
-    }
-    if (/resort|hotel|guest|motel|chalet|stay/.test(lower)) {
-      return `यात्रा से पहले कमरे की उपलब्धता, किराया और चेक-इन समय की पुष्टि सीधे होटल/रिसॉर्ट से करें। JAWAI CONNECT बुकिंग या कीमतें प्रकाशित नहीं करता।`;
-    }
-    if (/restaurant|cafe|dining/.test(lower)) {
-      return `स्थानीय रेस्टोरेंट${areaHi} के खुलने का समय मौसम के अनुसार बदल सकता है; देर शाम जाने से पहले सीधे समय की पुष्टि कर लें।`;
-    }
-    return `पर्यटन स्थलों${areaHi} की यात्रा दिन के उजाले में करें, पीने का पानी साथ रखें और जलाशय व पहाड़ी इलाकों में सुरक्षा निर्देशों का पालन करें।`;
-  }
-
   const area = locality ? ` around ${locality}` : '';
   if (/safari|reserve|wildlife|leopard/.test(lower)) {
     return `Wildlife drives${area} typically run at early sunrise and late afternoon. Confirm authorized local vehicle permits directly and maintain respectful distance from wildlife.`;
@@ -500,52 +463,11 @@ function buildOpenDataOverviewAndHighlights(
   address: string | undefined,
   osm: OsmLookupResult | null,
   wiki: { title: string; extract: string; url: string; scope: 'place' | 'locality' } | null,
-  distances?: { label: string; distanceKm: number }[],
-  lang: 'en' | 'hi' = 'en'
+  distances?: { label: string; distanceKm: number }[]
 ): { overview: string; highlights: string[] } {
   const locationPhrase = [osm?.road, osm?.locality, osm?.district, osm?.state]
     .filter(Boolean)
     .join(', ');
-
-  if (lang === 'hi') {
-    let overview = '';
-    if (wiki && wiki.scope === 'place') {
-      overview = wiki.extract;
-    } else {
-      const loc = locationPhrase || address || 'इस क्षेत्र';
-      overview = `${name}, ${loc} में स्थित एक सार्वजनिक रूप से OpenStreetMap पर दर्ज ${category} स्थान है।`;
-      if (distances && distances.length > 0) {
-        const dam = distances.find((d) => d.label.includes('जवाई बांध ('));
-        const rail = distances.find((d) => d.label.includes('रेलवे'));
-        const parts: string[] = [];
-        if (dam) parts.push(`जवाई बांध से लगभग ${dam.distanceKm.toFixed(1)} किमी`);
-        if (rail) parts.push(`${rail.label} से ${rail.distanceKm.toFixed(1)} किमी`);
-        if (parts.length > 0) {
-          overview += ` यह ${parts.join(' और ')} की अनुमानित सीधी दूरी पर स्थित है।`;
-        }
-      }
-      if (osm?.website) {
-        overview += ' इसकी आधिकारिक वेबसाइट ऊपर "वेबसाइट प्रीव्यू" टैब में सीधे देखी जा सकती है।';
-      }
-    }
-
-    const highlights: string[] = [];
-    highlights.push(`सूचीबद्ध श्रेणी: ${category}`);
-    if (osm?.road) highlights.push(`पहुंच मार्ग: ${osm.road}`);
-    if (osm?.locality || osm?.district) {
-      highlights.push(
-        `क्षेत्र: ${[osm.locality, osm.district, osm.state].filter(Boolean).join(', ')}`
-      );
-    }
-    if (osm?.postcode) highlights.push(`पिन कोड (PIN): ${osm.postcode}`);
-    if (osm?.operator) highlights.push(`संचालक: ${osm.operator}`);
-    if (osm?.cuisine) highlights.push(`व्यंजन (OSM): ${osm.cuisine}`);
-    if (osm?.rooms) highlights.push(`कमरे (OSM टैग): ${osm.rooms}`);
-    if (osm?.openingHours) highlights.push(`खुलने का समय (OSM): ${osm.openingHours}`);
-    if (osm?.internetAccess) highlights.push(`इंटरनेट सुविधा (OSM): ${osm.internetAccess}`);
-
-    return { overview, highlights: highlights.slice(0, 6) };
-  }
 
   let overview = '';
   if (wiki && wiki.scope === 'place') {
@@ -786,8 +708,7 @@ async function createServer() {
         ? body.osmId
         : undefined;
 
-    const lang: 'en' | 'hi' = body.lang === 'hi' ? 'hi' : 'en';
-    const cacheKey = `${name.toLowerCase()}_${lat?.toFixed(3) ?? ''}_${lng?.toFixed(3) ?? ''}_${lang}`;
+    const cacheKey = `${name.toLowerCase()}_${lat?.toFixed(3) ?? ''}_${lng?.toFixed(3) ?? ''}_en`;
     const cached = infoCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
       res.json({ ...cached.data, cached: true });
@@ -796,8 +717,8 @@ async function createServer() {
 
     // 1. Always gather real OpenStreetMap + Wikipedia + Geographic Distances first
     const osmExtra = await fetchOsmLookupAndAddress(osmType, osmId, lat, lng);
-    const wiki = await fetchBestWikipediaContext(name, osmExtra, lang);
-    const travelDistances = buildTravelDistances(lat, lng, lang);
+    const wiki = await fetchBestWikipediaContext(name, osmExtra);
+    const travelDistances = buildTravelDistances(lat, lng);
 
     const openDataSummary = buildOpenDataOverviewAndHighlights(
       name,
@@ -805,8 +726,7 @@ async function createServer() {
       address || osmExtra?.displayName,
       osmExtra,
       wiki,
-      travelDistances,
-      lang
+      travelDistances
     );
 
     const sourcesMap = new Map<string, { title: string; url: string }>();
@@ -827,8 +747,7 @@ async function createServer() {
       timings: osmExtra?.openingHours,
       visitorTips: buildCategoryVisitorTip(
         category,
-        osmExtra?.locality || osmExtra?.district,
-        lang
+        osmExtra?.locality || osmExtra?.district
       ),
       localitySummary: wiki ?? undefined,
       travelDistances,
@@ -871,9 +790,7 @@ async function createServer() {
       .join(' | ');
 
     const languageDirective =
-      lang === 'hi'
-        ? 'Write overview, highlights, timings, and visitorTips in natural, clear Hindi (Devanagari script). Keep URLs and phone numbers unchanged.'
-        : 'Write overview, highlights, timings, and visitorTips in clear English.';
+      'Write overview, highlights, timings, and visitorTips in clear International English. Keep URLs and phone numbers unchanged.';
 
     const prompt = `Find verified, factual public travel information about this place in India:
 Name: "${name}"

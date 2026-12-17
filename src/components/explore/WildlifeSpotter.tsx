@@ -4,38 +4,18 @@ import {
   JAWAI_WILDLIFE_SPECIES,
   type WildlifeCategory,
 } from '../../data/exploreData';
-import { useLanguage } from '../../context/LanguageContext';
 
 const SPOTTED_STORAGE_KEY = 'jawai_connect_wildlife_spotted_v1';
 const BINGO_STORAGE_KEY = 'jawai_connect_safari_bingo_v1';
 
 const SAFARI_BINGO_MOMENTS = [
-  {
-    id: 'rabari-turban',
-    en: 'Rabari Elder in Red Turban',
-    hi: 'लाल पगड़ी में रबारी पशुपालक',
-  },
-  {
-    id: 'dam-sunset',
-    en: 'Golden Sunset Over Jawai Dam',
-    hi: 'जवाई बांध पर सुनहरा सूर्यास्त',
-  },
-  {
-    id: 'devgiri-hill',
-    en: 'Granite Hilltop Temple View',
-    hi: 'ग्रेनाइट पहाड़ी मंदिर दर्शन',
-  },
-  {
-    id: 'marwar-stars',
-    en: 'Clear Starry Marwar Night Sky',
-    hi: 'जवाई का तारों भरा स्वच्छ आकाश',
-  },
+  { id: 'rabari-turban', en: 'Rabari Elder in Red Turban' },
+  { id: 'dam-sunset', en: 'Golden Sunset Over Jawai Dam' },
+  { id: 'devgiri-hill', en: 'Granite Hilltop Temple View' },
+  { id: 'marwar-stars', en: 'Clear Starry Marwar Night Sky' },
 ] as const;
 
 export function WildlifeSpotter() {
-  const { lang } = useLanguage();
-  const isHi = lang === 'hi';
-
   const [category, setCategory] = useState<WildlifeCategory>('all');
   const [explorerName, setExplorerName] = useState('');
   const [certDownloaded, setCertDownloaded] = useState(false);
@@ -105,10 +85,10 @@ export function WildlifeSpotter() {
 
   const explorerRank =
     totalCheckedCount >= 12
-      ? { en: 'Master Jawai Naturalist', hi: 'मास्टर जवाई नेचुरलिस्ट' }
+      ? 'Master Jawai Naturalist'
       : totalCheckedCount >= 6
-        ? { en: 'Granite Hills Ranger', hi: 'ग्रेनाइट हिल्स रेंजर' }
-        : { en: 'Junior Jawai Tracker', hi: 'जूनियर जवाई ट्रैकर' };
+        ? 'Granite Hills Ranger'
+        : 'Junior Jawai Tracker';
 
   const handleDownloadCertificate = () => {
     const name = explorerName.trim() || 'Jawai Explorer';
@@ -118,11 +98,9 @@ export function WildlifeSpotter() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Archival parchment background
     ctx.fillStyle = '#F7F4EE';
     ctx.fillRect(0, 0, 1200, 900);
 
-    // Double ornamental border
     ctx.strokeStyle = '#1C3B2E';
     ctx.lineWidth = 10;
     ctx.strokeRect(36, 36, 1128, 828);
@@ -130,7 +108,6 @@ export function WildlifeSpotter() {
     ctx.lineWidth = 3;
     ctx.strokeRect(56, 56, 1088, 788);
 
-    // Top Emblem Bar
     ctx.fillStyle = '#1C3B2E';
     ctx.fillRect(56, 56, 1088, 128);
 
@@ -143,7 +120,6 @@ export function WildlifeSpotter() {
     ctx.font = '700 44px Georgia, serif';
     ctx.fillText('JAWAI WILDLIFE EXPLORER CERTIFICATE', 600, 158);
 
-    // Body
     ctx.fillStyle = '#4C524E';
     ctx.font = 'italic 24px Georgia, serif';
     ctx.fillText('This certifies that', 600, 265);
@@ -164,7 +140,6 @@ export function WildlifeSpotter() {
       980
     );
 
-    // Score Box
     ctx.fillStyle = '#EFEAE0';
     ctx.fillRect(240, 464, 720, 116);
     ctx.strokeStyle = '#DDD6C9';
@@ -177,9 +152,8 @@ export function WildlifeSpotter() {
 
     ctx.fillStyle = '#1A1D1B';
     ctx.font = '600 24px Georgia, serif';
-    ctx.fillText(`Earned Rank: ${explorerRank.en}`, 600, 560, 680);
+    ctx.fillText(`Earned Rank: ${explorerRank}`, 600, 560, 680);
 
-    // Highlights (wrapped cleanly across up to 2 centered lines so it never overflows border)
     const spottedNames = [
       ...JAWAI_WILDLIFE_SPECIES.filter((s) => spottedIds.includes(s.id)).map((s) => s.nameEn),
       ...SAFARI_BINGO_MOMENTS.filter((m) => bingoIds.includes(m.id)).map((m) => m.en),
@@ -203,7 +177,6 @@ export function WildlifeSpotter() {
       );
     }
 
-    // Date & Signature Strip
     const todayStr = new Date().toLocaleDateString('en-US', {
       month: 'long',
       day: 'numeric',
@@ -245,40 +218,33 @@ export function WildlifeSpotter() {
     setTimeout(() => setCertDownloaded(false), 3000);
   };
 
-  const tabs: { id: WildlifeCategory; labelEn: string; labelHi: string }[] = [
-    { id: 'all', labelEn: 'All Species', labelHi: 'सभी प्रजातियां' },
-    { id: 'mammals_reptiles', labelEn: 'Mammals & Reptiles', labelHi: 'स्तनधारी व सरीसृप' },
-    { id: 'migratory_birds', labelEn: 'Migratory Birds', labelHi: 'प्रवासी पक्षी' },
-    { id: 'resident_birds', labelEn: 'Resident Birds', labelHi: 'स्थानीय पक्षी' },
+  const tabs: { id: WildlifeCategory; labelEn: string }[] = [
+    { id: 'all', labelEn: 'All Species' },
+    { id: 'mammals_reptiles', labelEn: 'Mammals & Reptiles' },
+    { id: 'migratory_birds', labelEn: 'Migratory Birds' },
+    { id: 'resident_birds', labelEn: 'Resident Birds' },
   ];
 
   return (
     <div className="space-y-6">
-      {/* Header + Saved Progress Bar */}
       <div className="rounded-2xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 sm:p-7 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#1C3B2E] inline-flex items-center gap-1.5">
               <Binoculars className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {isHi
-                  ? 'इंटरैक्टिव फील्ड गाइड · सफारी बिंगो व सर्टिफिकेट'
-                  : 'Interactive Field Guide · Safari Bingo & Explorer Certificate'}
-              </span>
+              <span>Interactive Field Guide · Safari Bingo & Explorer Certificate</span>
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]">
-              {isHi ? 'जवाई वाइल्डलाइफ स्पॉटर व सफारी बिंगो' : 'Jawai Wildlife Spotter & Safari Bingo'}
+              Jawai Wildlife Spotter & Safari Bingo
             </h2>
             <p className="text-sm text-[#4C524E] max-w-2xl">
-              {isHi
-                ? 'जवाई के 12 प्रमुख वन्यजीवों और 4 सांस्कृतिक पलों पर टिक करें — सफारी के बाद अपने या बच्चों के नाम का "Jawai Explorer Certificate" PNG मुफ़्त डाउनलोड करें।'
-                : 'Tick off Jawai’s 12 wildlife species plus 4 iconic cultural safari moments—then enter your name (or your child’s) to download a free Jawai Wildlife Explorer Certificate PNG.'}
+              Tick off Jawai’s 12 wildlife species plus 4 iconic cultural safari moments—then enter your name (or your child’s) to download a free Jawai Wildlife Explorer Certificate PNG.
             </p>
           </div>
 
           <div className="rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] px-4 py-3 min-w-[220px] space-y-2 shrink-0">
             <div className="flex items-center justify-between text-xs font-semibold text-[#1A1D1B]">
-              <span>{isHi ? explorerRank.hi : explorerRank.en}</span>
+              <span>{explorerRank}</span>
               <span className="font-mono tabular-nums text-[#1C3B2E]">
                 {totalCheckedCount} / {totalChecklistCount}
               </span>
@@ -299,16 +265,15 @@ export function WildlifeSpotter() {
                 className="text-[11px] text-[#4C524E] hover:text-[#1A1D1B] inline-flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                <span>{isHi ? 'चेकलिस्ट रीसेट करें' : 'Reset checklist'}</span>
+                <span>Reset checklist</span>
               </button>
             )}
           </div>
         </div>
 
-        {/* 4 Family Safari Bingo Bonus Moments */}
         <div className="pt-4 border-t border-[#EFEAE0] space-y-2.5">
           <p className="text-xs font-semibold text-[#1A1D1B]">
-            {isHi ? 'परिवार व बच्चों के लिए सफारी बिंगो पल (4 बोनस)' : 'Family Safari Bingo Bonus Moments (4 Iconic Sights)'}
+            Family Safari Bingo Bonus Moments (4 Iconic Sights)
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             {SAFARI_BINGO_MOMENTS.map((moment) => {
@@ -329,25 +294,22 @@ export function WildlifeSpotter() {
                   ) : (
                     <Circle className="w-4 h-4 shrink-0 text-[#4C524E]" aria-hidden="true" />
                   )}
-                  <span>{isHi ? moment.hi : moment.en}</span>
+                  <span>{moment.en}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Explorer Certificate Generator Bar */}
         <div className="rounded-xl border border-[#1C3B2E]/30 bg-[#EFEAE0]/60 p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-start gap-2.5">
             <Award className="w-5 h-5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold text-[#1A1D1B]">
-                {isHi ? 'जवाई वाइल्डलाइफ़ एक्सप्लोरर सर्टिफिकेट (PNG)' : 'Download Your Jawai Wildlife Explorer Certificate (PNG)'}
+                Download Your Jawai Wildlife Explorer Certificate (PNG)
               </p>
               <p className="text-xs text-[#4C524E]">
-                {isHi
-                  ? 'अपना या अपने बच्चे का नाम लिखें और इंस्टाग्राम/व्हाट्सऐप पर शेयर करने योग्य सर्टिफिकेट पाएँ।'
-                  : 'Enter your name or your child’s name to save a vintage 1200×900 certificate with your spotted tally.'}
+                Enter your name or your child’s name to save a vintage 1200×900 certificate with your spotted tally.
               </p>
             </div>
           </div>
@@ -358,8 +320,8 @@ export function WildlifeSpotter() {
               value={explorerName}
               maxLength={32}
               onChange={(e) => setExplorerName(e.target.value)}
-              placeholder={isHi ? 'यात्री / बच्चे का नाम…' : 'Traveler / Child Name…'}
-              aria-label={isHi ? 'यात्री का नाम' : 'Explorer Name'}
+              placeholder="Traveler / Child Name…"
+              aria-label="Explorer Name"
               className="h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] sm:w-52"
             />
             <button
@@ -368,20 +330,11 @@ export function WildlifeSpotter() {
               className="h-10 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
               {certDownloaded ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-              <span>
-                {certDownloaded
-                  ? isHi
-                    ? 'सर्टिफिकेट सेव हो गया'
-                    : 'Certificate Saved'
-                  : isHi
-                    ? 'सर्टिफिकेट PNG डाउनलोड करें'
-                    : 'Download Certificate PNG'}
-              </span>
+              <span>{certDownloaded ? 'Certificate Saved' : 'Download Certificate PNG'}</span>
             </button>
           </div>
         </div>
 
-        {/* Filter Row */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {tabs.map((tab) => {
             const active = category === tab.id;
@@ -396,14 +349,13 @@ export function WildlifeSpotter() {
                     : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:border-[#1C3B2E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? tab.labelHi : tab.labelEn}
+                {tab.labelEn}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Species Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredSpecies.map((species) => {
           const isSpotted = spottedIds.includes(species.id);
@@ -421,7 +373,7 @@ export function WildlifeSpotter() {
                   <div className="aspect-[16/10] w-full overflow-hidden bg-[#EFEAE0] border-b border-[#DDD6C9]">
                     <img
                       src={species.image}
-                      alt={isHi ? species.nameHi : species.nameEn}
+                      alt={species.nameEn}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"
@@ -432,33 +384,25 @@ export function WildlifeSpotter() {
                 <div className="p-5 space-y-3">
                   <div>
                     <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                      {isHi ? species.nameHi : species.nameEn}
+                      {species.nameEn}
                     </h3>
                     <p className="text-xs italic text-[#4C524E]">{species.scientificName}</p>
                   </div>
 
-                  <p className="text-sm text-[#4C524E] leading-relaxed">
-                    {isHi ? species.factHi : species.factEn}
-                  </p>
+                  <p className="text-sm text-[#4C524E] leading-relaxed">{species.factEn}</p>
 
                   <div className="space-y-1.5 pt-2 border-t border-[#DDD6C9]/80 text-xs text-[#4C524E]">
                     <p className="flex items-start gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>
-                        <strong className="text-[#1A1D1B]">
-                          {isHi ? 'समय / मौसम:' : 'Best Window:'}
-                        </strong>{' '}
-                        {isHi ? species.bestSeasonHi : species.bestSeasonEn} ·{' '}
-                        {isHi ? species.bestTimeHi : species.bestTimeEn}
+                        <strong className="text-[#1A1D1B]">Best Window:</strong>{' '}
+                        {species.bestSeasonEn} · {species.bestTimeEn}
                       </span>
                     </p>
                     <p className="flex items-start gap-1.5">
                       <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                       <span>
-                        <strong className="text-[#1A1D1B]">
-                          {isHi ? 'आवास:' : 'Habitat:'}
-                        </strong>{' '}
-                        {isHi ? species.habitatHi : species.habitatEn}
+                        <strong className="text-[#1A1D1B]">Habitat:</strong> {species.habitatEn}
                       </span>
                     </p>
                   </div>
@@ -478,12 +422,12 @@ export function WildlifeSpotter() {
                   {isSpotted ? (
                     <>
                       <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                      <span>{isHi ? 'देखा गया (Spotted)' : 'Spotted in Jawai'}</span>
+                      <span>Spotted in Jawai</span>
                     </>
                   ) : (
                     <>
                       <Circle className="w-4 h-4" aria-hidden="true" />
-                      <span>{isHi ? 'देखा गया मार्क करें' : 'Mark as Spotted'}</span>
+                      <span>Mark as Spotted</span>
                     </>
                   )}
                 </button>

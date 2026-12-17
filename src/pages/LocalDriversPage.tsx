@@ -46,12 +46,11 @@ interface LocalDriversPageProps {
 }
 
 export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
   const { user, isAdmin, authReady, authBusy, authError, signInWithGoogle, signOutUser } =
     useAuth();
 
-  useSeo(getRouteSeoData('/drivers', window.location.origin, lang));
+  useSeo(getRouteSeoData('/drivers', window.location.origin));
 
   const [approvedGuides, setApprovedGuides] = useState<LocalSafariGuide[]>([]);
   const [myGuides, setMyGuides] = useState<LocalSafariGuide[]>([]);
@@ -68,7 +67,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
   const [roleType, setRoleType] = useState<GuideRoleType>('gypsy-driver');
   const [vehicleModel, setVehicleModel] = useState('4x4 Open Maruti Gypsy');
   const [experienceYears, setExperienceYears] = useState<number>(5);
-  const [languages, setLanguages] = useState('Hindi, Marwari, English');
+  const [languages, setLanguages] = useState('English, Marwari');
   const [businessPhone, setBusinessPhone] = useState('');
   const [driverEmail, setDriverEmail] = useState('');
   const [whatsappEnabled, setWhatsappEnabled] = useState(true);
@@ -101,14 +100,12 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       }
     } catch {
       setLoadError(
-        isHi
-          ? 'डायरेक्टरी लोड नहीं हो सकी। कृपया थोड़ी देर बाद प्रयास करें।'
-          : 'Could not load the local drivers directory right now. Please try again shortly.'
+        'Could not load the local drivers directory right now. Please try again shortly.'
       );
     } finally {
       setLoading(false);
     }
-  }, [user, isAdmin, isHi]);
+  }, [user, isAdmin]);
 
   useEffect(() => {
     if (!authReady) return;
@@ -125,12 +122,12 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
   const zoneLabel = (id: GuideVillageZone) => {
     const m = GUIDE_VILLAGE_ZONES.find((z) => z.id === id);
-    return m ? (isHi ? m.hi : m.en) : id;
+    return m ? m.en : id;
   };
 
   const roleLabel = (id: GuideRoleType) => {
     const m = GUIDE_ROLE_TYPES.find((r) => r.id === id);
-    return m ? (isHi ? m.hi : m.en) : id;
+    return m ? m.en : id;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -139,20 +136,17 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
     setFormSuccess(null);
     setFallbackMailto(null);
 
-    const validationMsg = validateLocalGuideInput(
-      {
-        fullName,
-        villageZone,
-        roleType,
-        vehicleModel,
-        experienceYears,
-        languages,
-        businessPhone,
-        whatsappEnabled,
-        bio,
-      },
-      isHi
-    );
+    const validationMsg = validateLocalGuideInput({
+      fullName,
+      villageZone,
+      roleType,
+      vehicleModel,
+      experienceYears,
+      languages,
+      businessPhone,
+      whatsappEnabled,
+      bio,
+    });
     if (validationMsg) {
       setFormError(validationMsg);
       return;
@@ -160,9 +154,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
     const trimmedEmail = (driverEmail || user?.email || '').trim();
     if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setFormError(
-        isHi ? 'कृपया सही ईमेल पता लिखें।' : 'Please enter a valid email address.'
-      );
+      setFormError('Please enter a valid email address.');
       return;
     }
 
@@ -203,7 +195,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
         languagesSpoken: languages.trim(),
         whatsappEnabled,
         query: bio.trim(),
-        lang,
+        lang: 'en',
         company: honeypot,
       });
 
@@ -252,11 +244,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       await moderateLocalGuide(id, nextStatus);
       await loadData();
     } catch {
-      setActionError(
-        isHi
-          ? 'लिस्टिंग स्टेटस अपडेट नहीं हो सका। कृपया पुनः प्रयास करें।'
-          : 'Could not update listing status. Please try again.'
-      );
+      setActionError('Could not update listing status. Please try again.');
     } finally {
       setBusyId(null);
     }
@@ -269,11 +257,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       await deleteLocalGuide(id);
       await loadData();
     } catch {
-      setActionError(
-        isHi
-          ? 'लिस्टिंग हटाई नहीं जा सकी। कृपया पुनः प्रयास करें।'
-          : 'Could not delete this listing. Please try again.'
-      );
+      setActionError('Could not delete this listing. Please try again.');
     } finally {
       setBusyId(null);
     }
@@ -286,7 +270,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          { label: isHi ? 'स्थानीय जिप्सी ड्राइवर व गाइड' : 'Local Gypsy Drivers & Guides' },
+          { label: 'Local Gypsy Drivers & Guides' },
         ]}
         onNavigate={onNavigate}
       />
@@ -295,30 +279,20 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       <section className="border-b border-[#DDD6C9] pb-10 space-y-5">
         <div className="max-w-3xl space-y-3">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi
-              ? '0% कमीशन · सीधा स्थानीय संपर्क · बिचौलियों से मुक्त'
-              : '0% Commission · Direct Local Contact · No Middlemen'}
+            0% Commission · Direct Local Contact · No Middlemen
           </p>
           <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            {isHi
-              ? 'जवाई के सत्यापित स्थानीय 4x4 जिप्सी ड्राइवर और ग्राम गाइड'
-              : 'Verified Local 4x4 Gypsy Drivers & Village Guides in Jawai'}
+            Verified Local 4x4 Gypsy Drivers &amp; Village Guides in Jawai
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
-            {isHi
-              ? 'बेरा, पेरवा, सेणा, जवाई बांध, सुमेरपुर और फालना स्टेशन से सीधे स्थानीय 4x4 सफारी ड्राइवरों और नेचुरलिस्ट गाइड्स से बात करें। JAWAI CONNECT कोई कमीशन या बुकिंग शुल्क नहीं लेता।'
-              : 'Connect directly with local 4x4 Gypsy drivers, Thar safari operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna station. Zero booking fees—confirm timings and fair rates directly.'}
+            Connect directly with local 4x4 Gypsy drivers, Thar safari operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, Bijapur, Nana, and Falna station. Zero booking fees—confirm timings and fair rates directly.
           </p>
         </div>
 
         <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/60 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#4C524E]">
           <p className="leading-relaxed">
-            <strong className="text-[#1A1D1B]">
-              {isHi ? 'सीधा व पारदर्शी नियम: ' : 'Transparent Directory Notice: '}
-            </strong>
-            {isHi
-              ? 'हम केवल स्थानीय ड्राइवरों का सत्यापित संपर्क उपलब्ध कराते हैं। कृपया सफारी समय, वाहन प्रकार और किराया सीधे ड्राइवर से तय करें।'
-              : 'JAWAI CONNECT does not process payments or set tariffs—always agree on safari hours, pickup point, and vehicle fare directly with the driver.'}
+            <strong className="text-[#1A1D1B]">Transparent Directory Notice: </strong>
+            JAWAI CONNECT does not process payments or set tariffs—always agree on safari hours, pickup point, and vehicle fare directly with the driver.
           </p>
           <a
             href="/articles/jawai-leopard-safari-price-timings-booking-guide"
@@ -328,7 +302,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
             }}
             className="text-xs font-semibold text-[#1C3B2E] hover:underline whitespace-nowrap shrink-0"
           >
-            {isHi ? 'सफारी समय व खर्च गाइड पढ़ें →' : 'Read Safari Price & Timings Guide →'}
+            Read Safari Price &amp; Timings Guide →
           </a>
         </div>
       </section>
@@ -348,7 +322,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                     : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? 'सभी गाँव / स्टेशन' : 'All Villages & Stations'}
+                All Villages &amp; Stations
               </button>
               {GUIDE_VILLAGE_ZONES.map((z) => (
                 <button
@@ -361,7 +335,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                       : 'border border-[#DDD6C9] bg-[#F7F4EE] text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? z.hi : z.en}
+                  {z.en}
                 </button>
               ))}
             </div>
@@ -374,7 +348,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   roleFilter === 'all' ? 'bg-[#1A1D1B] text-[#FDFCF9]' : 'text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? 'सभी वाहन / गाइड' : 'All Vehicles & Guides'}
+                All Vehicles &amp; Guides
               </button>
               {GUIDE_ROLE_TYPES.map((r) => (
                 <button
@@ -385,7 +359,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                     roleFilter === r.id ? 'bg-[#1A1D1B] text-[#FDFCF9]' : 'text-[#4C524E] hover:text-[#1A1D1B]'
                   }`}
                 >
-                  {isHi ? r.hi : r.en}
+                  {r.en}
                 </button>
               ))}
             </div>
@@ -399,29 +373,23 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
           {loading ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-10 text-center text-sm text-[#4C524E]">
-              {isHi ? 'स्थानीय ड्राइवर डायरेक्टरी लोड हो रही है…' : 'Loading verified local guides…'}
+              Loading verified local guides…
             </div>
           ) : filteredGuides.length === 0 ? (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-8 space-y-2 text-center">
               <Car className="w-7 h-7 text-[#1C3B2E] mx-auto opacity-75" aria-hidden="true" />
               <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                {isHi
-                  ? 'इस क्षेत्र में अभी कोई सत्यापित ड्राइवर सूचीबद्ध नहीं है'
-                  : 'No Verified Drivers Listed in This Zone Yet'}
+                No Verified Drivers Listed in This Zone Yet
               </h3>
               <p className="text-sm text-[#4C524E] max-w-md mx-auto leading-relaxed">
-                {isHi
-                  ? 'क्या आप बेरा, सेणा, जवाई बांध या सुमेरपुर में 4x4 जिप्सी चलाते हैं या सफारी गाइड हैं? दाईं ओर दिए फॉर्म से बिल्कुल मुफ़्त (0% कमीशन) जुड़ें।'
-                  : 'Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Register free on the right to receive direct tourist calls.'}
+                Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Register free on the right to receive direct tourist calls.
               </p>
             </div>
           ) : (
             <div className="space-y-4">
               {filteredGuides.map((g) => {
                 const waText = encodeURIComponent(
-                  isHi
-                    ? `खम्मा घणी ${g.fullName} जी, मुझे JAWAI CONNECT से आपका नंबर मिला। क्या आप जवाई सफारी की जानकारी और समय बता सकते हैं?`
-                    : `Khamma Ghani ${g.fullName}, I found your profile on JAWAI CONNECT. Could you share availability and details for a Jawai safari drive?`
+                  `Khamma Ghani ${g.fullName}, I found your profile on JAWAI CONNECT. Could you share availability and details for a Jawai safari drive?`
                 );
                 return (
                   <article
@@ -438,7 +406,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                         </h3>
                       </div>
                       <span className="font-mono text-xs text-[#4C524E] tabular-nums">
-                        {isHi ? `${g.experienceYears} वर्ष अनुभव` : `${g.experienceYears} yrs exp`}
+                        {g.experienceYears} yrs exp
                       </span>
                     </div>
 
@@ -475,7 +443,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                           className="h-10 px-4 rounded-lg border border-[#1C3B2E]/35 bg-[#E8EFEA] text-[#1C3B2E] text-xs font-medium hover:bg-[#DCE7E0] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                         >
                           <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>{isHi ? 'व्हाट्सऐप संदेश' : 'WhatsApp Direct'}</span>
+                          <span>WhatsApp Direct</span>
                         </a>
                       )}
                     </div>
@@ -489,7 +457,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
           {user && myGuides.some((g) => g.status !== 'approved') && (
             <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/50 p-5 space-y-3">
               <h3 className="font-serif text-lg font-medium text-[#1A1D1B]">
-                {isHi ? 'आपका सबमिट किया गया प्रोफ़ाइल' : 'Your Submitted Listing'}
+                Your Submitted Listing
               </h3>
               {myGuides
                 .filter((g) => g.status !== 'approved')
@@ -503,13 +471,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                         <strong className="text-[#1A1D1B]">{g.fullName}</strong> · {zoneLabel(g.villageZone)} ·{' '}
                         <span className="font-mono">+91 {g.businessPhone}</span> ·{' '}
                         <span className="text-[#7A3E2D] font-medium">
-                          {g.status === 'pending'
-                            ? isHi
-                              ? 'सत्यापन लंबित'
-                              : 'Pending Verification'
-                            : isHi
-                              ? 'अस्वीकृत'
-                              : 'Rejected'}
+                          {g.status === 'pending' ? 'Pending Verification' : 'Rejected'}
                         </span>
                       </p>
                       <p className="text-xs text-[#4C524E]">{g.bio}</p>
@@ -522,7 +484,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                         className="text-xs text-[#7A3E2D] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'हटाएँ' : 'Remove'}</span>
+                        <span>Remove</span>
                       </button>
                     )}
                   </div>
@@ -535,15 +497,13 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
         <aside className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-5">
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#1C3B2E]">
-              {isHi ? 'स्थानीय ड्राइवर व गाइड पंजीकरण (100% मुफ़्त)' : 'Local Driver & Guide Listing (100% Free)'}
+              Local Driver &amp; Guide Listing (100% Free)
             </p>
             <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-              {isHi ? 'अपनी 4x4 जिप्सी या गाइड प्रोफ़ाइल जोड़ें' : 'Register as a Local Safari Driver or Guide'}
+              Register as a Local Safari Driver or Guide
             </h2>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              {isHi
-                ? 'सीधे यात्रियों से कॉल और व्हाट्सऐप पाएं — 0% कमीशन। सत्यापन के बाद आपका कार्ड लाइव हो जाएगा।'
-                : 'Get direct calls and WhatsApp inquiries from Jawai travelers with 0% commission. Listings go live after quick admin verification.'}
+              Get direct calls and WhatsApp inquiries from Jawai travelers with 0% commission. Listings go live after quick admin verification.
             </p>
           </div>
 
@@ -599,7 +559,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="drv-name" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'पूरा नाम' : 'Full Name'}
+                    Full Name
                   </label>
                   <input
                     id="drv-name"
@@ -608,13 +568,13 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                     maxLength={LOCAL_GUIDE_BOUNDS.fullNameMax}
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
-                    placeholder={isHi ? 'जैसे: भूपेंद्र सिंह बेरा' : 'e.g. Bhupendra Singh'}
+                    placeholder="e.g. Bhupendra Singh"
                     className="w-full h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                   />
                 </div>
                 <div>
                   <label htmlFor="drv-zone" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'मुख्य गाँव / क्षेत्र' : 'Base Village / Town'}
+                    Base Village / Town
                   </label>
                   <select
                     id="drv-zone"
@@ -624,7 +584,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   >
                     {GUIDE_VILLAGE_ZONES.map((z) => (
                       <option key={z.id} value={z.id}>
-                        {isHi ? z.hi : z.en}
+                        {z.en}
                       </option>
                     ))}
                   </select>
@@ -634,7 +594,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="drv-role" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'सेवा / वाहन श्रेणी' : 'Service Category'}
+                    Service Category
                   </label>
                   <select
                     id="drv-role"
@@ -644,14 +604,14 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   >
                     {GUIDE_ROLE_TYPES.map((r) => (
                       <option key={r.id} value={r.id}>
-                        {isHi ? r.hi : r.en}
+                        {r.en}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div>
                   <label htmlFor="drv-vehicle" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'वाहन मॉडल / विशेषज्ञता' : 'Vehicle / Specialty'}
+                    Vehicle / Specialty
                   </label>
                   <input
                     id="drv-vehicle"
@@ -669,7 +629,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="drv-exp" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'अनुभव (वर्ष)' : 'Experience (yrs)'}
+                    Experience (yrs)
                   </label>
                   <input
                     id="drv-exp"
@@ -683,7 +643,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                 </div>
                 <div className="sm:col-span-2">
                   <label htmlFor="drv-lang" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'भाषाएँ' : 'Languages Spoken'}
+                    Languages Spoken
                   </label>
                   <input
                     id="drv-lang"
@@ -692,7 +652,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                     maxLength={LOCAL_GUIDE_BOUNDS.languagesMax}
                     value={languages}
                     onChange={(e) => setLanguages(e.target.value)}
-                    placeholder="Hindi, Marwari, English"
+                    placeholder="English, Marwari"
                     className="w-full h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
                   />
                 </div>
@@ -701,7 +661,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                 <div>
                   <label htmlFor="drv-phone" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
-                    {isHi ? 'सार्वजनिक मोबाइल नंबर (10 अंक)' : 'Public Business Mobile (10 digits)'}
+                    Public Business Mobile (10 digits)
                   </label>
                   <input
                     id="drv-phone"
@@ -720,7 +680,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                     onChange={(e) => setWhatsappEnabled(e.target.checked)}
                     className="accent-[#1C3B2E]"
                   />
-                  <span>{isHi ? 'व्हाट्सऐप उपलब्ध है' : 'WhatsApp Available'}</span>
+                  <span>WhatsApp Available</span>
                 </label>
               </div>
 
@@ -809,9 +769,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
             <div className="flex items-center gap-2 text-[#1C3B2E]">
               <ShieldCheck className="w-5 h-5" aria-hidden="true" />
               <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                {isHi
-                  ? `एडमिन सत्यापन पैनल (लंबित: ${pendingCount})`
-                  : `Admin Verification Queue (Pending: ${pendingCount})`}
+                Admin Verification Queue (Pending: {pendingCount})
               </h2>
             </div>
             <span className="text-xs text-[#4C524E] font-mono tabular-nums">
@@ -826,9 +784,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
           )}
 
           {adminGuides.length === 0 ? (
-            <p className="text-sm text-[#4C524E]">
-              {isHi ? 'अभी कोई ड्राइवर आवेदन प्राप्त नहीं हुआ है।' : 'No driver or guide submissions yet.'}
-            </p>
+            <p className="text-sm text-[#4C524E]">No driver or guide submissions yet.</p>
           ) : (
             <div className="space-y-3">
               {adminGuides.map((g) => (
@@ -853,7 +809,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                         className="h-9 px-3 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'स्वीकृत' : 'Approve'}</span>
+                        <span>Approve</span>
                       </button>
                     )}
                     {g.status !== 'rejected' && (
@@ -864,7 +820,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                         className="h-9 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                       >
                         <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>{isHi ? 'अस्वीकृत' : 'Reject'}</span>
+                        <span>Reject</span>
                       </button>
                     )}
                     <button
@@ -874,7 +830,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                       className="h-9 px-3 rounded-lg border border-[#7A3E2D]/30 text-[#7A3E2D] text-xs font-medium inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{isHi ? 'हटाएँ' : 'Delete'}</span>
+                      <span>Delete</span>
                     </button>
                   </div>
                 </div>
@@ -886,22 +842,22 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
       <AdsterraBannerSlot variant="responsive-leaderboard" />
 
-      {/* Bilingual SEO FAQ */}
+      {/* FAQ */}
       <section className="border-t border-[#DDD6C9] pt-10 space-y-4">
         <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-          {isHi ? 'स्थानीय जिप्सी सफारी ड्राइवर से जुड़े प्रश्न' : 'Frequently Asked Questions About Local Jawai Drivers'}
+          Frequently Asked Questions About Local Jawai Drivers
         </h2>
         <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
           {DRIVERS_FAQS.map((faq, idx) => (
             <details key={idx} className="group p-5">
               <summary className="cursor-pointer list-none font-medium text-sm sm:text-base text-[#1A1D1B] flex items-center justify-between gap-4">
-                <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                <span>{faq.questionEn}</span>
                 <span className="text-[#1C3B2E] font-mono text-sm shrink-0 group-open:rotate-45 transition-transform">
                   +
                 </span>
               </summary>
               <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
-                {isHi ? faq.answerHi : faq.answerEn}
+                {faq.answerEn}
               </p>
             </details>
           ))}

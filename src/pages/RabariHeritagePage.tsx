@@ -23,10 +23,9 @@ interface RabariHeritagePageProps {
 }
 
 export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
-  const { lang, t } = useLanguage();
-  const isHi = lang === 'hi';
+  const { t } = useLanguage();
 
-  useSeo(getRouteSeoData('/rabari-heritage', window.location.origin, lang));
+  useSeo(getRouteSeoData('/rabari-heritage', window.location.origin));
 
   const [category, setCategory] = useState<PhraseCategory>('all');
   const [speechRate, setSpeechRate] = useState<number>(0.88);
@@ -55,15 +54,14 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
     }
 
     synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(phrase.marwariDevanagari);
-    utterance.lang = 'hi-IN';
+    const utterance = new SpeechSynthesisUtterance(phrase.marwariPhrase);
+    utterance.lang = 'en-IN';
     utterance.rate = speechRate;
 
     const voices = synth.getVoices();
     const preferredVoice =
-      voices.find((v) => v.lang.toLowerCase() === 'hi-in') ||
-      voices.find((v) => v.lang.toLowerCase().startsWith('hi')) ||
-      voices.find((v) => v.lang.toLowerCase().includes('in'));
+      voices.find((v) => v.lang.toLowerCase() === 'en-in') ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('en'));
     if (preferredVoice) {
       utterance.voice = preferredVoice;
     }
@@ -81,12 +79,12 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
       ? MARWARI_PHRASEBOOK
       : MARWARI_PHRASEBOOK.filter((p) => p.category === category);
 
-  const filterTabs: { id: PhraseCategory; en: string; hi: string }[] = [
-    { id: 'all', en: 'All Phrases', hi: 'सभी वाक्य' },
-    { id: 'greetings', en: 'Greetings', hi: 'अभिवादन' },
-    { id: 'safari', en: 'Safari & Roads', hi: 'सफारी व रास्ता' },
-    { id: 'village', en: 'Village Respect', hi: 'ग्राम शिष्टाचार' },
-    { id: 'hospitality', en: 'Hospitality', hi: 'आतिथ्य व चाय' },
+  const filterTabs: { id: PhraseCategory; label: string }[] = [
+    { id: 'all', label: 'All Phrases' },
+    { id: 'greetings', label: 'Greetings' },
+    { id: 'safari', label: 'Safari & Roads' },
+    { id: 'village', label: 'Village Respect' },
+    { id: 'hospitality', label: 'Hospitality' },
   ];
 
   return (
@@ -94,11 +92,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          {
-            label: isHi
-              ? 'रबारी विरासत व मारवाड़ी शब्दकोश'
-              : 'Rabari Heritage & Marwari Phrasebook',
-          },
+          { label: 'Rabari Heritage & Marwari Phrasebook' },
         ]}
         onNavigate={onNavigate}
       />
@@ -107,24 +101,16 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch border-b border-[#DDD6C9] pb-12">
         <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi
-              ? 'गोडवाड़ व मारवाड़ सांस्कृतिक अभिलेख · पाली ज़िला'
-              : 'Godwar & Marwar Cultural Archive · Pali District'}
+            Godwar &amp; Marwar Cultural Archive · Pali District
           </p>
           <h1 className="font-serif text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            {isHi
-              ? 'रबारी समुदाय की विरासत और बोलचाल का मारवाड़ी शब्दकोश'
-              : 'Rabari Coexistence Heritage & Interactive Marwari Phrasebook'}
+            Rabari Coexistence Heritage &amp; Interactive Marwari Phrasebook
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            {isHi
-              ? 'जानिए कैसे जवाई के रबारी (राइका) पशुपालक सदियों से लेपर्ड्स के साथ शांतिपूर्वक रहते आए हैं — और स्थानीय लोगों से जुड़ने के लिए टैप-टू-लिसन आवाज़ के साथ मारवाड़ी व गोडवाड़ी के 14 आत्मीय वाक्य सीखिए।'
-              : 'Discover how Jawai’s Rabari (Raika) pastoral community built one of the world’s rarest peaceful coexistences with wild leopards—and learn 14 warm Marwari phrases with tap-to-listen voice pronunciation.'}
+            Discover how Jawai’s Rabari (Raika) pastoral community built one of the world’s rarest peaceful coexistences with wild leopards—and learn 14 warm Marwari phrases with tap-to-listen voice pronunciation.
           </p>
           <blockquote className="py-4 border-y border-[#DDD6C9] font-serif italic text-lg sm:text-xl text-[#1C3B2E]">
-            {isHi
-              ? '“जवाई में लेपर्ड को मेहमान या खतरा नहीं, बल्कि पहाड़ियों का सदियों पुराना पड़ोसी माना जाता है।”'
-              : '“In Jawai, the leopard is neither intruder nor spectacle—it is a centuries-old neighbor of the granite hills.”'}
+            “In Jawai, the leopard is neither intruder nor spectacle—it is a centuries-old neighbor of the granite hills.”
           </blockquote>
         </div>
 
@@ -134,11 +120,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
               {!heroImgFailed ? (
                 <img
                   src="/gallery-images/village-stone-lanes.jpg"
-                  alt={
-                    isHi
-                      ? 'जवाई और बेरा क्षेत्र की पारंपरिक ग्रामीण पत्थर की गलियाँ'
-                      : 'Traditional rural stone lanes around Jawai and Bera villages in Pali, Rajasthan'
-                  }
+                  alt="Traditional rural stone lanes around Jawai and Bera villages in Pali, Rajasthan"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
                   className="w-full h-full object-cover"
@@ -147,15 +129,13 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                 <div className="w-full h-full bg-[#E8EFEA] flex flex-col items-center justify-center p-6 text-center gap-2">
                   <BookOpen className="w-8 h-8 text-[#1C3B2E]" aria-hidden="true" />
                   <p className="font-serif text-lg text-[#1C3B2E]">
-                    {isHi ? 'गोडवाड़ ग्रामीण विरासत' : 'Godwar Village Heritage'}
+                    Godwar Village Heritage
                   </p>
                 </div>
               )}
             </div>
             <figcaption className="px-4 py-3 bg-[#FDFCF9] border-t border-[#DDD6C9] text-xs font-serif italic text-[#4C524E]">
-              {isHi
-                ? 'चित्र 1 — बेरा और जवाई के आसपास पारंपरिक ग्रामीण पत्थर की गलियाँ और शांत शाम।'
-                : 'Fig. 1 — Rural granite lanes and pastoral dwellings around the Bera–Jawai hills.'}
+              Fig. 1 — Rural granite lanes and pastoral dwellings around the Bera–Jawai hills.
             </figcaption>
           </figure>
         </div>
@@ -165,15 +145,13 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
       <section aria-labelledby="heritage-chapters-heading" className="space-y-8">
         <div className="max-w-2xl space-y-1.5">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            {isHi ? 'सांस्कृतिक कहानी' : 'Cultural Context'}
+            Cultural Context
           </p>
           <h2
             id="heritage-chapters-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]"
           >
-            {isHi
-              ? 'रबारी (राइका) परंपरा के चार प्रमुख स्तंभ'
-              : 'Four Pillars of Jawai’s Living Heritage'}
+            Four Pillars of Jawai’s Living Heritage
           </h2>
         </div>
 
@@ -188,17 +166,17 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                   <span className="font-mono font-semibold text-[#1C3B2E] tabular-nums">
                     {chapter.number}.
                   </span>
-                  <span>{isHi ? chapter.kickerHi : chapter.kickerEn}</span>
+                  <span>{chapter.kickerEn}</span>
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B] leading-snug">
-                  {isHi ? chapter.titleHi : chapter.titleEn}
+                  {chapter.titleEn}
                 </h3>
                 <p className="text-sm text-[#4C524E] leading-[1.75]">
-                  {isHi ? chapter.bodyHi : chapter.bodyEn}
+                  {chapter.bodyEn}
                 </p>
               </div>
               <p className="pt-4 border-t border-[#EFEAE0] text-xs font-medium text-[#1C3B2E]">
-                {isHi ? chapter.takeawayHi : chapter.takeawayEn}
+                {chapter.takeawayEn}
               </p>
             </article>
           ))}
@@ -216,28 +194,18 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
           <div className="max-w-2xl space-y-2">
             <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
               <Volume2 className="w-4 h-4" aria-hidden="true" />
-              <span>
-                {isHi
-                  ? 'आवाज़ के साथ इंटरैक्टिव मारवाड़ी गाइड'
-                  : 'Interactive Voice Phrasebook (Marwari · Godwari)'}
-              </span>
+              <span>Interactive Voice Phrasebook (Marwari · Godwari)</span>
             </div>
             <h2
               id="phrasebook-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]"
             >
-              {isHi
-                ? 'जवाई यात्रा के 14 ज़रूरी मारवाड़ी वाक्य — सुनें और बोलें'
-                : '14 Local Marwari Phrases — Tap to Listen'}
+              14 Local Marwari Phrases — Tap to Listen
             </h2>
             <p className="text-sm text-[#4C524E]">
               {speechSupported
-                ? isHi
-                  ? 'किसी भी कार्ड पर "सुनें" बटन दबाएं और उच्चारण सुनें। धीमी गति चुनकर आसानी से अभ्यास कर सकते हैं।'
-                  : 'Tap "Listen" on any card to hear the spoken pronunciation, or switch to Slow Learning speed.'
-                : isHi
-                  ? 'आपके ब्राउज़र में वॉइस प्लेबैक उपलब्ध नहीं है — नीचे दिए उच्चारण से आसानी से पढ़ सकते हैं।'
-                  : 'Voice synthesis is unavailable on this browser—use the phonetic guide below each phrase.'}
+                ? 'Tap "Listen" on any card to hear the spoken pronunciation, or switch to Slow Learn speed.'
+                : 'Voice synthesis is unavailable on this browser—use the phonetic guide below each phrase.'}
             </p>
           </div>
 
@@ -253,7 +221,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                     : 'text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? 'सामान्य गति' : 'Normal Pace'}
+                Normal Pace
               </button>
               <button
                 type="button"
@@ -264,7 +232,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                     : 'text-[#4C524E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? 'धीमी अभ्यास गति' : 'Slow Learn'}
+                Slow Learn
               </button>
             </div>
           )}
@@ -285,7 +253,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                     : 'border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E] hover:border-[#1C3B2E] hover:text-[#1A1D1B]'
                 }`}
               >
-                {isHi ? tab.hi : tab.en}
+                {tab.label}
               </button>
             );
           })}
@@ -307,7 +275,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1">
                     <p className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
-                      {phrase.marwariDevanagari}
+                      {phrase.marwariPhrase}
                     </p>
                     <p className="font-mono text-xs text-[#1C3B2E]">{phrase.phonetic}</p>
                   </div>
@@ -332,25 +300,17 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
                       ) : (
                         <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
                       )}
-                      <span>
-                        {isSpeaking
-                          ? isHi
-                            ? 'रोकें'
-                            : 'Stop'
-                          : isHi
-                            ? 'सुनें'
-                            : 'Listen'}
-                      </span>
+                      <span>{isSpeaking ? 'Stop' : 'Listen'}</span>
                     </button>
                   )}
                 </div>
 
                 <div className="space-y-1.5 pt-3 border-t border-[#EFEAE0]">
                   <p className="text-sm font-medium text-[#1A1D1B]">
-                    {isHi ? phrase.hindi : phrase.english}
+                    {phrase.english}
                   </p>
                   <p className="text-xs text-[#4C524E] leading-relaxed">
-                    {isHi ? phrase.contextHi : phrase.contextEn}
+                    {phrase.contextEn}
                   </p>
                 </div>
               </div>
@@ -366,11 +326,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
             className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 cursor-pointer"
           >
             <Compass className="w-4 h-4" aria-hidden="true" />
-            <span>
-              {isHi
-                ? 'जवाई बांध जलस्तर व सफारी क्लॉक देखें'
-                : 'Jawai Dam Gauge & Safari Clock'}
-            </span>
+            <span>Jawai Dam Gauge &amp; Safari Clock</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </button>
           <button
@@ -378,25 +334,26 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
             onClick={() => onNavigate('/trip-pass')}
             className="h-11 px-5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] cursor-pointer"
           >
-            {isHi ? 'अपना सफारी ट्रिप पास बनाएं' : 'Design Your Safari Trip Pass'}
+            Design Your Safari Trip Pass
           </button>
         </div>
-        {/* Visible Bilingual FAQs matching FAQPage JSON-LD */}
+
+        {/* Visible FAQs matching FAQPage JSON-LD */}
         <div className="pt-8 border-t border-[#DDD6C9] space-y-4">
           <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-            {isHi ? 'रबारी संस्कृति व भाषा से जुड़े प्रमुख सवाल' : 'Common Questions on Rabari Coexistence & Language'}
+            Common Questions on Rabari Coexistence &amp; Language
           </h3>
           <div className="divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9]">
             {RABARI_HERITAGE_FAQS.map((faq) => (
               <details key={faq.questionEn} className="group p-5">
                 <summary className="list-none flex items-center justify-between gap-4 cursor-pointer text-sm font-medium text-[#1A1D1B]">
-                  <span>{isHi ? faq.questionHi : faq.questionEn}</span>
+                  <span>{faq.questionEn}</span>
                   <span className="font-mono text-xs text-[#1C3B2E] shrink-0 group-open:rotate-45 transition-transform">
                     +
                   </span>
                 </summary>
                 <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
-                  {isHi ? faq.answerHi : faq.answerEn}
+                  {faq.answerEn}
                 </p>
               </details>
             ))}

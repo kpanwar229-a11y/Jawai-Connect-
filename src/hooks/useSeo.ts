@@ -17,7 +17,7 @@ export interface SeoConfig {
   hreflangAlternates?: { hreflang: string; path: string }[];
   keywords?: string;
   robots?: string;
-  lang?: 'en' | 'hi';
+  lang?: 'en';
   jsonLd?: Record<string, unknown>;
 }
 

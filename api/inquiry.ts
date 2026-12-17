@@ -19,7 +19,6 @@ interface ValidatedInquiry {
   email?: string;
   requestType?: string;
   query: string;
-  lang: 'en' | 'hi';
   propertyName?: string;
   propertyType?: string;
   locationArea?: string;
@@ -509,7 +508,6 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
         : rawBody.type === 'correction'
           ? 'correction'
           : 'visitor';
-  const lang: 'en' | 'hi' = rawBody.lang === 'hi' ? 'hi' : 'en';
   const name = cleanSingleLine(rawBody.name, 80);
   const locationArea = cleanSingleLine(rawBody.locationArea, 80);
   const city = cleanSingleLine(rawBody.city, 80) || locationArea;
@@ -539,17 +537,14 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   if (type === 'property_listing' && propertyName.length < 2) {
     res.status(400).json({
       ok: false,
-      error:
-        lang === 'hi'
-          ? 'कृपया अपने होटल, रिसॉर्ट या कैंप का नाम लिखें।'
-          : 'Please enter your hotel, resort, camp, or business name.',
+      error: 'Please enter your hotel, resort, camp, or business name.',
     });
     return;
   }
   if (name.length < 2) {
     res.status(400).json({
       ok: false,
-      error: lang === 'hi' ? 'कृपया अपना नाम लिखें।' : 'Please enter your name.',
+      error: 'Please enter your name.',
     });
     return;
   }
@@ -557,10 +552,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       res.status(400).json({
         ok: false,
-        error:
-          lang === 'hi'
-            ? 'कृपया सही ईमेल पता लिखें।'
-            : 'Please enter a valid email address.',
+        error: 'Please enter a valid email address.',
       });
       return;
     }
@@ -568,20 +560,14 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
     if (city.length < 2) {
       res.status(400).json({
         ok: false,
-        error:
-          lang === 'hi'
-            ? 'कृपया अपने गांव या शहर का नाम लिखें।'
-            : 'Please enter your village or city.',
+        error: 'Please enter your village or city.',
       });
       return;
     }
     if (mobileDigits.length < 10 || mobileDigits.length > 15 || !/^[0-9+\-\s()]+$/.test(mobile)) {
       res.status(400).json({
         ok: false,
-        error:
-          lang === 'hi'
-            ? 'कृपया सही मोबाइल या व्हाट्सएप नंबर लिखें।'
-            : 'Please enter a valid mobile or WhatsApp number.',
+        error: 'Please enter a valid mobile or WhatsApp number.',
       });
       return;
     }
@@ -589,10 +575,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   if (query.length < 8) {
     res.status(400).json({
       ok: false,
-      error:
-        lang === 'hi'
-          ? 'कृपया कम से कम 8 अक्षरों में विवरण लिखें।'
-          : 'Please enter details (at least 8 characters).',
+      error: 'Please enter details (at least 8 characters).',
     });
     return;
   }
@@ -600,7 +583,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     res.status(400).json({
       ok: false,
-      error: lang === 'hi' ? 'कृपया सही ईमेल पता लिखें।' : 'Please enter a valid email address.',
+      error: 'Please enter a valid email address.',
     });
     return;
   }
@@ -623,7 +606,6 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       email: email || undefined,
       requestType: requestType || undefined,
       query,
-      lang,
       propertyName: propertyName || undefined,
       propertyType: propertyType || undefined,
       locationArea: locationArea || undefined,
@@ -645,10 +627,7 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
       useClientRelay: Boolean(delivery.useClientRelay && !delivery.needsActivation),
       needsActivation: Boolean(delivery.needsActivation),
       referenceId,
-      error:
-        lang === 'hi'
-          ? 'मेल सेवा अभी व्यस्त है। कृपया कुछ समय बाद फिर प्रयास करें।'
-          : 'Our inquiry mail service is temporarily busy. Please try again shortly.',
+      error: 'Our inquiry mail service is temporarily busy. Please try again shortly.',
     });
     return;
   }
