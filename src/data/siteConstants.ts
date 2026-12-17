@@ -38,6 +38,7 @@ export const DEFAULT_OG_IMAGE_ALT =
 export const SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/jawaiconnect?fqnt=MXU3eGRyYW04NGRkOA==',
   facebook: 'https://www.facebook.com/share/14un8sqgvbQ/',
+  youtube: 'https://youtube.com/@jawaiconnect',
 } as const;
 
 export const JAWAI_CORE_KEYWORDS = [
@@ -162,7 +163,7 @@ export function buildOrganizationNode(origin: string) {
     knowsLanguage: ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU'],
     areaServed: INTERNATIONAL_TARGET_COUNTRIES,
     audience: INTERNATIONAL_AUDIENCE_NODE,
-    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook],
+    sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube],
   };
 }
 

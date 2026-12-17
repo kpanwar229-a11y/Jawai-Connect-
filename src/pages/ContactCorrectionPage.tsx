@@ -360,7 +360,7 @@ export function ContactCorrectionPage({
               Follow JAWAI CONNECT
             </h2>
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              Follow our official Instagram and Facebook pages for Jawai Dam updates, Bera wildlife stories, and seasonal travel notes.
+              Follow our official Instagram, Facebook, and YouTube channels for Jawai Dam updates, Bera wildlife stories, and seasonal travel notes.
             </p>
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <a
@@ -379,6 +379,15 @@ export function ContactCorrectionPage({
                 className="inline-flex items-center gap-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
               >
                 <span>Facebook</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={SOCIAL_LINKS.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] px-3.5 py-2 text-xs font-medium text-[#1C3B2E] hover:border-[#1C3B2E] transition-colors"
+              >
+                <span>YouTube (@jawaiconnect)</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>

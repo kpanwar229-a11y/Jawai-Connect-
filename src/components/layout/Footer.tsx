@@ -90,6 +90,28 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                 </svg>
                 <span>Facebook</span>
               </a>
+              <a
+                href={SOCIAL_LINKS.youtube}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Subscribe to JAWAI CONNECT on YouTube"
+                className="jc-btn-hover inline-flex items-center gap-2 rounded-lg border border-[#2E3330] bg-[#242826] px-3.5 py-2 text-xs font-medium text-[#FDFCF9] hover:border-[#D6A461] hover:bg-[#2C312E] hover:text-[#D6A461]"
+              >
+                <svg
+                  className="w-4 h-4 shrink-0"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.9"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+                  <path d="m10 15 5-3-5-3v6Z" />
+                </svg>
+                <span>YouTube</span>
+              </a>
             </div>
           </div>
 
