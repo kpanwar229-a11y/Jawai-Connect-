@@ -448,7 +448,7 @@ export const COUNTRY_GUIDES: CountryGuideData[] = [
     eyebrow: 'Australian Traveler Edition · Prices in AUD (A$) & Seasonal Guide',
     heroSummary:
       'Plan an effortless Rajasthan wildlife escape from Sydney, Melbourne, Brisbane, or Perth—featuring direct and 1-stop flight paths into Udaipur & Jodhpur, Australian e-Visa essentials, realistic AUD (A$) luxury & boutique safari budgets, and summer-holiday timing.',
-    heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
+    heroImage: '/gallery-images/leopard-golden-boulder.jpg',
     heroCaption:
       'Jawai Dam shoreline and ancient granite leopard hills—an extraordinary offbeat highlight on any Australian holiday to India.',
     quickFacts: [

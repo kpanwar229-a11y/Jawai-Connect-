@@ -196,16 +196,43 @@
         0% { transform: translateX(-100%); }
         100% { transform: translateX(240%); }
       }
+      .jc-prerender {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 4rem;
+        font-family: Georgia, Cambria, "Times New Roman", serif;
+        color: #1A1D1B;
+        line-height: 1.7;
+      }
+      .jc-prerender header nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-bottom: 1.25rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #DDD6C9;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        font-size: 0.875rem;
+      }
+      .jc-prerender a { color: #1C3B2E; text-decoration: underline; }
+      .jc-prerender h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 1rem; color: #1C3B2E; }
+      .jc-prerender h2 { font-size: 1.35rem; margin: 2rem 0 0.75rem; color: #1A1D1B; }
+      .jc-prerender p, .jc-prerender li, .jc-prerender dd {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        color: #4C524E;
+      }
+      .jc-prerender dt { font-weight: 600; margin-top: 1rem; color: #1A1D1B; }
     </style>
   </head>
   <body class="bg-[#F7F4EE] text-[#1A1D1B] antialiased selection:bg-[#1C3B2E] selection:text-[#F7F4EE]">
     <div id="root">
+      <!-- PRERENDER_SHELL_START -->
       <div class="jc-boot" role="status" aria-label="Loading JAWAI CONNECT">
         <img src="/logo-64.png" alt="JAWAI CONNECT" width="56" height="56" class="jc-boot-logo" />
         <div class="jc-boot-title">JAWAI CONNECT</div>
         <div class="jc-boot-bar" aria-hidden="true"></div>
       </div>
-      <!-- PRERENDER_NOSCRIPT -->
+      <!-- PRERENDER_SHELL_END -->
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
