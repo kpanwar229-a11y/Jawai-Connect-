@@ -1,19 +1,37 @@
 import { Suspense, lazy, useCallback, useEffect, useState, type ComponentType } from 'react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
-import { JAWAI_DAM_CENTER } from './services/osm/overpass';
 import { JAWAI_VILLAGES } from './data/villages';
+
+const JAWAI_DAM_CENTER: SearchArea = {
+  label: 'Jawai Dam Region, Rajasthan',
+  lat: 25.0938,
+  lng: 73.1518,
+  zoom: 11,
+  radiusMeters: 25000,
+};
 import { Header } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
 import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { GoogleMapsProvider } from './context/GoogleMapsContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { OfflineIndicator } from './components/OfflineIndicator';
-import { FloatingHelpWidget } from './components/FloatingHelpWidget';
-import { NativeAdBanner } from './components/NativeAdBanner';
-import { AdsterraSocialBar } from './components/AdsterraSocialBar';
+
+const LazyFooter = lazy(() =>
+  import('./components/layout/Footer').then((m) => ({ default: m.Footer }))
+);
+const LazyOfflineIndicator = lazy(() =>
+  import('./components/OfflineIndicator').then((m) => ({ default: m.OfflineIndicator }))
+);
+const LazyFloatingHelpWidget = lazy(() =>
+  import('./components/FloatingHelpWidget').then((m) => ({ default: m.FloatingHelpWidget }))
+);
+const LazyNativeAdBanner = lazy(() =>
+  import('./components/NativeAdBanner').then((m) => ({ default: m.NativeAdBanner }))
+);
+const LazyAdsterraSocialBar = lazy(() =>
+  import('./components/AdsterraSocialBar').then((m) => ({ default: m.AdsterraSocialBar }))
+);
 
 function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>
@@ -484,17 +502,19 @@ function AppContent() {
           {renderPage()}
         </Suspense>
       </div>
-      {currentPath !== '/admin' && <NativeAdBanner />}
-      <AdsterraSocialBar disabled={currentPath === '/admin'} />
-      <Footer onNavigate={navigate} onExploreVillage={handleExploreVillage} />
-      <OfflineIndicator />
-      <FloatingHelpWidget
-        isOpen={helpOpen}
-        onOpen={() => setHelpOpen(true)}
-        onClose={() => setHelpOpen(false)}
-        currentPath={currentPath}
-        onNavigate={navigate}
-      />
+      <Suspense fallback={null}>
+        {currentPath !== '/admin' && <LazyNativeAdBanner />}
+        <LazyAdsterraSocialBar disabled={currentPath === '/admin'} />
+        <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
+        <LazyOfflineIndicator />
+        <LazyFloatingHelpWidget
+          isOpen={helpOpen}
+          onOpen={() => setHelpOpen(true)}
+          onClose={() => setHelpOpen(false)}
+          currentPath={currentPath}
+          onNavigate={navigate}
+        />
+      </Suspense>
     </div>
   );
 }

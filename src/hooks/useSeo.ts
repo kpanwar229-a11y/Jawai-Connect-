@@ -4,7 +4,7 @@ import {
   DEFAULT_OG_IMAGE_ALT,
   SITE_NAME,
   buildAbsoluteUrl,
-} from '../data/seoRoutes';
+} from '../data/siteConstants';
 
 export interface SeoConfig {
   title: string;

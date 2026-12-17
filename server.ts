@@ -888,7 +888,18 @@ STRICT RULES:
       ? fs.readFileSync(indexFile, 'utf-8')
       : null;
 
-    app.use(express.static(distDir, { index: false }));
+    app.use(
+      express.static(distDir, {
+        index: false,
+        setHeaders: (res, filePath) => {
+          if (/[/\\]assets[/\\]/.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+          } else if (/\.(jpg|jpeg|png|webp|ico|woff2?)$/i.test(filePath)) {
+            res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+          }
+        },
+      })
+    );
     app.get('*', (req, res) => {
       if (!cachedProdTemplate) {
         res.status(404).send('Build output not found.');

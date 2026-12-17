@@ -29,24 +29,27 @@ import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/
 import { EXPLORE_CATEGORIES } from '../data/categories';
 import {
   GENERIC_LANDSCAPE_IMAGES,
+  GUIDE_INDEX,
   RAJASTHAN_CIRCUIT_GUIDE_SLUGS,
-  TOURISM_GUIDES,
-} from '../data/guides';
+} from '../data/guideIndex';
 import { JAWAI_VILLAGES } from '../data/villages';
-import { getPublishedArticles } from '../data/articles';
-import { HOME_FAQS, getRouteSeoData } from '../data/seoRoutes';
+import { getPublishedArticleSummaries } from '../data/articleIndex';
+import { HOME_FAQS, getHomeSeoData } from '../data/homeSeo';
 import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
-import { searchLocationsNominatim } from '../services/osm/nominatim';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
-import { InquiryBox } from '../components/InquiryBox';
 import { PWAInstallButton } from '../components/PWAInstallButton';
-import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
 const LazyMapExplorer = lazy(() =>
   import('../components/map/MapExplorer').then((m) => ({ default: m.MapExplorer }))
+);
+const LazyInquiryBox = lazy(() =>
+  import('../components/InquiryBox').then((m) => ({ default: m.InquiryBox }))
+);
+const LazyAdsterraBannerSlot = lazy(() =>
+  import('../components/AdsterraBannerSlot').then((m) => ({ default: m.AdsterraBannerSlot }))
 );
 
 interface HomePageProps {
@@ -85,7 +88,7 @@ export function HomePage({
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
-  useSeo(getRouteSeoData('/', window.location.origin));
+  useSeo(getHomeSeoData(window.location.origin));
 
   useEffect(() => {
     if (triggerNearMeCounter > 0) {
@@ -184,6 +187,7 @@ export function HomePage({
     // Otherwise run live Nominatim search
     setHeroSearching(true);
     try {
+      const { searchLocationsNominatim } = await import('../services/osm/nominatim');
       const results = await searchLocationsNominatim(trimmed, { biasRajasthan: true });
       if (results.length > 0) {
         const best = results[0];
@@ -298,6 +302,8 @@ export function HomePage({
                   <img
                     src={GENERIC_LANDSCAPE_IMAGES.damHero}
                     alt="Generic sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan"
+                    width={1376}
+                    height={768}
                     fetchPriority="high"
                     decoding="async"
                     referrerPolicy="no-referrer"
@@ -450,7 +456,7 @@ export function HomePage({
       {/* 2B. INTERACTIVE JAWAI TOOLKIT (8 Free Tools + Offline PWA Install Banner) */}
       <section
         aria-labelledby="interactive-toolkit-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16 space-y-6"
+        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16 space-y-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -656,7 +662,7 @@ export function HomePage({
         id="live-map-preview"
         ref={mapSectionRef}
         aria-labelledby="live-map-preview-heading"
-        className="border-y border-[#DDD6C9] bg-[#EFEAE0]/50 py-14 lg:py-16"
+        className="jc-defer-section border-y border-[#DDD6C9] bg-[#EFEAE0]/50 py-14 lg:py-16"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
@@ -716,13 +722,15 @@ export function HomePage({
 
       {/* Clean Empty-Space Responsive Banner (320x50 mobile / 468x60 desktop) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
-        <AdsterraBannerSlot variant="responsive-leaderboard" />
+        <Suspense fallback={null}>
+          <LazyAdsterraBannerSlot variant="responsive-leaderboard" />
+        </Suspense>
       </div>
 
       {/* 4. EXPLORE JAWAI TOURISM GUIDE */}
       <section
         aria-labelledby="tourism-guide-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
+        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -750,7 +758,7 @@ export function HomePage({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Featured Lead Chapter */}
           {(() => {
-            const leadGuide = TOURISM_GUIDES[0];
+            const leadGuide = GUIDE_INDEX[0];
             return (
               <article className="group jc-card-hover lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
                 <LandscapeFigure
@@ -798,7 +806,7 @@ export function HomePage({
 
           {/* Remaining Core Jawai Chapters in Clean Editorial Index */}
           <div className="lg:col-span-7 divide-y divide-[#DDD6C9] rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
-            {TOURISM_GUIDES.slice(1)
+            {GUIDE_INDEX.slice(1)
               .filter(
                 (guide) =>
                   !(RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(guide.slug)
@@ -850,7 +858,7 @@ export function HomePage({
       {/* 4B. RAJASTHAN WILDLIFE & HERITAGE CIRCUIT GUIDES */}
       <section
         aria-labelledby="rajasthan-circuit-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
+        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DDD6C9] pb-5">
           <div className="max-w-3xl">
@@ -882,7 +890,7 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {TOURISM_GUIDES.filter((rawGuide) =>
+          {GUIDE_INDEX.filter((rawGuide) =>
             (RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
           ).map((guide) => (
             <article
@@ -911,7 +919,7 @@ export function HomePage({
 
               <div className="pt-3 border-t border-[#EFEAE0] flex items-center justify-between gap-3">
                 <span className="text-[11px] text-[#4C524E] truncate">
-                  {guide.practicalNotes?.[0]?.value}
+                  {guide.primaryNote}
                 </span>
                 <a
                   href={`/guide/${guide.slug}`}
@@ -933,7 +941,7 @@ export function HomePage({
       {/* 5. POPULAR AREAS & NEARBY VILLAGES */}
       <section
         aria-labelledby="popular-areas-heading"
-        className="border-y border-[#DDD6C9] bg-[#FDFCF9] py-14 lg:py-16"
+        className="jc-defer-section border-y border-[#DDD6C9] bg-[#FDFCF9] py-14 lg:py-16"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
@@ -994,7 +1002,7 @@ export function HomePage({
       {/* 5B. JAWAI PHOTO GALLERY PREVIEW */}
       <section
         aria-labelledby="jawai-gallery-preview-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 border-b border-[#DDD6C9]"
+        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 border-b border-[#DDD6C9]"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -1037,6 +1045,8 @@ export function HomePage({
                 <img
                   src={photo.src}
                   alt={photo.titleEn}
+                  width={960}
+                  height={720}
                   loading="lazy"
                   decoding="async"
                   className="jc-img-zoom w-full h-full object-cover"
@@ -1055,7 +1065,7 @@ export function HomePage({
       {/* 6. TRAVEL ARTICLES */}
       <section
         aria-labelledby="travel-articles-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
+        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16"
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
@@ -1081,9 +1091,7 @@ export function HomePage({
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {getPublishedArticles()
-            .slice(0, 4)
-            .map((article) => (
+          {getPublishedArticleSummaries().map((article) => (
               <article
                 key={article.slug}
                 className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
@@ -1163,13 +1171,15 @@ export function HomePage({
 
         {/* Clean Empty-Space Medium Rectangle Banner (300x250) */}
         <div className="mt-12">
-          <AdsterraBannerSlot variant="rect-300x250" />
+          <Suspense fallback={null}>
+            <LazyAdsterraBannerSlot variant="rect-300x250" />
+          </Suspense>
         </div>
 
         {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (Partner Showcase + Sample Preview) */}
         <section
           aria-labelledby="partner-showcase-heading"
-          className="mt-16 pt-12 border-t border-[#DDD6C9]"
+          className="jc-defer-section mt-16 pt-12 border-t border-[#DDD6C9]"
         >
           <div className="rounded-xl border border-[#1C3B2E]/25 bg-[#1C3B2E] text-[#FDFCF9] p-6 sm:p-8 lg:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -1250,6 +1260,8 @@ export function HomePage({
                     <img
                       src="/gallery-images/wilderness-tents-dusk.jpg"
                       alt="Sample preview of a featured Jawai camp listing"
+                      width={960}
+                      height={720}
                       loading="lazy"
                       decoding="async"
                       referrerPolicy="no-referrer"
@@ -1286,8 +1298,10 @@ export function HomePage({
         </section>
 
         {/* 8. VISITOR INQUIRY BOX */}
-        <div className="mt-16 pt-12 border-t border-[#DDD6C9]">
-          <InquiryBox id="home-inquiry" />
+        <div className="jc-defer-section mt-16 pt-12 border-t border-[#DDD6C9]">
+          <Suspense fallback={null}>
+            <LazyInquiryBox id="home-inquiry" />
+          </Suspense>
         </div>
 
         {/* Quiet Transparency & Correction Callout */}

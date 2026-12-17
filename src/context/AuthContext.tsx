@@ -3,17 +3,11 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from 'react';
-import {
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from 'firebase/auth';
-import { collection, getDocs, limit, query } from 'firebase/firestore';
-import { auth, db, googleProvider } from '../firebase';
+import type { User } from 'firebase/auth';
 
 interface AuthContextValue {
   user: User | null;
@@ -28,10 +22,31 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-async function resolveAdminStatus(user: User | null): Promise<boolean> {
+interface LoadedFirebaseModules {
+  firebase: typeof import('../firebase');
+  firebaseAuth: typeof import('firebase/auth');
+  firebaseFirestore: typeof import('firebase/firestore');
+}
+
+function shouldLoadAuthImmediately(): boolean {
+  if (typeof window === 'undefined') return false;
+  const p = window.location.pathname;
+  return (
+    p.startsWith('/admin') ||
+    p.startsWith('/reviews') ||
+    p.startsWith('/sightings') ||
+    p.startsWith('/drivers') ||
+    p.startsWith('/dam-status') ||
+    p.startsWith('/list-property')
+  );
+}
+
+async function resolveAdminStatus(
+  user: User | null,
+  mods: LoadedFirebaseModules
+): Promise<boolean> {
   if (!user || !user.emailVerified) return false;
 
-  // Ensure a fresh auth token is attached before probing Firestore admin capability
   try {
     await user.getIdToken();
   } catch {
@@ -40,7 +55,8 @@ async function resolveAdminStatus(user: User | null): Promise<boolean> {
 
   // Strictly probe server-enforced sole-admin list rule on /admins (never expose owner email in client JS)
   try {
-    await getDocs(query(collection(db, 'admins'), limit(1)));
+    const { collection, getDocs, limit, query } = mods.firebaseFirestore;
+    await getDocs(query(collection(mods.firebase.db, 'admins'), limit(1)));
     return true;
   } catch {
     return false;
@@ -84,36 +100,95 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAdmin, setIsAdmin] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
+  const modulesPromiseRef = useRef<Promise<LoadedFirebaseModules> | null>(null);
+
+  const loadModules = useCallback((): Promise<LoadedFirebaseModules> => {
+    if (!modulesPromiseRef.current) {
+      modulesPromiseRef.current = Promise.all([
+        import('../firebase'),
+        import('firebase/auth'),
+        import('firebase/firestore'),
+      ]).then(([firebase, firebaseAuth, firebaseFirestore]) => ({
+        firebase,
+        firebaseAuth,
+        firebaseFirestore,
+      }));
+    }
+    return modulesPromiseRef.current;
+  }, []);
 
   useEffect(() => {
     let active = true;
-    const unsubscribe = onAuthStateChanged(auth, async (nextUser) => {
-      if (!active) return;
-      setUser(nextUser);
-      const adminFlag = await resolveAdminStatus(nextUser);
-      if (!active) return;
-      setIsAdmin(adminFlag);
-      setAuthReady(true);
-    });
+    let unsubscribe: (() => void) | undefined;
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+
+    const initAuthListener = async () => {
+      try {
+        const mods = await loadModules();
+        if (!active) return;
+        unsubscribe = mods.firebaseAuth.onAuthStateChanged(
+          mods.firebase.auth,
+          async (nextUser) => {
+            if (!active) return;
+            setUser(nextUser);
+            const adminFlag = await resolveAdminStatus(nextUser, mods);
+            if (!active) return;
+            setIsAdmin(adminFlag);
+            setAuthReady(true);
+          }
+        );
+      } catch {
+        if (active) setAuthReady(true);
+      }
+    };
+
+    if (shouldLoadAuthImmediately()) {
+      void initAuthListener();
+    } else if (typeof window !== 'undefined') {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => {
+          void initAuthListener();
+        }, { timeout: 1600 });
+      } else {
+        timeoutId = window.setTimeout(() => {
+          void initAuthListener();
+        }, 1200);
+      }
+    }
+
     return () => {
       active = false;
-      unsubscribe();
+      if (unsubscribe) unsubscribe();
+      if (idleId !== undefined && typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
     };
-  }, []);
+  }, [loadModules]);
 
   const refreshAdminStatus = useCallback(async () => {
-    const current = auth.currentUser;
-    const adminFlag = await resolveAdminStatus(current);
+    const mods = await loadModules();
+    const current = mods.firebase.auth.currentUser;
+    const adminFlag = await resolveAdminStatus(current, mods);
     setIsAdmin(adminFlag);
-  }, []);
+  }, [loadModules]);
 
   const signInWithGoogle = useCallback(async () => {
     setAuthError(null);
     setAuthBusy(true);
     try {
-      const result = await signInWithPopup(auth, googleProvider);
-      const adminFlag = await resolveAdminStatus(result.user);
+      const mods = await loadModules();
+      const result = await mods.firebaseAuth.signInWithPopup(
+        mods.firebase.auth,
+        mods.firebase.googleProvider
+      );
+      setUser(result.user);
+      const adminFlag = await resolveAdminStatus(result.user, mods);
       setIsAdmin(adminFlag);
+      setAuthReady(true);
     } catch (error) {
       const friendly = formatFriendlyAuthError(error);
       if (friendly) {
@@ -122,20 +197,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } finally {
       setAuthBusy(false);
     }
-  }, []);
+  }, [loadModules]);
 
   const signOutUser = useCallback(async () => {
     setAuthError(null);
     setAuthBusy(true);
     try {
-      await signOut(auth);
+      const mods = await loadModules();
+      await mods.firebaseAuth.signOut(mods.firebase.auth);
+      setUser(null);
       setIsAdmin(false);
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : 'Sign-out failed.');
     } finally {
       setAuthBusy(false);
     }
-  }, []);
+  }, [loadModules]);
 
   return (
     <AuthContext.Provider

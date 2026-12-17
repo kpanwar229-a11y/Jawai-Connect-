@@ -29,6 +29,11 @@
   }
 }
 
+.jc-defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
 /* Custom Leaflet theme integration for JAWAI CONNECT */
 .leaflet-container {
   font-family: var(--font-sans);

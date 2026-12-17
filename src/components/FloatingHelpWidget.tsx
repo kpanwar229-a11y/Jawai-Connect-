@@ -1,7 +1,12 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Bot, Mail, Sparkles, X } from 'lucide-react';
-import { InquiryBox } from './InquiryBox';
-import { JawaiChatBot } from './JawaiChatBot';
+
+const LazyInquiryBox = lazy(() =>
+  import('./InquiryBox').then((m) => ({ default: m.InquiryBox }))
+);
+const LazyJawaiChatBot = lazy(() =>
+  import('./JawaiChatBot').then((m) => ({ default: m.JawaiChatBot }))
+);
 
 interface FloatingHelpWidgetProps {
   isOpen: boolean;
@@ -122,13 +127,21 @@ export function FloatingHelpWidget({
 
             {/* Tab Content */}
             <div className="flex-1 overflow-y-auto">
-              {activeTab === 'bot' ? (
-                <JawaiChatBot onNavigate={onNavigate} onCloseParent={onClose} />
-              ) : (
-                <div className="p-2 sm:p-4">
-                  <InquiryBox id="floating-help-inquiry" compact />
-                </div>
-              )}
+              <Suspense
+                fallback={
+                  <div className="p-8 text-center text-sm text-[#4C524E]">
+                    Loading assistant…
+                  </div>
+                }
+              >
+                {activeTab === 'bot' ? (
+                  <LazyJawaiChatBot onNavigate={onNavigate} onCloseParent={onClose} />
+                ) : (
+                  <div className="p-2 sm:p-4">
+                    <LazyInquiryBox id="floating-help-inquiry" compact />
+                  </div>
+                )}
+              </Suspense>
             </div>
           </div>
         </div>

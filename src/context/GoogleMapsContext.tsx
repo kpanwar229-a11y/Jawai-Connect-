@@ -1,23 +1,40 @@
 import {
+  Suspense,
   createContext,
+  lazy,
   useCallback,
   useContext,
   useEffect,
   useState,
   type ReactNode,
 } from 'react';
-import { APIProvider, useMapsLibrary } from '@vis.gl/react-google-maps';
-import {
-  getGoogleMapsApiKey,
-  isGoogleMapsApiKeyConfigured,
-  isGoogleQuotaExhausted,
-} from '../services/googlePlaces';
 import {
   getGoogleBillingDayKey,
   getGoogleBillingMonthKey,
   getGoogleGuardSnapshot,
+  isGoogleShutoffActive,
   syncServerGoogleQuotaState,
 } from '../services/googleQuotaGuard';
+
+function isGoogleMapsApiKeyConfigured(): boolean {
+  if (String(import.meta.env.VITE_DISABLE_GOOGLE_MAPS || '').trim().toLowerCase() === 'true') {
+    return false;
+  }
+  const key = (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+  return key.length > 10 && key !== 'GOOGLE_MAPS_API_KEY';
+}
+
+function getGoogleMapsApiKey(): string {
+  return (import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '').trim();
+}
+
+function isGoogleQuotaExhausted(): boolean {
+  return isGoogleShutoffActive();
+}
+
+const LazyGoogleMapsBridge = lazy(() =>
+  import('./GoogleMapsBridge').then((m) => ({ default: m.GoogleMapsBridge }))
+);
 
 interface GoogleMapsContextValue {
   isConfigured: boolean;
@@ -33,35 +50,25 @@ const GoogleMapsContext = createContext<GoogleMapsContextValue>({
   requestGoogleMapsLoad: () => {},
 });
 
-function PlacesLibraryBridge({
-  quotaExceeded,
-  requestGoogleMapsLoad,
-  children,
-}: {
-  quotaExceeded: boolean;
-  requestGoogleMapsLoad: () => void;
-  children: ReactNode;
-}) {
-  const placesLib = useMapsLibrary('places');
-  return (
-    <GoogleMapsContext.Provider
-      value={{
-        isConfigured: true,
-        placesLib: quotaExceeded ? null : placesLib,
-        quotaExceeded,
-        requestGoogleMapsLoad,
-      }}
-    >
-      {children}
-    </GoogleMapsContext.Provider>
-  );
-}
-
 export function GoogleMapsProvider({ children }: { children: ReactNode }) {
   const [quotaExceeded, setQuotaExceeded] = useState<boolean>(() => isGoogleQuotaExhausted());
+  const [loadRequested, setLoadRequested] = useState(false);
 
   useEffect(() => {
-    syncServerGoogleQuotaState();
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+
+    if (typeof window !== 'undefined') {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => {
+          void syncServerGoogleQuotaState();
+        }, { timeout: 1500 });
+      } else {
+        timeoutId = window.setTimeout(() => {
+          void syncServerGoogleQuotaState();
+        }, 900);
+      }
+    }
 
     const onQuotaExceeded = () => {
       setQuotaExceeded(isGoogleQuotaExhausted());
@@ -71,21 +78,27 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
         const stillExhausted = isGoogleQuotaExhausted();
         setQuotaExceeded(stillExhausted);
         if (!stillExhausted) {
-          syncServerGoogleQuotaState();
+          void syncServerGoogleQuotaState();
         }
       }
     };
     window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
     document.addEventListener('visibilitychange', onVisibilityChange);
     return () => {
+      if (idleId !== undefined && typeof window !== 'undefined' && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
       window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
   }, []);
 
   const requestGoogleMapsLoad = useCallback(() => {
-    // APIProvider is already mounted stably when configured & within free quota;
-    // actual billable map loads & Places calls remain gated by consumeGoogleQuota.
+    setLoadRequested(true);
+    void syncServerGoogleQuotaState();
   }, []);
 
   const configured = isGoogleMapsApiKeyConfigured();
@@ -132,40 +145,46 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
     </div>
   ) : null;
 
-  // ZERO-BILL SAFETY: Never mount <APIProvider> when no key is configured or quota shutoff is active.
-  // Loading the Maps JS bootstrap script itself incurs $0; billable Map instances & Places calls
-  // are strictly gated by googleQuotaGuard (30/day & 800/month Places, 320/day & 9,800/month Maps).
-  if (!configured || quotaExceeded) {
-    return (
-      <GoogleMapsContext.Provider
-        value={{
-          isConfigured: false,
-          placesLib: null,
-          quotaExceeded,
-          requestGoogleMapsLoad,
-        }}
-      >
-        {quotaBanner}
-        {children}
-      </GoogleMapsContext.Provider>
-    );
+  const fallbackProvider = (
+    <GoogleMapsContext.Provider
+      value={{
+        isConfigured: configured && !quotaExceeded,
+        placesLib: null,
+        quotaExceeded,
+        requestGoogleMapsLoad,
+      }}
+    >
+      {quotaBanner}
+      {children}
+    </GoogleMapsContext.Provider>
+  );
+
+  // ZERO-BILL & FAST-LOAD SAFETY: Only lazy-load @vis.gl/react-google-maps and Google Maps JS
+  // once a map/place detail component actively requests it, and never when quota is exhausted.
+  if (!configured || quotaExceeded || !loadRequested) {
+    return fallbackProvider;
   }
 
   return (
-    <APIProvider
-      apiKey={apiKey}
-      libraries={['places', 'marker']}
-      language="en"
-      region="IN"
-    >
-      {quotaBanner}
-      <PlacesLibraryBridge
+    <Suspense fallback={fallbackProvider}>
+      <LazyGoogleMapsBridge
+        apiKey={apiKey}
         quotaExceeded={quotaExceeded}
-        requestGoogleMapsLoad={requestGoogleMapsLoad}
-      >
-        {children}
-      </PlacesLibraryBridge>
-    </APIProvider>
+        renderProvider={(placesLib) => (
+          <GoogleMapsContext.Provider
+            value={{
+              isConfigured: true,
+              placesLib,
+              quotaExceeded,
+              requestGoogleMapsLoad,
+            }}
+          >
+            {quotaBanner}
+            {children}
+          </GoogleMapsContext.Provider>
+        )}
+      />
+    </Suspense>
   );
 }
 

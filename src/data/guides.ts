@@ -1,10 +1,10 @@
 import type { GuidePageData } from '../types/osm';
+import {
+  GENERIC_LANDSCAPE_IMAGES,
+  RAJASTHAN_CIRCUIT_GUIDE_SLUGS,
+} from './guideIndex.ts';
 
-export const GENERIC_LANDSCAPE_IMAGES = {
-  damHero: '/hero-jawai-dam.jpg',
-  graniteHills: '/src/assets/images/jawai_granite_hills_1796904786675.jpg',
-  countrysideDusk: '/src/assets/images/jawai_countryside_dusk_1796904786751.jpg',
-};
+export { GENERIC_LANDSCAPE_IMAGES, RAJASTHAN_CIRCUIT_GUIDE_SLUGS };
 
 export const TOURISM_GUIDES: GuidePageData[] = [
   {
@@ -1403,18 +1403,6 @@ export const TOURISM_GUIDES: GuidePageData[] = [
     ],
   },
 ];
-
-export const RAJASTHAN_CIRCUIT_GUIDE_SLUGS = [
-  'rajasthan-10-day-itinerary-jawai',
-  'udaipur-to-jawai-jodhpur-circuit',
-  'jaipur-ranthambore-jawai-wildlife-circuit',
-  'ranakpur-kumbhalgarh-jawai-heritage-route',
-  'jodhpur-jaisalmer-jawai-desert-safari',
-  'jawai-vs-ranthambore-bandhavgarh-kabini',
-  'india-2-week-itinerary-golden-triangle-jawai',
-  'solo-female-travel-rajasthan-jawai-safety',
-  'luxury-safari-camps-india-jawai-alternatives',
-] as const;
 
 export function getGuideBySlug(slug: string): GuidePageData | undefined {
   return TOURISM_GUIDES.find((g) => g.slug === slug);

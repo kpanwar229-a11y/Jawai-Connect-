@@ -1,5 +1,5 @@
 import type { ArticleData } from '../types/osm';
-import { GENERIC_LANDSCAPE_IMAGES } from './guides.ts';
+import { GENERIC_LANDSCAPE_IMAGES } from './guideIndex.ts';
 
 /**
  * Complete editorial library for JAWAI CONNECT:

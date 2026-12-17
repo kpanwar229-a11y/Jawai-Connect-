@@ -1,6 +1,6 @@
-import { TOURISM_GUIDES } from '../../data/guides';
+import { GUIDE_INDEX } from '../../data/guideIndex';
 import { JAWAI_VILLAGES } from '../../data/villages';
-import { JAWAI_HASHTAGS, SOCIAL_LINKS } from '../../data/seoRoutes';
+import { JAWAI_HASHTAGS, SOCIAL_LINKS } from '../../data/siteConstants';
 import type { VillageArea } from '../../types/osm';
 import { useLanguage } from '../../context/LanguageContext';
 import { PWAInstallButton } from '../PWAInstallButton';
@@ -99,7 +99,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               {t.footer.tourismGuide}
             </h2>
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
-              {TOURISM_GUIDES.map((guide) => (
+              {GUIDE_INDEX.map((guide) => (
                 <li key={guide.slug}>
                   <a
                     href={`/guide/${guide.slug}`}
