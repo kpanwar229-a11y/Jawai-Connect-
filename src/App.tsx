@@ -29,9 +29,6 @@ const LazyFloatingHelpWidget = lazy(() =>
 const LazyNativeAdBanner = lazy(() =>
   import('./components/NativeAdBanner').then((m) => ({ default: m.NativeAdBanner }))
 );
-const LazyAdsterraSocialBar = lazy(() =>
-  import('./components/AdsterraSocialBar').then((m) => ({ default: m.AdsterraSocialBar }))
-);
 
 function lazyWithRetry<T extends ComponentType<any>>(
   factory: () => Promise<{ default: T }>
@@ -504,7 +501,6 @@ function AppContent() {
       </div>
       <Suspense fallback={null}>
         {currentPath !== '/admin' && <LazyNativeAdBanner />}
-        <LazyAdsterraSocialBar disabled={currentPath === '/admin'} />
         <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
         <LazyOfflineIndicator />
         <LazyFloatingHelpWidget
