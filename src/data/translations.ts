@@ -35,8 +35,8 @@ export const TRANSLATIONS = {
       heroCaptionText: 'Billion-year-old granite hills, free-roaming leopards, and serene winter waters.',
     },
     categories: {
-      kicker: 'Automatic OpenStreetMap Search',
-      heading: 'Explore Categories',
+      kicker: 'Explore Stays & Safari Zones',
+      heading: 'Browse Jawai by Category',
       openFullMap: 'Open full interactive map',
       items: {
         hotels: {
@@ -66,14 +66,14 @@ export const TRANSLATIONS = {
       } as Record<Exclude<PlaceCategory, 'all'>, { shortLabel: string; description: string }>,
     },
     mapSection: {
-      kicker: 'Live Leaflet Map · Overpass & Nominatim API',
-      heading: 'Interactive Jawai Map',
+      kicker: 'Interactive Safari & Stay Finder · Rajasthan',
+      heading: 'Interactive Jawai Travel Map',
       subtitle:
-        'Pan across Jawai Dam and nearby villages, filter by category, or select any marker to inspect publicly listed OpenStreetMap fields.',
-      pageKicker: 'Live OpenStreetMap Directory · Jawai, Rajasthan',
+        'Explore Jawai Dam, Bera leopard hills, and nearby villages—filter luxury camps, boutique stays, dining, and safari landmarks with zero markups.',
+      pageKicker: 'Independent Jawai Travel Directory · Rajasthan, India',
       pageHeading: 'Explore Jawai on the Live Map',
       pageSubtitle:
-        'Search any village or town via Nominatim, pan the map, and browse publicly mapped stays, dining, safari areas, and landmarks via Overpass API.',
+        'Search any village or town around Jawai, pan the map, and browse verified public stays, dining, safari zones, and landmarks.',
     },
     mapExplorer: {
       searchPlaceholder: 'Search village or town (e.g., Bera, Sumerpur, Falna, Jawai Bandh)...',
@@ -84,7 +84,7 @@ export const TRANSLATIONS = {
       all: 'All',
       filterPlaceholder: 'Filter loaded results...',
       radiusSuffix: 'km radius',
-      searchingNearby: 'Searching OpenStreetMap nearby...',
+      searchingNearby: 'Finding nearby stays & landmarks...',
       placesShown: 'places shown',
       placeShown: 'place shown',
       checkingMore: 'Checking resorts & safari listings...',
@@ -94,7 +94,7 @@ export const TRANSLATIONS = {
       resultsTab: 'Results',
       searchThisArea: 'Search this map area',
       quickJump: 'Quick Jump — Jawai Villages & Towns',
-      nominatimResults: 'OpenStreetMap Nominatim Results',
+      nominatimResults: 'Matching Places & Villages',
       noMatchesTitle: 'No Matching OpenStreetMap Listings Found',
       noMatchesBody:
         'Public OpenStreetMap coverage in rural areas can be spread across neighboring villages. Try expanding the radius to 40 km or viewing all categories.',
@@ -106,7 +106,7 @@ export const TRANSLATIONS = {
       loadDemo: 'Load Labeled Demo Sample',
       attributionPrefix: 'Directory entries and map tiles are sourced live from',
       attributionSuffix:
-        'contributors (ODbL) via Overpass & Nominatim APIs. Public map data may be incomplete or outdated. JAWAI CONNECT is an informational directory only and does not process bookings, room rates, or availability.',
+        'contributors (ODbL). Public map data may vary seasonally. JAWAI CONNECT is an independent informational guide only and does not process bookings, quote rates, or charge commissions.',
     },
     placeCard: {
       away: 'km away',
@@ -175,7 +175,7 @@ export const TRANSLATIONS = {
       kicker: 'Pali District Settlements',
       heading: 'Popular Areas and Nearby Villages',
       subtitle:
-        'Select any village or town below to center the live map and query nearby OpenStreetMap listings.',
+        'Select any village or safari hub below to center the live map and discover nearby stays, camps, and landmarks.',
       exploreOnMap: 'Explore on Map',
     },
     articlesSection: {

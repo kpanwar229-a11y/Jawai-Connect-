@@ -14,7 +14,17 @@ Allow: /
 User-agent: Google-Favicon
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
 User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: GPTBot
 Allow: /
 Disallow: /api/
 Disallow: /admin
@@ -24,7 +34,27 @@ Allow: /
 Disallow: /api/
 Disallow: /admin
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
 User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /api/
+Disallow: /admin
+
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
 Disallow: /admin

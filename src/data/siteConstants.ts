@@ -161,6 +161,22 @@ export function buildOrganizationNode(origin: string) {
     description:
       'Independent international English travel guide and live safari map for overseas travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai, Rajasthan.',
     knowsLanguage: ['en', 'en-US', 'en-GB', 'en-CA', 'en-AU'],
+    knowsAbout: [
+      'Jawai Leopard Safari',
+      'Jawai Dam Rajasthan',
+      'Bera Leopard Hills',
+      'Rajasthan Wildlife Tourism',
+      'Luxury Tented Safari Camps India',
+      'Rabari Shepherd Coexistence',
+      'Udaipur to Jodhpur Road Trip',
+    ],
+    publishingPrinciples: `${origin}/about`,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'traveler support and listing corrections',
+      url: `${origin}/contact`,
+      availableLanguage: ['English'],
+    },
     areaServed: INTERNATIONAL_TARGET_COUNTRIES,
     audience: INTERNATIONAL_AUDIENCE_NODE,
     sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube],

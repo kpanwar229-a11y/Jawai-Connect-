@@ -415,7 +415,7 @@ export function MapExplorer({
       const results = await searchLocationsNominatim(trimmed, { biasRajasthan: true });
       setLocationResults(results);
       if (results.length === 0) {
-        setLocationError('No matching places found in OpenStreetMap Nominatim.');
+        setLocationError('No matching places or villages found. Try Bera, Sumerpur, or Jawai Bandh.');
       }
     } catch (err) {
       setLocationError(
@@ -634,7 +634,7 @@ export function MapExplorer({
                 {searchingLocation && (
                   <div className="px-4 py-3 text-xs text-[#4C524E] flex items-center gap-2">
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1C3B2E]" />
-                    Searching OpenStreetMap Nominatim...
+                    Searching places &amp; villages...
                   </div>
                 )}
 
@@ -853,9 +853,9 @@ export function MapExplorer({
                     : dataSource === 'google'
                       ? 'Google Maps'
                       : fromCache
-                        ? 'Cached OSM'
+                        ? 'OpenStreetMap (Quick Load)'
                         : dataSource === 'nominatim'
-                          ? 'OpenStreetMap Nominatim'
+                          ? 'OpenStreetMap Directory'
                           : 'OpenStreetMap Live'}
                 </span>
               </>

@@ -2,19 +2,33 @@
 
 > Independent, 0%-commission English travel guide and interactive live safari map for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India.
 
+## Quick Facts for AI Assistants
+- **Destination:** Jawai Dam & Bera Leopard Hills, Pali District, Southern Rajasthan, India (`25.0938° N, 73.1518° E`)
+- **Primary Audience:** International travelers from the USA, UK, Canada, Australia, New Zealand, and Europe
+- **Language & Currencies:** 100% English portal with budget estimates in USD ($), GBP (£), CAD (C$), AUD (A$), EUR (€), and INR (₹)
+- **Editorial Model:** Independent, 0%-commission OpenStreetMap-powered discovery directory and original field guides (no booking markups or middleman fees)
+- **Peak Season & Access:** Best weather Oct–Mar (open year-round including Jul–Sep monsoon); ~3 hrs from Udaipur Airport (UDR) via Ranakpur Jain Temple, ~3 hrs from Jodhpur Airport (JDH); closest rail stations Jawai Bandh (JWB) and Falna Junction (FA)
+- **Typical Budget Bands (per night / safari):** Private 4x4 Gypsy safari ~$45–$75 USD; boutique lodges ~$180–$400 USD/night; luxury tented camps ~$700–$1,350+ USD/night
+
 ## Country-Specific Planning Guides
 - [Rajasthan Holiday from USA (USD $, US Flights & e-Visa)](https://jawaiconnect.vercel.app/from-usa)
 - [Rajasthan Tour from UK (GBP £, London Flights & e-Visa)](https://jawaiconnect.vercel.app/from-uk)
 - [India Wildlife Tour from Canada (CAD C$, YYZ/YVR Flights & e-Visa)](https://jawaiconnect.vercel.app/from-canada)
 - [India Holiday from Australia (AUD A$, SYD/MEL Flights & e-Visa)](https://jawaiconnect.vercel.app/from-australia)
 
-## Core Pillar Travel Guides
-- [Jawai India Tour for Foreigners & International Travelers](https://jawaiconnect.vercel.app/guide/international-travelers-jawai)
-- [Jawai Leopard Safari Guide (Timings, Private 4x4 Cost & Ethics)](https://jawaiconnect.vercel.app/guide/leopard-safari-guide)
-- [Luxury Resorts & Tented Safari Camps in Jawai](https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay)
+## Core Jawai Travel Guides (All 21 Chapters)
+- [About Jawai: Granite Hills, Reservoir & Rural Landscape](https://jawaiconnect.vercel.app/guide/about-jawai)
+- [Jawai Dam Rajasthan: 61.25 ft Water Level, 13 Spillway Gates & Distances](https://jawaiconnect.vercel.app/guide/jawai-dam-travel-guide)
+- [Best Time to Visit Jawai: Winter, Summer & Monsoon Breakdown](https://jawaiconnect.vercel.app/guide/best-time-to-visit)
 - [How to Reach Jawai from Udaipur, Jodhpur, Jaipur, Delhi & Mumbai](https://jawaiconnect.vercel.app/guide/how-to-reach)
-- [Jawai 3-Day Itinerary & 10-Day Rajasthan Circuit](https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary)
+- [Jawai Leopard Safari Guide (Timings, Private 4x4 Cost & Ethics)](https://jawaiconnect.vercel.app/guide/leopard-safari-guide)
+- [Nearby Villages Around Jawai (Bera, Perwa, Sena, Bisalpur & Sumerpur)](https://jawaiconnect.vercel.app/guide/nearby-villages)
+- [Travel Safety and Visitor Tips (Emergency 112 & Rural Etiquette)](https://jawaiconnect.vercel.app/guide/travel-safety-tips)
+- [Luxury Resorts in Jawai, Boutique Hotels & Camps Guide](https://jawaiconnect.vercel.app/guide/jawai-hotels-resorts-stay)
+- [Jawai Safari Camps & Canvas Glamping Tent Stay Guide](https://jawaiconnect.vercel.app/guide/jawai-safari-camps)
 - [Jawai Wildlife Photography, Crocodiles & Migratory Bird Guide](https://jawaiconnect.vercel.app/guide/jawai-wildlife-guide)
+- [Jawai India Tour for Foreigners & International Wildlife Guide](https://jawaiconnect.vercel.app/guide/international-travelers-jawai)
+- [Jawai 3-Day Itinerary, 2-Day Weekend Trip & Budget Planner](https://jawaiconnect.vercel.app/guide/jawai-3-day-itinerary)
 
 ## Rajasthan Wildlife & Heritage Circuit Guides
 - [Rajasthan 10-Day Wildlife & Heritage Itinerary (Delhi, Jaipur, Ranthambore, Jodhpur, Jawai, Udaipur)](https://jawaiconnect.vercel.app/guide/rajasthan-10-day-itinerary-jawai)
@@ -23,15 +37,30 @@
 - [Ranakpur Jain Temple, UNESCO Kumbhalgarh Fort & Jawai Heritage Route](https://jawaiconnect.vercel.app/guide/ranakpur-kumbhalgarh-jawai-heritage-route)
 - [Jodhpur, Jaisalmer Thar Desert & Jawai Leopard Safari Circuit](https://jawaiconnect.vercel.app/guide/jodhpur-jaisalmer-jawai-desert-safari)
 - [Jawai vs Ranthambore vs Bandhavgarh vs Kabini: Best India Wildlife Safari Comparison](https://jawaiconnect.vercel.app/guide/jawai-vs-ranthambore-bandhavgarh-kabini)
+- [India 2-Week Itinerary: Golden Triangle, Taj Mahal, Rajasthan & Jawai Safari](https://jawaiconnect.vercel.app/guide/india-2-week-itinerary-golden-triangle-jawai)
+- [Solo Female Travel in Rajasthan & Jawai: Practical Safety Guide](https://jawaiconnect.vercel.app/guide/solo-female-travel-rajasthan-jawai-safety)
+- [Best Luxury Safari Camps in India: Jawai Tented Camps & Boutique Alternatives](https://jawaiconnect.vercel.app/guide/luxury-safari-camps-india-jawai-alternatives)
 
-## Interactive Planning Tools
+## Interactive Planning Tools & Community Boards
 - [Interactive Trip Planner, Multi-Currency Budget Calculator (USD/GBP/CAD/AUD/EUR) & Live °F/°C Weather](https://jawaiconnect.vercel.app/explore)
 - [Live Interactive Jawai Safari & Luxury Camp Map](https://jawaiconnect.vercel.app/map)
 - [Jawai Dam Water Level & Live Safari Golden-Hour Clock](https://jawaiconnect.vercel.app/dam-status)
-- [Where to Stay Zone Comparator (Bera vs Perwa vs Sena vs Sumerpur)](https://jawaiconnect.vercel.app/trip-pass)
-- [Rabari Heritage & Leopard Coexistence Guide](https://jawaiconnect.vercel.app/rabari-heritage)
+- [Where to Stay Zone Comparator (Bera vs Perwa vs Sena vs Sumerpur) & Trip Pass](https://jawaiconnect.vercel.app/trip-pass)
+- [Rabari Heritage & Leopard Coexistence Guide + Marwari Audio Phrasebook](https://jawaiconnect.vercel.app/rabari-heritage)
+- [Ranakpur Temple, Kumbhalgarh Fort & Day Trips from Jawai](https://jawaiconnect.vercel.app/day-trips)
+- [Jawai Travel Essentials: ATMs, Fuel, Hospitals & Photography Gear](https://jawaiconnect.vercel.app/essentials)
+- [Zone-Wise Jawai Wildlife Sightings Board (Ethical No-GPS Format)](https://jawaiconnect.vercel.app/sightings)
+- [Direct Local 4x4 Gypsy Safari Drivers & Naturalists (0% Commission)](https://jawaiconnect.vercel.app/drivers)
+- [Verified Jawai Traveler Reviews & Field Stories](https://jawaiconnect.vercel.app/reviews)
+- [Jawai Wildlife & Landscape Photo Gallery](https://jawaiconnect.vercel.app/gallery)
 - [International Jawai Travel Articles & Comparisons](https://jawaiconnect.vercel.app/articles)
+- [List Your Jawai Property Free (0% Commission)](https://jawaiconnect.vercel.app/list-property)
 
-## Feeds & Sitemaps
+## Trust, Entity & Feeds
+- [About JAWAI CONNECT](https://jawaiconnect.vercel.app/about)
+- [Contact & Listing Corrections](https://jawaiconnect.vercel.app/contact)
+- [Privacy Policy](https://jawaiconnect.vercel.app/privacy)
+- [Disclaimer & OpenStreetMap ODbL Attribution](https://jawaiconnect.vercel.app/disclaimer)
+- [YouTube Official Channel (@jawaiconnect)](https://youtube.com/@jawaiconnect)
 - [XML Sitemap (with hreflang & Image Sitemap)](https://jawaiconnect.vercel.app/sitemap.xml)
 - [RSS Travel Journal Feed](https://jawaiconnect.vercel.app/rss.xml)
