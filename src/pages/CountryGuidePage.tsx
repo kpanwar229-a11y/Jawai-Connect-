@@ -19,6 +19,8 @@ import { getRouteSeoData } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { PartnerEsimCard } from '../components/PartnerEsimCard';
+import { PartnerKlookCard } from '../components/PartnerKlookCard';
 import { useSeo } from '../hooks/useSeo';
 
 interface CountryGuidePageProps {
@@ -259,6 +261,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               ))}
             </ul>
           </div>
+          <PartnerEsimCard
+            contextLabel={`Before You Fly from ${guide.countryName} · India eSIM`}
+          />
         </section>
 
         {/* Section 4: Best Months for Travelers from This Country */}
@@ -325,6 +330,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               <span>Explore Live Jawai Safari Map</span>
             </a>
           </div>
+          <PartnerKlookCard
+            contextLabel={`Tours & Transfers for ${guide.countryName} Travelers`}
+          />
         </section>
 
         <AdsterraBannerSlot variant="rect-300x250" />

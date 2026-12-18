@@ -41,6 +41,11 @@ export const SOCIAL_LINKS = {
   youtube: 'https://youtube.com/@jawaiconnect',
 } as const;
 
+export const PARTNER_LINKS = {
+  airaloIndiaEsim: 'https://airalo.tpm.lv/TNTsO3lA',
+  klookTours: 'https://klook.tpm.lv/uYLZiAXv',
+} as const;
+
 export const JAWAI_CORE_KEYWORDS = [
   'Jawai Travel Guide',
   'Visit Jawai Rajasthan',

@@ -14,6 +14,7 @@ import {
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { OfflinePocketCardGenerator } from '../components/OfflinePocketCardGenerator';
+import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
@@ -132,6 +133,9 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
 
       {/* 0. 1-Tap No-Network Offline Jawai Pocket Card */}
       <OfflinePocketCardGenerator />
+
+      {/* 0b. International India eSIM Connectivity Recommendation */}
+      <PartnerEsimCard contextLabel="Mobile Data & Maps · International Travelers" />
 
       {/* 1. Emergency Helplines Grid */}
       <section aria-labelledby="emergency-heading" className="space-y-6">

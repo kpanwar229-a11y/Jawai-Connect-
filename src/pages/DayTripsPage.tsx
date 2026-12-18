@@ -11,6 +11,7 @@ import {
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
+import { PartnerKlookCard } from '../components/PartnerKlookCard';
 import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
@@ -300,6 +301,8 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
           ))}
         </div>
       </section>
+
+      <PartnerKlookCard contextLabel="Ranakpur · Kumbhalgarh · Udaipur & Jodhpur" />
 
       <SponsoredPartnerCard />
 
