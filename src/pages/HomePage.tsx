@@ -13,10 +13,12 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  Clock,
   CloudSun,
   Compass,
   Droplets,
   FileCheck2,
+  Globe,
   HelpCircle,
   LocateFixed,
   MapPin,
@@ -46,6 +48,7 @@ import { LandscapeFigure } from '../components/LandscapeFigure';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { COUNTRY_GUIDES, type CountryGuideSlug } from '../data/countryGuides';
 import { CountUpStat } from '../components/CountUpStat';
+import { LazyWalkingLeopard } from '../components/LazyWalkingLeopard';
 import { GraniteContourDivider } from '../components/GraniteContourDivider';
 import { SafariRouteMapAnimation } from '../components/SafariRouteMapAnimation';
 import { JawaiLightShiftWidget } from '../components/JawaiLightShiftWidget';
@@ -562,11 +565,32 @@ export function HomePage({
             {EDITORIAL_KEY_FACTS.map((fact) => (
               <div key={fact.label} className="space-y-1">
                 <dt className="sr-only">{fact.label}</dt>
-                <dd className="font-serif text-2xl sm:text-3xl font-medium text-[#1C3B2E] tabular-nums tracking-tight">
-                  {fact.countTarget !== undefined ? (
-                    <CountUpStat target={fact.countTarget} suffix={fact.countSuffix ?? ''} />
-                  ) : (
-                    fact.stat
+                <dd className="font-serif text-2xl sm:text-3xl font-medium text-[#1C3B2E] tabular-nums tracking-tight flex items-end gap-2">
+                  <span className="shrink-0">
+                    {fact.countTarget !== undefined ? (
+                      <CountUpStat target={fact.countTarget} suffix={fact.countSuffix ?? ''} />
+                    ) : (
+                      fact.stat
+                    )}
+                  </span>
+                  {fact.stat === '55+' && <LazyWalkingLeopard />}
+                  {fact.stat === '3 hrs' && (
+                    <Clock
+                      className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8A25A] mb-1 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {fact.stat === 'Oct–Mar' && (
+                    <CalendarDays
+                      className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8A25A] mb-1 shrink-0"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {fact.stat === 'Direct' && (
+                    <Compass
+                      className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8A25A] mb-1 shrink-0"
+                      aria-hidden="true"
+                    />
                   )}
                 </dd>
                 <p className="text-sm font-semibold text-[#1A1D1B]">{fact.label}</p>
@@ -614,8 +638,11 @@ export function HomePage({
                   className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
-                    <span className="font-mono text-xs font-semibold text-[#B8843B]">
-                      Step {item.step}
+                    <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#B8843B]">
+                      {item.step === '01' && <Building2 className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />}
+                      {item.step === '02' && <Binoculars className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />}
+                      {item.step === '03' && <CalendarDays className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />}
+                      <span>Step {item.step}</span>
                     </span>
                     <h2 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
                       {item.title}
@@ -643,8 +670,9 @@ export function HomePage({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="space-y-1">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
-                International Country Editions · Flights, Visas &amp; Local Currency
+              <p className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                <Globe className="w-3.5 h-3.5 text-[#C8A25A]" aria-hidden="true" />
+                <span>International Country Editions · Flights, Visas &amp; Local Currency</span>
               </p>
               <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
                 Tailored Jawai safari planning for overseas travelers

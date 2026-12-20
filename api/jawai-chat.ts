@@ -81,6 +81,10 @@ function checkIpRateLimit(ip: string): boolean {
     for (const [k, v] of ipRateMap.entries()) {
       if (now > v.resetAt) ipRateMap.delete(k);
     }
+    if (ipRateMap.size >= 500) {
+      const oldest = ipRateMap.keys().next().value;
+      if (oldest !== undefined) ipRateMap.delete(oldest);
+    }
   }
   const entry = ipRateMap.get(ip);
   if (!entry || now > entry.resetAt) {
@@ -155,8 +159,9 @@ export default async function handler(
   }
 
   const forwarded = req.headers?.['x-forwarded-for'];
+  const firstForwarded = Array.isArray(forwarded) ? forwarded[0] : forwarded;
   const clientIp =
-    (typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined) ||
+    (typeof firstForwarded === 'string' ? firstForwarded.split(',')[0]?.trim().slice(0, 64) : undefined) ||
     req.ip ||
     'unknown';
 

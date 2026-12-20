@@ -71,9 +71,13 @@ function syncQuotaPeriod(): QuotaState {
 
 function checkIpRateLimit(ip: string): boolean {
   const now = Date.now();
-  if (ipRateMap.size > 400) {
+  if (ipRateMap.size >= 400) {
     for (const [key, entry] of ipRateMap.entries()) {
       if (now > entry.resetAt) ipRateMap.delete(key);
+    }
+    if (ipRateMap.size >= 400) {
+      const oldest = ipRateMap.keys().next().value;
+      if (oldest !== undefined) ipRateMap.delete(oldest);
     }
   }
   const existing = ipRateMap.get(ip);
@@ -88,6 +92,43 @@ function checkIpRateLimit(ip: string): boolean {
 
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_BASE64_LENGTH = 3_500_000; // ~2.6 MB binary max
+
+function hasMatchingImageMagicBytes(base64Data: string, mimeType: string): boolean {
+  try {
+    const sample = Buffer.from(base64Data.replace(/\s+/g, '').slice(0, 24), 'base64');
+    if (mimeType === 'image/jpeg') {
+      return sample.length >= 3 && sample[0] === 0xff && sample[1] === 0xd8 && sample[2] === 0xff;
+    }
+    if (mimeType === 'image/png') {
+      return (
+        sample.length >= 8 &&
+        sample[0] === 0x89 &&
+        sample[1] === 0x50 &&
+        sample[2] === 0x4e &&
+        sample[3] === 0x47 &&
+        sample[4] === 0x0d &&
+        sample[5] === 0x0a &&
+        sample[6] === 0x1a &&
+        sample[7] === 0x0a
+      );
+    }
+    if (mimeType === 'image/webp') {
+      return (
+        sample.length >= 12 &&
+        sample.subarray(0, 4).toString('ascii') === 'RIFF' &&
+        sample.subarray(8, 12).toString('ascii') === 'WEBP'
+      );
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeOutputField(value: unknown, maxLen: number): string {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
 
 const IDENTIFY_SYSTEM_INSTRUCTION = `You are a wildlife naturalist specializing in Jawai Leopard Hills, Bera, Jawai Dam, and southern Rajasthan (Aravalli granite hills).
 Analyze the uploaded photograph carefully and return strictly structured JSON identifying the primary wild animal, bird, reptile, amphibian, plant, landscape feature, or animal track visible.
@@ -132,6 +173,8 @@ const RESPONSE_SCHEMA = {
 };
 
 export default async function handler(req: any, res: any) {
+  res.setHeader?.('Cache-Control', 'no-store');
+
   if (req.method === 'GET') {
     const state = syncQuotaPeriod();
     const apiKey = (process.env.GEMINI_API_KEY || '').trim();
@@ -155,8 +198,9 @@ export default async function handler(req: any, res: any) {
   }
 
   const forwarded = req.headers?.['x-forwarded-for'];
+  const firstForwarded = Array.isArray(forwarded) ? forwarded[0] : forwarded;
   const clientIp =
-    (typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined) ||
+    (typeof firstForwarded === 'string' ? firstForwarded.split(',')[0]?.trim().slice(0, 64) : undefined) ||
     req.ip ||
     'unknown';
 
@@ -210,8 +254,8 @@ export default async function handler(req: any, res: any) {
     return;
   }
 
-  if (!/^[A-Za-z0-9+/=\s]+$/.test(cleanedBase64)) {
-    res.status(400).json({ error: 'Invalid image data.' });
+  if (!/^[A-Za-z0-9+/=\s]+$/.test(cleanedBase64) || !hasMatchingImageMagicBytes(cleanedBase64, mimeType)) {
+    res.status(400).json({ error: 'Invalid image file content. Please upload a real JPG, PNG, or WebP photograph.' });
     return;
   }
 
@@ -269,9 +313,20 @@ export default async function handler(req: any, res: any) {
       return;
     }
 
-    const parsed = JSON.parse(jsonText);
+    const rawParsed = JSON.parse(jsonText) as Record<string, unknown>;
+    const sanitizedResult = {
+      speciesName: sanitizeOutputField(rawParsed.speciesName, 120) || 'Unclear',
+      scientificName: sanitizeOutputField(rawParsed.scientificName, 120),
+      category: sanitizeOutputField(rawParsed.category, 40) || 'Other',
+      confidence: sanitizeOutputField(rawParsed.confidence, 20) || 'low',
+      foundInJawai: sanitizeOutputField(rawParsed.foundInJawai, 60) || 'Unclear',
+      summary: sanitizeOutputField(rawParsed.summary, 600),
+      funFact: sanitizeOutputField(rawParsed.funFact, 320),
+      viewingTip: sanitizeOutputField(rawParsed.viewingTip, 320),
+      safetyNote: sanitizeOutputField(rawParsed.safetyNote, 280),
+    };
     res.status(200).json({
-      result: parsed,
+      result: sanitizedResult,
       dailyRemaining: Math.max(0, AI_ID_DAILY_CAP - state.dailyCount),
     });
   } catch (err) {

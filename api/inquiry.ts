@@ -85,8 +85,21 @@ function cleanMultiLine(raw: unknown, maxLen: number): string {
 function cleanOptionalUrl(raw: unknown, maxLen: number): string {
   const cleaned = cleanSingleLine(raw, maxLen);
   if (!cleaned) return '';
-  if (/^javascript:/i.test(cleaned) || /^data:/i.test(cleaned)) return '';
-  return cleaned;
+  const candidate = /^https?:\/\//i.test(cleaned)
+    ? cleaned
+    : /^www\./i.test(cleaned) || /^[a-z0-9.-]+\.[a-z]{2,}(\/|$)/i.test(cleaned)
+      ? `https://${cleaned}`
+      : '';
+  if (!candidate) return '';
+  try {
+    const parsed = new URL(candidate);
+    if ((parsed.protocol !== 'https:' && parsed.protocol !== 'http:') || parsed.username || parsed.password) {
+      return '';
+    }
+    return parsed.toString().slice(0, maxLen);
+  } catch {
+    return '';
+  }
 }
 
 function escapeHtml(value: string): string {

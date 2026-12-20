@@ -1,9 +1,11 @@
+import { BookOpen, Compass, Globe, MapPin } from 'lucide-react';
 import { GUIDE_INDEX } from '../../data/guideIndex';
 import { JAWAI_VILLAGES } from '../../data/villages';
 import { JAWAI_HASHTAGS, SOCIAL_LINKS } from '../../data/siteConstants';
 import type { VillageArea } from '../../types/osm';
 import { useLanguage } from '../../context/LanguageContext';
 import { PWAInstallButton } from '../PWAInstallButton';
+import { TopicIcon } from '../TopicIcon';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -117,8 +119,9 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
 
           {/* Tourism Guide (6 core links only; rest inside collapsible section below) */}
           <div className="lg:col-span-3 space-y-3">
-            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
-              {t.footer.tourismGuide}
+            <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              <BookOpen className="w-4 h-4 text-[#D6A461]" aria-hidden="true" />
+              <span>{t.footer.tourismGuide}</span>
             </h2>
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
               {[
@@ -133,9 +136,10 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                   <a
                     href={`/guide/${guide.slug}`}
                     onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
-                    className="jc-footer-link hover:underline"
+                    className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                   >
-                    {guide.label}
+                    <TopicIcon topic={guide.slug} className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                    <span>{guide.label}</span>
                   </a>
                 </li>
               ))}
@@ -207,8 +211,9 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
 
           {/* Popular Villages */}
           <div className="lg:col-span-3 space-y-3">
-            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
-              {t.footer.nearbyAreas}
+            <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              <MapPin className="w-4 h-4 text-[#D6A461]" aria-hidden="true" />
+              <span>{t.footer.nearbyAreas}</span>
             </h2>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm text-[#C7C2B8]">
               {JAWAI_VILLAGES.map((village) => (
@@ -219,9 +224,10 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                       e.preventDefault();
                       onExploreVillage(village);
                     }}
-                    className="jc-footer-link hover:underline text-left"
+                    className="jc-footer-link inline-flex items-center gap-1.5 hover:underline text-left"
                   >
-                    {village.name}
+                    <MapPin className="w-3 h-3 text-[#D6A461]/70 shrink-0" aria-hidden="true" />
+                    <span>{village.name}</span>
                   </a>
                 </li>
               ))}
@@ -230,71 +236,79 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
 
           {/* Directory Info & Legal */}
           <div className="lg:col-span-2 space-y-3">
-            <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
-              {t.footer.directory}
+            <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#FDFCF9] tracking-wide">
+              <Compass className="w-4 h-4 text-[#D6A461]" aria-hidden="true" />
+              <span>{t.footer.directory}</span>
             </h2>
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
               <li>
                 <a
                   href="/list-property"
                   onClick={(e) => handleLink(e, '/list-property')}
-                  className="jc-footer-link text-[#D6A461] font-medium hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 text-[#D6A461] font-medium hover:underline"
                 >
-                  {t.footer.listProperty}
+                  <TopicIcon topic="add-property" className="w-3.5 h-3.5 shrink-0" />
+                  <span>{t.footer.listProperty}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/explore"
                   onClick={(e) => handleLink(e, '/explore')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.tripPlanner}
+                  <TopicIcon topic="plan" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.tripPlanner}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/gallery"
                   onClick={(e) => handleLink(e, '/gallery')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.photoGallery}
+                  <TopicIcon topic="gallery" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.photoGallery}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/about"
                   onClick={(e) => handleLink(e, '/about')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.about}
+                  <TopicIcon topic="about" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.about}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/contact"
                   onClick={(e) => handleLink(e, '/contact')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.contactCorrections}
+                  <TopicIcon topic="contact" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.contactCorrections}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/privacy"
                   onClick={(e) => handleLink(e, '/privacy')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.privacy}
+                  <TopicIcon topic="privacy" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.privacy}</span>
                 </a>
               </li>
               <li>
                 <a
                   href="/disclaimer"
                   onClick={(e) => handleLink(e, '/disclaimer')}
-                  className="jc-footer-link hover:underline"
+                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
                 >
-                  {t.footer.disclaimer}
+                  <TopicIcon topic="disclaimer" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
+                  <span>{t.footer.disclaimer}</span>
                 </a>
               </li>
             </ul>
@@ -303,7 +317,10 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
 
         {/* International Country Editions Row */}
         <div className="mt-10 pt-6 border-t border-[#2E3330] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#C7C2B8]">
-          <span className="font-semibold text-[#FDFCF9]">International Editions:</span>
+          <span className="inline-flex items-center gap-1.5 font-semibold text-[#FDFCF9]">
+            <Globe className="w-3.5 h-3.5 text-[#D6A461]" aria-hidden="true" />
+            <span>International Editions:</span>
+          </span>
           {[
             { label: 'USA (USD)', path: '/from-usa' },
             { label: 'UK (GBP)', path: '/from-uk' },

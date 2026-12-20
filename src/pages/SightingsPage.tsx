@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
@@ -264,6 +265,7 @@ export function SightingsPage({ onNavigate }: SightingsPageProps) {
           <p className="text-base text-[#4C524E] leading-relaxed">
             Track admin-verified community sightings across Bera, Perwa, Sena, Kambeshwar, Devgiri, and Jawai Dam banks—strictly aggregated by broad zone and morning/evening session so granite dens stay undisturbed.
           </p>
+          <TopicMotionStrip variant="gypsy" label="Morning & Evening Safari Drives" compact className="max-w-xl" />
         </div>
 
         {/* Ethical Conservation Note */}

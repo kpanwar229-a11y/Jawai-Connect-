@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { RABARI_HERITAGE_FAQS, getRouteSeoData } from '../data/seoRoutes';
@@ -112,6 +113,7 @@ export function RabariHeritagePage({ onNavigate }: RabariHeritagePageProps) {
           <blockquote className="py-4 border-y border-[#DDD6C9] font-serif italic text-lg sm:text-xl text-[#1C3B2E]">
             “In Jawai, the leopard is neither intruder nor spectacle—it is a centuries-old neighbor of the granite hills.”
           </blockquote>
+          <TopicMotionStrip variant="camel" label="Rabari Pastoral Trail · Pali" compact />
         </div>
 
         <div className="lg:col-span-5 flex">

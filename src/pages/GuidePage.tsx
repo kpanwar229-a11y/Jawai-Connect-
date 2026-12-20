@@ -10,8 +10,33 @@ import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { GuidePhotoSlider } from '../components/GuidePhotoSlider';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip, type TopicMotionVariant } from '../components/TopicMotionStrip';
+import { TopicIcon } from '../components/TopicIcon';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+
+const GUIDE_MOTION_MAP: Record<string, { variant: TopicMotionVariant; label: string }> = {
+  'about-jawai': { variant: 'camel', label: 'Jawai Hills & Village Heritage' },
+  'jawai-dam-travel-guide': { variant: 'bird', label: 'Jawai Dam & Migratory Birds' },
+  'best-time-to-visit': { variant: 'bird', label: 'Winter Birding & Safari Season' },
+  'leopard-safari-guide': { variant: 'gypsy', label: '4×4 Open-Top Leopard Safari' },
+  'nearby-villages': { variant: 'camel', label: 'Bera · Perwa · Sena · Bijapur' },
+  'travel-safety-tips': { variant: 'car', label: 'Safe Daylight Transfers' },
+  'jawai-hotels-resorts-stay': { variant: 'gypsy', label: 'Camp-to-Hill Safari Access' },
+  'jawai-safari-camps': { variant: 'gypsy', label: 'Luxury Tented Safari Drives' },
+  'jawai-wildlife-guide': { variant: 'bird', label: 'Granite Hills & Wetland Wildlife' },
+  'international-travelers-jawai': { variant: 'airplane', label: 'International Flights to Rajasthan' },
+  'jawai-3-day-itinerary': { variant: 'gypsy', label: '3-Day Safari & Dam Circuit' },
+  'rajasthan-10-day-itinerary-jawai': { variant: 'airplane', label: 'DEL / BOM → UDR / JDH Loop' },
+  'udaipur-to-jawai-jodhpur-circuit': { variant: 'bus', label: 'Udaipur · Ranakpur · Jawai · Jodhpur' },
+  'jaipur-ranthambore-jawai-wildlife-circuit': { variant: 'gypsy', label: 'Wildlife Safari Circuit' },
+  'ranakpur-kumbhalgarh-jawai-heritage-route': { variant: 'bus', label: 'Marble Temple & Fort Road Route' },
+  'jodhpur-jaisalmer-jawai-desert-safari': { variant: 'bus', label: 'Desert & Granite Hills Route' },
+  'jawai-vs-ranthambore-bandhavgarh-kabini': { variant: 'gypsy', label: 'Private 4×4 Reserve Comparison' },
+  'india-2-week-itinerary-golden-triangle-jawai': { variant: 'airplane', label: 'Fly Golden Triangle → Jawai' },
+  'solo-female-travel-rajasthan-jawai-safety': { variant: 'car', label: 'Private Pre-Booked Transfers' },
+  'luxury-safari-camps-india-jawai-alternatives': { variant: 'gypsy', label: 'Private Tracker & Gypsy Drives' },
+};
 
 function slugifyHeading(heading: string): string {
   return heading
@@ -78,16 +103,22 @@ export function GuidePage({
                       onNavigate(`/guide/${item.slug}`);
                     }}
                     aria-current={active ? 'page' : undefined}
-                    className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+                    className={`flex items-start gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
                       active
                         ? 'bg-[#1C3B2E] text-[#FDFCF9] font-medium'
                         : 'text-[#4C524E] hover:bg-[#E8EFEA]/80 hover:text-[#1C3B2E]'
                     }`}
                   >
-                    <span className="tabular-nums opacity-75 mr-1.5">
-                      {String(idx + 1).padStart(2, '0')}.
+                    <TopicIcon
+                      topic={`${item.slug} ${item.title}`}
+                      className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#C8A25A]'}`}
+                    />
+                    <span className="leading-snug">
+                      <span className="tabular-nums opacity-70 mr-1 text-xs">
+                        {String(idx + 1).padStart(2, '0')}.
+                      </span>
+                      {item.title}
                     </span>
-                    {item.title}
                   </a>
                 );
               })}
@@ -128,7 +159,10 @@ export function GuidePage({
         <article className="lg:col-span-9 max-w-3xl">
           <div className="space-y-4 pb-6 border-b border-[#DDD6C9]">
             <div className="text-xs text-[#4C524E] flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="text-[#1C3B2E] font-medium">{guide.eyebrow}</span>
+              <span className="inline-flex items-center gap-1.5 text-[#1C3B2E] font-medium">
+                <TopicIcon topic={guide.slug} className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+                <span>{guide.eyebrow}</span>
+              </span>
               <span aria-hidden="true">·</span>
               <span>Chapter {chapterCurrent} of {chapterTotal}</span>
               <span aria-hidden="true">·</span>
@@ -184,6 +218,22 @@ export function GuidePage({
             className="mt-8"
           />
 
+          {/* Topic-matched subtle running micro-animation */}
+          {guide.slug === 'how-to-reach' ? (
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <TopicMotionStrip variant="airplane" label="By Air" compact />
+              <TopicMotionStrip variant="train" label="By Train" compact />
+              <TopicMotionStrip variant="bus" label="By Bus / Road" compact />
+            </div>
+          ) : GUIDE_MOTION_MAP[guide.slug] ? (
+            <TopicMotionStrip
+              variant={GUIDE_MOTION_MAP[guide.slug].variant}
+              label={GUIDE_MOTION_MAP[guide.slug].label}
+              compact
+              className="mt-6"
+            />
+          ) : null}
+
           {guide.practicalNotes && guide.practicalNotes.length > 0 && (
             <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5">
               {guide.practicalNotes.map((note) => (
@@ -200,8 +250,9 @@ export function GuidePage({
               const secId = slugifyHeading(section.heading);
               return (
                 <section key={section.heading} id={secId} className="scroll-mt-24 space-y-4">
-                  <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                    {section.heading}
+                  <h2 className="font-serif text-2xl font-medium text-[#1A1D1B] flex items-center gap-2.5">
+                    <TopicIcon topic={`${section.heading} ${guide.slug}`} className="w-5 h-5 text-[#C8A25A] shrink-0" />
+                    <span>{section.heading}</span>
                   </h2>
                   {section.paragraphs.map((paragraph, pIdx) => (
                     <p

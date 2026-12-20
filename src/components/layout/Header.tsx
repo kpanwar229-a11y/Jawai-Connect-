@@ -3,6 +3,8 @@ import { Menu, Search, ShieldCheck, X } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { PWAInstallButton } from '../PWAInstallButton';
+import { HeaderSafariGypsy } from './HeaderSafariGypsy';
+import { TopicIcon } from '../TopicIcon';
 
 interface HeaderProps {
   currentPath: string;
@@ -101,7 +103,7 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="group inline-flex items-center gap-2.5 font-serif text-lg sm:text-xl font-semibold tracking-tight text-[#1C3B2E] hover:text-[#274E3E] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
+          className="group inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:underline"
         >
           <img
             src="/logo-64.png"
@@ -110,8 +112,18 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
             height={30}
             className="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-[#1C3B2E]/20 group-hover:border-[#1C3B2E]/60 transition-colors shrink-0"
           />
-          <span>JAWAI CONNECT</span>
+          <span className="flex flex-col leading-none">
+            <span className="font-serif text-[17px] sm:text-xl font-semibold tracking-tight text-[#1C3B2E] group-hover:text-[#274E3E] transition-colors">
+              JAWAI CONNECT
+            </span>
+            <span className="mt-0.5 text-[9px] sm:text-[10px] font-medium tracking-[0.04em] text-[#4C524E]">
+              Wild Leopards · Camps · Guides
+            </span>
+          </span>
         </a>
+
+        {/* Running 4x4 Safari Gypsy track (ahead of JAWAI CONNECT, left of nav/search) */}
+        <HeaderSafariGypsy />
 
         {/* Zone 2: Clean single-line text links */}
         <nav
@@ -201,13 +213,17 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
                 href={link.path}
                 onClick={(e) => handleLinkClick(e, link.path)}
                 aria-current={active ? 'page' : undefined}
-                className={`block px-3.5 py-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2.5 px-3.5 py-3 rounded-lg text-sm font-medium transition-colors ${
                   active
                     ? 'bg-[#E8EFEA] text-[#1C3B2E]'
                     : 'text-[#1A1D1B] hover:bg-[#F7F4EE]'
                 }`}
               >
-                {link.label}
+                <TopicIcon
+                  topic={link.path === '/' ? 'about-jawai' : `${link.label} ${link.path}`}
+                  className={`w-4 h-4 shrink-0 ${active ? 'text-[#1C3B2E]' : 'text-[#C8A25A]'}`}
+                />
+                <span>{link.label}</span>
               </a>
             );
           })}
@@ -259,13 +275,17 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
                     href={extra.path}
                     onClick={(e) => handleLinkClick(e, extra.path)}
                     aria-current={active ? 'page' : undefined}
-                    className={`block px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                       active
                         ? 'bg-[#E8EFEA] text-[#1C3B2E]'
                         : 'text-[#4C524E] hover:bg-[#F7F4EE] hover:text-[#1A1D1B]'
                     }`}
                   >
-                    {extra.label}
+                    <TopicIcon
+                      topic={`${extra.label} ${extra.path}`}
+                      className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#1C3B2E]' : 'text-[#C8A25A]'}`}
+                    />
+                    <span>{extra.label}</span>
                   </a>
                 );
               })}

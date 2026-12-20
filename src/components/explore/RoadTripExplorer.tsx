@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Car, Clock, MapPin, Navigation, Route } from 'lucide-react';
 import { JAWAI_ROAD_TRIPS } from '../../data/exploreData';
+import { TopicMotionStrip } from '../TopicMotionStrip';
 
 interface RoadTripExplorerProps {
   onNavigate: (path: string) => void;
@@ -27,6 +28,8 @@ export function RoadTripExplorer({ onNavigate }: RoadTripExplorerProps) {
             Pick your starting city or railway hub to preview distances, highway corridors, and worthwhile stops on the way to Jawai.
           </p>
         </div>
+
+        <TopicMotionStrip variant="bus" label="Highway Bus & Road Corridor" compact />
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {JAWAI_ROAD_TRIPS.map((route) => {

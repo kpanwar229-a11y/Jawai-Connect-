@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Info, MapPin, Plane, Train } from 'lucide-react';
+import { TopicMotionStrip } from '../TopicMotionStrip';
 
 interface TrainCorridor {
   id: string;
@@ -189,6 +190,11 @@ export function TrainFinder({ onNavigate }: TrainFinderProps) {
           <h2 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B]">
             Reach Jawai by Air or Rail — Pick Your Gateway
           </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <TopicMotionStrip variant="airplane" label="By Flight (UDR / JDH)" compact />
+          <TopicMotionStrip variant="train" label="By Train (FA / JWB)" compact />
         </div>
 
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Starting city">

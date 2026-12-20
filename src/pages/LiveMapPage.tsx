@@ -7,6 +7,7 @@ import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { MAP_FAQS, getRouteSeoData } from '../data/seoRoutes';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 
 interface LiveMapPageProps {
   area: SearchArea;
@@ -106,6 +107,7 @@ export function LiveMapPage({
             <p className="text-xs text-[#4C524E] leading-relaxed">
               Compare Jawai Bandh (JWB), Mori Bera (MOI), and Falna Junction (FA) on our railway map with road times to Jawai Dam.
             </p>
+            <TopicMotionStrip variant="train" label="JWB · FA Rail" compact className="mt-2" />
           </div>
           <a
             href="/explore?tab=trains"

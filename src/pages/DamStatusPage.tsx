@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
@@ -263,6 +264,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
           <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
             Jawai Dam Water Level Gauge, Gate History &amp; Today’s Safari Clock
           </h1>
+          <TopicMotionStrip variant="bird" label="Jawai Dam & Migratory Bird Corridor" compact />
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
             Track Jawai Dam’s 61.25 ft reservoir gauge, 13 spillway gates, historical overflow years since 1957, plus today’s exact morning/evening safari windows, golden hour light, and moon phase.
           </p>

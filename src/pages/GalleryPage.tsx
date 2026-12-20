@@ -1,5 +1,17 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Camera, ChevronLeft, ChevronRight, Expand, MapPin, X } from 'lucide-react';
+import {
+  Binoculars,
+  Bird,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Droplets,
+  Expand,
+  Landmark,
+  MapPin,
+  Tent,
+  X,
+} from 'lucide-react';
 import {
   GALLERY_CATEGORIES,
   JAWAI_GALLERY_PHOTOS,
@@ -125,13 +137,19 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
               role="tab"
               aria-selected={active}
               onClick={() => handleCategoryChange(cat.id)}
-              className={`h-10 px-4 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 h-10 px-4 rounded-lg text-sm font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                 active
                   ? 'bg-[#1C3B2E] text-[#FDFCF9] transition-colors'
                   : 'jc-chip-hover border border-[#DDD6C9] bg-[#FDFCF9] text-[#4C524E]'
               }`}
             >
-              {cat.labelEn}{' '}
+              {cat.id === 'all' && <Camera className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              {cat.id === 'dam' && <Droplets className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              {cat.id === 'wildlife' && <Binoculars className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              {cat.id === 'birds' && <Bird className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              {cat.id === 'villages' && <Landmark className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              {cat.id === 'nights' && <Tent className={`w-3.5 h-3.5 shrink-0 ${active ? 'text-[#D6A461]' : 'text-[#1C3B2E]'}`} aria-hidden="true" />}
+              <span>{cat.labelEn}</span>
               <span className={active ? 'text-[#EFEAE0]/80' : 'text-[#4C524E]/75'}>
                 ({countForCategory(cat.id)})
               </span>

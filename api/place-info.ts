@@ -154,7 +154,7 @@ function sanitizeHttpUrl(raw: unknown): string | undefined {
       : trimmed;
   try {
     const parsed = new URL(withProto);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && !parsed.username && !parsed.password) {
       return parsed.toString();
     }
     return undefined;

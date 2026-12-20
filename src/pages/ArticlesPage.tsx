@@ -9,6 +9,7 @@ import { getRouteSeoData } from '../data/seoRoutes';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicIcon } from '../components/TopicIcon';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -116,7 +117,10 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
         <article>
           <header className="space-y-4 pb-6 border-b border-[#DDD6C9]">
             <div className="text-xs text-[#4C524E] flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              <span className="text-[#1C3B2E] font-medium">{article.topic}</span>
+              <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
+                <TopicIcon topic={article.topic} className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+                <span>{article.topic}</span>
+              </span>
               <span aria-hidden="true">·</span>
               <time dateTime={article.publishedAt}>
                 {formatEditorialDate(article.publishedAt)}
@@ -237,8 +241,9 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                   }}
                   className="group jc-card-hover rounded-lg border border-[#DDD6C9] bg-[#FAF7F2] hover:bg-[#FDFCF9] px-4 py-3 block"
                 >
-                  <p className="text-sm font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                    {hub.label}
+                  <p className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                    <TopicIcon topic={`${hub.path} ${hub.label}`} className="w-4 h-4 text-[#C8A25A] shrink-0" />
+                    <span>{hub.label}</span>
                   </p>
                   <p className="text-xs text-[#4C524E] mt-0.5">{hub.sub}</p>
                 </a>
@@ -262,11 +267,14 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                 }}
                 className="group jc-card-hover text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 block"
               >
-                <p className="text-xs text-[#4C524E]">
-                  {item.topic} ·{' '}
-                  <time dateTime={item.publishedAt}>
-                    {formatEditorialDate(item.publishedAt)}
-                  </time>
+                <p className="inline-flex items-center gap-1.5 text-xs text-[#4C524E]">
+                  <TopicIcon topic={item.topic} className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+                  <span>
+                    {item.topic} ·{' '}
+                    <time dateTime={item.publishedAt}>
+                      {formatEditorialDate(item.publishedAt)}
+                    </time>
+                  </span>
                 </p>
                 <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1">
                   {item.title}
@@ -354,13 +362,16 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                 />
               )}
               <div className="p-6 space-y-2.5">
-                <div className="text-xs text-[#4C524E]">
-                  <span className="text-[#1C3B2E] font-medium">{item.topic}</span>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
+                <div className="text-xs text-[#4C524E] flex flex-wrap items-center gap-x-1.5 gap-y-1">
+                  <span className="inline-flex items-center gap-1 text-[#1C3B2E] font-medium">
+                    <TopicIcon topic={item.topic} className="w-3.5 h-3.5 text-[#C8A25A] shrink-0" />
+                    <span>{item.topic}</span>
+                  </span>
+                  <span aria-hidden="true">·</span>
                   <time dateTime={item.publishedAt}>
                     {formatEditorialDate(item.publishedAt)}
                   </time>
-                  <span className="mx-1.5" aria-hidden="true">·</span>
+                  <span aria-hidden="true">·</span>
                   <span>{item.readingTime}</span>
                 </div>
                 <h2 className="font-serif text-2xl font-medium text-[#1A1D1B] leading-snug">

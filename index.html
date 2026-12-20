@@ -173,12 +173,48 @@
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
         text-align: center;
       }
-      .jc-boot-logo {
-        width: 56px;
-        height: 56px;
+      .jc-boot-flip-stage {
+        width: 74px;
+        height: 74px;
+        perspective: 600px;
+      }
+      .jc-boot-flip-card {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: jc-coin-flip 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
+      }
+      .jc-boot-face {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
         border-radius: 9999px;
-        border: 1px solid rgba(28, 59, 46, 0.2);
+        border: 2px solid #B8843B;
         object-fit: cover;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        box-shadow: 0 10px 24px -10px rgba(26, 29, 27, 0.42);
+      }
+      .jc-boot-front {
+        background-color: #1C3B2E;
+        transform: rotateY(0deg);
+      }
+      .jc-boot-back {
+        object-position: 76% 42%;
+        transform: rotateY(180deg);
+      }
+      @keyframes jc-coin-flip {
+        0%, 16% { transform: rotateY(0deg); }
+        34%, 64% { transform: rotateY(180deg); }
+        82%, 100% { transform: rotateY(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .jc-boot-flip-card, .jc-boot-bar::after {
+          animation: none !important;
+          transform: rotateY(0deg) !important;
+        }
       }
       .jc-boot-title {
         font-family: Georgia, Cambria, "Times New Roman", serif;
@@ -186,6 +222,13 @@
         font-weight: 600;
         letter-spacing: 0.02em;
         color: #1C3B2E;
+      }
+      .jc-boot-tagline {
+        margin-top: -8px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        color: #4C524E;
       }
       .jc-boot-bar {
         width: 120px;
@@ -240,8 +283,14 @@
     <div id="root">
       <!-- PRERENDER_SHELL_START -->
       <div class="jc-boot" role="status" aria-label="Loading JAWAI CONNECT">
-        <img src="/logo-64.png" alt="JAWAI CONNECT" width="56" height="56" class="jc-boot-logo" />
+        <div class="jc-boot-flip-stage">
+          <div class="jc-boot-flip-card">
+            <img src="/logo-64.png" alt="JAWAI CONNECT logo" width="74" height="74" class="jc-boot-face jc-boot-front" />
+            <img src="/gallery-images/leopard-sunrise-ridge.jpg" alt="Wild leopard on Jawai granite ridge at sunrise" width="74" height="74" class="jc-boot-face jc-boot-back" />
+          </div>
+        </div>
         <div class="jc-boot-title">JAWAI CONNECT</div>
+        <div class="jc-boot-tagline">Wild Leopards · Camps · Guides</div>
         <div class="jc-boot-bar" aria-hidden="true"></div>
       </div>
       <!-- PRERENDER_SHELL_END -->

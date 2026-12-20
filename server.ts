@@ -147,7 +147,7 @@ function sanitizeHttpUrl(raw: unknown): string | undefined {
       : trimmed;
   try {
     const parsed = new URL(withProto);
-    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+    if ((parsed.protocol === 'http:' || parsed.protocol === 'https:') && !parsed.username && !parsed.password) {
       return parsed.toString();
     }
     return undefined;
@@ -551,9 +551,15 @@ function resolveSiteOrigin(req: express.Request): string {
     }
   }
   const proto = req.protocol === 'https' ? 'https' : 'http';
-  const rawHost = req.get('host') || `localhost:${PORT}`;
-  const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '');
-  return `${proto}://${safeHost}`;
+  const rawHost = (req.get('host') || '').trim().toLowerCase();
+  const isSafeLocalOrKnownHost =
+    /^(localhost|127\.0\.0\.1)(:\d{2,5})?$/.test(rawHost) ||
+    rawHost === 'jawaiconnect.vercel.app' ||
+    /^[a-z0-9-]+\.jawaiconnect\.vercel\.app$/.test(rawHost);
+  if (isSafeLocalOrKnownHost) {
+    return `${proto}://${rawHost}`;
+  }
+  return IS_PROD ? 'https://jawaiconnect.vercel.app' : `http://localhost:${PORT}`;
 }
 
 function getGoogleVerificationToken(): string | undefined {
@@ -582,9 +588,23 @@ function injectSeoIntoHtml(
 async function createServer() {
   const app = express();
   const httpServer = http.createServer(app);
+  app.disable('x-powered-by');
   app.set('trust proxy', 1);
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-DNS-Prefetch-Control', 'off');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    res.setHeader(
+      'Permissions-Policy',
+      'camera=(self), microphone=(), geolocation=(self), payment=(), usb=()'
+    );
+    if (IS_PROD) {
+      res.setHeader(
+        'Strict-Transport-Security',
+        'max-age=63072000; includeSubDomains; preload'
+      );
+    }
     next();
   });
   // Dedicated 4mb body limit solely for wildlife photo identification
@@ -737,6 +757,7 @@ async function createServer() {
   });
 
   app.post('/api/place-info', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
     const clientIp = req.ip || 'unknown';
     if (!checkRateLimit(clientIp)) {
       res.status(429).json({
@@ -1011,6 +1032,23 @@ STRICT RULES:
       }
     });
   }
+
+  app.use((err: Error & { status?: number; type?: string }, req: express.Request, res: express.Response, next: express.NextFunction) => {
+    if (req.path.startsWith('/api/')) {
+      const status = err.type === 'entity.parse.failed' ? 400 : err.type === 'entity.too.large' ? 413 : 500;
+      const message =
+        status === 400
+          ? 'Invalid JSON payload.'
+          : status === 413
+            ? 'Request payload is too large.'
+            : 'Internal server error.';
+      if (!res.headersSent) {
+        res.status(status).json({ error: message });
+      }
+      return;
+    }
+    next(err);
+  });
 
   httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`JAWAI CONNECT server running on http://0.0.0.0:${PORT}`);

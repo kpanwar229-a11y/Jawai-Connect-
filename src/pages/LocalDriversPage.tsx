@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
 import { useSeo } from '../hooks/useSeo';
@@ -287,6 +288,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
           <p className="text-base text-[#4C524E] leading-relaxed">
             Connect directly with local 4x4 Gypsy drivers, Thar safari operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, Bijapur, Nana, and Falna station. Confirm timings and fair rates directly.
           </p>
+          <TopicMotionStrip variant="gypsy" label="Verified Local 4×4 Safari Fleet" compact className="max-w-xl" />
         </div>
 
         <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/60 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#4C524E]">

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { SponsoredPartnerCard } from '../components/SponsoredPartnerCard';
 import { PartnerKlookCard } from '../components/PartnerKlookCard';
 import { SeoFaqSection } from '../components/SeoFaqSection';
@@ -87,6 +88,7 @@ export function DayTripsPage({ onNavigate, onOpenMapFocus }: DayTripsPageProps) 
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
             Pair your Jawai leopard safaris with Rajasthan’s finest marble temples, hill forts, and Aravalli mountain shrines—complete with road distances from Jawai Dam, visiting hours, and ready 1-day loops.
           </p>
+          <TopicMotionStrip variant="bus" label="Day-Trip Coach & Temple Circuit" compact className="max-w-xl" />
         </div>
 
         <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end gap-3">

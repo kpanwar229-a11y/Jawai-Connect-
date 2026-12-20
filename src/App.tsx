@@ -536,13 +536,36 @@ function AppContent() {
         <Suspense
           fallback={
             <div
-              className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 flex flex-col items-center justify-start gap-4 text-center bg-[#F7F4EE]"
+              className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 flex flex-col items-center justify-center gap-3.5 text-center bg-[#F7F4EE]"
               aria-live="polite"
             >
-              <div className="w-28 h-1 rounded-full bg-[#DDD6C9] overflow-hidden relative">
+              <div className="jc-boot-flip-stage">
+                <div className="jc-boot-flip-card">
+                  <img
+                    src="/logo-64.png"
+                    alt="JAWAI CONNECT logo"
+                    width={74}
+                    height={74}
+                    className="jc-boot-face jc-boot-front"
+                  />
+                  <img
+                    src="/gallery-images/leopard-sunrise-ridge.jpg"
+                    alt="Wild leopard on Jawai granite ridge"
+                    width={74}
+                    height={74}
+                    className="jc-boot-face jc-boot-back"
+                  />
+                </div>
+              </div>
+              <p className="font-serif text-lg font-semibold tracking-tight text-[#1C3B2E]">
+                JAWAI CONNECT
+              </p>
+              <p className="text-xs font-medium tracking-wide text-[#4C524E] -mt-2">
+                Wild Leopards · Camps · Guides
+              </p>
+              <div className="w-28 h-1 rounded-full bg-[#DDD6C9] overflow-hidden relative mt-1">
                 <div className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-[#1C3B2E] animate-pulse" />
               </div>
-              <p className="text-sm text-[#4C524E]">Loading page…</p>
             </div>
           }
         >

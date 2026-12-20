@@ -14,6 +14,7 @@ import { ExternalLink, Globe, MapPin, Phone, Clock } from 'lucide-react';
 import type { OsmPlace, SearchArea } from '../../types/osm';
 import { CATEGORY_MAP } from '../../data/categories';
 import { useLanguage } from '../../context/LanguageContext';
+import { getSafeExternalUrl, getSafeTelHref } from '../../utils/safeUrl';
 
 interface JawaiLeafletMapProps {
   centerArea: SearchArea;
@@ -274,11 +275,11 @@ function PlaceMarkerItem({
               <p className="leading-snug text-[#1A1D1B]">{place.address}</p>
             )}
 
-            {place.phone && (
+            {place.phone && getSafeTelHref(place.phone) && (
               <div className="flex items-center gap-1.5">
                 <Phone className="w-3.5 h-3.5 shrink-0 text-[#1C3B2E]" aria-hidden="true" />
                 <a
-                  href={`tel:${place.phone.replace(/\s+/g, '')}`}
+                  href={getSafeTelHref(place.phone)}
                   className="text-[#1C3B2E] hover:underline font-medium"
                 >
                   {place.phone}
@@ -286,11 +287,11 @@ function PlaceMarkerItem({
               </div>
             )}
 
-            {place.website && (
+            {place.website && getSafeExternalUrl(place.website) && (
               <div className="flex items-center gap-1.5">
                 <Globe className="w-3.5 h-3.5 shrink-0 text-[#1C3B2E]" aria-hidden="true" />
                 <a
-                  href={place.website}
+                  href={getSafeExternalUrl(place.website)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[#1C3B2E] hover:underline truncate max-w-[200px]"

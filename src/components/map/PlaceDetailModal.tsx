@@ -28,6 +28,12 @@ import { fetchGooglePlaceDetails } from '../../services/googlePlaces';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
 import { useGoogleMaps } from '../../context/GoogleMapsContext';
+import {
+  getSafeExternalUrl,
+  getSafeMailtoHref,
+  getSafePreviewIframeUrl,
+  getSafeTelHref,
+} from '../../utils/safeUrl';
 
 interface PlaceDetailModalProps {
   place: OsmPlace | null;
@@ -201,13 +207,16 @@ export function PlaceDetailModal({
   if (!place) return null;
 
   const categoryMeta = CATEGORY_MAP[place.primaryCategory];
-  const resolvedWebsite =
-    googleDetails?.websiteUri || place.website || richInfo?.officialWebsite;
+  const resolvedWebsite = getSafeExternalUrl(
+    googleDetails?.websiteUri || place.website || richInfo?.officialWebsite
+  );
+  const previewIframeUrl = getSafePreviewIframeUrl(resolvedWebsite);
   const resolvedPhone =
     googleDetails?.nationalPhoneNumber ||
     googleDetails?.internationalPhoneNumber ||
     place.phone ||
     richInfo?.publicPhone;
+  const resolvedTelHref = getSafeTelHref(resolvedPhone);
   const resolvedAddress =
     googleDetails?.formattedAddress || place.address || richInfo?.publicAddress;
   const resolvedWeekdayHours =
@@ -215,13 +224,16 @@ export function PlaceDetailModal({
   const resolvedTimings =
     place.openingHours || richInfo?.timings || richInfo?.osmExtra?.openingHours;
   const resolvedEmail = place.email || richInfo?.osmExtra?.email;
+  const resolvedMailtoHref = getSafeMailtoHref(resolvedEmail);
   const resolvedOperator = place.operator || richInfo?.osmExtra?.operator;
   const resolvedCuisine = place.cuisine || richInfo?.osmExtra?.cuisine;
   const resolvedRating = googleDetails?.rating ?? place.rating;
   const resolvedReviewCount = googleDetails?.userRatingCount ?? place.userRatingCount;
   const resolvedBusinessStatus = googleDetails?.businessStatus ?? place.businessStatus;
   const resolvedEditorial = googleDetails?.editorialSummary || place.editorialSummary;
-  const resolvedGoogleMapsUrl = googleDetails?.googleMapsUri || place.googleMapsUri;
+  const resolvedGoogleMapsUrl = getSafeExternalUrl(
+    googleDetails?.googleMapsUri || place.googleMapsUri
+  );
 
   const whatsappUrl = buildIndianWhatsAppUrl(resolvedPhone, place.name);
   const directionsUrl = resolvedGoogleMapsUrl
@@ -415,14 +427,31 @@ export function PlaceDetailModal({
                     <p className="text-xs mt-1 max-w-md">{t.placeModal.iframeNotice}</p>
                   </div>
                 )}
-                <iframe
-                  src={resolvedWebsite}
-                  title={`${place.name} official website`}
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                  referrerPolicy="no-referrer"
-                  onLoad={() => setIframeLoaded(true)}
-                  className="relative z-10 w-full h-full border-0 bg-white"
-                />
+                {previewIframeUrl ? (
+                  <iframe
+                    src={previewIframeUrl}
+                    title={`${place.name} official website`}
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                    referrerPolicy="no-referrer"
+                    onLoad={() => setIframeLoaded(true)}
+                    className="relative z-10 w-full h-full border-0 bg-white"
+                  />
+                ) : (
+                  <div className="relative z-10 w-full h-full flex flex-col items-center justify-center p-6 text-center text-sm text-[#4C524E] bg-[#FDFCF9]">
+                    <p className="font-medium text-[#1A1D1B]">
+                      Direct preview is unavailable for this link.
+                    </p>
+                    <a
+                      href={resolvedWebsite}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 px-4 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5"
+                    >
+                      <span>{t.placeModal.openWebsiteDirectly}</span>
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           ) : (
@@ -436,9 +465,9 @@ export function PlaceDetailModal({
               {/* Quick Direct Actions Right on Site */}
               {!place.isDemo && (
                 <div className="flex flex-wrap items-center gap-2">
-                  {resolvedPhone && (
+                  {resolvedPhone && resolvedTelHref && (
                     <a
-                      href={`tel:${resolvedPhone.replace(/\s+/g, '')}`}
+                      href={resolvedTelHref}
                       className="px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
                     >
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -821,12 +850,12 @@ export function PlaceDetailModal({
                     </div>
                   )}
 
-                  {resolvedPhone && (
+                  {resolvedPhone && resolvedTelHref && (
                     <div>
                       <dt className="text-xs font-medium text-[#4C524E]">{t.placeModal.phone}</dt>
                       <dd className="mt-0.5">
                         <a
-                          href={`tel:${resolvedPhone.replace(/\s+/g, '')}`}
+                          href={resolvedTelHref}
                           className="inline-flex items-center gap-1.5 text-[#1C3B2E] font-medium hover:underline tabular-nums"
                         >
                           <Phone className="w-3.5 h-3.5" aria-hidden="true" />
@@ -836,12 +865,12 @@ export function PlaceDetailModal({
                     </div>
                   )}
 
-                  {resolvedEmail && (
+                  {resolvedEmail && resolvedMailtoHref && (
                     <div>
                       <dt className="text-xs font-medium text-[#4C524E]">{t.placeModal.email}</dt>
                       <dd className="mt-0.5">
                         <a
-                          href={`mailto:${resolvedEmail}`}
+                          href={resolvedMailtoHref}
                           className="inline-flex items-center gap-1.5 text-[#1C3B2E] font-medium hover:underline break-all"
                         >
                           <Mail className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -1006,19 +1035,23 @@ export function PlaceDetailModal({
                         </a>
                       </li>
                     )}
-                    {richInfo?.sources.map((src) => (
-                      <li key={src.url}>
-                        <a
-                          href={src.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-[#1C3B2E] hover:underline"
-                        >
-                          <span className="truncate max-w-[240px]">{src.title}</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        </a>
-                      </li>
-                    ))}
+                    {richInfo?.sources.map((src) => {
+                      const safeSrcUrl = getSafeExternalUrl(src.url);
+                      if (!safeSrcUrl) return null;
+                      return (
+                        <li key={safeSrcUrl}>
+                          <a
+                            href={safeSrcUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-[#1C3B2E] hover:underline"
+                          >
+                            <span className="truncate max-w-[240px]">{src.title}</span>
+                            <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
+                          </a>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </section>
               )}

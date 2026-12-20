@@ -1,28 +1,49 @@
+import { timingSafeEqual } from 'node:crypto';
+
 interface MinimalRequest {
+  method?: string;
   headers?: Record<string, string | string[] | undefined>;
 }
 
 interface MinimalResponse {
   status: (code: number) => MinimalResponse;
+  setHeader?: (name: string, value: string) => void;
   json: (body: unknown) => void;
+}
+
+function tokensMatch(expected: string, provided: string): boolean {
+  const expectedBuf = Buffer.from(`Bearer ${expected}`, 'utf8');
+  const providedBuf = Buffer.from(provided, 'utf8');
+  if (expectedBuf.length !== providedBuf.length) {
+    return false;
+  }
+  return timingSafeEqual(expectedBuf, providedBuf);
 }
 
 /**
  * Vercel Weekly Cron Endpoint (Runs every Monday at 03:00 UTC / 08:30 AM IST).
- * Zero external imports so it executes reliably in Vercel Node.js ESM runtime.
- * When VERCEL_DEPLOY_HOOK_URL is configured in Vercel project settings,
- * this automatically triggers a fresh static SEO rebuild so the newly unlocked
- * weekly Jawai article gets pre-rendered HTML, sitemap.xml, and rss.xml updates.
+ * Requires CRON_SECRET to be configured in Vercel environment variables so
+ * unauthenticated callers cannot trigger deploy hooks or IndexNow pings.
  */
 export default async function handler(req: MinimalRequest, res: MinimalResponse) {
+  res.setHeader?.('Cache-Control', 'no-store');
+
+  if (req.method && req.method !== 'GET' && req.method !== 'POST') {
+    res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+
   const cronSecret = process.env.CRON_SECRET?.trim();
-  if (cronSecret) {
-    const authHeader = req.headers?.authorization;
-    const token = Array.isArray(authHeader) ? authHeader[0] : authHeader;
-    if (token !== `Bearer ${cronSecret}`) {
-      res.status(401).json({ error: 'Unauthorized' });
-      return;
-    }
+  if (!cronSecret) {
+    res.status(503).json({ error: 'Cron endpoint is not configured.' });
+    return;
+  }
+
+  const authHeader = req.headers?.authorization;
+  const token = Array.isArray(authHeader) ? authHeader[0] : authHeader;
+  if (!token || !tokensMatch(cronSecret, token)) {
+    res.status(401).json({ error: 'Unauthorized' });
+    return;
   }
 
   const now = new Date();

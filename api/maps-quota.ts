@@ -117,8 +117,93 @@ function serializeState(state: SharedQuotaState) {
   };
 }
 
+const ALLOWED_TRIP_REASONS = new Set<string>([
+  'api_quota',
+  'daily_cap',
+  'monthly_cap',
+  'billing_error',
+  'over_query_limit',
+  'auth_failure',
+]);
+const QUOTA_RATE_WINDOW_MS = 60 * 1000;
+const QUOTA_MAX_POST_PER_MIN = 30;
+const QUOTA_MAX_TRIP_PER_HOUR = 3;
+const QUOTA_TRIP_WINDOW_MS = 60 * 60 * 1000;
+const quotaIpMap = new Map<string, { count: number; resetAt: number }>();
+const tripIpMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkBoundedRate(
+  store: Map<string, { count: number; resetAt: number }>,
+  ip: string,
+  windowMs: number,
+  maxCount: number
+): boolean {
+  const now = Date.now();
+  if (store.size >= 500) {
+    for (const [k, v] of store.entries()) {
+      if (now > v.resetAt) store.delete(k);
+    }
+    if (store.size >= 500) {
+      const oldest = store.keys().next().value;
+      if (oldest !== undefined) store.delete(oldest);
+    }
+  }
+  const entry = store.get(ip);
+  if (!entry || now > entry.resetAt) {
+    store.set(ip, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (entry.count >= maxCount) return false;
+  entry.count += 1;
+  return true;
+}
+
+function resolveQuotaClientIp(req: {
+  ip?: string;
+  headers?: Record<string, string | string[] | undefined>;
+  socket?: { remoteAddress?: string };
+}): string {
+  const fwd = req.headers?.['x-forwarded-for'];
+  const first = Array.isArray(fwd) ? fwd[0] : fwd;
+  if (first) {
+    return first.split(',')[0].trim().slice(0, 64);
+  }
+  return req.ip || req.socket?.remoteAddress || 'unknown';
+}
+
+function isSameSitePost(req: {
+  headers?: Record<string, string | string[] | undefined>;
+}): boolean {
+  const fetchSite = req.headers?.['sec-fetch-site'];
+  const siteHeader = Array.isArray(fetchSite) ? fetchSite[0] : fetchSite;
+  if (siteHeader && siteHeader !== 'same-origin' && siteHeader !== 'same-site' && siteHeader !== 'none') {
+    return false;
+  }
+  const originHeader = req.headers?.origin;
+  const origin = Array.isArray(originHeader) ? originHeader[0] : originHeader;
+  const hostHeader = req.headers?.host;
+  const host = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader;
+  if (origin && host) {
+    try {
+      const parsedOrigin = new URL(origin);
+      if (parsedOrigin.host !== host) {
+        return false;
+      }
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export default async function handler(
-  req: { method?: string; body?: unknown },
+  req: {
+    method?: string;
+    body?: unknown;
+    ip?: string;
+    headers?: Record<string, string | string[] | undefined>;
+    socket?: { remoteAddress?: string };
+  },
   res: {
     status: (code: number) => { json: (body: unknown) => void };
     setHeader?: (name: string, value: string) => void;
@@ -139,6 +224,17 @@ export default async function handler(
     return;
   }
 
+  if (!isSameSitePost(req)) {
+    res.status(403).json({ error: 'Cross-origin quota updates are not allowed.' });
+    return;
+  }
+
+  const clientIp = resolveQuotaClientIp(req);
+  if (!checkBoundedRate(quotaIpMap, clientIp, QUOTA_RATE_WINDOW_MS, QUOTA_MAX_POST_PER_MIN)) {
+    res.status(429).json({ error: 'Too many quota sync requests.' });
+    return;
+  }
+
   const body = (req.body && typeof req.body === 'object' ? req.body : {}) as {
     action?: unknown;
     sku?: unknown;
@@ -146,8 +242,14 @@ export default async function handler(
   };
 
   if (body.action === 'trip') {
+    if (!checkBoundedRate(tripIpMap, clientIp, QUOTA_TRIP_WINDOW_MS, QUOTA_MAX_TRIP_PER_HOUR)) {
+      res.status(429).json({ error: 'Rate limit exceeded.' });
+      return;
+    }
     const safeReason =
-      typeof body.reason === 'string' && body.reason.length <= 40 ? body.reason : 'api_quota';
+      typeof body.reason === 'string' && ALLOWED_TRIP_REASONS.has(body.reason)
+        ? body.reason
+        : 'api_quota';
     sharedState.exhausted = true;
     sharedState.reason =
       sharedState.reason && sharedState.reason !== 'daily_cap' ? sharedState.reason : safeReason;
@@ -156,6 +258,10 @@ export default async function handler(
   }
 
   if (body.action === 'trip_daily') {
+    if (!checkBoundedRate(tripIpMap, clientIp, QUOTA_TRIP_WINDOW_MS, QUOTA_MAX_TRIP_PER_HOUR)) {
+      res.status(429).json({ error: 'Rate limit exceeded.' });
+      return;
+    }
     sharedState.dailyExhausted = true;
     if (!sharedState.exhausted) {
       sharedState.reason = 'daily_cap';

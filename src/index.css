@@ -406,6 +406,251 @@
   }
 }
 
+/* Header 4x4 Safari Gypsy left-to-right running animation */
+.jc-gypsy-track {
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.jc-gypsy-drive {
+  animation: jc-gypsy-run 7.5s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .jc-gypsy-drive {
+    animation-duration: 9s;
+  }
+}
+
+@keyframes jc-gypsy-run {
+  0% {
+    transform: translate3d(-78px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100cqw + 16px), 0, 0);
+  }
+}
+
+.jc-gypsy-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jc-gypsy-spin 0.65s linear infinite;
+}
+
+@keyframes jc-gypsy-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jc-gypsy-chassis {
+  animation: jc-gypsy-bounce 0.42s ease-in-out infinite alternate;
+}
+
+@keyframes jc-gypsy-bounce {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-1.25px);
+  }
+}
+
+.jc-gypsy-dust-1 {
+  animation: jc-gypsy-puff 0.7s ease-out infinite;
+}
+
+.jc-gypsy-dust-2 {
+  animation: jc-gypsy-puff 0.7s ease-out 0.35s infinite;
+}
+
+@keyframes jc-gypsy-puff {
+  0% {
+    opacity: 0.75;
+    transform: translate3d(0, 0, 0) scale(0.55);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-10px, -4px, 0) scale(1.35);
+  }
+}
+
+/* Reusable topic-matched left-to-right animations */
+.jc-topic-track {
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.jc-topic-drive-fast {
+  animation: jc-topic-run 7s linear infinite;
+}
+
+.jc-topic-drive-med {
+  animation: jc-topic-run 9.5s linear infinite;
+}
+
+.jc-topic-drive-slow {
+  animation: jc-topic-run 11s linear infinite;
+}
+
+.jc-topic-drive-bird {
+  animation: jc-topic-run 12s linear infinite;
+}
+
+.jc-topic-drive-camel {
+  animation: jc-topic-run 16s linear infinite;
+}
+
+@keyframes jc-topic-run {
+  0% {
+    transform: translate3d(-105px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100cqw + 18px), 0, 0);
+  }
+}
+
+.jc-topic-float {
+  animation: jc-topic-float-y 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes jc-topic-float-y {
+  from {
+    transform: translateY(1.5px);
+  }
+  to {
+    transform: translateY(-2px);
+  }
+}
+
+.jc-topic-rumble {
+  animation: jc-gypsy-bounce 0.28s ease-in-out infinite alternate;
+}
+
+.jc-bird-wing {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jc-wing-flap 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes jc-wing-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.55);
+  }
+}
+
+.jc-camel-sway {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: jc-camel-gait 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes jc-camel-gait {
+  from {
+    transform: rotate(-1.5deg) translateY(0px);
+  }
+  to {
+    transform: rotate(1.5deg) translateY(-0.8px);
+  }
+}
+
+.jc-camel-leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: jc-leg-swing 0.9s ease-in-out infinite alternate;
+}
+
+.jc-camel-leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: jc-leg-swing 0.9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes jc-leg-swing {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* Lazy walking leopard beside 55+ stat */
+.jc-leo-track {
+  container-type: inline-size;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+}
+
+.jc-leo-walk {
+  animation: jc-leo-prowl 11.5s linear infinite;
+}
+
+@keyframes jc-leo-prowl {
+  0% {
+    transform: translate3d(-64px, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100cqw + 10px), 0, 0);
+  }
+}
+
+.jc-leo-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: jc-leo-breathe 1.7s ease-in-out infinite alternate;
+}
+
+@keyframes jc-leo-breathe {
+  from {
+    transform: translateY(0px) rotate(-0.6deg);
+  }
+  to {
+    transform: translateY(1.1px) rotate(0.6deg);
+  }
+}
+
+.jc-leo-tail {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: jc-leo-tail-sway 2.1s ease-in-out infinite alternate;
+}
+
+@keyframes jc-leo-tail-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+
+.jc-leo-leg-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: jc-leo-stride 1.7s ease-in-out infinite alternate;
+}
+
+.jc-leo-leg-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: jc-leo-stride 1.7s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes jc-leo-stride {
+  from {
+    transform: rotate(-11deg);
+  }
+  to {
+    transform: rotate(11deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -431,12 +676,39 @@
   .jc-mist-drift,
   .jc-beacon-ring,
   .jc-gallery-item-enter,
-  .jc-lightbox-enter {
+  .jc-lightbox-enter,
+  .jc-gypsy-wheel,
+  .jc-gypsy-chassis,
+  .jc-gypsy-dust-1,
+  .jc-gypsy-dust-2,
+  .jc-topic-float,
+  .jc-topic-rumble,
+  .jc-bird-wing,
+  .jc-camel-sway,
+  .jc-camel-leg-a,
+  .jc-camel-leg-b,
+  .jc-leo-body,
+  .jc-leo-tail,
+  .jc-leo-leg-a,
+  .jc-leo-leg-b {
     animation: none !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     opacity: 1 !important;
     stroke-dashoffset: 0 !important;
+  }
+
+  .jc-gypsy-drive,
+  .jc-topic-drive,
+  .jc-leo-walk {
+    animation: none !important;
+    left: 50% !important;
+    transform: translate3d(-50%, 0, 0) !important;
+  }
+
+  .jc-gypsy-dust-1,
+  .jc-gypsy-dust-2 {
+    opacity: 0 !important;
   }
 
   .jc-card-hover:hover,

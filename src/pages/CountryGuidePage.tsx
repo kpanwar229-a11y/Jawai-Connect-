@@ -18,6 +18,7 @@ import {
 import { getRouteSeoData } from '../data/seoRoutes';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { LandscapeFigure } from '../components/LandscapeFigure';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { PartnerKlookCard } from '../components/PartnerKlookCard';
@@ -148,6 +149,11 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               How to Fly from {guide.countryName} to Jawai, Rajasthan
             </h2>
           </div>
+          <TopicMotionStrip
+            variant="airplane"
+            label={`${guide.countryName} → DEL/BOM → UDR/JDH`}
+            compact
+          />
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] divide-y divide-[#EFEAE0]">
             {[
               { label: `Major ${guide.countryName} Departures`, value: guide.flightHubs.departureCities },

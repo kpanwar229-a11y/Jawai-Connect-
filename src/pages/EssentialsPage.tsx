@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
+import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { OfflinePocketCardGenerator } from '../components/OfflinePocketCardGenerator';
 import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { SeoFaqSection } from '../components/SeoFaqSection';
@@ -103,6 +104,7 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
           <p className="text-base text-[#4C524E] leading-relaxed">
             Everything practical before driving into Bera and Jawai Bandh—nearest fuel stations, ATMs, medical hubs in Sumerpur &amp; Falna, emergency helplines, an interactive seasonal packing list, and golden-hour camera settings.
           </p>
+          <TopicMotionStrip variant="car" label="Highway Access & Essentials" compact />
         </div>
 
         <div className="lg:col-span-6">

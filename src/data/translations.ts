@@ -196,8 +196,7 @@ export const TRANSLATIONS = {
       cta: 'Correction & Removal Request',
     },
     footer: {
-      tagline:
-        'Your independent international travel guide to Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India—built for travelers from the USA, UK, Canada, Australia, and Europe.',
+      tagline: 'Wild Leopards · Camps · Guides',
       nonBooking:
         'Independent informational directory — direct contact with luxury camps, boutique lodges, and local 4×4 safari guides.',
       tourismGuide: 'Travel Guides',
