@@ -22,6 +22,7 @@ import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { PartnerKlookCard } from '../components/PartnerKlookCard';
+import { PartnerAirHelpCard } from '../components/PartnerAirHelpCard';
 import { useSeo } from '../hooks/useSeo';
 
 interface CountryGuidePageProps {
@@ -183,6 +184,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
             </a>
             .
           </p>
+          <PartnerAirHelpCard
+            contextLabel={`Flying from ${guide.countryName} · Flight Delay Protection`}
+          />
         </section>
 
         {/* Section 2: Trip Costs in Local Currency */}

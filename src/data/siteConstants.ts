@@ -44,6 +44,7 @@ export const SOCIAL_LINKS = {
 export const PARTNER_LINKS = {
   airaloIndiaEsim: 'https://airalo.tpm.lv/TNTsO3lA',
   klookTours: 'https://klook.tpm.lv/uYLZiAXv',
+  airhelpFlightCompensation: 'https://airhelp.tpm.lv/IMIms0BX',
 } as const;
 
 export const JAWAI_CORE_KEYWORDS = [

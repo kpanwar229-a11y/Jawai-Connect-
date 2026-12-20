@@ -161,6 +161,7 @@ export function HomePage({
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
   const [heroSlide, setHeroSlide] = useState(0);
   const [heroPaused, setHeroPaused] = useState(false);
+  const [readyHeroSlides, setReadyHeroSlides] = useState<number[]>([0]);
   const [activeCountrySlug, setActiveCountrySlug] = useState<CountryGuideSlug>('from-usa');
   const mapSectionRef = useRef<HTMLElement | null>(null);
   const heroParallaxRef = useRef<HTMLDivElement | null>(null);
@@ -195,6 +196,22 @@ export function HomePage({
       if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
+
+  useEffect(() => {
+    const nextIdx = (heroSlide + 1) % HERO_SLIDES.length;
+    const queueNext = () => {
+      setReadyHeroSlides((prev) => {
+        const next = prev.includes(heroSlide) ? prev : [...prev, heroSlide];
+        return next.includes(nextIdx) ? next : [...next, nextIdx];
+      });
+    };
+    if (heroSlide === 0) {
+      const t = window.setTimeout(queueNext, 1800);
+      return () => window.clearTimeout(t);
+    }
+    queueNext();
+    return undefined;
+  }, [heroSlide]);
 
   useEffect(() => {
     if (heroPaused) return undefined;
@@ -473,6 +490,7 @@ export function HomePage({
                   >
                     {HERO_SLIDES.map((slide, idx) => {
                       const isActiveSlide = idx === heroSlide;
+                      if (!readyHeroSlides.includes(idx)) return null;
                       return (
                         <img
                           key={slide.src}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, Info, MapPin, Plane, Train } from 'lucide-react';
 import { TopicMotionStrip } from '../TopicMotionStrip';
+import { PartnerAirHelpCard } from '../PartnerAirHelpCard';
 
 interface TrainCorridor {
   id: string;
@@ -320,6 +321,8 @@ export function TrainFinder({ onNavigate }: TrainFinderProps) {
           </div>
         ))}
       </div>
+
+      <PartnerAirHelpCard contextLabel="Flying to DEL / BOM / UDR / JDH · Partner Link" />
     </div>
   );
 }

@@ -13,22 +13,35 @@
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-4S0SHG6M6H"></script>
+    <!-- Google tag (gtag.js) - deferred after load for faster initial render -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
       gtag('config', 'G-4S0SHG6M6H');
-    </script>
-    <!-- Travelpayouts -->
-    <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
       (function () {
-        var script = document.createElement("script");
-        script.async = 1;
-        script.setAttribute("data-cmp-ab", "2");
-        script.src = 'https://emrldco.com/NjE5OTky.js?t=619992';
-        document.head.appendChild(script);
+        var loaded = false;
+        function loadThirdParty() {
+          if (loaded) return;
+          loaded = true;
+          var ga = document.createElement('script');
+          ga.async = true;
+          ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-4S0SHG6M6H';
+          document.head.appendChild(ga);
+
+          var tp = document.createElement('script');
+          tp.async = true;
+          tp.setAttribute('data-cmp-ab', '2');
+          tp.src = 'https://emrldco.com/NjE5OTky.js?t=619992';
+          document.head.appendChild(tp);
+        }
+        window.addEventListener('load', function () {
+          if (typeof window.requestIdleCallback === 'function') {
+            window.requestIdleCallback(loadThirdParty, { timeout: 2200 });
+          } else {
+            window.setTimeout(loadThirdParty, 1200);
+          }
+        }, { once: true });
       })();
     </script>
     <meta name="theme-color" content="#1C3B2E" />
@@ -285,8 +298,8 @@
       <div class="jc-boot" role="status" aria-label="Loading JAWAI CONNECT">
         <div class="jc-boot-flip-stage">
           <div class="jc-boot-flip-card">
-            <img src="/logo-64.png" alt="JAWAI CONNECT logo" width="74" height="74" class="jc-boot-face jc-boot-front" />
-            <img src="/gallery-images/leopard-sunrise-ridge.jpg" alt="Wild leopard on Jawai granite ridge at sunrise" width="74" height="74" class="jc-boot-face jc-boot-back" />
+            <img src="/logo-64.png" alt="JAWAI CONNECT logo" width="74" height="74" fetchpriority="high" class="jc-boot-face jc-boot-front" />
+            <img src="/gallery-images/leopard-sunrise-ridge.jpg" alt="Wild leopard on Jawai granite ridge at sunrise" width="74" height="74" decoding="async" fetchpriority="low" class="jc-boot-face jc-boot-back" />
           </div>
         </div>
         <div class="jc-boot-title">JAWAI CONNECT</div>

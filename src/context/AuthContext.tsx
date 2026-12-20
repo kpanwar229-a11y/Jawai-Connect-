@@ -28,6 +28,30 @@ interface LoadedFirebaseModules {
   firebaseFirestore: typeof import('firebase/firestore');
 }
 
+const AUTH_HINT_KEY = 'jc_auth_hint';
+
+function hasPriorAuthHint(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    return window.localStorage.getItem(AUTH_HINT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function setPriorAuthHint(signedIn: boolean): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (signedIn) {
+      window.localStorage.setItem(AUTH_HINT_KEY, '1');
+    } else {
+      window.localStorage.removeItem(AUTH_HINT_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 function shouldLoadAuthImmediately(): boolean {
   if (typeof window === 'undefined') return false;
   const p = window.location.pathname;
@@ -96,7 +120,9 @@ function formatFriendlyAuthError(error: unknown): string | null {
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
+  const [authReady, setAuthReady] = useState<boolean>(
+    () => !shouldLoadAuthImmediately() && !hasPriorAuthHint()
+  );
   const [isAdmin, setIsAdmin] = useState(false);
   const [authBusy, setAuthBusy] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -132,6 +158,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           async (nextUser) => {
             if (!active) return;
             setUser(nextUser);
+            setPriorAuthHint(Boolean(nextUser));
             const adminFlag = await resolveAdminStatus(nextUser, mods);
             if (!active) return;
             setIsAdmin(adminFlag);
@@ -145,15 +172,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     if (shouldLoadAuthImmediately()) {
       void initAuthListener();
-    } else if (typeof window !== 'undefined') {
+    } else if (hasPriorAuthHint() && typeof window !== 'undefined') {
       if (typeof window.requestIdleCallback === 'function') {
         idleId = window.requestIdleCallback(() => {
           void initAuthListener();
-        }, { timeout: 1600 });
+        }, { timeout: 2200 });
       } else {
         timeoutId = window.setTimeout(() => {
           void initAuthListener();
-        }, 1200);
+        }, 1600);
       }
     }
 
@@ -186,6 +213,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         mods.firebase.googleProvider
       );
       setUser(result.user);
+      setPriorAuthHint(true);
       const adminFlag = await resolveAdminStatus(result.user, mods);
       setIsAdmin(adminFlag);
       setAuthReady(true);
@@ -206,6 +234,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const mods = await loadModules();
       await mods.firebaseAuth.signOut(mods.firebase.auth);
       setUser(null);
+      setPriorAuthHint(false);
       setIsAdmin(false);
     } catch (error) {
       setAuthError(error instanceof Error ? error.message : 'Sign-out failed.');

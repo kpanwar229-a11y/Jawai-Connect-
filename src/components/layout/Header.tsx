@@ -83,7 +83,7 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-40 bg-[#F7F4EE]/90 backdrop-blur-md border-b border-[#DDD6C9]/90 transition-shadow duration-200 ${
+      className={`sticky top-0 z-40 bg-[#F7F4EE]/98 border-b border-[#DDD6C9]/90 transition-shadow duration-200 ${
         scrolled ? 'shadow-[0_6px_24px_-16px_rgba(26,29,27,0.22)]' : ''
       }`}
     >

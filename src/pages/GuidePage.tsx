@@ -12,6 +12,7 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { TopicMotionStrip, type TopicMotionVariant } from '../components/TopicMotionStrip';
 import { TopicIcon } from '../components/TopicIcon';
+import { PartnerAirHelpCard } from '../components/PartnerAirHelpCard';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -273,6 +274,12 @@ export function GuidePage({
               );
             })}
           </div>
+
+          {(['how-to-reach', 'international-travelers-jawai', 'india-2-week-itinerary-golden-triangle-jawai', 'rajasthan-10-day-itinerary-jawai'].includes(guide.slug)) && (
+            <div className="mt-10">
+              <PartnerAirHelpCard contextLabel="Flight Delays & Missed Connections · Partner Link" />
+            </div>
+          )}
 
           {/* Dedicated Country-Specific Planning Strip (All Guides) */}
           <section className="mt-10 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 space-y-3">

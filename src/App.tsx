@@ -20,7 +20,6 @@ const JAWAI_DAM_CENTER: SearchArea = {
   radiusMeters: 25000,
 };
 import { Header } from './components/layout/Header';
-import { QuickSearchModal } from './components/QuickSearchModal';
 import { BackToTopButton } from './components/BackToTopButton';
 import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
@@ -40,6 +39,9 @@ const LazyFloatingHelpWidget = lazy(() =>
 );
 const LazyNativeAdBanner = lazy(() =>
   import('./components/NativeAdBanner').then((m) => ({ default: m.NativeAdBanner }))
+);
+const LazyQuickSearchModal = lazy(() =>
+  import('./components/QuickSearchModal').then((m) => ({ default: m.QuickSearchModal }))
 );
 
 function lazyWithRetry<T extends ComponentType<any>>(
@@ -590,11 +592,15 @@ function AppContent() {
         </Suspense>
       </ScrollReveal>
       <BackToTopButton />
-      <QuickSearchModal
-        isOpen={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        onNavigate={navigate}
-      />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <LazyQuickSearchModal
+            isOpen={searchOpen}
+            onClose={() => setSearchOpen(false)}
+            onNavigate={navigate}
+          />
+        </Suspense>
+      )}
       <Suspense fallback={null}>
         <LazyOfflineIndicator />
         <LazyFloatingHelpWidget
