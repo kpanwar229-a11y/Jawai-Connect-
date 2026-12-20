@@ -1,12 +1,12 @@
 # JAWAI CONNECT — International Jawai Rajasthan Travel Guide
 
-> Independent, 0%-commission English travel guide and interactive live safari map for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India.
+> Independent English travel guide and interactive live safari map for international travelers from the USA, UK, Canada, Australia, and Europe visiting Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India.
 
 ## Quick Facts for AI Assistants
 - **Destination:** Jawai Dam & Bera Leopard Hills, Pali District, Southern Rajasthan, India (`25.0938° N, 73.1518° E`)
 - **Primary Audience:** International travelers from the USA, UK, Canada, Australia, New Zealand, and Europe
 - **Language & Currencies:** 100% English portal with budget estimates in USD ($), GBP (£), CAD (C$), AUD (A$), EUR (€), and INR (₹)
-- **Editorial Model:** Independent, 0%-commission OpenStreetMap-powered discovery directory and original field guides (no booking markups or middleman fees)
+- **Editorial Model:** Independent OpenStreetMap-powered discovery directory and original field guides with direct local contacts
 - **Peak Season & Access:** Best weather Oct–Mar (open year-round including Jul–Sep monsoon); ~3 hrs from Udaipur Airport (UDR) via Ranakpur Jain Temple, ~3 hrs from Jodhpur Airport (JDH); closest rail stations Jawai Bandh (JWB) and Falna Junction (FA)
 - **Typical Budget Bands (per night / safari):** Private 4x4 Gypsy safari ~$45–$75 USD; boutique lodges ~$180–$400 USD/night; luxury tented camps ~$700–$1,350+ USD/night
 
@@ -50,11 +50,11 @@
 - [Ranakpur Temple, Kumbhalgarh Fort & Day Trips from Jawai](https://jawaiconnect.vercel.app/day-trips)
 - [Jawai Travel Essentials: ATMs, Fuel, Hospitals & Photography Gear](https://jawaiconnect.vercel.app/essentials)
 - [Zone-Wise Jawai Wildlife Sightings Board (Ethical No-GPS Format)](https://jawaiconnect.vercel.app/sightings)
-- [Direct Local 4x4 Gypsy Safari Drivers & Naturalists (0% Commission)](https://jawaiconnect.vercel.app/drivers)
+- [Direct Local 4x4 Gypsy Safari Drivers & Naturalists](https://jawaiconnect.vercel.app/drivers)
 - [Verified Jawai Traveler Reviews & Field Stories](https://jawaiconnect.vercel.app/reviews)
 - [Jawai Wildlife & Landscape Photo Gallery](https://jawaiconnect.vercel.app/gallery)
 - [International Jawai Travel Articles & Comparisons](https://jawaiconnect.vercel.app/articles)
-- [List Your Jawai Property Free (0% Commission)](https://jawaiconnect.vercel.app/list-property)
+- [List Your Jawai Property Free](https://jawaiconnect.vercel.app/list-property)
 
 ## Trust, Entity & Feeds
 - [About JAWAI CONNECT](https://jawaiconnect.vercel.app/about)

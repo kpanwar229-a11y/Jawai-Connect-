@@ -110,6 +110,94 @@
   will-change: transform;
 }
 
+.jc-draw-path {
+  stroke-dasharray: var(--jc-path-len, 1200);
+  stroke-dashoffset: var(--jc-path-len, 1200);
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jc-draw-path.is-drawn {
+  stroke-dashoffset: 0;
+}
+
+.jc-route-stop {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jc-route-stop.is-drawn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jc-mist-drift {
+  animation: jc-mist 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes jc-mist {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, 0, 0);
+  }
+}
+
+.jc-beacon-ring {
+  animation: jc-beacon 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+@keyframes jc-beacon {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.jc-gallery-item-enter {
+  animation: jc-gallery-in 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes jc-gallery-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.jc-lightbox-enter {
+  animation: jc-lightbox-in 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes jc-lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* Custom Leaflet theme integration for JAWAI CONNECT */
 .leaflet-container {
   font-family: var(--font-sans);
@@ -337,11 +425,18 @@
   .jc-page-enter,
   .jc-modal-enter,
   .jc-tab-panel-enter,
-  .jc-hero-kenburns {
+  .jc-hero-kenburns,
+  .jc-draw-path,
+  .jc-route-stop,
+  .jc-mist-drift,
+  .jc-beacon-ring,
+  .jc-gallery-item-enter,
+  .jc-lightbox-enter {
     animation: none !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
     opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
   }
 
   .jc-card-hover:hover,

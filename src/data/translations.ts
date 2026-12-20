@@ -23,14 +23,14 @@ export const TRANSLATIONS = {
       regionKicker: 'Jawai Leopard Hills · Rajasthan, India · International Travel Guide',
       headline: 'Wild Leopards & Granite Hills of Jawai, Rajasthan.',
       subtitle:
-        'Your independent English travel guide to India’s hidden leopard sanctuary—built for travelers from the USA, UK, Canada, Australia, and Europe. Plan private 4×4 safaris, luxury tented camps, Udaipur-to-Jodhpur stopovers, and live maps with 0% commission.',
+        'Your independent English travel guide to India’s hidden leopard sanctuary—built for travelers from the USA, UK, Canada, Australia, and Europe. Plan private 4×4 safaris, luxury tented camps, Udaipur-to-Jodhpur stopovers, and live maps.',
       searchPlaceholder: 'Search luxury camps, Bera leopard hills, safari zones, or villages...',
       allCategories: 'All Categories',
       searchBtn: 'Search Jawai',
       searching: 'Searching...',
       findNearMe: 'Explore Nearby Stays',
       footnote:
-        'Independent international travel directory powered by live open-map data · 0% commission, zero markups, and direct contact with local camps & guides.',
+        'Independent international travel directory powered by live open-map data · direct contact with local camps & guides.',
       heroCaptionCoords: '25.0938° N, 73.1518° E · Jawai Leopard Conservation Landscape',
       heroCaptionText: 'Billion-year-old granite hills, free-roaming leopards, and serene winter waters.',
     },
@@ -199,7 +199,7 @@ export const TRANSLATIONS = {
       tagline:
         'Your independent international travel guide to Jawai Leopard Hills, Bera, and Jawai Dam in Rajasthan, India—built for travelers from the USA, UK, Canada, Australia, and Europe.',
       nonBooking:
-        'Independent informational directory — 0% commission, no hidden markups, and direct contact with luxury camps, boutique lodges, and local 4×4 safari guides.',
+        'Independent informational directory — direct contact with luxury camps, boutique lodges, and local 4×4 safari guides.',
       tourismGuide: 'Travel Guides',
       nearbyAreas: 'Safari Zones & Villages',
       directory: 'Explore & Legal',
@@ -217,7 +217,7 @@ export const TRANSLATIONS = {
       tripPass: 'Trip Pass Maker & Zone Compare',
       rabariHeritage: 'Rabari Heritage & Marwari Voice',
       sightings: 'Zone-Wise Wildlife Sightings',
-      localDrivers: 'Local 4×4 Safari Drivers (0% Fee)',
+      localDrivers: 'Local 4×4 Safari Drivers',
       listProperty: 'List Your Camp or Resort (Free)',
       copyrightRegion: 'Rajasthan, India · Global English Edition.',
       osmCreditPrefix: 'Map tiles & business listings sourced from',

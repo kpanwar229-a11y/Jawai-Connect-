@@ -212,7 +212,7 @@ export const GUIDE_INDEX: GuideSummary[] = [
     eyebrow: 'Luxury Stays Guide',
     readingTime: '8 min read',
     summary:
-      'An independent comparison of India’s premier luxury tented safari camps—explaining why Jawai rivals African-style glamping, how to compare ultra-luxury suites with boutique $180–$400 alternatives, and how to book smart with 0% middleman fees.',
+      'An independent comparison of India’s premier luxury tented safari camps—explaining why Jawai rivals African-style glamping and how to compare ultra-luxury suites with boutique $180–$400 alternatives.',
     primaryNote: '$700–$1,350+ USD / night (all-inclusive dining & private 4x4)',
   },
 ];

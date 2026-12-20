@@ -51,11 +51,8 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
   const navLinks = [
     { label: 'Home', path: '/' },
     { label: 'Safari', path: '/guide/leopard-safari-guide' },
-    { label: 'Luxury Stays', path: '/guide/jawai-hotels-resorts-stay' },
-    { label: 'International', path: '/guide/international-travelers-jawai' },
-    { label: '3-Day Itinerary', path: '/guide/jawai-3-day-itinerary' },
+    { label: 'Stays', path: '/guide/jawai-hotels-resorts-stay' },
     { label: 'Plan Trip', path: '/explore' },
-    { label: 'Live Map', path: '/map' },
     { label: 'Articles', path: '/articles' },
   ];
 
@@ -214,63 +211,66 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
               </a>
             );
           })}
-          <div className="pt-2 mt-2 border-t border-[#EFEAE0] space-y-1">
-            <p className="px-3.5 pt-1 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
-              Country Editions
-            </p>
-            <div className="grid grid-cols-2 gap-1.5 px-2 pb-2">
+          <details className="group pt-2 mt-2 border-t border-[#EFEAE0]">
+            <summary className="px-3.5 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-[#1C3B2E] flex items-center justify-between cursor-pointer list-none hover:bg-[#F7F4EE]">
+              <span>More Guides &amp; Country Editions</span>
+              <span className="text-sm font-normal transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="pt-2 space-y-1">
+              <div className="grid grid-cols-2 gap-1.5 px-2 pb-2">
+                {[
+                  { label: 'From USA ($)', path: '/from-usa' },
+                  { label: 'From UK (£)', path: '/from-uk' },
+                  { label: 'From Canada (C$)', path: '/from-canada' },
+                  { label: 'From Australia (A$)', path: '/from-australia' },
+                ].map((edition) => {
+                  const active = currentPath === edition.path;
+                  return (
+                    <a
+                      key={edition.path}
+                      href={edition.path}
+                      onClick={(e) => handleLinkClick(e, edition.path)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
+                        active
+                          ? 'bg-[#1C3B2E] text-[#FDFCF9]'
+                          : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9] hover:border-[#1C3B2E] hover:bg-[#E8EFEA]'
+                      }`}
+                    >
+                      {edition.label}
+                    </a>
+                  );
+                })}
+              </div>
               {[
-                { label: 'From USA ($)', path: '/from-usa' },
-                { label: 'From UK (£)', path: '/from-uk' },
-                { label: 'From Canada (C$)', path: '/from-canada' },
-                { label: 'From Australia (A$)', path: '/from-australia' },
-              ].map((edition) => {
-                const active = currentPath === edition.path;
+                { label: t.footer.damStatus, path: '/dam-status' },
+                { label: t.footer.sightings, path: '/sightings' },
+                { label: t.footer.localDrivers, path: '/drivers' },
+                { label: t.footer.tripPass, path: '/trip-pass' },
+                { label: t.footer.rabariHeritage, path: '/rabari-heritage' },
+                { label: t.footer.dayTrips, path: '/day-trips' },
+                { label: t.footer.essentials, path: '/essentials' },
+                { label: t.footer.reviews, path: '/reviews' },
+              ].map((extra) => {
+                const active = isActive(extra.path);
                 return (
                   <a
-                    key={edition.path}
-                    href={edition.path}
-                    onClick={(e) => handleLinkClick(e, edition.path)}
+                    key={extra.path}
+                    href={extra.path}
+                    onClick={(e) => handleLinkClick(e, extra.path)}
                     aria-current={active ? 'page' : undefined}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
+                    className={`block px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                       active
-                        ? 'bg-[#1C3B2E] text-[#FDFCF9]'
-                        : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9] hover:border-[#1C3B2E] hover:bg-[#E8EFEA]'
+                        ? 'bg-[#E8EFEA] text-[#1C3B2E]'
+                        : 'text-[#4C524E] hover:bg-[#F7F4EE] hover:text-[#1A1D1B]'
                     }`}
                   >
-                    {edition.label}
+                    {extra.label}
                   </a>
                 );
               })}
             </div>
-            {[
-              { label: t.footer.damStatus, path: '/dam-status' },
-              { label: t.footer.sightings, path: '/sightings' },
-              { label: t.footer.localDrivers, path: '/drivers' },
-              { label: t.footer.tripPass, path: '/trip-pass' },
-              { label: t.footer.rabariHeritage, path: '/rabari-heritage' },
-              { label: t.footer.dayTrips, path: '/day-trips' },
-              { label: t.footer.essentials, path: '/essentials' },
-              { label: t.footer.reviews, path: '/reviews' },
-            ].map((extra) => {
-              const active = isActive(extra.path);
-              return (
-                <a
-                  key={extra.path}
-                  href={extra.path}
-                  onClick={(e) => handleLinkClick(e, extra.path)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    active
-                      ? 'bg-[#E8EFEA] text-[#1C3B2E]'
-                      : 'text-[#4C524E] hover:bg-[#F7F4EE] hover:text-[#1A1D1B]'
-                  }`}
-                >
-                  {extra.label}
-                </a>
-              );
-            })}
-          </div>
+          </details>
           <div className="pt-2 space-y-2">
             {isAdmin && (
               <button

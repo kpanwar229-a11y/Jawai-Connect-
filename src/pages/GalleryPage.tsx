@@ -141,11 +141,15 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
       </div>
 
       {/* Photo Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div
+        key={activeCategory}
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
         {filteredPhotos.map((photo, index) => (
           <figure
             key={photo.id}
-            className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col"
+            style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
+            className="jc-gallery-item-enter group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col"
           >
             <button
               type="button"
@@ -241,9 +245,10 @@ export function GalleryPage({ onNavigate }: GalleryPageProps) {
             </button>
 
             <img
+              key={activePhoto.id}
               src={activePhoto.src}
               alt={activePhoto.titleEn}
-              className="max-h-[70vh] max-w-full w-auto object-contain rounded-xl border border-[#2E3330]"
+              className="jc-lightbox-enter max-h-[70vh] max-w-full w-auto object-contain rounded-xl border border-[#2E3330]"
             />
 
             <button

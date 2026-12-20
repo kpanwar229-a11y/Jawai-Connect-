@@ -13,6 +13,7 @@ import {
 import inquiryHandler from './api/inquiry.ts';
 import mapsQuotaHandler from './api/maps-quota.ts';
 import jawaiChatHandler from './api/jawai-chat.ts';
+import identifyWildlifeHandler from './api/identify-wildlife.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -586,6 +587,14 @@ async function createServer() {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     next();
   });
+  // Dedicated 4mb body limit solely for wildlife photo identification
+  app.get('/api/identify-wildlife', async (req, res) => {
+    await identifyWildlifeHandler(req, res);
+  });
+  app.post('/api/identify-wildlife', express.json({ limit: '4mb' }), async (req, res) => {
+    await identifyWildlifeHandler(req, res);
+  });
+
   app.use(express.json({ limit: '32kb' }));
 
   app.get('/robots.txt', (req, res) => {

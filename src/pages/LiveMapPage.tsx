@@ -171,7 +171,7 @@ export function LiveMapPage({
             Don’t see your hotel, camp, or safari on this map—or want to claim it?
           </h2>
           <p className="text-sm text-[#4C524E] leading-relaxed">
-            List your property free or claim your existing OpenStreetMap entry to receive direct tourist calls and WhatsApp inquiries with 0% commission.
+            List your property free or claim your existing OpenStreetMap entry to receive direct tourist calls and WhatsApp inquiries.
           </p>
         </div>
         <a

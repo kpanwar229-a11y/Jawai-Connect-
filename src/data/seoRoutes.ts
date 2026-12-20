@@ -133,7 +133,7 @@ export const DRIVERS_FAQS: HomeFaqItem[] = [
   {
     questionEn: 'Does JAWAI CONNECT charge any commission or booking fee for local Gypsy drivers?',
     answerEn:
-      'No—0% commission always. You call or message the local driver or village naturalist directly on WhatsApp and agree on timings, pickup location, and fair local rates with no middlemen.',
+      'You call or message the local driver or village naturalist directly on WhatsApp and agree on timings, pickup location, and fair local rates with no middlemen.',
   },
   {
     questionEn: 'Can I book a private 4x4 Gypsy safari if I am staying in Sumerpur or a budget hotel?',
@@ -179,7 +179,7 @@ export const MAP_FAQS: HomeFaqItem[] = [
   {
     questionEn: 'How can hotel or safari camp owners add their property to this map?',
     answerEn:
-      'Use our free List Your Property form (/list-property) to submit verified location details or claim an existing OpenStreetMap entry and receive direct tourist calls and WhatsApp leads with 0% commission.',
+      'Use our free List Your Property form (/list-property) to submit verified location details or claim an existing OpenStreetMap entry and receive direct tourist calls and WhatsApp leads.',
   },
 ];
 
@@ -260,7 +260,7 @@ export function getRouteSeoData(
   if (normalized === '/map') {
     const title = 'Jawai Live Map (2026): Hotels, Leopard Zones & Near Me';
     const description =
-      'Interactive Jawai Dam & Bera map: spot hotels, luxury camps, leopard hills, crocodiles & nearest railway stations with 1-tap Near Me & 0% booking fees.';
+      'Interactive Jawai Dam & Bera map: spot hotels, luxury camps, leopard hills, crocodiles & nearest railway stations with 1-tap Near Me search.';
 
     return {
       title,
@@ -435,9 +435,9 @@ export function getRouteSeoData(
 
   // 2D. List Your Property / Hotel Partner Page
   if (normalized === '/list-property') {
-    const title = 'List Your Jawai Hotel or Camp Free (0% Commission)';
+    const title = 'List Your Jawai Hotel or Camp Free | Direct Leads';
     const description =
-      'Own a hotel, resort, leopard camp or homestay near Jawai Dam or Bera? List free in 2 minutes and get direct tourist WhatsApp & phone leads at 0% fee.';
+      'Own a hotel, resort, leopard camp or homestay near Jawai Dam or Bera? List free in 2 minutes and get direct tourist WhatsApp & phone leads.';
 
     return {
       title,
@@ -447,7 +447,7 @@ export function getRouteSeoData(
       ogImage: '/gallery-images/wilderness-tents-dusk.jpg',
       ogImageAlt: 'Boutique wilderness tented camp illuminated at dusk in Jawai, Rajasthan',
       keywords:
-        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai boutique hotel directory, international tourism listing Rajasthan, 0% commission hotel leads Jawai',
+        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai boutique hotel directory, international tourism listing Rajasthan, direct hotel leads Jawai',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang: 'en',
       jsonLd: {
@@ -623,9 +623,9 @@ export function getRouteSeoData(
 
   // 2g-2. Verified Local Gypsy Drivers & Village Guides (/drivers)
   if (normalized === '/drivers') {
-    const title = 'Jawai Gypsy Safari Drivers (2026): Direct Phone, 0% Fee';
+    const title = 'Jawai Gypsy Safari Drivers (2026): Direct Phone & Guide';
     const description =
-      'Call or WhatsApp verified local 4x4 Gypsy drivers & village guides in Bera, Perwa, Sena, Sumerpur & Falna directly—0% middleman commission always.';
+      'Call or WhatsApp verified local 4x4 Gypsy drivers & village guides in Bera, Perwa, Sena, Sumerpur & Falna directly.';
 
     return {
       title,
@@ -1365,7 +1365,7 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
       changefreq: 'weekly',
       priority: '0.9',
       image: '/gallery-images/safari-track-boulders.jpg',
-      imageTitle: 'Direct Jawai 4x4 Gypsy Safari Drivers (0% Commission)',
+      imageTitle: 'Direct Jawai 4x4 Gypsy Safari Drivers',
     },
     {
       path: '/list-property',
@@ -1679,8 +1679,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `
-      <h1>List Your Jawai Hotel, Resort, Leopard Camp or Safari Free – 0% Commission</h1>
-      <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries with zero commission.</p>
+      <h1>List Your Jawai Hotel, Resort, Leopard Camp or Safari Free</h1>
+      <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries.</p>
     `;
   } else if (normalized === '/dam-status') {
     const faqHtml = DAM_STATUS_FAQS.map(
@@ -1734,8 +1734,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
     ).join('');
     innerHtml = `
-      <h1>Verified Local 4x4 Gypsy Drivers &amp; Village Guides in Jawai (0% Commission)</h1>
-      <p>Connect directly by phone or WhatsApp with local 4x4 Gypsy drivers, Thar operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna—zero commission, no middlemen.</p>
+      <h1>Verified Local 4x4 Gypsy Drivers &amp; Village Guides in Jawai</h1>
+      <p>Connect directly by phone or WhatsApp with local 4x4 Gypsy drivers, Thar operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, and Falna—no middlemen.</p>
       <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
     `;
   } else if (normalized === '/day-trips') {

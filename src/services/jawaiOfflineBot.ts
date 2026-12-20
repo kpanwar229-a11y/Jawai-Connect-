@@ -165,7 +165,7 @@ export function generateOfflineJawaiReply(rawQuery: string): OfflineBotReply {
   if (includesAny(q, [/safari|leopard|gypsy|panther|wildlife|crocodile|bird/i])) {
     return {
       reply:
-        'Leopard safaris in Jawai operate in two daily drives: Morning (around 5:30–8:30 AM) and Evening (around 4:00–7:00 PM) in open 4x4 Gypsy/Thar vehicles across the granite hills of Bera, Perwa, Sena, and Jawai Dam banks. Along with leopards, you can spot marsh crocodiles and winter migratory birds. Use our directory below to connect directly with local drivers with zero commission.',
+        'Leopard safaris in Jawai operate in two daily drives: Morning (around 5:30–8:30 AM) and Evening (around 4:00–7:00 PM) in open 4x4 Gypsy/Thar vehicles across the granite hills of Bera, Perwa, Sena, and Jawai Dam banks. Along with leopards, you can spot marsh crocodiles and winter migratory birds. Use our directory below to connect directly with local drivers.',
       actions,
     };
   }
@@ -245,7 +245,7 @@ export function generateOfflineJawaiReply(rawQuery: string): OfflineBotReply {
   if (includesAny(q, [/list|add property|owner|register|business/i])) {
     return {
       reply:
-        'You can list your Jawai hotel, resort, camp, or local 4x4 Gypsy safari service on JAWAI CONNECT completely free with 0% commission. Tap below to submit your listing.',
+        'You can list your Jawai hotel, resort, camp, or local 4x4 Gypsy safari service on JAWAI CONNECT completely free. Tap below to submit your listing.',
       actions,
     };
   }

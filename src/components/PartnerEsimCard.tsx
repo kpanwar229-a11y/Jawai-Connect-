@@ -25,7 +25,7 @@ export function PartnerEsimCard({
           Buying a physical SIM card at Delhi, Mumbai, or Udaipur airports can take time and passport verification. Install an Airalo India eSIM before your flight so maps, WhatsApp directions to Bera &amp; Jawai Bandh, and driver coordination work the moment you land—no roaming surprises.
         </p>
         <p className="text-xs text-[#4C524E]/80">
-          Affiliate disclosure: We may earn a small commission at no extra cost to you. Direct local camps and Gypsy drivers remain 0% commission.
+          Affiliate disclosure: We may earn a small commission at no extra cost to you.
         </p>
       </div>
 

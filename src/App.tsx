@@ -143,7 +143,10 @@ const AdminPanelPage = lazyWithRetry(() =>
 
 const VALID_EXPLORE_TABS: ExploreTabId[] = [
   'planner',
+  'itinerary',
   'budget',
+  'coach',
+  'photo-id',
   'calendar',
   'trains',
   'weather',
@@ -555,7 +558,11 @@ function AppContent() {
         rootMargin="220px 0px"
       >
         <Suspense fallback={null}>
-          {currentPath !== '/admin' && <LazyNativeAdBanner />}
+          {currentPath !== '/admin' &&
+            currentPath !== '/' &&
+            currentPath !== '/explore' &&
+            currentPath !== '/gallery' &&
+            currentPath !== '/contact' && <LazyNativeAdBanner />}
           <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
         </Suspense>
       </ScrollReveal>

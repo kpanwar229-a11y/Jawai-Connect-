@@ -25,7 +25,7 @@ export function PartnerKlookCard({
           Connecting Udaipur, Jodhpur, Ranakpur, Kumbhalgarh, and Jawai? Compare private transfers, guided heritage day tours, and India attractions on Klook with instant mobile confirmation—ideal for international itineraries.
         </p>
         <p className="text-xs text-[#4C524E]/80">
-          Affiliate disclosure: We may earn a small commission at no extra cost to you. Direct local camps and Gypsy drivers remain 0% commission.
+          Affiliate disclosure: We may earn a small commission at no extra cost to you.
         </p>
       </div>
 

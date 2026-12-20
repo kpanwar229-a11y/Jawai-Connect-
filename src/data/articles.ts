@@ -116,7 +116,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     title: 'Luxury Tented Camps in Jawai & Boutique Resort Alternatives in Bera, Rajasthan',
     seoTitle: 'SUJÁN JAWAI Alternatives (2026): Best Luxury Tented Camps',
     seoDescription:
-      'Compare flagship Jawai luxury tented camps with boutique granite-hill lodges in Bera & Perwa ($180–$1,200/night) — real inclusions & 0% fee booking.',
+      'Compare flagship Jawai luxury tented camps with boutique granite-hill lodges in Bera & Perwa ($180–$1,200/night) — real inclusions & direct booking.',
     topic: 'Luxury & Boutique Stays',
     readingTime: '5 min read',
     publishedLabel: 'Stay Guide · Dec 2026',
@@ -147,7 +147,7 @@ export const ALL_ARTICLES: ArticleData[] = [
         paragraphs: [
           'Ultra-Luxury Tented Camps: Low-density canvas suites set on private rocky estates with all-inclusive farm-to-table dining, resident naturalists, and private customized 4x4 safari vehicles. Ideal for honeymoons, milestone trips, and travelers wanting seamless concierge service.',
           'Boutique Mid-Luxury Lodges & SUJAN Jawai Alternatives: Intimate 6-to-15-room stone cottages and glamping tents in Bera, Perwa, and Sena offering panoramic boulder views, swimming pools, local Marwari hospitality, and private Gypsy safaris at significantly more accessible nightly rates.',
-          'Authentic Rural Homestays & Budget Bases: Family-run heritage havelis, countryside farm stays, and clean guesthouses near Jawai Bandh or Sumerpur—popular with independent backpackers and wildlife photographers who prefer hiring verified local 4x4 Gypsy drivers directly with zero commission.',
+          'Authentic Rural Homestays & Budget Bases: Family-run heritage havelis, countryside farm stays, and clean guesthouses near Jawai Bandh or Sumerpur—popular with independent backpackers and wildlife photographers who prefer hiring verified local 4x4 Gypsy drivers directly.',
         ],
       },
       {
@@ -217,7 +217,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     title: 'Jawai Leopard Safari Price, Timings, Booking & Family Safety Guide',
     seoTitle: 'Jawai Leopard Safari Price (2026): ₹3,800+ Gypsy & Timing',
     seoDescription:
-      'Exact Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening slots, how to book directly with 0% fee & family safety.',
+      'Exact Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening slots, how to book directly & family safety.',
     topic: 'Safari Guide',
     readingTime: '5 min read',
     publishedLabel: 'Essential Guide · Dec 2026',
@@ -691,7 +691,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     title: 'How OpenStreetMap Helps Travelers Navigate Rural Destinations Honestly',
     seoTitle: 'How OpenStreetMap Keeps Rural Jawai Maps 100% Honest',
     seoDescription:
-      'Why JAWAI CONNECT uses transparent OpenStreetMap data for Bera & Jawai Dam—zero fake star ratings, zero hidden commissions & direct property info.',
+      'Why JAWAI CONNECT uses transparent OpenStreetMap data for Bera & Jawai Dam—zero fake star ratings & direct property info.',
     topic: 'Transparent Travel',
     readingTime: '3 min read',
     publishedLabel: 'Directory Note',

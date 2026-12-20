@@ -279,13 +279,13 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       <section className="border-b border-[#DDD6C9] pb-10 space-y-5">
         <div className="max-w-3xl space-y-3">
           <p className="text-xs font-medium text-[#1C3B2E]">
-            0% Commission · Direct Local Contact · No Middlemen
+            Direct Local Contact · No Middlemen
           </p>
           <h1 className="font-serif text-[clamp(2rem,4vw,3.35rem)] font-medium leading-[1.1] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
             Verified Local 4x4 Gypsy Drivers &amp; Village Guides in Jawai
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
-            Connect directly with local 4x4 Gypsy drivers, Thar safari operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, Bijapur, Nana, and Falna station. Zero booking fees—confirm timings and fair rates directly.
+            Connect directly with local 4x4 Gypsy drivers, Thar safari operators, and village naturalists across Bera, Perwa, Sena, Jawai Bandh, Sumerpur, Bijapur, Nana, and Falna station. Confirm timings and fair rates directly.
           </p>
         </div>
 
@@ -503,7 +503,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               Register as a Local Safari Driver or Guide
             </h2>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              Get direct calls and WhatsApp inquiries from Jawai travelers with 0% commission. Listings go live after quick admin verification.
+              Get direct calls and WhatsApp inquiries from Jawai travelers. Listings go live after quick admin verification.
             </p>
           </div>
 

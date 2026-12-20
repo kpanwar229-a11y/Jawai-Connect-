@@ -268,7 +268,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
     title: 'Jawai Leopard Safari Guide',
     seoTitle: 'Jawai Leopard Safari Cost (2026): Timings, Jeep & Zones',
     seoDescription:
-      'Real Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening timings, sighting odds, top granite zones & 0% commission tips.',
+      'Real Jawai leopard safari prices (₹3,800–₹5,500 / $45–$70 per Gypsy), morning & evening timings, sighting odds, top granite zones & direct tips.',
     seoKeywords: [
       'Jawai Leopard Safari',
       'Leopard Safari in Rajasthan',
@@ -304,7 +304,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       { label: 'Morning & Evening Windows', value: 'Sunrise (~5:30–9:00 AM) & Sunset (~3:30–6:30 PM)' },
       { label: 'Safari Vehicle', value: 'Private 4x4 open Maruti Gypsy across granite hills' },
       { label: 'Sighting Reality', value: 'Free-roaming wild leopards — sightings never guaranteed' },
-      { label: '0% Commission Policy', value: 'JAWAI CONNECT does not sell or mark up safaris' },
+      { label: 'Direct Booking Policy', value: 'JAWAI CONNECT does not sell or mark up safaris' },
     ],
     sections: [
       {
@@ -324,7 +324,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       {
         heading: 'Jawai Safari Booking, Price Factors & Ethical Etiquette',
         paragraphs: [
-          'There is no single central online ticket gate for Jawai Safari India. For Jawai safari booking, most camps and resorts bundle a Jawai private jeep safari into their stay package, while independent travelers staying in Sumerpur, Jawai Bandh, or local homestays contact verified local 4x4 Gypsy drivers directly via our Drivers Directory (0% commission). Jawai safari price varies by season, duration, private-jeep exclusivity, pickup village, and whether a naturalist or refreshments are included—always confirm total vehicle terms directly with your host or local driver.',
+          'There is no single central online ticket gate for Jawai Safari India. For Jawai safari booking, most camps and resorts bundle a Jawai private jeep safari into their stay package, while independent travelers staying in Sumerpur, Jawai Bandh, or local homestays contact verified local 4x4 Gypsy drivers directly via our Drivers Directory. Jawai safari price varies by season, duration, private-jeep exclusivity, pickup village, and whether a naturalist or refreshments are included—always confirm total vehicle terms directly with your host or local driver.',
         ],
         bullets: [
           'Never ask drivers to approach too closely, block cave exits, or chase an animal for a closer photograph.',
@@ -428,7 +428,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
     title: 'Luxury Resorts in Jawai, Hotels & Camps Guide',
     seoTitle: 'Best Jawai Resorts & Camps (2026): Prices $60–$1,200+',
     seoDescription:
-      'Compare luxury tented camps, boutique resorts & budget stays in Bera, Perwa, Sena & Sumerpur with real nightly price bands, live map & 0% booking fees.',
+      'Compare luxury tented camps, boutique resorts & budget stays in Bera, Perwa, Sena & Sumerpur with real nightly price bands & live map.',
     seoKeywords: [
       'Best Hotels in Jawai Rajasthan',
       'Luxury Resorts in Jawai',
@@ -464,7 +464,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       { label: 'Luxury & Safari Belt', value: 'Bera, Sena, Perwa, Bisalpur & Jawai Bandh' },
       { label: 'Budget Hotel Hubs', value: 'Sumerpur (~10 km) & Falna Station (~23 km)' },
       { label: 'Stay Styles', value: 'Luxury resorts, safari camps, boutique lodges & family hotels' },
-      { label: 'Direct Contact', value: 'Use Live Map for 0% commission direct inquiry' },
+      { label: 'Direct Contact', value: 'Use Live Map for direct property inquiry' },
     ],
     sections: [
       {
@@ -500,7 +500,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
     title: 'Jawai Safari Camps & Tent Stay Guide',
     seoTitle: 'Jawai Safari Camps & Glamping (2026): Bera Tents & Map',
     seoDescription:
-      'Compare Jawai tented safari camps & granite-hill glamping in Bera, Perwa & Sena: nightly costs, stargazing, best months & direct 0% commission map.',
+      'Compare Jawai tented safari camps & granite-hill glamping in Bera, Perwa & Sena: nightly costs, stargazing, best months & live map.',
     eyebrow: 'Camping & Glamping',
     readingTime: '5 min read',
     summary:
@@ -724,7 +724,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       { label: 'How Many Days in Jawai', value: '2 nights (weekend trip) or 3 days / 2–3 nights (ideal pace)' },
       { label: 'Best Time to Visit', value: 'Oct–Mar (cool & birds), Jul–Sep (green monsoon dam views)' },
       { label: 'Key Travel Distances', value: 'Udaipur 145 km · Jodhpur 165 km · Ranakpur 45 km' },
-      { label: 'Budget Transparency', value: 'Compare stays & local jeeps directly with 0% commission' },
+      { label: 'Budget Transparency', value: 'Compare stays & local jeeps directly on the map' },
     ],
     sections: [
       {
@@ -1172,7 +1172,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       {
         heading: 'Ethical Wildlife Viewing & Conservation Impact',
         paragraphs: [
-          'Unlike strict exclusion zones where communities were relocated, Jawai represents a living conservation model where Rabari pastoralists and wild leopards share the same hills peacefully with zero recorded fatal attacks in modern memory. Supporting vetted local Jawai camps, village naturalists, and 0%-commission local Gypsy drivers keeps tourism income directly inside the villages protecting these leopards.',
+          'Unlike strict exclusion zones where communities were relocated, Jawai represents a living conservation model where Rabari pastoralists and wild leopards share the same hills peacefully with zero recorded fatal attacks in modern memory. Supporting vetted local Jawai camps, village naturalists, and local Gypsy drivers keeps tourism income directly inside the villages protecting these leopards.',
         ],
       },
     ],
@@ -1317,7 +1317,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
       {
         heading: 'Joining Safaris Solo Without Paying Double',
         paragraphs: [
-          'One common question from solo travelers is cost: while luxury all-inclusive camps charge a single-supplement nightly rate, boutique lodges in Bera and verified local 4x4 Gypsy drivers in our 0%-commission directory charge per vehicle (~₹3,800–₹5,500 / $45–$70 total for 3 hours). Many boutique properties happily pair solo guests who wish to share a morning or evening drive if requested in advance.',
+          'One common question from solo travelers is cost: while luxury all-inclusive camps charge a single-supplement nightly rate, boutique lodges in Bera and verified local 4x4 Gypsy drivers in our directory charge per vehicle (~₹3,800–₹5,500 / $45–$70 total for 3 hours). Many boutique properties happily pair solo guests who wish to share a morning or evening drive if requested in advance.',
         ],
       },
       {
@@ -1346,7 +1346,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
     eyebrow: 'Luxury Stays Guide',
     readingTime: '8 min read',
     summary:
-      'An independent comparison of India’s premier luxury tented safari camps—explaining why Jawai rivals African-style glamping, how to compare ultra-luxury suites with boutique $180–$400 alternatives, and how to book smart with 0% middleman fees.',
+      'An independent comparison of India’s premier luxury tented safari camps—explaining why Jawai rivals African-style glamping and how to compare ultra-luxury suites with boutique $180–$400 alternatives.',
     heroImage: GENERIC_LANDSCAPE_IMAGES.damHero,
     heroCaption:
       'Low-density wilderness camps set against Jawai’s granite monoliths deliver serene luxury between Udaipur and Jodhpur.',
@@ -1396,7 +1396,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
         bullets: [
           'Check Safari Inclusions Carefully: Confirm whether your nightly rate is "Room + Meals Only" or "All-Inclusive with 2 Private 4x4 Safaris Daily"—two private drives add ~$100–$150 USD/day if billed separately.',
           'Pick Your Zone Based on Vibe: Bera and Perwa sit closest to core granite boulder ridges; Sena offers serene rural estates near Ranakpur Temple; Bisalpur faces Jawai Dam’s bird-rich shores.',
-          'Contact Properties Directly via Live Map: JAWAI CONNECT is 0% commission—use our Live Map to inspect exact hill proximity and reach camps directly for seasonal offers and custom airport transfers.',
+          'Contact Properties Directly via Live Map: Use our Live Map to inspect exact hill proximity and reach camps directly for seasonal offers and custom airport transfers.',
           'Book 2–3 Nights Minimum: One night allows only 1–2 drives, whereas 2 to 3 nights (3–5 drives) gives near-certain leopard photography plus a relaxed afternoon for Rabari heritage or Jawai Dam birding.',
         ],
       },

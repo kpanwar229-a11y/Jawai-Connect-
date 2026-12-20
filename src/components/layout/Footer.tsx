@@ -115,24 +115,94 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             </div>
           </div>
 
-          {/* Tourism Guide */}
+          {/* Tourism Guide (6 core links only; rest inside collapsible section below) */}
           <div className="lg:col-span-3 space-y-3">
             <h2 className="text-sm font-semibold text-[#FDFCF9] tracking-wide">
               {t.footer.tourismGuide}
             </h2>
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
-              {GUIDE_INDEX.map((guide) => (
+              {[
+                { slug: 'about-jawai', label: 'About Jawai' },
+                { slug: 'leopard-safari-guide', label: 'Leopard Safari Guide' },
+                { slug: 'jawai-hotels-resorts-stay', label: 'Resorts, Hotels & Camps' },
+                { slug: 'jawai-3-day-itinerary', label: '3-Day Itinerary' },
+                { slug: 'best-time-to-visit', label: 'Best Time to Visit' },
+                { slug: 'how-to-reach', label: 'How to Reach Jawai' },
+              ].map((guide) => (
                 <li key={guide.slug}>
                   <a
                     href={`/guide/${guide.slug}`}
                     onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
                     className="jc-footer-link hover:underline"
                   >
-                    {guide.title}
+                    {guide.label}
                   </a>
                 </li>
               ))}
             </ul>
+            <details className="group pt-1 text-sm">
+              <summary className="cursor-pointer list-none inline-flex items-center gap-1.5 font-medium text-[#D6A461] hover:underline">
+                <span>More Jawai pages &amp; topics</span>
+                <span className="transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="mt-3 space-y-3 text-xs text-[#C7C2B8]">
+                <ul className="space-y-1.5">
+                  {GUIDE_INDEX.filter(
+                    (guide) =>
+                      ![
+                        'about-jawai',
+                        'leopard-safari-guide',
+                        'jawai-hotels-resorts-stay',
+                        'jawai-3-day-itinerary',
+                        'best-time-to-visit',
+                        'how-to-reach',
+                      ].includes(guide.slug)
+                  ).map((guide) => (
+                    <li key={guide.slug}>
+                      <a
+                        href={`/guide/${guide.slug}`}
+                        onClick={(e) => handleLink(e, `/guide/${guide.slug}`)}
+                        className="jc-footer-link hover:underline"
+                      >
+                        {guide.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <div className="pt-2.5 border-t border-[#2E3330] flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  {[
+                    { label: t.footer.damStatus, path: '/dam-status' },
+                    { label: t.footer.sightings, path: '/sightings' },
+                    { label: t.footer.localDrivers, path: '/drivers' },
+                    { label: t.footer.tripPass, path: '/trip-pass' },
+                    { label: t.footer.rabariHeritage, path: '/rabari-heritage' },
+                    { label: t.footer.dayTrips, path: '/day-trips' },
+                    { label: t.footer.essentials, path: '/essentials' },
+                    { label: t.footer.reviews, path: '/reviews' },
+                    { label: t.footer.travelArticles, path: '/articles' },
+                  ].map((item) => (
+                    <a
+                      key={item.path}
+                      href={item.path}
+                      onClick={(e) => handleLink(e, item.path)}
+                      className="jc-footer-link hover:underline whitespace-nowrap"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                  {JAWAI_HASHTAGS.map((item) => (
+                    <a
+                      key={item.tag}
+                      href={item.path}
+                      onClick={(e) => handleLink(e, item.path)}
+                      className="jc-footer-link hover:underline whitespace-nowrap text-[#A39E94]"
+                    >
+                      {item.tag}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </details>
           </div>
 
           {/* Popular Villages */}
@@ -175,6 +245,24 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="/explore"
+                  onClick={(e) => handleLink(e, '/explore')}
+                  className="jc-footer-link hover:underline"
+                >
+                  {t.footer.tripPlanner}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/gallery"
+                  onClick={(e) => handleLink(e, '/gallery')}
+                  className="jc-footer-link hover:underline"
+                >
+                  {t.footer.photoGallery}
+                </a>
+              </li>
+              <li>
+                <a
                   href="/about"
                   onClick={(e) => handleLink(e, '/about')}
                   className="jc-footer-link hover:underline"
@@ -209,117 +297,18 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                   {t.footer.disclaimer}
                 </a>
               </li>
-              <li>
-                <a
-                  href="/gallery"
-                  onClick={(e) => handleLink(e, '/gallery')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.photoGallery}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/explore"
-                  onClick={(e) => handleLink(e, '/explore')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.tripPlanner}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/dam-status"
-                  onClick={(e) => handleLink(e, '/dam-status')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.damStatus}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/sightings"
-                  onClick={(e) => handleLink(e, '/sightings')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.sightings}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/drivers"
-                  onClick={(e) => handleLink(e, '/drivers')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.localDrivers}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/trip-pass"
-                  onClick={(e) => handleLink(e, '/trip-pass')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.tripPass}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/rabari-heritage"
-                  onClick={(e) => handleLink(e, '/rabari-heritage')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.rabariHeritage}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/day-trips"
-                  onClick={(e) => handleLink(e, '/day-trips')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.dayTrips}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/essentials"
-                  onClick={(e) => handleLink(e, '/essentials')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.essentials}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/reviews"
-                  onClick={(e) => handleLink(e, '/reviews')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.reviews}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/articles"
-                  onClick={(e) => handleLink(e, '/articles')}
-                  className="jc-footer-link hover:underline"
-                >
-                  {t.footer.travelArticles}
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
-        {/* International Country Editions Row (Site-Wide Crawl Depth = 1) */}
+        {/* International Country Editions Row */}
         <div className="mt-10 pt-6 border-t border-[#2E3330] flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#C7C2B8]">
           <span className="font-semibold text-[#FDFCF9]">International Editions:</span>
           {[
-            { label: 'Rajasthan Holiday from USA (USD)', path: '/from-usa' },
-            { label: 'Rajasthan Tour from UK (GBP)', path: '/from-uk' },
-            { label: 'India Wildlife Tour from Canada (CAD)', path: '/from-canada' },
-            { label: 'India Holiday from Australia (AUD)', path: '/from-australia' },
+            { label: 'USA (USD)', path: '/from-usa' },
+            { label: 'UK (GBP)', path: '/from-uk' },
+            { label: 'Canada (CAD)', path: '/from-canada' },
+            { label: 'Australia (AUD)', path: '/from-australia' },
           ].map((edition) => (
             <a
               key={edition.path}
@@ -328,21 +317,6 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               className="jc-footer-link text-[#D6A461] hover:underline whitespace-nowrap"
             >
               {edition.label}
-            </a>
-          ))}
-        </div>
-
-        {/* Jawai Discovery Topics & Hashtags */}
-        <div className="mt-5 pt-5 border-t border-[#2E3330] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#A39E94]">
-          <span className="font-medium text-[#EFEAE0]">Explore Jawai:</span>
-          {JAWAI_HASHTAGS.map((item) => (
-            <a
-              key={item.tag}
-              href={item.path}
-              onClick={(e) => handleLink(e, item.path)}
-              className="jc-footer-link hover:underline whitespace-nowrap"
-            >
-              {item.tag}
             </a>
           ))}
         </div>

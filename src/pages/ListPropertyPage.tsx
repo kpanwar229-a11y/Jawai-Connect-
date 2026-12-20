@@ -134,7 +134,7 @@ export function ListPropertyPage({
       ? `${window.location.origin}/list-property`
       : 'https://jawaiconnect.vercel.app/list-property';
 
-  const whatsappShareText = `Own a hotel, resort, homestay, or safari camp near Jawai, Bera, Sumerpur, or Falna? List it free on JAWAI CONNECT and receive direct tourist inquiries with 0% commission: ${partnerPageUrl}`;
+  const whatsappShareText = `Own a hotel, resort, homestay, or safari camp near Jawai, Bera, Sumerpur, or Falna? List it free on JAWAI CONNECT and receive direct tourist inquiries: ${partnerPageUrl}`;
 
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(whatsappShareText)}`;
 
@@ -252,15 +252,15 @@ export function ListPropertyPage({
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#1C3B2E]">
             <span>For Jawai Hotels, Resorts, Camps &amp; Safari Operators</span>
             <span aria-hidden="true">·</span>
-            <span>0% Booking Commission</span>
+            <span>Direct Owner Inquiries</span>
           </div>
 
           <h1 className="font-serif text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.12] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            Get Direct Jawai Tourist Inquiries With Zero Commission
+            Get Direct Jawai Tourist Inquiries From Global Travelers
           </h1>
 
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            If you run a hotel, leopard camp, resort, homestay, or safari service around Bera, Jawai Bandh, Sena, Perwa, Sumerpur, or Falna, list your property on JAWAI CONNECT. Travelers planning their trip via our Live Map, Trip Planner, and Travel Guides reach your desk directly—no 15–25% OTA commission.
+            If you run a hotel, leopard camp, resort, homestay, or safari service around Bera, Jawai Bandh, Sena, Perwa, Sumerpur, or Falna, list your property on JAWAI CONNECT. Travelers planning their trip via our Live Map, Trip Planner, and Travel Guides reach your desk directly.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -287,9 +287,9 @@ export function ListPropertyPage({
           {/* Honest, Verifiable Platform Facts */}
           <dl className="grid grid-cols-3 gap-4 pt-4 border-t border-[#DDD6C9] max-w-xl">
             <div>
-              <dt className="text-xs text-[#4C524E]">Commission</dt>
+              <dt className="text-xs text-[#4C524E]">Basic Listing</dt>
               <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1C3B2E] tabular-nums mt-0.5">
-                0%
+                Free
               </dd>
             </div>
             <div>
@@ -460,7 +460,7 @@ export function ListPropertyPage({
                   'Guidance & update assistance for accurate placement on OpenStreetMap & Live Map',
                   'Correct public phone number, village address, and official website display',
                   'Discoverable by international travelers from the USA, UK, Canada, Australia & Europe',
-                  '0% booking commission — no hidden charges',
+                  'Direct guest inquiries — free basic listing',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <Check className="w-4 h-4 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
@@ -498,7 +498,7 @@ export function ListPropertyPage({
                 {[
                   'Everything in Free Listing plus a Verified Owner distinction',
                   'Priority placement across Home, Village Guides, and Trip Planner pages',
-                  'Direct Call, WhatsApp, and Official Website action buttons (0% commission)',
+                  'Direct Call, WhatsApp, and Official Website action buttons',
                   'Fast priority updates whenever your seasonal details or contact numbers change',
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-2.5">

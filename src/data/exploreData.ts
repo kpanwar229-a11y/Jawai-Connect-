@@ -1,6 +1,9 @@
 export type ExploreTabId =
   | 'planner'
+  | 'itinerary'
   | 'budget'
+  | 'coach'
+  | 'photo-id'
   | 'calendar'
   | 'trains'
   | 'weather'

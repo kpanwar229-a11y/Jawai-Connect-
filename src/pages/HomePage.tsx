@@ -25,6 +25,7 @@ import {
   Plane,
   Route,
   Search,
+  Sparkles,
   Ticket,
   Train,
   Volume2,
@@ -41,10 +42,13 @@ import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticleSummaries } from '../data/articleIndex';
 import { HOME_FAQS, getHomeSeoData } from '../data/homeSeo';
 import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
-import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { COUNTRY_GUIDES, type CountryGuideSlug } from '../data/countryGuides';
+import { CountUpStat } from '../components/CountUpStat';
+import { GraniteContourDivider } from '../components/GraniteContourDivider';
+import { SafariRouteMapAnimation } from '../components/SafariRouteMapAnimation';
+import { JawaiLightShiftWidget } from '../components/JawaiLightShiftWidget';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 
@@ -75,14 +79,24 @@ const HERO_SLIDES = [
   },
 ] as const;
 
-const EDITORIAL_KEY_FACTS = [
+const EDITORIAL_KEY_FACTS: Array<{
+  stat: string;
+  countTarget?: number;
+  countSuffix?: string;
+  label: string;
+  note: string;
+}> = [
   {
     stat: '55+',
+    countTarget: 55,
+    countSuffix: '+',
     label: 'Free-roaming leopards',
     note: 'Open granite hills with no fenced lottery gates',
   },
   {
     stat: '3 hrs',
+    countTarget: 3,
+    countSuffix: ' hrs',
     label: 'From Udaipur or Jodhpur',
     note: 'Scenic private transfer from UDR or JDH airports',
   },
@@ -92,11 +106,11 @@ const EDITORIAL_KEY_FACTS = [
     note: 'Mild winter drives · Open year-round incl. monsoon',
   },
   {
-    stat: '0% Fee',
+    stat: 'Direct',
     label: 'Independent local guide',
-    note: 'Direct camp info, driver contact & honest budgets',
+    note: 'Camp details, driver contact & honest budgets',
   },
-] as const;
+];
 
 const LazyMapExplorer = lazy(() =>
   import('../components/map/MapExplorer').then((m) => ({ default: m.MapExplorer }))
@@ -146,8 +160,38 @@ export function HomePage({
   const [heroPaused, setHeroPaused] = useState(false);
   const [activeCountrySlug, setActiveCountrySlug] = useState<CountryGuideSlug>('from-usa');
   const mapSectionRef = useRef<HTMLElement | null>(null);
+  const heroParallaxRef = useRef<HTMLDivElement | null>(null);
 
   useSeo(getHomeSeoData(window.location.origin));
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    let rafId = 0;
+    const updateParallax = () => {
+      const y = window.scrollY || 0;
+      if (heroParallaxRef.current && y < 900) {
+        const offset = Math.min(36, y * 0.08);
+        heroParallaxRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
+      }
+    };
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateParallax();
+      });
+    };
+    updateParallax();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   useEffect(() => {
     if (heroPaused) return undefined;
@@ -419,32 +463,38 @@ export function HomePage({
                 onBlur={() => setHeroPaused(false)}
               >
                 <div className="group relative flex-1 min-h-[290px] sm:min-h-[340px] lg:min-h-[410px] rounded-2xl overflow-hidden border border-[#DDD6C9] bg-[#1C3B2E] shadow-[0_24px_50px_-30px_rgba(26,29,27,0.45)]">
-                  {HERO_SLIDES.map((slide, idx) => {
-                    const isActiveSlide = idx === heroSlide;
-                    return (
-                      <img
-                        key={slide.src}
-                        src={slide.src}
-                        alt={slide.alt}
-                        width={1376}
-                        height={768}
-                        fetchPriority={idx === 0 ? 'high' : 'low'}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        onError={(e) => {
-                          if (idx !== 0) {
-                            (e.currentTarget as HTMLImageElement).src = GENERIC_LANDSCAPE_IMAGES.damHero;
-                          }
-                        }}
-                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
-                          isActiveSlide
-                            ? 'opacity-100 z-10 jc-hero-kenburns'
-                            : 'opacity-0 z-0 pointer-events-none'
-                        }`}
-                      />
-                    );
-                  })}
+                  <div
+                    ref={heroParallaxRef}
+                    className="absolute inset-0 will-change-transform"
+                    style={{ transform: 'translate3d(0, 0, 0) scale(1.06)' }}
+                  >
+                    {HERO_SLIDES.map((slide, idx) => {
+                      const isActiveSlide = idx === heroSlide;
+                      return (
+                        <img
+                          key={slide.src}
+                          src={slide.src}
+                          alt={slide.alt}
+                          width={1376}
+                          height={768}
+                          fetchPriority={idx === 0 ? 'high' : 'low'}
+                          loading={idx === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={(e) => {
+                            if (idx !== 0) {
+                              (e.currentTarget as HTMLImageElement).src = GENERIC_LANDSCAPE_IMAGES.damHero;
+                            }
+                          }}
+                          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+                            isActiveSlide
+                              ? 'opacity-100 z-10 jc-hero-kenburns'
+                              : 'opacity-0 z-0 pointer-events-none'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
 
                   {/* Prev / Next Controls (visible on hover/focus and subtle on touch) */}
                   <div className="absolute inset-y-0 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
@@ -513,13 +563,75 @@ export function HomePage({
               <div key={fact.label} className="space-y-1">
                 <dt className="sr-only">{fact.label}</dt>
                 <dd className="font-serif text-2xl sm:text-3xl font-medium text-[#1C3B2E] tabular-nums tracking-tight">
-                  {fact.stat}
+                  {fact.countTarget !== undefined ? (
+                    <CountUpStat target={fact.countTarget} suffix={fact.countSuffix ?? ''} />
+                  ) : (
+                    fact.stat
+                  )}
                 </dd>
                 <p className="text-sm font-semibold text-[#1A1D1B]">{fact.label}</p>
                 <p className="text-xs text-[#4C524E] leading-relaxed">{fact.note}</p>
               </div>
             ))}
           </dl>
+
+          {/* Simple 3-Step Start Here Strip for First-Time Visitors */}
+          <div className="mt-8 pt-7 border-t border-[#DDD6C9]">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E] mb-4">
+              New to Jawai? Start in 3 Simple Steps
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {[
+                {
+                  step: '01',
+                  title: 'Choose Your Stay',
+                  desc: 'Compare luxury tented camps, boutique lodges & budget stays around Bera and Jawai Dam.',
+                  cta: 'Compare Stays',
+                  path: '/guide/jawai-hotels-resorts-stay',
+                },
+                {
+                  step: '02',
+                  title: 'Plan Your 4×4 Safari',
+                  desc: 'Check real timings, typical jeep costs ($45–$75/drive) & direct local drivers.',
+                  cta: 'Safari Guide',
+                  path: '/guide/leopard-safari-guide',
+                },
+                {
+                  step: '03',
+                  title: 'Build Your Itinerary',
+                  desc: 'See the 3-hour route from Udaipur or Jodhpur and download a custom daily plan.',
+                  cta: 'Build My Plan',
+                  path: '/explore?tab=itinerary',
+                },
+              ].map((item) => (
+                <a
+                  key={item.step}
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.path);
+                  }}
+                  className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-3"
+                >
+                  <div className="space-y-1.5">
+                    <span className="font-mono text-xs font-semibold text-[#B8843B]">
+                      Step {item.step}
+                    </span>
+                    <h2 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                      {item.title}
+                    </h2>
+                    <p className="text-xs sm:text-sm text-[#4C524E] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E]">
+                    <span>{item.cta}</span>
+                    <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -644,32 +756,13 @@ export function HomePage({
             </div>
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-2">
-            <span className="text-xs font-medium text-[#4C524E] mr-1">Essential Safari Guides:</span>
-            {[
-              { label: 'International Guide', path: '/guide/international-travelers-jawai' },
-              { label: 'Leopard Safari', path: '/guide/leopard-safari-guide' },
-              { label: 'Luxury Resorts & Camps', path: '/guide/jawai-hotels-resorts-stay' },
-              { label: '3-Day Itinerary', path: '/guide/jawai-3-day-itinerary' },
-              { label: 'How to Reach', path: '/guide/how-to-reach' },
-              { label: 'Wildlife Photography', path: '/guide/jawai-wildlife-guide' },
-            ].map((item) => (
-              <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.path);
-                }}
-                className="group jc-chip-hover inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] whitespace-nowrap"
-              >
-                <span>{item.label}</span>
-                <ArrowRight className="jc-arrow w-3 h-3 shrink-0" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
         </div>
       </section>
+
+      {/* 1C. ANIMATED SAFARI ROUTE CORRIDOR (Udaipur → Ranakpur → Jawai → Jodhpur) */}
+      <SafariRouteMapAnimation onNavigate={onNavigate} />
+
+      <GraniteContourDivider label="25.09° N · Aravalli Granite Sanctuary" />
 
       {/* 2. EXPLORE CATEGORIES */}
       <section
@@ -699,7 +792,7 @@ export function HomePage({
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-wrap items-center gap-2.5">
           {EXPLORE_CATEGORIES.map((category) => {
             const locCat = t.categories.items[category.id];
             return (
@@ -707,33 +800,106 @@ export function HomePage({
                 key={category.id}
                 type="button"
                 onClick={() => onExploreCategory(category.id)}
-                className="group jc-card-hover text-left rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 cursor-pointer flex items-start gap-4"
+                className="jc-chip-hover h-11 px-4 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] text-sm font-medium text-[#1A1D1B] hover:border-[#1C3B2E] hover:bg-[#E8EFEA] hover:text-[#1C3B2E] whitespace-nowrap cursor-pointer"
               >
-                <div className="w-12 h-12 rounded-xl bg-[#EFEAE0] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center shrink-0 transition-colors duration-200">
-                  <CategoryIcon category={category.id} className="w-5 h-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                      {locCat.shortLabel}
-                    </h3>
-                    <ArrowRight
-                      className="jc-arrow w-4 h-4 text-[#4C524E] group-hover:text-[#1C3B2E] shrink-0"
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <p className="text-sm text-[#4C524E] mt-1 leading-relaxed">
-                    {locCat.description}
-                  </p>
-                  <p className="text-[11px] font-mono text-[#4C524E]/80 mt-2.5 truncate">
-                    {category.osmTagsSummary}
-                  </p>
-                </div>
+                {locCat.shortLabel}
               </button>
             );
           })}
         </div>
+
+        {/* Simple 3-Tier Stay Comparison for Easy Decision Making */}
+        <div className="mt-10 pt-9 border-t border-[#DDD6C9] space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                Quick Hotel Comparison · USD Per Couple / Night
+              </p>
+              <h3 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
+                Which Jawai stay style fits your trip?
+              </h3>
+            </div>
+            <a
+              href="/guide/jawai-hotels-resorts-stay"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/guide/jawai-hotels-resorts-stay');
+              }}
+              className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
+            >
+              <span>Read full stays guide</span>
+              <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {[
+              {
+                tier: 'Luxury Tented Camp',
+                price: '$700 – $1,350+',
+                bestFor: 'Honeymoons & All-Inclusive Luxury',
+                includes: 'Heated canvas suite, gourmet meals & 2 private 4×4 safaris daily',
+                area: 'Bera & Sena Hills',
+                category: 'camping' as PlaceCategory,
+              },
+              {
+                tier: 'Boutique Granite Lodge',
+                price: '$180 – $360',
+                bestFor: 'Couples, Families & Photographers',
+                includes: 'Stone villa or cottage, breakfast & dinner, private jeep on request',
+                area: 'Bera, Perwa & Bisalpur',
+                category: 'resorts' as PlaceCategory,
+              },
+              {
+                tier: 'Hotel or Rural Homestay',
+                price: '$70 – $145',
+                bestFor: 'Independent & Budget Travelers',
+                includes: 'Clean private room near town + hire local 4×4 Gypsy separately (~$55)',
+                area: 'Sumerpur & Jawai Bandh',
+                category: 'hotels' as PlaceCategory,
+              },
+            ].map((option) => (
+              <div
+                key={option.tier}
+                className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-baseline justify-between gap-2 border-b border-[#EFEAE0] pb-2.5">
+                    <h4 className="font-serif text-lg font-medium text-[#1A1D1B]">
+                      {option.tier}
+                    </h4>
+                    <span className="font-mono text-xs font-semibold text-[#1C3B2E] tabular-nums whitespace-nowrap">
+                      {option.price}
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-[#1A1D1B]">
+                    Best for: <span className="font-normal text-[#4C524E]">{option.bestFor}</span>
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#4C524E] leading-relaxed">
+                    {option.includes}
+                  </p>
+                  <p className="text-[11px] font-mono text-[#4C524E]">
+                    Area: {option.area}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onExploreCategory(option.category)}
+                  className="group jc-btn-hover h-10 px-4 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] hover:border-[#1C3B2E] hover:bg-[#E8EFEA] text-xs font-semibold text-[#1C3B2E] inline-flex items-center justify-between cursor-pointer"
+                >
+                  <span>View on Live Map</span>
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
+
+      {/* 2A. INTERACTIVE DAWN-TO-SUNSET LIGHT SHIFT */}
+      <div className="border-t border-[#DDD6C9] bg-[#F7F4EE]">
+        <JawaiLightShiftWidget onNavigate={onNavigate} />
+      </div>
 
       {/* 2B. INTERACTIVE JAWAI TOOLKIT (8 Free Tools + Offline PWA Install Banner) */}
       <section
@@ -743,7 +909,7 @@ export function HomePage({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-[#1C3B2E]">
-              8 Free Interactive Travel Tools
+              11 Free Interactive Travel Tools
             </p>
             <h2
               id="interactive-toolkit-heading"
@@ -760,60 +926,41 @@ export function HomePage({
             }}
             className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap self-start sm:self-auto"
           >
-            <span>Open all 8 tools</span>
+            <span>Open all 11 tools</span>
             <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
           </a>
         </div>
 
+        {/* Primary 4 Simple Tools (Calm, uncluttered layout) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {[
             {
-              tab: 'planner',
-              icon: Calendar,
-              title: 'Trip Planner',
-              desc: 'Custom 1–4 day Jawai itinerary, packing checklist & WhatsApp share.',
+              tab: 'itinerary',
+              icon: Sparkles,
+              kicker: 'Start Here',
+              title: 'Custom Trip Itinerary',
+              desc: 'Pick your country, days & interests for an instant printable daily plan.',
             },
             {
               tab: 'budget',
               icon: Calculator,
-              title: 'Budget Estimator (USD / GBP)',
-              desc: 'Estimate luxury camp, private 4×4 safari & airport transfer costs in USD, GBP, CAD, AUD, or EUR.',
+              kicker: 'USD / GBP / CAD / AUD',
+              title: 'Trip Budget Estimator',
+              desc: 'See realistic costs for stays, private 4×4 safaris & airport transfers.',
             },
             {
-              tab: 'calendar',
-              icon: CalendarDays,
-              title: '12-Month Safari Calendar',
-              desc: 'Month-by-month leopard sightings, winter flamingos, weather (°F/°C) & packing tips.',
+              tab: 'coach',
+              icon: Camera,
+              kicker: 'Offline Ready',
+              title: 'Camera & Packing List',
+              desc: 'Simple safari camera settings plus a seasonal packing checklist.',
             },
             {
-              tab: 'trains',
-              icon: Train,
-              title: 'Airports, Flights & Trains',
-              desc: 'Connect from Delhi/Mumbai via Udaipur (UDR) or Jodhpur (JDH) airports and express trains.',
-            },
-            {
-              tab: 'weather',
-              icon: CloudSun,
-              title: 'Live Weather (°F & °C)',
-              desc: 'Real-time Jawai temperature in °F & °C, sunrise golden hour & 7-day forecast.',
-            },
-            {
-              tab: 'wildlife',
+              tab: 'photo-id',
               icon: Binoculars,
-              title: 'Wildlife Spotter',
-              desc: '12 Jawai animals & migratory birds with interactive spotting log.',
-            },
-            {
-              tab: 'quiz',
-              icon: HelpCircle,
-              title: 'Jawai Quiz',
-              desc: '10-question Jawai challenge & 5-step trip style matcher.',
-            },
-            {
-              tab: 'routes',
-              icon: Route,
-              title: 'Road-Trip Routes',
-              desc: 'Udaipur (UDR), Jodhpur (JDH), Ranakpur, Jaipur & Delhi–Mumbai transfer timelines.',
+              kicker: 'AI Species Check',
+              title: 'Wildlife Photo ID',
+              desc: 'Upload a safari photo to identify Jawai leopards, birds & reptiles.',
             },
           ].map((tool) => {
             const Icon = tool.icon;
@@ -825,19 +972,26 @@ export function HomePage({
                   e.preventDefault();
                   onNavigate(`/explore?tab=${tool.tab}`);
                 }}
-                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
+                className="group jc-card-hover rounded-xl border border-[#1C3B2E]/25 bg-[#1C3B2E] text-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-lg bg-[#E8EFEA] group-hover:bg-[#1C3B2E] text-[#1C3B2E] group-hover:text-[#FDFCF9] flex items-center justify-center transition-colors duration-200">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-9 h-9 rounded-lg bg-[#FDFCF9]/12 text-[#D6A461] flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#E5E0D5]">
+                      {tool.kicker}
+                    </span>
                   </div>
-                  <h3 className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
+                  <h3 className="font-serif text-lg font-medium text-[#FDFCF9]">
                     {tool.title}
                   </h3>
-                  <p className="text-xs text-[#4C524E] leading-relaxed">{tool.desc}</p>
+                  <p className="text-xs sm:text-sm text-[#E5E0D5] leading-relaxed">
+                    {tool.desc}
+                  </p>
                 </div>
-                <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
-                  <span>Explore</span>
+                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D6A461]">
+                  <span>Open tool</span>
                   <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
                 </span>
               </a>
@@ -845,95 +999,62 @@ export function HomePage({
           })}
         </div>
 
-        {/* Dedicated Jawai Field Guides & Community Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-2">
-          {[
-            {
-              path: '/dam-status',
-              icon: Droplets,
-              kicker: '61.25 ft Gauge · 13 Gates · Live Clock',
-              title: 'Dam Water Level & Safari Clock',
-              desc: 'Track Jawai Dam water gauge (ft & MCFT), 13 spillway gates, historical flood years (1957–2023), plus today’s safari golden hour & moon phase.',
-            },
-            {
-              path: '/trip-pass',
-              icon: Ticket,
-              kicker: 'PNG Story Maker · 5-Zone Table',
-              title: 'Trip Pass Maker & Zone Compare',
-              desc: 'Create a vintage Jawai Safari Trip Pass PNG for Instagram/Pinterest, and compare Bera, Perwa, Sena, Bisalpur & Sumerpur side by side.',
-            },
-            {
-              path: '/rabari-heritage',
-              icon: Volume2,
-              kicker: 'Coexistence Archive · Marwari Audio',
-              title: 'Rabari Heritage & Marwari Voice',
-              desc: 'Discover why leopards and Rabari herders share Jawai’s hills peacefully, plus 14 tap-to-listen Marwari phrases for warm local greetings.',
-            },
-            {
-              path: '/day-trips',
-              icon: Compass,
-              kicker: 'Temple & Heritage Circuit',
-              title: 'Nearby Day-Trips & Temples',
-              desc: 'Ranakpur Jain Temple, Kumbhalgarh Fort, Devgiri Mata, Kambeshwar & Parshuram Mahadev with distances & 1-day loops.',
-            },
-            {
-              path: '/essentials',
-              icon: Camera,
-              kicker: 'Safety · Packing · Optics',
-              title: 'Travel Essentials & Photo Guide',
-              desc: 'Nearest ATMs, fuel pumps, hospitals (Sumerpur/Falna), emergency helplines, season packing checklist & camera settings.',
-            },
-            {
-              path: '/reviews',
-              icon: MessageSquareText,
-              kicker: 'Admin-Verified Community',
-              title: 'Traveler Reviews & Photo Wall',
-              desc: 'Read authentic safari tips and photos from Jawai visitors, or sign in to submit your own story for admin approval.',
-            },
-            {
-              path: '/sightings',
-              icon: Binoculars,
-              kicker: 'Zone-Only · Wildlife Safe',
-              title: 'Zone-Wise Wildlife Sightings',
-              desc: 'Check recent verified leopard, crocodile & bird sightings across Bera, Perwa, Sena, Devgiri & Jawai Dam with zero GPS den exposure.',
-            },
-            {
-              path: '/drivers',
-              icon: Car,
-              kicker: '0% Commission · Direct Call',
-              title: 'Local 4x4 Gypsy Drivers & Guides',
-              desc: 'Call or WhatsApp verified local Bera, Sena, Jawai Bandh & Falna Gypsy drivers directly without middlemen or booking fees.',
-            },
-          ].map((card) => {
-            const Icon = card.icon;
-            return (
-              <a
-                key={card.path}
-                href={card.path}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(card.path);
-                }}
-                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 flex flex-col justify-between gap-4"
-              >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[#1C3B2E]">{card.kicker}</span>
+        {/* All Remaining Tools & Field Guides inside clean collapsible drawer */}
+        <details className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+          <summary className="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer list-none hover:bg-[#F7F4EE]/80 transition-colors">
+            <div className="space-y-0.5">
+              <span className="text-sm font-semibold text-[#1A1D1B]">
+                Show more planning tools &amp; local guides
+              </span>
+              <p className="text-xs text-[#4C524E]">
+                Weather, best months, flights &amp; trains, dam water level, local drivers, day trips &amp; more
+              </p>
+            </div>
+            <ChevronDown
+              className="w-4 h-4 text-[#1C3B2E] shrink-0 transition-transform duration-200 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+
+          <div className="p-5 pt-2 border-t border-[#EFEAE0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-3">
+            {[
+              { path: '/explore?tab=planner', icon: Calendar, title: 'Trip Planner' },
+              { path: '/explore?tab=calendar', icon: CalendarDays, title: 'Best Months Calendar' },
+              { path: '/explore?tab=trains', icon: Train, title: 'Airports, Flights & Trains' },
+              { path: '/explore?tab=weather', icon: CloudSun, title: 'Live Weather (°F & °C)' },
+              { path: '/explore?tab=wildlife', icon: Binoculars, title: 'Wildlife Checklist' },
+              { path: '/explore?tab=routes', icon: Route, title: 'Road-Trip Routes' },
+              { path: '/explore?tab=quiz', icon: HelpCircle, title: 'Jawai Quiz' },
+              { path: '/dam-status', icon: Droplets, title: 'Dam Water Level & Clock' },
+              { path: '/drivers', icon: Car, title: 'Local 4×4 Gypsy Drivers' },
+              { path: '/sightings', icon: Binoculars, title: 'Zone Wildlife Sightings' },
+              { path: '/trip-pass', icon: Ticket, title: 'Trip Pass & Zone Compare' },
+              { path: '/rabari-heritage', icon: Volume2, title: 'Rabari Heritage & Audio' },
+              { path: '/day-trips', icon: Compass, title: 'Nearby Day-Trips & Temples' },
+              { path: '/essentials', icon: Camera, title: 'Safety & Travel Essentials' },
+              { path: '/reviews', icon: MessageSquareText, title: 'Traveler Reviews' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <a
+                  key={item.path}
+                  href={item.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(item.path);
+                  }}
+                  className="group flex items-center justify-between gap-2 py-2 border-b border-[#EFEAE0] text-sm text-[#1A1D1B] hover:text-[#1C3B2E]"
+                >
+                  <span className="inline-flex items-center gap-2.5">
                     <Icon className="w-4 h-4 text-[#1C3B2E] shrink-0" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs text-[#4C524E] leading-relaxed">{card.desc}</p>
-                </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E] group-hover:underline">
-                  <span>Open Guide</span>
-                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            );
-          })}
-        </div>
+                    <span className="font-medium">{item.title}</span>
+                  </span>
+                  <ArrowRight className="jc-arrow w-3.5 h-3.5 text-[#4C524E] shrink-0" aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+        </details>
 
         {/* Offline-Ready Mobile App Install Banner */}
         <PWAInstallButton variant="banner" />
@@ -1137,149 +1258,77 @@ export function HomePage({
         </div>
       </section>
 
-      {/* 4B. RAJASTHAN WILDLIFE & HERITAGE CIRCUIT GUIDES */}
-      <section
-        aria-labelledby="rajasthan-circuit-heading"
-        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#DDD6C9] pb-5">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium text-[#1C3B2E]">
-              Rajasthan Wildlife &amp; Heritage Circuit
-            </p>
-            <h2
-              id="rajasthan-circuit-heading"
-              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
-            >
-              Combine Jawai with Udaipur, Jodhpur, Jaipur, Ranthambore, Ranakpur &amp; Kumbhalgarh
-            </h2>
-            <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
-              Dedicated route planning guides for international travelers pairing Jawai Leopard
-              Hills with Rajasthan’s iconic forts, marble temples, tiger parks, and Thar Desert dunes.
-            </p>
-          </div>
-          <a
-            href="/guide/rajasthan-10-day-itinerary-jawai"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/guide/rajasthan-10-day-itinerary-jawai');
-            }}
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
-          >
-            <span>Start 10-Day Route</span>
-            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
+      {/* 4B. RAJASTHAN CIRCUIT & NEARBY VILLAGES (Collapsible for simplicity) */}
+      <section className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-4">
+        <details className="group rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden">
+          <summary className="px-5 py-4 flex items-center justify-between gap-4 cursor-pointer list-none hover:bg-[#F7F4EE]/80 transition-colors">
+            <div className="space-y-0.5">
+              <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
+                Nearby Villages &amp; Rajasthan Road Routes
+              </h2>
+              <p className="text-xs text-[#4C524E]">
+                Combine Jawai with Udaipur, Jodhpur, Jaipur, Ranthambore, or explore Bera, Sena &amp; Perwa on the map
+              </p>
+            </div>
+            <ChevronDown
+              className="w-4 h-4 text-[#1C3B2E] shrink-0 transition-transform duration-200 group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {GUIDE_INDEX.filter((rawGuide) =>
-            (RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
-          ).map((guide) => (
-            <article
-              key={guide.slug}
-              className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
-            >
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
-                  <span className="font-medium text-[#1C3B2E]">{guide.eyebrow}</span>
-                  <span>{guide.readingTime}</span>
-                </div>
-                <h3 className="font-serif text-xl font-medium text-[#1A1D1B] leading-snug">
+          <div className="p-5 pt-4 border-t border-[#EFEAE0] space-y-6">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E] mb-3">
+                Rajasthan Wildlife &amp; Heritage Circuit
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {GUIDE_INDEX.filter((rawGuide) =>
+                  (RAJASTHAN_CIRCUIT_GUIDE_SLUGS as readonly string[]).includes(rawGuide.slug)
+                ).map((guide) => (
                   <a
+                    key={guide.slug}
                     href={`/guide/${guide.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(`/guide/${guide.slug}`);
                     }}
-                    className="group-hover:text-[#1C3B2E] transition-colors"
+                    className="group p-3.5 rounded-lg border border-[#EFEAE0] bg-[#F7F4EE]/60 hover:border-[#1C3B2E] hover:bg-[#E8EFEA]/50 transition-colors space-y-1"
                   >
-                    {guide.title}
+                    <p className="font-serif text-base font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E]">
+                      {guide.title}
+                    </p>
+                    <p className="text-xs text-[#4C524E]">{guide.readingTime}</p>
                   </a>
-                </h3>
-                <p className="text-sm text-[#4C524E] leading-relaxed">{guide.summary}</p>
+                ))}
               </div>
-
-              <div className="pt-3 border-t border-[#EFEAE0] flex items-center justify-between gap-3">
-                <span className="text-[11px] text-[#4C524E] truncate">
-                  {guide.primaryNote}
-                </span>
-                <a
-                  href={`/guide/${guide.slug}`}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(`/guide/${guide.slug}`);
-                  }}
-                  className="shrink-0 inline-flex items-center gap-1 text-xs font-semibold text-[#1C3B2E] group-hover:underline whitespace-nowrap"
-                >
-                  <span>Read Guide</span>
-                  <ArrowRight className="jc-arrow w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. POPULAR AREAS & NEARBY VILLAGES */}
-      <section
-        aria-labelledby="popular-areas-heading"
-        className="jc-defer-section border-y border-[#DDD6C9] bg-[#FDFCF9] py-14 lg:py-16"
-      >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-medium text-[#1C3B2E]">{t.villagesSection.kicker}</p>
-              <h2
-                id="popular-areas-heading"
-                className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
-              >
-                {t.villagesSection.heading}
-              </h2>
             </div>
-            <p className="text-sm text-[#4C524E] max-w-md">
-              {t.villagesSection.subtitle}
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {JAWAI_VILLAGES.map((village) => (
-              <div
-                key={village.slug}
-                className="group jc-card-hover rounded-xl border border-[#DDD6C9] bg-[#F7F4EE]/60 hover:bg-[#FDFCF9] p-5 flex flex-col justify-between gap-4"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#4C524E]">
-                    <span>{village.distanceFromDam}</span>
-                    <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
-                  </div>
-                  <h3 className="font-serif text-xl font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors mt-1.5">
-                    {village.name}
-                  </h3>
-                  <p className="text-sm text-[#4C524E] mt-2 leading-relaxed">
-                    {village.summary}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-[#DDD6C9]/80 flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] text-[#4C524E] tabular-nums">
-                    {village.lat.toFixed(3)}°N, {village.lng.toFixed(3)}°E
-                  </span>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E] mb-3">
+                Explore Jawai Villages on the Map
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {JAWAI_VILLAGES.map((village) => (
                   <a
+                    key={village.slug}
                     href={`/map?village=${village.slug}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onExploreVillage(village);
                     }}
-                    className="text-xs font-medium text-[#1C3B2E] group-hover:underline whitespace-nowrap"
+                    className="jc-chip-hover inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E]"
                   >
-                    {t.villagesSection.exploreOnMap}
+                    <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
+                    <span>{village.name}</span>
                   </a>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
-        </div>
+        </details>
       </section>
+
+      <GraniteContourDivider label="Bera · Perwa · Sena · Jawai Dam" />
 
       {/* 5B. JAWAI PHOTO GALLERY PREVIEW */}
       <section
@@ -1311,9 +1360,9 @@ export function HomePage({
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {JAWAI_GALLERY_PHOTOS.filter((p) => p.featured)
-            .slice(0, 6)
+            .slice(0, 4)
             .map((photo) => (
               <a
                 key={photo.id}
@@ -1451,13 +1500,6 @@ export function HomePage({
           </div>
         </section>
 
-        {/* Clean Empty-Space Medium Rectangle Banner (300x250) */}
-        <div className="mt-12">
-          <Suspense fallback={null}>
-            <LazyAdsterraBannerSlot variant="rect-300x250" />
-          </Suspense>
-        </div>
-
         {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (Partner Showcase + Sample Preview) */}
         <section
           aria-labelledby="partner-showcase-heading"
@@ -1482,13 +1524,13 @@ export function HomePage({
                 <p className="text-sm sm:text-[15px] text-[#E5E0D5] leading-relaxed max-w-2xl">
                   List your stay free or become a Verified Featured Partner on JAWAI CONNECT.
                   Travelers exploring our Live Map, Trip Planner, and Travel Guides contact your
-                  desk directly—no 15–25% booking portal commission.
+                  desk directly with transparent local communication.
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F7F4EE] pt-1">
                   {[
                     'Free listing & map claim ($0)',
-                    '0% commission — direct guest inquiries',
+                    'Direct guest inquiries to your desk',
                     'Global English reach (USA, UK, CA, AU & EU)',
                     'Optional Verified Featured Partner spot',
                   ].map((point) => (
@@ -1586,30 +1628,11 @@ export function HomePage({
           </Suspense>
         </div>
 
-        {/* Quiet Transparency & Correction Callout */}
-        <div className="mt-14 rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/70 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
-              <Compass className="w-4 h-4" aria-hidden="true" />
-              <span>{t.transparencyCallout.kicker}</span>
-            </div>
-            <h3 className="font-serif text-xl font-medium text-[#1A1D1B]">
-              {t.transparencyCallout.heading}
-            </h3>
-            <p className="text-sm text-[#4C524E] leading-relaxed">
-              {t.transparencyCallout.body}
-            </p>
-          </div>
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/contact');
-            }}
-            className="jc-btn-hover px-5 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap shrink-0 self-start lg:self-center"
-          >
-            {t.transparencyCallout.cta}
-          </a>
+        {/* Single Clean Ad Slot Below Inquiry Form (spaced separately from other banners) */}
+        <div className="mt-12 pt-4">
+          <Suspense fallback={null}>
+            <LazyAdsterraBannerSlot variant="rect-300x250" />
+          </Suspense>
         </div>
       </section>
     </main>
