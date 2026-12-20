@@ -1,4 +1,14 @@
-import { Suspense, lazy, useCallback, useEffect, useState, type ComponentType } from 'react';
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type ComponentType,
+} from 'react';
+import { ScrollReveal } from './components/ScrollReveal';
+import { scrollToTopInstant } from './utils/scroll';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
 import { JAWAI_VILLAGES } from './data/villages';
 
@@ -10,6 +20,8 @@ const JAWAI_DAM_CENTER: SearchArea = {
   radiusMeters: 25000,
 };
 import { Header } from './components/layout/Header';
+import { QuickSearchModal } from './components/QuickSearchModal';
+import { BackToTopButton } from './components/BackToTopButton';
 import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
 import { LanguageProvider } from './context/LanguageContext';
@@ -195,6 +207,18 @@ function AppContent() {
   const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
   const [claimedPlace, setClaimedPlace] = useState<OsmPlace | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const handleShortcut = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleShortcut);
+    return () => window.removeEventListener('keydown', handleShortcut);
+  }, []);
 
   const syncQueryParams = useCallback((search: string, normalizedPath: string) => {
     const params = new URLSearchParams(search);
@@ -228,8 +252,24 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      const previous = window.history.scrollRestoration;
+      window.history.scrollRestoration = 'manual';
+      return () => {
+        window.history.scrollRestoration = previous;
+      };
+    }
+    return undefined;
+  }, []);
+
+  useLayoutEffect(() => {
+    scrollToTopInstant();
+  }, [currentPath]);
+
+  useEffect(() => {
     const handlePopState = () => {
       const nextPath = normalizePath(window.location.pathname);
+      scrollToTopInstant();
       setCurrentPath(nextPath);
       syncQueryParams(window.location.search, nextPath);
     };
@@ -248,8 +288,8 @@ function AppContent() {
       if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
         window.history.pushState({}, '', fullUrl);
       }
+      scrollToTopInstant();
       setCurrentPath(normalized);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [syncQueryParams]
   );
@@ -484,24 +524,48 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F4EE] text-[#1A1D1B]">
-      <Header currentPath={currentPath} onNavigate={navigate} />
-      <div className="flex-1">
+      <Header
+        currentPath={currentPath}
+        onNavigate={navigate}
+        onOpenSearch={() => setSearchOpen(true)}
+      />
+      <div className="flex-1 min-h-screen [overflow-anchor:none]">
         <Suspense
           fallback={
             <div
-              className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center text-sm text-[#4C524E]"
+              className="min-h-screen max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-24 flex flex-col items-center justify-start gap-4 text-center bg-[#F7F4EE]"
               aria-live="polite"
             >
-              Loading JAWAI CONNECT…
+              <div className="w-28 h-1 rounded-full bg-[#DDD6C9] overflow-hidden relative">
+                <div className="absolute inset-y-0 left-0 w-1/2 rounded-full bg-[#1C3B2E] animate-pulse" />
+              </div>
+              <p className="text-sm text-[#4C524E]">Loading page…</p>
             </div>
           }
         >
-          {renderPage()}
+          <div key={currentPath} className="jc-page-enter">
+            {renderPage()}
+          </div>
         </Suspense>
       </div>
+      <ScrollReveal
+        key={`bottom-${currentPath}`}
+        lazyMount
+        minHeightClass="min-h-[160px]"
+        rootMargin="220px 0px"
+      >
+        <Suspense fallback={null}>
+          {currentPath !== '/admin' && <LazyNativeAdBanner />}
+          <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
+        </Suspense>
+      </ScrollReveal>
+      <BackToTopButton />
+      <QuickSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={navigate}
+      />
       <Suspense fallback={null}>
-        {currentPath !== '/admin' && <LazyNativeAdBanner />}
-        <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
         <LazyOfflineIndicator />
         <LazyFloatingHelpWidget
           isOpen={helpOpen}

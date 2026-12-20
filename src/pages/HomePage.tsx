@@ -11,19 +11,24 @@ import {
   Car,
   Check,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CloudSun,
   Compass,
   Droplets,
+  FileCheck2,
   HelpCircle,
   LocateFixed,
   MapPin,
   MessageSquareText,
   Phone,
+  Plane,
   Route,
   Search,
   Ticket,
   Train,
   Volume2,
+  Wallet,
 } from 'lucide-react';
 import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
@@ -39,8 +44,59 @@ import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
 import { CategoryIcon } from '../components/CategoryIcon';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { PWAInstallButton } from '../components/PWAInstallButton';
+import { COUNTRY_GUIDES, type CountryGuideSlug } from '../data/countryGuides';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+
+const HERO_SLIDES = [
+  {
+    src: '/hero-jawai-dam.jpg',
+    alt: 'Sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan',
+    coords: '25.0938° N, 73.1518° E · Jawai Dam',
+    caption: 'Calm dawn reflections across the granite reservoir between Udaipur and Jodhpur',
+  },
+  {
+    src: '/gallery-images/leopard-sunrise-ridge.jpg',
+    alt: 'Wild Indian leopard resting on a golden granite ridge at sunrise in Jawai, Rajasthan',
+    coords: '25.0252° N, 73.1665° E · Granite Hills',
+    caption: 'Free-roaming leopards basking along open granite ridges at first light',
+  },
+  {
+    src: '/gallery-images/wilderness-tents-dusk.jpg',
+    alt: 'Luxury wilderness canvas safari tents illuminated at dusk beside granite outcrops in Jawai',
+    coords: 'Bera & Sena Valley · Luxury Tented Camps',
+    caption: 'Lantern-lit canvas suites nestled directly beneath ancient Aravalli boulders',
+  },
+  {
+    src: '/gallery-images/flamingos-dawn-inlet.jpg',
+    alt: 'Flock of migratory flamingos wading along the misty dawn inlet of Jawai Dam reservoir',
+    coords: 'Nov–Feb Winter Migration · Birding Inlet',
+    caption: 'Flamingos, demoiselle cranes, and mugger crocodiles sharing tranquil winter waters',
+  },
+] as const;
+
+const EDITORIAL_KEY_FACTS = [
+  {
+    stat: '55+',
+    label: 'Free-roaming leopards',
+    note: 'Open granite hills with no fenced lottery gates',
+  },
+  {
+    stat: '3 hrs',
+    label: 'From Udaipur or Jodhpur',
+    note: 'Scenic private transfer from UDR or JDH airports',
+  },
+  {
+    stat: 'Oct–Mar',
+    label: 'Peak wildlife season',
+    note: 'Mild winter drives · Open year-round incl. monsoon',
+  },
+  {
+    stat: '0% Fee',
+    label: 'Independent local guide',
+    note: 'Direct camp info, driver contact & honest budgets',
+  },
+] as const;
 
 const LazyMapExplorer = lazy(() =>
   import('../components/map/MapExplorer').then((m) => ({ default: m.MapExplorer }))
@@ -86,9 +142,28 @@ export function HomePage({
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroKeywordFilter, setHeroKeywordFilter] = useState('');
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const [heroSlide, setHeroSlide] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+  const [activeCountrySlug, setActiveCountrySlug] = useState<CountryGuideSlug>('from-usa');
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
   useSeo(getHomeSeoData(window.location.origin));
+
+  useEffect(() => {
+    if (heroPaused) return undefined;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    const timer = window.setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [heroPaused]);
+
+  const activeCountry =
+    COUNTRY_GUIDES.find((c) => c.slug === activeCountrySlug) ?? COUNTRY_GUIDES[0];
 
   useEffect(() => {
     if (triggerNearMeCounter > 0) {
@@ -115,6 +190,45 @@ export function HomePage({
     observer.observe(target);
     return () => observer.disconnect();
   }, [shouldLoadMap]);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('.jc-defer-section'));
+    if (sections.length === 0) return undefined;
+
+    const vh = window.innerHeight || 800;
+    const pending: HTMLElement[] = [];
+
+    for (const el of sections) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh + 140) {
+        el.classList.add('jc-scroll-reveal', 'is-revealed');
+      } else {
+        el.classList.add('jc-scroll-reveal');
+        pending.push(el);
+      }
+    }
+
+    if (pending.length === 0) return undefined;
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '120px 0px', threshold: 0.01 }
+    );
+
+    for (const el of pending) {
+      revealObserver.observe(el);
+    }
+
+    return () => revealObserver.disconnect();
+  }, []);
 
   const handleHeroSearchSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -295,74 +409,242 @@ export function HomePage({
               </p>
             </div>
 
-            {/* Right Column: Generic Regional Landscape Hero */}
+            {/* Right Column: Cross-Fading Regional Showcase */}
             <div className="lg:col-span-6 flex">
-              <div className="w-full flex flex-col justify-between">
-                <div className="group relative flex-1 min-h-[260px] lg:min-h-[380px] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#E8EFEA]">
-                  <img
-                    src={GENERIC_LANDSCAPE_IMAGES.damHero}
-                    alt="Generic sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan"
-                    width={1376}
-                    height={768}
-                    fetchPriority="high"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className="jc-img-zoom w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/35 to-transparent p-5">
-                    <p className="text-xs text-[#EFEAE0]/90 font-mono tabular-nums">
-                      {t.hero.heroCaptionCoords}
-                    </p>
-                    <p className="text-sm text-[#FDFCF9] mt-0.5">
-                      {t.hero.heroCaptionText}
-                    </p>
+              <div
+                className="w-full flex flex-col justify-between"
+                onMouseEnter={() => setHeroPaused(true)}
+                onMouseLeave={() => setHeroPaused(false)}
+                onFocus={() => setHeroPaused(true)}
+                onBlur={() => setHeroPaused(false)}
+              >
+                <div className="group relative flex-1 min-h-[290px] sm:min-h-[340px] lg:min-h-[410px] rounded-2xl overflow-hidden border border-[#DDD6C9] bg-[#1C3B2E] shadow-[0_24px_50px_-30px_rgba(26,29,27,0.45)]">
+                  {HERO_SLIDES.map((slide, idx) => {
+                    const isActiveSlide = idx === heroSlide;
+                    return (
+                      <img
+                        key={slide.src}
+                        src={slide.src}
+                        alt={slide.alt}
+                        width={1376}
+                        height={768}
+                        fetchPriority={idx === 0 ? 'high' : 'low'}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          if (idx !== 0) {
+                            (e.currentTarget as HTMLImageElement).src = GENERIC_LANDSCAPE_IMAGES.damHero;
+                          }
+                        }}
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+                          isActiveSlide
+                            ? 'opacity-100 z-10 jc-hero-kenburns'
+                            : 'opacity-0 z-0 pointer-events-none'
+                        }`}
+                      />
+                    );
+                  })}
+
+                  {/* Prev / Next Controls (visible on hover/focus and subtle on touch) */}
+                  <div className="absolute inset-y-0 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setHeroSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
+                      }
+                      aria-label="Previous landscape photo"
+                      className="pointer-events-auto w-9 h-9 rounded-full bg-[#1A1D1B]/55 hover:bg-[#1A1D1B]/80 text-[#FDFCF9] backdrop-blur-sm border border-[#FDFCF9]/20 inline-flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
+                      aria-label="Next landscape photo"
+                      className="pointer-events-auto w-9 h-9 rounded-full bg-[#1A1D1B]/55 hover:bg-[#1A1D1B]/80 text-[#FDFCF9] backdrop-blur-sm border border-[#FDFCF9]/20 inline-flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+
+                  {/* Caption & Slide Indicators Scrim */}
+                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#1A1D1B]/88 via-[#1A1D1B]/45 to-transparent p-5 sm:p-6 flex flex-col gap-3">
+                    <div className="space-y-1">
+                      <p className="text-[11px] sm:text-xs text-[#EFEAE0]/95 font-mono tabular-nums">
+                        {HERO_SLIDES[heroSlide].coords}
+                      </p>
+                      <p className="text-sm sm:text-[15px] text-[#FDFCF9] leading-snug max-w-md">
+                        {HERO_SLIDES[heroSlide].caption}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2" role="tablist" aria-label="Hero showcase slides">
+                      {HERO_SLIDES.map((slide, idx) => {
+                        const isActiveSlide = idx === heroSlide;
+                        return (
+                          <button
+                            key={slide.src}
+                            type="button"
+                            role="tab"
+                            aria-selected={isActiveSlide}
+                            aria-label={`View slide ${idx + 1}: ${slide.coords}`}
+                            onClick={() => setHeroSlide(idx)}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                              isActiveSlide
+                                ? 'w-8 bg-[#FDFCF9]'
+                                : 'w-3 bg-[#FDFCF9]/45 hover:bg-[#FDFCF9]/75'
+                            }`}
+                          />
+                        );
+                      })}
+                      <span className="ml-auto font-mono text-[11px] text-[#EFEAE0]/85 tabular-nums">
+                        0{heroSlide + 1} / 0{HERO_SLIDES.length}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+
+          {/* Editorial Key Facts Strip (Hairline-separated, unboxed typography) */}
+          <dl className="mt-10 pt-8 border-t border-[#DDD6C9] grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
+            {EDITORIAL_KEY_FACTS.map((fact) => (
+              <div key={fact.label} className="space-y-1">
+                <dt className="sr-only">{fact.label}</dt>
+                <dd className="font-serif text-2xl sm:text-3xl font-medium text-[#1C3B2E] tabular-nums tracking-tight">
+                  {fact.stat}
+                </dd>
+                <p className="text-sm font-semibold text-[#1A1D1B]">{fact.label}</p>
+                <p className="text-xs text-[#4C524E] leading-relaxed">{fact.note}</p>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* 1B. INTERNATIONAL TRAVELER QUICK-START STRIP (USA, UK, Canada, Australia & Europe) */}
+      {/* 1B. INTERACTIVE INTERNATIONAL COUNTRY EDITION TABS (USA, UK, Canada, Australia) */}
       <section
         aria-label="International traveler planning guides"
         className="border-b border-[#DDD6C9] bg-[#FDFCF9]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-0.5 shrink-0">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-5">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
                 International Country Editions · Flights, Visas &amp; Local Currency
               </p>
-              <p className="font-serif text-base text-[#1A1D1B]">
-                Choose your departure country for a tailored Jawai Rajasthan safari plan:
-              </p>
+              <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
+                Tailored Jawai safari planning for overseas travelers
+              </h2>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {[
-                { label: 'From USA (USD $)', path: '/from-usa' },
-                { label: 'From UK (GBP £)', path: '/from-uk' },
-                { label: 'From Canada (CAD C$)', path: '/from-canada' },
-                { label: 'From Australia (AUD A$)', path: '/from-australia' },
-              ].map((country) => (
-                <a
-                  key={country.path}
-                  href={country.path}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate(country.path);
-                  }}
-                  className="group jc-btn-hover inline-flex items-center justify-between gap-1.5 px-3.5 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs font-medium hover:bg-[#274E3E] whitespace-nowrap"
-                >
-                  <span>{country.label}</span>
-                  <ArrowRight className="jc-arrow w-3 h-3 shrink-0" aria-hidden="true" />
-                </a>
-              ))}
+
+            {/* Segmented Country Tabs */}
+            <div
+              role="tablist"
+              aria-label="Select your departure country"
+              className="inline-flex flex-wrap gap-1.5 p-1 rounded-xl border border-[#DDD6C9] bg-[#F7F4EE] self-start lg:self-auto"
+            >
+              {COUNTRY_GUIDES.map((country) => {
+                const selected = country.slug === activeCountry.slug;
+                return (
+                  <button
+                    key={country.slug}
+                    type="button"
+                    role="tab"
+                    aria-selected={selected}
+                    onClick={() => setActiveCountrySlug(country.slug)}
+                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                      selected
+                        ? 'bg-[#1C3B2E] text-[#FDFCF9] shadow-sm'
+                        : 'text-[#4C524E] hover:text-[#1C3B2E] hover:bg-[#E8EFEA]/60'
+                    }`}
+                  >
+                    {country.shortLabel.replace('From ', '')} · {country.currencyCode}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center gap-2">
+          {/* Animated Active Country Preview Panel */}
+          <div
+            key={activeCountry.slug}
+            role="tabpanel"
+            className="jc-tab-panel-enter rounded-2xl border border-[#DDD6C9] bg-[#F7F4EE]/75 p-5 sm:p-6 space-y-5"
+          >
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+              <div className="space-y-1 max-w-2xl">
+                <p className="text-xs font-mono text-[#1C3B2E]">
+                  {activeCountry.eyebrow}
+                </p>
+                <p className="text-sm text-[#4C524E] leading-relaxed">
+                  {activeCountry.heroSummary}
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <a
+                  href={`/${activeCountry.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(`/${activeCountry.slug}`);
+                  }}
+                  className="group jc-btn-hover inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs sm:text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap"
+                >
+                  <span>Open Full {activeCountry.countryName} Guide</span>
+                  <ArrowRight className="jc-arrow w-4 h-4 shrink-0" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('/explore?tab=budget')}
+                  className="jc-btn-hover inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-xs sm:text-sm font-medium text-[#1A1D1B] hover:border-[#1C3B2E] whitespace-nowrap cursor-pointer"
+                >
+                  <span>Budget Calculator</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[#DDD6C9]">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                  <Plane className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Best Gateways</span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#1A1D1B] leading-snug">
+                  {activeCountry.quickFacts[0]?.value}
+                </p>
+              </div>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                  <Wallet className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>3-Night Estimate ({activeCountry.currencySymbol})</span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#1A1D1B] leading-snug tabular-nums">
+                  {activeCountry.quickFacts[2]?.value}
+                </p>
+              </div>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                  <CloudSun className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Peak Winter Climate</span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#1A1D1B] leading-snug">
+                  {activeCountry.quickFacts[3]?.value}
+                </p>
+              </div>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E]">
+                  <FileCheck2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                  <span>Visa Snapshot</span>
+                </div>
+                <p className="text-xs sm:text-[13px] text-[#1A1D1B] leading-snug">
+                  {activeCountry.visaSummary.visaType}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2 flex flex-wrap items-center gap-2">
             <span className="text-xs font-medium text-[#4C524E] mr-1">Essential Safari Guides:</span>
             {[
               { label: 'International Guide', path: '/guide/international-travelers-jawai' },

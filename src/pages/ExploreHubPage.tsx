@@ -1,4 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
+import { scrollToTopInstant } from '../utils/scroll';
 import {
   Binoculars,
   Calculator,
@@ -93,7 +94,7 @@ export function ExploreHubPage({
   const handleApplyStyleToPlanner = (style: PlannerStyle) => {
     setPlannerStyle(style);
     handleSelectTab('planner');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTopInstant();
   };
 
   const tabItems: {
@@ -182,7 +183,7 @@ export function ExploreHubPage({
             <SeasonCalendar
               onJumpToPlanner={() => {
                 handleSelectTab('planner');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                scrollToTopInstant();
               }}
             />
           )}

@@ -34,6 +34,82 @@
   contain-intrinsic-size: auto 650px;
 }
 
+.jc-page-enter {
+  animation: jc-page-fade 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes jc-page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jc-scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.jc-scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.jc-modal-enter {
+  animation: jc-modal-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes jc-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.jc-tab-panel-enter {
+  animation: jc-tab-in 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes jc-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.jc-hero-kenburns {
+  animation: jc-kenburns 9s ease-out forwards;
+}
+
+@keyframes jc-kenburns {
+  from {
+    transform: scale(1.0);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.jc-reading-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
 /* Custom Leaflet theme integration for JAWAI CONNECT */
 .leaflet-container {
   font-family: var(--font-sans);
@@ -129,6 +205,11 @@
     background-color 160ms ease,
     border-color 160ms ease,
     color 160ms ease;
+}
+
+.jc-btn-hover:active:not(:disabled),
+.jc-chip-hover:active {
+  transform: scale(0.98);
 }
 
 .jc-faq-hover {
@@ -251,9 +332,16 @@
   .jc-img-zoom,
   .jc-nav-link,
   .jc-nav-link::after,
-  .jc-footer-link {
+  .jc-footer-link,
+  .jc-scroll-reveal,
+  .jc-page-enter,
+  .jc-modal-enter,
+  .jc-tab-panel-enter,
+  .jc-hero-kenburns {
+    animation: none !important;
     transition-duration: 0.01ms !important;
     transform: none !important;
+    opacity: 1 !important;
   }
 
   .jc-card-hover:hover,
