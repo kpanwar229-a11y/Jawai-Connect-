@@ -1,5 +1,5 @@
 import { ArrowRight, Building2, CloudSun, Compass, Train } from 'lucide-react';
-import type { OsmPlace, PlaceCategory, SearchArea } from '../types/osm';
+import type { PlaceCategory, SearchArea } from '../types/osm';
 import { MapExplorer } from '../components/map/MapExplorer';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
@@ -17,8 +17,6 @@ interface LiveMapPageProps {
   onAreaChange: (area: SearchArea) => void;
   onCategoryChange: (category: PlaceCategory) => void;
   onNavigate: (path: string) => void;
-  onReportCorrection: (place: OsmPlace) => void;
-  onClaimProperty: (place: OsmPlace) => void;
   triggerNearMeCounter: number;
 }
 
@@ -29,8 +27,6 @@ export function LiveMapPage({
   onAreaChange,
   onCategoryChange,
   onNavigate,
-  onReportCorrection,
-  onClaimProperty,
   triggerNearMeCounter,
 }: LiveMapPageProps) {
   const { t } = useLanguage();
@@ -69,8 +65,6 @@ export function LiveMapPage({
         initialKeyword={initialKeyword}
         onAreaChange={onAreaChange}
         onCategoryChange={onCategoryChange}
-        onReportCorrection={onReportCorrection}
-        onClaimProperty={onClaimProperty}
         mode="full"
         triggerNearMeCounter={triggerNearMeCounter}
       />
@@ -170,13 +164,13 @@ export function LiveMapPage({
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
             <Building2 className="w-4 h-4" aria-hidden="true" />
-            <span>For Local Property Owners</span>
+            <span>For Hotel Owners &amp; Safari Drivers</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
-            Don’t see your hotel, camp, or safari on this map—or want to claim it?
+            Interested in Featured Partner Placement on JAWAI CONNECT?
           </h2>
           <p className="text-sm text-[#4C524E] leading-relaxed">
-            List your property free or claim your existing OpenStreetMap entry to receive direct tourist calls and WhatsApp inquiries.
+            Hotel owners, camp hosts, and local 4x4 safari drivers can submit a Featured Partner Placement Inquiry to connect directly with global travelers.
           </p>
         </div>
         <a
@@ -187,7 +181,7 @@ export function LiveMapPage({
           }}
           className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] inline-flex items-center gap-2 whitespace-nowrap shrink-0 self-start md:self-center transition-colors"
         >
-          <span>List Your Property Free</span>
+          <span>Featured Partner Inquiry</span>
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </a>
       </section>

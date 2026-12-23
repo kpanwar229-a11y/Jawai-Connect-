@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
   Building2,
+  Car,
   Check,
   CheckCircle2,
   Copy,
@@ -15,7 +16,6 @@ import {
   Share2,
   ShieldCheck,
 } from 'lucide-react';
-import type { OsmPlace } from '../types/osm';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useLanguage } from '../context/LanguageContext';
 import { useGeoRegion } from '../context/GeoRegionContext';
@@ -27,19 +27,16 @@ import {
 } from '../services/inquiryDelivery';
 
 interface ListPropertyPageProps {
-  claimedPlace?: OsmPlace | null;
-  onClearClaim?: () => void;
   onNavigate: (path: string) => void;
 }
 
-type ListingPlan = 'free' | 'featured' | 'claim';
-
-const PROPERTY_CATEGORIES = [
+const PARTNER_CATEGORIES = [
   'Luxury Leopard Camp',
   'Resort / Lodge',
   'Hotel / Guest House',
   'Homestay / Farm Stay',
-  'Safari / Jeep Operator',
+  'Safari Driver / 4x4 Gypsy Operator',
+  'Wildlife Guide / Naturalist',
   'Restaurant / Cafe',
 ];
 
@@ -55,47 +52,19 @@ const JAWAI_AREAS = [
   { id: 'Nearby Pali / Sirohi', label: 'Nearby Pali / Sirohi Area' },
 ];
 
-function inferCategoryFromOsm(place: OsmPlace): string {
-  if (place.primaryCategory === 'camping') return 'Luxury Leopard Camp';
-  if (place.primaryCategory === 'resorts') return 'Resort / Lodge';
-  if (place.primaryCategory === 'safari') return 'Safari / Jeep Operator';
-  if (place.primaryCategory === 'restaurants') return 'Restaurant / Cafe';
-  return 'Hotel / Guest House';
-}
-
-function inferAreaFromOsm(place: OsmPlace): string {
-  const haystack = `${place.address || ''} ${place.name}`.toLowerCase();
-  for (const area of JAWAI_AREAS) {
-    if (haystack.includes(area.id.toLowerCase())) {
-      return area.id;
-    }
-  }
-  return 'Bera';
-}
-
-export function ListPropertyPage({
-  claimedPlace = null,
-  onClearClaim,
-  onNavigate,
-}: ListPropertyPageProps) {
+export function ListPropertyPage({ onNavigate }: ListPropertyPageProps) {
   const { t } = useLanguage();
   const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
 
   useSeo(getRouteSeoData('/list-property', window.location.origin));
 
-  const [listingPlan, setListingPlan] = useState<ListingPlan>(claimedPlace ? 'claim' : 'free');
-  const [propertyName, setPropertyName] = useState(claimedPlace?.name || '');
-  const [propertyType, setPropertyType] = useState(
-    claimedPlace ? inferCategoryFromOsm(claimedPlace) : 'Resort / Lodge'
-  );
-  const [locationArea, setLocationArea] = useState(
-    claimedPlace ? inferAreaFromOsm(claimedPlace) : 'Bera'
-  );
+  const [propertyName, setPropertyName] = useState('');
+  const [propertyType, setPropertyType] = useState('Resort / Lodge');
+  const [locationArea, setLocationArea] = useState('');
   const [ownerName, setOwnerName] = useState('');
   const [ownerEmail, setOwnerEmail] = useState('');
   const [mobile, setMobile] = useState('');
-  const [websiteOrSocial, setWebsiteOrSocial] = useState(claimedPlace?.website || '');
-  const [osmUrl, setOsmUrl] = useState(claimedPlace?.osmUrl || '');
+  const [websiteOrSocial, setWebsiteOrSocial] = useState('');
   const [details, setDetails] = useState('');
   const [honeypot, setHoneypot] = useState('');
 
@@ -106,37 +75,12 @@ export function ListPropertyPage({
   const [copiedLink, setCopiedLink] = useState(false);
   const [previewImgError, setPreviewImgError] = useState(false);
 
-  // Sync prefill when navigating from Live Map "Claim this property" or query string
-  useEffect(() => {
-    if (claimedPlace) {
-      setListingPlan('claim');
-      setPropertyName(claimedPlace.name);
-      setPropertyType(inferCategoryFromOsm(claimedPlace));
-      setLocationArea(inferAreaFromOsm(claimedPlace));
-      setWebsiteOrSocial(claimedPlace.website || '');
-      setOsmUrl(claimedPlace.osmUrl || '');
-      setReferenceId(null);
-      setErrorMsg(null);
-      window.setTimeout(() => {
-        document.getElementById('property-listing-form')?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-      return;
-    }
-
-    const params = new URLSearchParams(window.location.search);
-    const claimParam = params.get('claim')?.trim();
-    if (claimParam) {
-      setListingPlan('claim');
-      setPropertyName(claimParam.slice(0, 120));
-    }
-  }, [claimedPlace]);
-
   const partnerPageUrl =
     typeof window !== 'undefined'
       ? `${window.location.origin}/list-property`
       : 'https://jawaiconnect.vercel.app/list-property';
 
-  const whatsappShareText = `Own a hotel, resort, homestay, or safari camp near Jawai, Bera, Sumerpur, or Falna? List it free on JAWAI CONNECT and receive direct tourist inquiries: ${partnerPageUrl}`;
+  const whatsappShareText = `Own a hotel, resort, safari camp, or operate a 4x4 Gypsy around Jawai, Bera, Sumerpur, or Falna? Submit a Featured Partner Placement Inquiry on JAWAI CONNECT: ${partnerPageUrl}`;
 
   const whatsappShareHref = `https://wa.me/?text=${encodeURIComponent(whatsappShareText)}`;
 
@@ -150,10 +94,12 @@ export function ListPropertyPage({
     }
   };
 
-  const scrollToFormWithPlan = (plan: ListingPlan) => {
-    setListingPlan(plan);
+  const scrollToForm = (presetCategory?: string) => {
+    if (presetCategory) {
+      setPropertyType(presetCategory);
+    }
     setReferenceId(null);
-    document.getElementById('property-listing-form')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('featured-partner-form')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -162,6 +108,7 @@ export function ListPropertyPage({
     setFallbackMailto(null);
 
     const trimmedProp = propertyName.trim();
+    const trimmedArea = locationArea.trim();
     const trimmedOwner = ownerName.trim();
     const trimmedOwnerEmail = ownerEmail.trim();
     const trimmedMobile = mobile.trim();
@@ -169,11 +116,15 @@ export function ListPropertyPage({
     const digitsOnly = trimmedMobile.replace(/\D/g, '');
 
     if (trimmedProp.length < 2) {
-      setErrorMsg('Please enter your hotel, resort, camp, or business name.');
+      setErrorMsg('Please enter your hotel, camp, resort, or safari service name.');
+      return;
+    }
+    if (trimmedArea.length < 2) {
+      setErrorMsg('Please enter your village or area name.');
       return;
     }
     if (trimmedOwner.length < 2) {
-      setErrorMsg('Please enter owner or manager name.');
+      setErrorMsg('Please enter owner, manager, or driver name.');
       return;
     }
     if (trimmedOwnerEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedOwnerEmail)) {
@@ -185,7 +136,7 @@ export function ListPropertyPage({
       return;
     }
     if (trimmedDetails.length < 8) {
-      setErrorMsg('Please write a short note about your property (at least 8 characters).');
+      setErrorMsg('Please write a short note about your stay or safari service (at least 8 characters).');
       return;
     }
 
@@ -193,16 +144,15 @@ export function ListPropertyPage({
     try {
       const result = await submitInquiryWithFallback({
         type: 'property_listing',
-        listingPlan,
+        listingPlan: 'featured',
         propertyName: trimmedProp,
         propertyType,
-        locationArea,
-        city: locationArea,
+        locationArea: trimmedArea,
+        city: trimmedArea,
         name: trimmedOwner,
         email: trimmedOwnerEmail || undefined,
         mobile: trimmedMobile,
         websiteOrSocial: websiteOrSocial.trim(),
-        osmUrl: osmUrl.trim(),
         query: trimmedDetails,
         lang: 'en',
         company: honeypot,
@@ -211,7 +161,7 @@ export function ListPropertyPage({
       if (!result.ok) {
         setErrorMsg(
           result.error ||
-            'Could not send your listing request right now. Please try again in a moment.'
+            'Could not send your featured partner inquiry right now. Please try again in a moment.'
         );
         if (result.mailtoHref) {
           setFallbackMailto(result.mailtoHref);
@@ -221,16 +171,15 @@ export function ListPropertyPage({
 
       setReferenceId(result.referenceId || 'JP-OK');
       setPropertyName('');
+      setLocationArea('');
       setOwnerName('');
       setOwnerEmail('');
       setMobile('');
       setWebsiteOrSocial('');
-      setOsmUrl('');
       setDetails('');
       setFallbackMailto(null);
-      if (onClearClaim) onClearClaim();
     } catch {
-      setErrorMsg('Network error while sending your listing request. Please try again.');
+      setErrorMsg('Network error while sending your featured partner inquiry. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -256,12 +205,13 @@ export function ListPropertyPage({
               International Travelers · Verified Jawai Directory
             </p>
             <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] [text-wrap:balance]">
-              Property &amp; Camp Listing Is Open to India / Jawai Hosts Only
+              Featured Partner Inquiries Are Open to India / Jawai Hosts &amp; Drivers Only
             </h1>
             <p className="text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
-              Partner onboarding for hotels, resorts, and safari camps is currently available only
-              for local hosts accessing from India. As soon as a property or safari operator is
-              verified, it appears automatically here for travelers in every country worldwide.
+              Featured partner placement inquiries for hotels, resorts, leopard camps, and safari
+              drivers are currently available only for local partners accessing from India. As soon
+              as a hotel or safari driver is verified, it appears automatically here for travelers
+              in every country worldwide.
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -299,37 +249,47 @@ export function ListPropertyPage({
       <Breadcrumbs
         items={[
           { label: t.nav.home, path: '/' },
-          { label: 'List Your Property' },
+          { label: 'Featured Partner Inquiry' },
         ]}
         onNavigate={onNavigate}
       />
 
-      {/* 1. HERO: VALUE PROPOSITION + SAMPLE PARTNER PREVIEW */}
+      {/* 1. HERO: FEATURED PARTNER VALUE PROPOSITION + SAMPLE PREVIEW */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        {/* Left: Editorial Proposition */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-[#1C3B2E]">
-            <span>For Jawai Hotels, Resorts, Camps &amp; Safari Operators</span>
+            <span>For Jawai Hotels, Resorts, Camps &amp; Safari Drivers</span>
             <span aria-hidden="true">·</span>
-            <span>Direct Owner Inquiries</span>
+            <span>Featured Partner Placement</span>
           </div>
 
           <h1 className="font-serif text-[clamp(2rem,3.8vw,3.25rem)] font-medium leading-[1.12] tracking-tight text-[#1A1D1B] [text-wrap:balance]">
-            Get Direct Jawai Tourist Inquiries From Global Travelers
+            Featured Partner Placement for Jawai Hotels &amp; Safari Drivers
           </h1>
 
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            If you run a hotel, leopard camp, resort, homestay, or safari service around Bera, Jawai Bandh, Sena, Perwa, Sumerpur, or Falna, list your property on JAWAI CONNECT. Travelers planning their trip via our Live Map, Trip Planner, and Travel Guides reach your desk directly.
+            Only hotel owners, resort/camp hosts, and local 4x4 safari drivers around Bera, Jawai
+            Bandh, Sena, Perwa, Sumerpur, Falna, or Bijapur can submit a Featured Partner Placement
+            Inquiry. Verified partners appear automatically for travelers worldwide.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
               type="button"
-              onClick={() => scrollToFormWithPlan('free')}
+              onClick={() => scrollToForm('Resort / Lodge')}
               className="h-12 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
             >
-              <span>List Your Property Free</span>
+              <span>Hotel / Camp Inquiry</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollToForm('Safari Driver / 4x4 Gypsy Operator')}
+              className="h-12 px-5 rounded-lg border border-[#1C3B2E] bg-[#FDFCF9] text-[#1C3B2E] text-sm font-medium hover:bg-[#E8EFEA] transition-colors inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              <Car className="w-4 h-4" aria-hidden="true" />
+              <span>Safari Driver Inquiry</span>
             </button>
 
             <a
@@ -339,16 +299,15 @@ export function ListPropertyPage({
               className="h-12 px-5 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors inline-flex items-center gap-2 whitespace-nowrap"
             >
               <Share2 className="w-4 h-4 text-[#1C3B2E]" aria-hidden="true" />
-              <span>Share via WhatsApp</span>
+              <span>Share</span>
             </a>
           </div>
 
-          {/* Honest, Verifiable Platform Facts */}
           <dl className="grid grid-cols-3 gap-4 pt-4 border-t border-[#DDD6C9] max-w-xl">
             <div>
-              <dt className="text-xs text-[#4C524E]">Basic Listing</dt>
-              <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1C3B2E] tabular-nums mt-0.5">
-                Free
+              <dt className="text-xs text-[#4C524E]">Placement</dt>
+              <dd className="font-serif text-xl sm:text-2xl font-medium text-[#1C3B2E] mt-0.5">
+                Featured
               </dd>
             </div>
             <div>
@@ -366,11 +325,11 @@ export function ListPropertyPage({
           </dl>
         </div>
 
-        {/* Right: Sample "Featured Partner Stay" Preview Card */}
+        {/* Right: Sample "Featured Partner" Preview Card */}
         <div className="lg:col-span-5 flex flex-col">
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] overflow-hidden flex flex-col h-full">
             <div className="px-4 py-2.5 border-b border-[#DDD6C9] bg-[#EFEAE0]/70 flex items-center justify-between gap-2 text-xs">
-              <span className="font-medium text-[#1C3B2E]">Example Partner Preview</span>
+              <span className="font-medium text-[#1C3B2E]">Featured Partner Preview</span>
               <span className="text-[#4C524E]">Verified Layout</span>
             </div>
 
@@ -392,7 +351,7 @@ export function ListPropertyPage({
               )}
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/80 via-[#1A1D1B]/30 to-transparent px-4 py-3">
                 <p className="text-[11px] text-[#D6A461] font-medium">
-                  Your Resort or Camp Could Appear Here
+                  Your Hotel, Camp, or Safari Service Could Appear Here
                 </p>
               </div>
             </div>
@@ -402,33 +361,34 @@ export function ListPropertyPage({
                 <div className="flex items-center gap-2 text-xs text-[#4C524E]">
                   <span className="inline-flex items-center gap-1 font-medium text-[#1C3B2E]">
                     <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                    Verified Owner
+                    Featured Partner
                   </span>
                   <span aria-hidden="true">·</span>
                   <span>Bera · Jawai Bandh Belt</span>
                 </div>
 
                 <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-                  Your Property Name (Sample)
+                  Your Property or Safari Name (Sample)
                 </h2>
 
                 <p className="text-xs text-[#4C524E] leading-relaxed">
-                  Granite-hill wilderness stay minutes from Jawai Dam. Direct reception phone, WhatsApp inquiry link, and official website preview—zero third-party middlemen.
+                  Priority placement across JAWAI CONNECT with direct reception phone, WhatsApp
+                  inquiry link, and official website preview—zero third-party middlemen.
                 </p>
               </div>
 
               <div className="pt-3 border-t border-[#EFEAE0] flex flex-wrap items-center gap-2 text-xs">
                 <button
                   type="button"
-                  onClick={() => scrollToFormWithPlan('featured')}
+                  onClick={() => scrollToForm()}
                   className="px-3 py-2 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] font-medium inline-flex items-center gap-1.5 hover:bg-[#274E3E] transition-colors cursor-pointer"
                 >
                   <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Add Your Direct Call</span>
+                  <span>Direct Call &amp; WhatsApp</span>
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollToFormWithPlan('featured')}
+                  onClick={() => scrollToForm()}
                   className="px-3 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] font-medium inline-flex items-center gap-1.5 hover:border-[#1C3B2E] transition-colors cursor-pointer"
                 >
                   <Globe className="w-3.5 h-3.5 text-[#1C3B2E]" aria-hidden="true" />
@@ -440,15 +400,15 @@ export function ListPropertyPage({
         </div>
       </section>
 
-      {/* 2. WHY LIST ON JAWAI CONNECT */}
+      {/* 2. FEATURED PARTNER BENEFITS */}
       <section aria-labelledby="partner-benefits-heading" className="border-y border-[#DDD6C9] py-12">
         <div className="max-w-2xl mb-8">
-          <p className="text-xs font-medium text-[#1C3B2E]">Built for Local Hospitality Owners</p>
+          <p className="text-xs font-medium text-[#1C3B2E]">Featured Partner Program</p>
           <h2
             id="partner-benefits-heading"
             className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
           >
-            Why Jawai Stays &amp; Safari Operators Connect Here
+            Why Jawai Hotels &amp; Safari Drivers Choose Featured Placement
           </h2>
         </div>
 
@@ -456,18 +416,18 @@ export function ListPropertyPage({
           {[
             {
               num: '01.',
-              title: 'Save 15–25% OTA Commissions',
-              body: 'Booking portals take a heavy cut from every room night. On JAWAI CONNECT, guests discover your stay and contact your phone, WhatsApp, or website directly.',
+              title: 'Direct Calls & WhatsApp Leads',
+              body: 'Travelers contact your reception desk or 4x4 safari phone directly—no third-party booking portal cuts or middlemen.',
             },
             {
               num: '02.',
-              title: 'Global High-Value Traveler Reach',
-              body: 'Connect directly with international travelers from the USA, UK, Canada, Australia, and Europe planning private Rajasthan wildlife holidays and luxury tented camp stays.',
+              title: 'Global High-Value Reach',
+              body: 'Once verified, your Featured Partner card is visible automatically to travelers across India, the USA, UK, Canada, Australia, and Europe.',
             },
             {
               num: '03.',
-              title: 'High-Intent Trip Planners',
-              body: 'Visitors spend time using our Interactive 1–4 Day Trip Planner, Live Weather, Live Map, and 24-Photo Gallery right before finalizing where to stay.',
+              title: 'Priority Visibility Across Jawai',
+              body: 'Featured stays and safari drivers receive priority spotlight across Home, Village Guides, Trip Planner, and Driver Directory sections.',
             },
           ].map((item) => (
             <div
@@ -488,100 +448,54 @@ export function ListPropertyPage({
         </div>
       </section>
 
-      {/* 3. FREE DIRECTORY LISTING vs VERIFIED FEATURED PARTNER */}
+      {/* 3. VERIFIED FEATURED PARTNER PLACEMENT CARD */}
       <section aria-labelledby="listing-options-heading" className="space-y-7">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium text-[#1C3B2E]">Clear Listing Options</p>
-          <h2
-            id="listing-options-heading"
-            className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
-          >
-            Start With a Free Listing or Request Featured Visibility
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-          {/* Free Directory Listing */}
-          <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs font-medium text-[#4C524E]">Standard Open Directory</p>
-                <h3 className="font-serif text-2xl font-medium text-[#1A1D1B] mt-1">
-                  Free Directory Listing ($0)
-                </h3>
-                <p className="text-sm text-[#4C524E] mt-1.5 leading-relaxed">
-                  For every luxury camp, boutique resort, heritage lodge, hotel, and safari operator around Jawai.
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 text-sm text-[#1A1D1B]">
-                {[
-                  'Guidance & update assistance for accurate placement on OpenStreetMap & Live Map',
-                  'Correct public phone number, village address, and official website display',
-                  'Discoverable by international travelers from the USA, UK, Canada, Australia & Europe',
-                  'Direct guest inquiries — free basic listing',
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => scrollToFormWithPlan('free')}
-              className="w-full h-11 rounded-lg border border-[#1C3B2E] text-[#1C3B2E] bg-[#FDFCF9] hover:bg-[#E8EFEA] text-sm font-medium transition-colors cursor-pointer"
+        <div className="rounded-xl border border-[#1C3B2E] bg-[#1C3B2E] text-[#FDFCF9] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4">
+            <p className="text-xs font-medium text-[#D6A461]">
+              Exclusively for Hotel Owners &amp; Local Safari Drivers
+            </p>
+            <h2
+              id="listing-options-heading"
+              className="font-serif text-2xl sm:text-3xl font-medium text-[#FDFCF9]"
             >
-              Choose Free Listing
-            </button>
+              Verified Featured Partner Placement
+            </h2>
+            <p className="text-sm text-[#E5E0D5] leading-relaxed max-w-2xl">
+              Submit your inquiry below for priority Featured Partner placement. We review every
+              hotel, camp, resort, homestay, and 4x4 Gypsy safari driver submission personally and
+              connect directly on WhatsApp or phone.
+            </p>
           </div>
 
-          {/* Verified Featured Partner */}
-          <div className="rounded-xl border border-[#1C3B2E] bg-[#1C3B2E] text-[#FDFCF9] p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs font-medium text-[#D6A461]">
-                  Recommended for Higher Direct Inquiries
-                </p>
-                <h3 className="font-serif text-2xl font-medium text-[#FDFCF9] mt-1">
-                  Verified Featured Partner
-                </h3>
-                <p className="text-sm text-[#E5E0D5] mt-1.5 leading-relaxed">
-                  For Jawai resorts, leopard camps, and boutique stays seeking priority visibility and direct guest leads.
-                </p>
-              </div>
-
-              <ul className="space-y-2.5 text-sm text-[#F7F4EE]">
-                {[
-                  'Everything in Free Listing plus a Verified Owner distinction',
-                  'Priority placement across Home, Village Guides, and Trip Planner pages',
-                  'Direct Call, WhatsApp, and Official Website action buttons',
-                  'Fast priority updates whenever your seasonal details or contact numbers change',
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-[#D6A461] shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
+          <div className="lg:col-span-5 space-y-4">
+            <ul className="space-y-2.5 text-sm text-[#F7F4EE]">
+              {[
+                'Verified Featured Partner badge & priority placement',
+                'Direct Call, WhatsApp, and Official Website buttons',
+                'Visible globally to travelers from every country',
+                'Fast updates when your timings or phone details change',
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <Check className="w-4 h-4 text-[#D6A461] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
             <button
               type="button"
-              onClick={() => scrollToFormWithPlan('featured')}
-              className="w-full h-11 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] hover:bg-[#EFEAE0] text-sm font-semibold transition-colors cursor-pointer"
+              onClick={() => scrollToForm()}
+              className="w-full sm:w-auto h-11 px-6 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] hover:bg-[#EFEAE0] text-sm font-semibold transition-colors cursor-pointer"
             >
-              Inquire for Featured Partner
+              Send Featured Partner Inquiry
             </button>
           </div>
         </div>
       </section>
 
-      {/* 4. INTERACTIVE PROPERTY LISTING & CLAIM FORM */}
+      {/* 4. FEATURED PARTNER PLACEMENT INQUIRY FORM */}
       <section
-        id="property-listing-form"
+        id="featured-partner-form"
         aria-labelledby="property-form-heading"
         className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-8 lg:p-10"
       >
@@ -590,60 +504,21 @@ export function ListPropertyPage({
           <div className="lg:col-span-5 space-y-4">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#1C3B2E]">
               <Building2 className="w-4 h-4" aria-hidden="true" />
-              <span>Partner &amp; Listing Desk</span>
+              <span>Featured Partner Desk</span>
             </div>
 
             <h2
               id="property-form-heading"
               className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] leading-tight"
             >
-              Submit Your Property or Claim a Map Listing
+              Featured Partner Placement Inquiry
             </h2>
 
             <p className="text-sm text-[#4C524E] leading-relaxed">
-              Fill out this 1-minute form. Your property details are routed privately to our JAWAI CONNECT coordinator so we can verify your listing and reach out on your mobile or WhatsApp.
+              Submit this form if you are a hotel owner, resort/camp host, or local 4x4 safari
+              driver. Your details are sent privately to our JAWAI CONNECT desk so we can follow up
+              on your mobile or WhatsApp with placement details.
             </p>
-
-            {/* Plan / Mode Selector */}
-            <div className="space-y-2 pt-1">
-              <p className="text-xs font-semibold text-[#1A1D1B]">Select request type:</p>
-              <div className="grid grid-cols-1 gap-2" role="radiogroup" aria-label="Listing type">
-                {(
-                  [
-                    {
-                      id: 'free',
-                      label: 'Free Directory Listing (New Property)',
-                    },
-                    {
-                      id: 'claim',
-                      label: 'Claim & Verify Existing Map Listing',
-                    },
-                    {
-                      id: 'featured',
-                      label: 'Featured Partner Placement Inquiry',
-                    },
-                  ] as const
-                ).map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={listingPlan === option.id}
-                    onClick={() => setListingPlan(option.id)}
-                    className={`text-left px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer flex items-center justify-between gap-2 ${
-                      listingPlan === option.id
-                        ? 'border-[#1C3B2E] bg-[#E8EFEA] text-[#1C3B2E]'
-                        : 'border-[#DDD6C9] bg-[#F7F4EE]/70 text-[#4C524E] hover:border-[#1C3B2E]/60 hover:text-[#1A1D1B]'
-                    }`}
-                  >
-                    <span>{option.label}</span>
-                    {listingPlan === option.id && (
-                      <Check className="w-4 h-4 shrink-0 text-[#1C3B2E]" aria-hidden="true" />
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] p-4 space-y-1.5 text-xs text-[#4C524E]">
               <div className="flex items-center gap-1.5 font-semibold text-[#1A1D1B]">
@@ -651,7 +526,8 @@ export function ListPropertyPage({
                 <span>Private &amp; Direct Verification</span>
               </div>
               <p className="leading-relaxed">
-                Your owner contact details are transmitted privately through our server strictly to verify your listing and coordinate with you.
+                Your contact details are transmitted privately through our server strictly to verify
+                your property or safari service and coordinate featured placement.
               </p>
             </div>
           </div>
@@ -668,10 +544,12 @@ export function ListPropertyPage({
                   <CheckCircle2 className="w-6 h-6 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
                   <div className="space-y-1">
                     <h3 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-                      Property Listing Request Received
+                      Featured Partner Inquiry Received
                     </h3>
                     <p className="text-sm text-[#4C524E] leading-relaxed">
-                      Thank you! Your property details have been delivered to our partner desk. We will review your listing and reach out on your mobile or WhatsApp shortly.
+                      Thank you! Your Featured Partner Placement Inquiry has been delivered to our
+                      partner desk. We will review your details and reach out on your mobile or
+                      WhatsApp shortly.
                     </p>
                     <p className="text-xs font-mono text-[#1C3B2E] pt-1 tabular-nums">
                       Reference ID: {referenceId}
@@ -685,7 +563,7 @@ export function ListPropertyPage({
                     onClick={() => setReferenceId(null)}
                     className="h-11 px-4 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer"
                   >
-                    Submit Another Property
+                    Submit Another Inquiry
                   </button>
                   <button
                     type="button"
@@ -717,7 +595,7 @@ export function ListPropertyPage({
                       htmlFor="partner-property-name"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      Property / Business Name *
+                      Hotel, Camp, Resort, or Safari Service Name *
                     </label>
                     <input
                       id="partner-property-name"
@@ -726,7 +604,7 @@ export function ListPropertyPage({
                       maxLength={120}
                       value={propertyName}
                       onChange={(e) => setPropertyName(e.target.value)}
-                      placeholder="e.g., Jawai Heritage Camp / Bera Safari Lodge"
+                      placeholder="e.g., Jawai Heritage Camp / Bera 4x4 Leopard Safari"
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
                     />
                   </div>
@@ -736,7 +614,7 @@ export function ListPropertyPage({
                       htmlFor="partner-category"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      Property Category *
+                      Partner Category *
                     </label>
                     <select
                       id="partner-category"
@@ -744,7 +622,7 @@ export function ListPropertyPage({
                       onChange={(e) => setPropertyType(e.target.value)}
                       className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9] cursor-pointer"
                     >
-                      {PROPERTY_CATEGORIES.map((cat) => (
+                      {PARTNER_CATEGORIES.map((cat) => (
                         <option key={cat} value={cat}>
                           {cat}
                         </option>
@@ -759,18 +637,23 @@ export function ListPropertyPage({
                     >
                       Village / Area *
                     </label>
-                    <select
+                    <input
                       id="partner-area"
+                      type="text"
+                      required
+                      minLength={2}
+                      maxLength={80}
                       value={locationArea}
                       onChange={(e) => setLocationArea(e.target.value)}
-                      className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9] cursor-pointer"
-                    >
+                      placeholder="Type your village or area (e.g., Bera, Sena, Falna)"
+                      list="partner-village-suggestions"
+                      className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
+                    />
+                    <datalist id="partner-village-suggestions">
                       {JAWAI_AREAS.map((area) => (
-                        <option key={area.id} value={area.id}>
-                          {area.label}
-                        </option>
+                        <option key={area.id} value={area.label} />
                       ))}
-                    </select>
+                    </datalist>
                   </div>
 
                   <div>
@@ -778,7 +661,7 @@ export function ListPropertyPage({
                       htmlFor="partner-owner-name"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      Owner / Manager Name *
+                      Owner / Manager / Driver Name *
                     </label>
                     <input
                       id="partner-owner-name"
@@ -816,7 +699,7 @@ export function ListPropertyPage({
                       htmlFor="partner-email"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      Owner / Booking Email (optional)
+                      Email Address (optional)
                     </label>
                     <input
                       id="partner-email"
@@ -847,31 +730,12 @@ export function ListPropertyPage({
                     />
                   </div>
 
-                  {osmUrl && (
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="partner-osm"
-                        className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
-                      >
-                        OpenStreetMap Listing URL (Claiming)
-                      </label>
-                      <input
-                        id="partner-osm"
-                        type="text"
-                        maxLength={240}
-                        value={osmUrl}
-                        onChange={(e) => setOsmUrl(e.target.value)}
-                        className="w-full h-11 px-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] font-mono text-xs text-[#4C524E] focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9]"
-                      />
-                    </div>
-                  )}
-
                   <div className="sm:col-span-2">
                     <label
                       htmlFor="partner-details"
                       className="block text-xs font-semibold text-[#1A1D1B] mb-1.5"
                     >
-                      About Your Property / What You Want Listed *
+                      About Your Property or Safari Service *
                     </label>
                     <textarea
                       id="partner-details"
@@ -880,7 +744,7 @@ export function ListPropertyPage({
                       maxLength={1400}
                       value={details}
                       onChange={(e) => setDetails(e.target.value)}
-                      placeholder="e.g., 8 luxury tents near Bera granite hills, 5 km from Jawai Dam, morning/evening safari coordination, family dining..."
+                      placeholder="e.g., 8 luxury tents near Bera granite hills, 5 km from Jawai Dam, morning/evening 4x4 Gypsy safaris, airport transfers..."
                       className="w-full p-3.5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] placeholder:text-[#4C524E]/75 focus:outline-none focus:border-[#1C3B2E] focus:bg-[#FDFCF9] resize-y"
                     />
                   </div>
@@ -909,23 +773,17 @@ export function ListPropertyPage({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full sm:w-auto min-w-[230px] h-12 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full sm:w-auto min-w-[260px] h-12 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {submitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
-                      <span>Submitting Listing...</span>
+                      <span>Sending Inquiry...</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" aria-hidden="true" />
-                      <span>
-                        {listingPlan === 'claim'
-                          ? 'Submit Listing Claim'
-                          : listingPlan === 'featured'
-                            ? 'Send Featured Partner Inquiry'
-                            : 'Submit Free Property Listing'}
-                      </span>
+                      <span>Send Featured Partner Inquiry</span>
                     </>
                   )}
                 </button>
@@ -940,13 +798,14 @@ export function ListPropertyPage({
         <div className="space-y-1.5 max-w-2xl">
           <div className="flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
             <MapPin className="w-4 h-4" aria-hidden="true" />
-            <span>Local Jawai Hospitality Network</span>
+            <span>Local Jawai Partner Network</span>
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-medium text-[#1A1D1B]">
-            Know a Hotel, Homestay, or Safari Operator Around Jawai?
+            Know a Hotel Owner or Safari Driver Around Jawai?
           </h2>
           <p className="text-sm text-[#4C524E] leading-relaxed">
-            Forward this partner page directly on WhatsApp so local stays and jeep operators across Bera, Jawai Bandh, Sumerpur, and Falna can list for free.
+            Forward this page on WhatsApp so local stays and 4x4 safari operators across Bera,
+            Jawai Bandh, Sumerpur, and Falna can inquire for Featured Partner placement.
           </p>
         </div>
 

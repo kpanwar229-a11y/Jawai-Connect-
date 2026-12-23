@@ -34,9 +34,8 @@ export interface InquiryDeliveryResult {
 }
 
 function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
-  if (plan === 'featured') return 'Featured / Verified Partner Inquiry';
-  if (plan === 'claim') return 'Claim & Verify Existing Map Listing';
-  return 'Free Directory Listing';
+  if (plan === 'claim') return 'Featured Partner Placement Inquiry';
+  return 'Featured Partner Placement Inquiry';
 }
 
 function createReferenceId(

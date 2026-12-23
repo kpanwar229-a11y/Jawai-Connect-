@@ -5,6 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { PWAInstallButton } from '../PWAInstallButton';
 import { HeaderSafariGypsy } from './HeaderSafariGypsy';
 import { TopicIcon } from '../TopicIcon';
+import { CountryFlag, type CountryFlagCode } from '../CountryFlag';
 
 interface HeaderProps {
   currentPath: string;
@@ -234,12 +235,12 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
             </summary>
             <div className="pt-2 space-y-1">
               <div className="grid grid-cols-2 gap-1.5 px-2 pb-2">
-                {[
-                  { label: 'From USA ($)', path: '/from-usa' },
-                  { label: 'From UK (£)', path: '/from-uk' },
-                  { label: 'From Canada (C$)', path: '/from-canada' },
-                  { label: 'From Australia (A$)', path: '/from-australia' },
-                ].map((edition) => {
+                {([
+                  { label: 'From USA ($)', path: '/from-usa', flag: 'us' },
+                  { label: 'From UK (£)', path: '/from-uk', flag: 'gb' },
+                  { label: 'From Canada (C$)', path: '/from-canada', flag: 'ca' },
+                  { label: 'From Australia (A$)', path: '/from-australia', flag: 'au' },
+                ] as { label: string; path: string; flag: CountryFlagCode }[]).map((edition) => {
                   const active = currentPath === edition.path;
                   return (
                     <a
@@ -247,13 +248,14 @@ export function Header({ currentPath, onNavigate, onOpenSearch }: HeaderProps) {
                       href={edition.path}
                       onClick={(e) => handleLinkClick(e, edition.path)}
                       aria-current={active ? 'page' : undefined}
-                      className={`px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
+                      className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-center transition-colors ${
                         active
                           ? 'bg-[#1C3B2E] text-[#FDFCF9]'
                           : 'bg-[#F7F4EE] text-[#1C3B2E] border border-[#DDD6C9] hover:border-[#1C3B2E] hover:bg-[#E8EFEA]'
                       }`}
                     >
-                      {edition.label}
+                      <CountryFlag code={edition.flag} className="w-4 h-3" />
+                      <span>{edition.label}</span>
                     </a>
                   );
                 })}

@@ -177,12 +177,6 @@ export function buildOrganizationNode(origin: string) {
       'Udaipur to Jodhpur Road Trip',
     ],
     publishingPrinciples: `${origin}/about`,
-    contactPoint: {
-      '@type': 'ContactPoint',
-      contactType: 'traveler support and listing corrections',
-      url: `${origin}/contact`,
-      availableLanguage: ['English'],
-    },
     areaServed: INTERNATIONAL_TARGET_COUNTRIES,
     audience: INTERNATIONAL_AUDIENCE_NODE,
     sameAs: [SOCIAL_LINKS.instagram, SOCIAL_LINKS.facebook, SOCIAL_LINKS.youtube],

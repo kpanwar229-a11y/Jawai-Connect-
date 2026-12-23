@@ -1,6 +1,11 @@
 import { TOURISM_GUIDES, GENERIC_LANDSCAPE_IMAGES, getGuideBySlug } from './guides.ts';
 import { getPublishedArticles, getArticleBySlug } from './articles.ts';
 import { JAWAI_VILLAGES } from './villages.ts';
+import {
+  VILLAGE_LANDING_PROFILES,
+  getVillageCoordinates,
+  getVillageLandingBySlug,
+} from './villageLandingPages.ts';
 import { JAWAI_GALLERY_PHOTOS } from './gallery.ts';
 import { COUNTRY_GUIDES, getCountryGuideBySlug } from './countryGuides.ts';
 import { GUIDE_FAQS_BY_SLUG } from './guideFaqs.ts';
@@ -141,9 +146,9 @@ export const DRIVERS_FAQS: HomeFaqItem[] = [
       'Yes. Travelers staying at budget hotels in Sumerpur, Jawai Bandh, or local homestays regularly hire local 4x4 Gypsy drivers from Bera, Sena, or Jawai Bandh directly for morning and evening 3-hour safari drives.',
   },
   {
-    questionEn: 'How can a local Jawai Gypsy driver or naturalist register on this directory?',
+    questionEn: 'How can a local Jawai Gypsy driver or naturalist apply for Featured Partner placement?',
     answerEn:
-      'Sign in with Google on this page, fill in your village base, vehicle model, languages spoken, and mobile number, and submit free. Once verified by our admin, your direct Call & WhatsApp card appears publicly.',
+      'Local 4x4 Gypsy drivers and guides can submit a Featured Partner Placement Inquiry with their base village, vehicle model, languages spoken, and mobile number. Once reviewed and verified by our admin, their direct Call & WhatsApp card appears publicly worldwide.',
   },
 ];
 
@@ -177,9 +182,9 @@ export const MAP_FAQS: HomeFaqItem[] = [
       'Sumerpur town (ATMs, fuel pumps, and budget stays) is ~10 km from Jawai Dam, Jawai Bandh station (JWB) is ~4 km, and Falna Junction (FA) express rail hub is ~25 km away.',
   },
   {
-    questionEn: 'How can hotel or safari camp owners add their property to this map?',
+    questionEn: 'How can hotel owners or safari drivers inquire about Featured Partner placement?',
     answerEn:
-      'Use our free List Your Property form (/list-property) to submit verified location details or claim an existing OpenStreetMap entry and receive direct tourist calls and WhatsApp leads.',
+      'Use our Featured Partner Placement Inquiry form (/list-property) to submit your hotel, camp, resort, or 4x4 safari details and connect directly with our partner desk.',
   },
 ];
 
@@ -433,11 +438,11 @@ export function getRouteSeoData(
     };
   }
 
-  // 2D. List Your Property / Hotel Partner Page
+  // 2D. Featured Partner Placement Inquiry Page
   if (normalized === '/list-property') {
-    const title = 'List Your Jawai Hotel or Camp Free | Direct Leads';
+    const title = 'Featured Partner Placement | Jawai Hotels & Safari Drivers';
     const description =
-      'Own a hotel, resort, leopard camp or homestay near Jawai Dam or Bera? List free in 2 minutes and get direct tourist WhatsApp & phone leads.';
+      'Hotel owners, leopard camps, resorts, and local 4x4 safari drivers in Jawai can submit a Featured Partner Placement Inquiry to reach global travelers directly.';
 
     return {
       title,
@@ -447,7 +452,7 @@ export function getRouteSeoData(
       ogImage: '/gallery-images/wilderness-tents-dusk.jpg',
       ogImageAlt: 'Boutique wilderness tented camp illuminated at dusk in Jawai, Rajasthan',
       keywords:
-        'List hotel in Jawai, Jawai resort listing, Bera leopard camp partner, Jawai boutique hotel directory, international tourism listing Rajasthan, direct hotel leads Jawai',
+        'Jawai featured partner, Jawai hotel partner inquiry, Bera leopard camp featured placement, Jawai safari driver partner, Rajasthan wildlife directory partner',
       robots: 'index, follow, max-image-preview:large, max-snippet:-1',
       lang: 'en',
       jsonLd: {
@@ -456,14 +461,14 @@ export function getRouteSeoData(
           orgNode,
           {
             '@type': 'WebPage',
-            name: 'List Your Property on JAWAI CONNECT',
+            name: 'Featured Partner Placement Inquiry | JAWAI CONNECT',
             description,
             url: `${cleanOrigin}/list-property`,
             inLanguage,
           },
           buildBreadcrumbList(cleanOrigin, [
             { name: 'Home', path: '/' },
-            { name: 'List Your Property', path: '/list-property' },
+            { name: 'Featured Partner Inquiry', path: '/list-property' },
           ]),
         ],
       },
@@ -907,6 +912,71 @@ export function getRouteSeoData(
     };
   }
 
+  // 2F. Programmatic Village Landing Pages (/stays/:slug)
+  if (normalized.startsWith('/stays/')) {
+    const rawSlug = normalized.slice('/stays/'.length);
+    const village = getVillageLandingBySlug(rawSlug) ?? VILLAGE_LANDING_PROFILES[0];
+    const coords = getVillageCoordinates(village.slug);
+    const isValidSlug = Boolean(getVillageLandingBySlug(rawSlug));
+    const canonicalPath = `/stays/${village.slug}`;
+    return {
+      title: village.seoTitle,
+      description: village.seoDescription,
+      canonicalPath,
+      ogType: 'article',
+      ogImage: village.heroImage || DEFAULT_OG_IMAGE,
+      ogImageAlt: village.heroAlt,
+      keywords: [...village.keywords, ...JAWAI_CORE_KEYWORDS.slice(0, 6)].join(', '),
+      robots: isValidSlug
+        ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        : 'noindex, follow',
+      lang: 'en',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          orgNode,
+          {
+            '@type': 'TouristDestination',
+            name: `${village.name}, Jawai, Rajasthan`,
+            description: village.introSummary,
+            image: buildAbsoluteUrl(cleanOrigin, village.heroImage),
+            url: buildAbsoluteUrl(cleanOrigin, canonicalPath),
+            touristType: ['Wildlife Travelers', 'Luxury Safari Guests', 'Photographers'],
+            ...(coords
+              ? {
+                  geo: {
+                    '@type': 'GeoCoordinates',
+                    latitude: coords.lat,
+                    longitude: coords.lng,
+                  },
+                }
+              : {}),
+            containedInPlace: {
+              '@type': 'AdministrativeArea',
+              name: 'Pali District, Rajasthan, India',
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: village.faqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+          buildBreadcrumbList(cleanOrigin, [
+            { name: 'Home', path: '/' },
+            { name: 'Live Map', path: '/map' },
+            { name: village.name, path: canonicalPath },
+          ]),
+        ],
+      },
+    };
+  }
+
   // 3. Guide Pages (/guide or /guide/:slug)
   if (normalized === '/guide' || normalized.startsWith('/guide/')) {
     const rawSlug = normalized.startsWith('/guide/')
@@ -1093,43 +1163,6 @@ export function getRouteSeoData(
         },
       };
     }
-  }
-
-  // 5. Contact & Listing Corrections
-  if (normalized === '/contact') {
-    const title = 'Contact & Listing Corrections | JAWAI CONNECT';
-    const description =
-      'Submit a listing correction, update, or removal request to JAWAI CONNECT, or learn how to update public OpenStreetMap records directly.';
-
-    return {
-      title,
-      description,
-      canonicalPath: '/contact',
-      ogType: 'website',
-      ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_IMAGE_ALT,
-      keywords:
-        'JAWAI CONNECT contact, listing correction, OpenStreetMap update Jawai, removal request',
-      robots: 'index, follow',
-      lang: 'en',
-      jsonLd: {
-        '@context': 'https://schema.org',
-        '@graph': [
-          orgNode,
-          {
-            '@type': 'ContactPage',
-            name: 'Contact, Corrections & Removal Requests',
-            description,
-            url: `${cleanOrigin}/contact`,
-            inLanguage,
-          },
-          buildBreadcrumbList(cleanOrigin, [
-            { name: 'Home', path: '/' },
-            { name: 'Contact & Corrections', path: '/contact' },
-          ]),
-        ],
-      },
-    };
   }
 
   // 6. About Page
@@ -1373,7 +1406,7 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
       changefreq: 'weekly',
       priority: '0.85',
       image: '/gallery-images/wilderness-tents-dusk.jpg',
-      imageTitle: 'List Your Jawai Hotel, Resort or Camp Free',
+      imageTitle: 'Featured Partner Placement for Jawai Hotels & Safari Drivers',
     },
   ];
 
@@ -1399,6 +1432,18 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
     });
   }
 
+  // Programmatic Village Landing Pages (/stays/:slug)
+  for (const village of VILLAGE_LANDING_PROFILES) {
+    entries.push({
+      path: `/stays/${village.slug}`,
+      lastmod: village.updatedAt || safeToday,
+      changefreq: 'weekly',
+      priority: village.slug === 'bera' || village.slug === 'jawai-bandh' ? '0.92' : '0.86',
+      image: village.heroImage || DEFAULT_OG_IMAGE,
+      imageTitle: village.h1,
+    });
+  }
+
   entries.push({
     path: '/articles',
     lastmod: latestArticleDate,
@@ -1419,7 +1464,6 @@ export function getSitemapEntries(now: Date = new Date()): SitemapEntry[] {
 
   entries.push(
     { path: '/about', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
-    { path: '/contact', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.6' },
     { path: '/privacy', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.4' },
     { path: '/disclaimer', lastmod: '2026-12-10', changefreq: 'monthly', priority: '0.4' }
   );
@@ -1618,9 +1662,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     '<a href="/guide/solo-female-travel-rajasthan-jawai-safety">Solo Female Rajasthan Safety</a>',
     '<a href="/guide/luxury-safari-camps-india-jawai-alternatives">Luxury Safari Camps India</a>',
     '<a href="/articles">Travel Articles</a>',
-    '<a href="/list-property">List Your Property</a>',
+    '<a href="/list-property">Featured Partner Inquiry</a>',
     '<a href="/about">About</a>',
-    '<a href="/contact">Contact</a>',
   ].join(' · ');
 
   let innerHtml = '';
@@ -1636,7 +1679,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
       )
       .join('');
     const villagesList = JAWAI_VILLAGES.map(
-      (v) => `<li>${escapeHtml(v.name)} (${escapeHtml(v.distanceFromDam)}): ${escapeHtml(v.summary)}</li>`
+      (v) =>
+        `<li><a href="/stays/${escapeHtml(v.slug)}">${escapeHtml(v.name)}</a> (${escapeHtml(v.distanceFromDam)}): ${escapeHtml(v.summary)}</li>`
     ).join('');
     const faqList = HOME_FAQS.map(
       (f) => `<dt>${escapeHtml(f.questionEn)}</dt><dd>${escapeHtml(f.answerEn)}</dd>`
@@ -1679,8 +1723,8 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     `;
   } else if (normalized === '/list-property') {
     innerHtml = `
-      <h1>List Your Jawai Hotel, Resort, Leopard Camp or Safari Free</h1>
-      <p>Own a hotel, boutique resort, homestay, leopard camp, restaurant, or safari service in Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, or Bijapur? Submit your property free on JAWAI CONNECT or claim your existing OpenStreetMap listing to receive direct tourist calls and WhatsApp inquiries.</p>
+      <h1>Featured Partner Placement Inquiry for Jawai Hotels &amp; Safari Drivers</h1>
+      <p>Hotel owners, resort/camp hosts, and local 4x4 safari drivers across Bera, Jawai Bandh, Sena, Perwa, Bisalpur, Sumerpur, Falna, and Bijapur can submit a Featured Partner Placement Inquiry on JAWAI CONNECT to receive direct traveler calls and WhatsApp leads.</p>
     `;
   } else if (normalized === '/dam-status') {
     const faqHtml = DAM_STATUS_FAQS.map(
@@ -1786,6 +1830,32 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
         <dl>${faqHtml}</dl>
       </article>
     `;
+  } else if (normalized.startsWith('/stays/')) {
+    const slug = normalized.slice('/stays/'.length);
+    const village = getVillageLandingBySlug(slug) ?? VILLAGE_LANDING_PROFILES[0];
+    const highlightsHtml = village.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('');
+    const tipsHtml = village.practicalTips.map((t) => `<li>${escapeHtml(t)}</li>`).join('');
+    const faqHtml = village.faqs
+      .map((f) => `<dt>${escapeHtml(f.question)}</dt><dd>${escapeHtml(f.answer)}</dd>`)
+      .join('');
+    const nearbyLinks = village.nearbySlugs
+      .map((ns) => getVillageLandingBySlug(ns))
+      .filter((v): v is NonNullable<typeof v> => Boolean(v))
+      .map((v) => `<li><a href="/stays/${escapeHtml(v.slug)}">${escapeHtml(v.name)} — ${escapeHtml(v.eyebrow)}</a></li>`)
+      .join('');
+    innerHtml = `
+      <article>
+        <h1>${escapeHtml(village.h1)}</h1>
+        <p>${escapeHtml(village.introSummary)}</p>
+        <p><strong>Nearest Railway:</strong> ${escapeHtml(village.nearestStation)} · <strong>Airports:</strong> ${escapeHtml(village.nearestAirport)}</p>
+        <h2>${escapeHtml(village.overviewHeading)}</h2>
+        ${village.overviewParagraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        <h2>Key Highlights Around ${escapeHtml(village.name)}</h2><ul>${highlightsHtml}</ul>
+        <h2>Practical Tips</h2><ul>${tipsHtml}</ul>
+        <h2>Frequently Asked Questions</h2><dl>${faqHtml}</dl>
+        <h2>Nearby Jawai Villages</h2><ul>${nearbyLinks}</ul>
+      </article>
+    `;
   } else if (normalized.startsWith('/guide/')) {
     const slug = normalized.slice('/guide/'.length);
     const guide = getGuideBySlug(slug) ?? TOURISM_GUIDES[0];
@@ -1838,8 +1908,6 @@ export function buildStaticPreRenderBodyHtml(pathname: string, now: Date = new D
     }
   } else if (normalized === '/about') {
     innerHtml = `<h1>About JAWAI CONNECT</h1><p>An independent, open-data tourism discovery directory and original travel guide for Jawai Dam, Bera, and Pali district, Rajasthan powered by OpenStreetMap.</p>`;
-  } else if (normalized === '/contact') {
-    innerHtml = `<h1>Contact, Listing Corrections &amp; Removal Requests</h1><p>Submit a correction or removal request for a Jawai OpenStreetMap listing, or learn how to update records directly on OpenStreetMap.org.</p>`;
   } else if (normalized === '/privacy') {
     innerHtml = `<h1>Privacy Policy – JAWAI CONNECT</h1><p>Details on how JAWAI CONNECT handles browser geolocation, OpenStreetMap API queries, local caching, and contact requests.</p>`;
   } else if (normalized === '/disclaimer') {

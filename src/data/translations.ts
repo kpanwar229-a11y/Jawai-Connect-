@@ -217,7 +217,7 @@ export const TRANSLATIONS = {
       rabariHeritage: 'Rabari Heritage & Marwari Voice',
       sightings: 'Zone-Wise Wildlife Sightings',
       localDrivers: 'Local 4×4 Safari Drivers',
-      listProperty: 'List Your Camp or Resort (Free)',
+      listProperty: 'Featured Partner Inquiry',
       copyrightRegion: 'Rajasthan, India · Global English Edition.',
       osmCreditPrefix: 'Map tiles & business listings sourced from',
       osmCreditSuffix: 'contributors (ODbL).',

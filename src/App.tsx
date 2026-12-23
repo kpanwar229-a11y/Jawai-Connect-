@@ -9,7 +9,7 @@ import {
 } from 'react';
 import { ScrollReveal } from './components/ScrollReveal';
 import { scrollToTopInstant } from './utils/scroll';
-import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from './types/osm';
+import type { PlaceCategory, SearchArea, VillageArea } from './types/osm';
 import { JAWAI_VILLAGES } from './data/villages';
 
 const JAWAI_DAM_CENTER: SearchArea = {
@@ -92,6 +92,9 @@ const GuidePage = lazyWithRetry(() =>
 const CountryGuidePage = lazyWithRetry(() =>
   import('./pages/CountryGuidePage').then((m) => ({ default: m.CountryGuidePage }))
 );
+const VillageLandingPage = lazyWithRetry(() =>
+  import('./pages/VillageLandingPage').then((m) => ({ default: m.VillageLandingPage }))
+);
 const ArticlesPage = lazyWithRetry(() =>
   import('./pages/ArticlesPage').then((m) => ({ default: m.ArticlesPage }))
 );
@@ -127,9 +130,6 @@ const SightingsPage = lazyWithRetry(() =>
 );
 const LocalDriversPage = lazyWithRetry(() =>
   import('./pages/LocalDriversPage').then((m) => ({ default: m.LocalDriversPage }))
-);
-const ContactCorrectionPage = lazyWithRetry(() =>
-  import('./pages/ContactCorrectionPage').then((m) => ({ default: m.ContactCorrectionPage }))
 );
 const AboutPage = lazyWithRetry(() =>
   import('./pages/LegalPages').then((m) => ({ default: m.AboutPage }))
@@ -210,8 +210,6 @@ function AppContent() {
     return tab && VALID_EXPLORE_TABS.includes(tab) ? tab : 'planner';
   });
   const [nearMeCounter, setNearMeCounter] = useState(0);
-  const [correctionPlace, setCorrectionPlace] = useState<OsmPlace | null>(null);
-  const [claimedPlace, setClaimedPlace] = useState<OsmPlace | null>(null);
   const [helpOpen, setHelpOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -354,22 +352,6 @@ function AppContent() {
     }
   }, [currentPath, navigate]);
 
-  const handleReportCorrection = useCallback(
-    (place: OsmPlace) => {
-      setCorrectionPlace(place);
-      navigate('/contact');
-    },
-    [navigate]
-  );
-
-  const handleClaimProperty = useCallback(
-    (place: OsmPlace) => {
-      setClaimedPlace(place);
-      navigate('/list-property');
-    },
-    [navigate]
-  );
-
   const renderPage = () => {
     if (currentPath === '/' || currentPath === '') {
       return (
@@ -382,8 +364,6 @@ function AppContent() {
           onExploreCategory={handleExploreCategory}
           onExploreVillage={handleExploreVillage}
           onFindHotelsNearMe={handleFindHotelsNearMe}
-          onReportCorrection={handleReportCorrection}
-          onClaimProperty={handleClaimProperty}
           triggerNearMeCounter={nearMeCounter}
         />
       );
@@ -398,8 +378,6 @@ function AppContent() {
           onAreaChange={setMapArea}
           onCategoryChange={setActiveCategory}
           onNavigate={navigate}
-          onReportCorrection={handleReportCorrection}
-          onClaimProperty={handleClaimProperty}
           triggerNearMeCounter={nearMeCounter}
         />
       );
@@ -415,6 +393,17 @@ function AppContent() {
         <CountryGuidePage
           slug={currentPath.slice(1) as 'from-usa' | 'from-uk' | 'from-canada' | 'from-australia'}
           onNavigate={navigate}
+        />
+      );
+    }
+
+    if (currentPath.startsWith('/stays/')) {
+      const slug = currentPath.slice('/stays/'.length);
+      return (
+        <VillageLandingPage
+          slug={slug}
+          onNavigate={navigate}
+          onExploreVillage={handleExploreVillage}
         />
       );
     }
@@ -448,13 +437,7 @@ function AppContent() {
     }
 
     if (currentPath === '/list-property') {
-      return (
-        <ListPropertyPage
-          claimedPlace={claimedPlace}
-          onClearClaim={() => setClaimedPlace(null)}
-          onNavigate={navigate}
-        />
-      );
+      return <ListPropertyPage onNavigate={navigate} />;
     }
 
     if (currentPath === '/day-trips') {
@@ -496,16 +479,6 @@ function AppContent() {
       return <ArticlesPage slug={slug} onNavigate={navigate} />;
     }
 
-    if (currentPath === '/contact') {
-      return (
-        <ContactCorrectionPage
-          prefilledPlace={correctionPlace}
-          onClearPrefill={() => setCorrectionPlace(null)}
-          onNavigate={navigate}
-        />
-      );
-    }
-
     if (currentPath === '/about') {
       return <AboutPage onNavigate={navigate} />;
     }
@@ -533,8 +506,6 @@ function AppContent() {
         onExploreCategory={handleExploreCategory}
         onExploreVillage={handleExploreVillage}
         onFindHotelsNearMe={handleFindHotelsNearMe}
-        onReportCorrection={handleReportCorrection}
-        onClaimProperty={handleClaimProperty}
         triggerNearMeCounter={nearMeCounter}
       />
     );
@@ -599,8 +570,7 @@ function AppContent() {
           {currentPath !== '/admin' &&
             currentPath !== '/' &&
             currentPath !== '/explore' &&
-            currentPath !== '/gallery' &&
-            currentPath !== '/contact' && <LazyNativeAdBanner />}
+            currentPath !== '/gallery' && <LazyNativeAdBanner />}
           <LazyFooter onNavigate={navigate} onExploreVillage={handleExploreVillage} />
         </Suspense>
       </ScrollReveal>

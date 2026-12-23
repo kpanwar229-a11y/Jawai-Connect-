@@ -54,11 +54,10 @@
 - [Verified Jawai Traveler Reviews & Field Stories](https://jawaiconnect.vercel.app/reviews)
 - [Jawai Wildlife & Landscape Photo Gallery](https://jawaiconnect.vercel.app/gallery)
 - [International Jawai Travel Articles & Comparisons](https://jawaiconnect.vercel.app/articles)
-- [List Your Jawai Property Free](https://jawaiconnect.vercel.app/list-property)
+- [Featured Partner Placement Inquiry (Hotels & Safari Drivers)](https://jawaiconnect.vercel.app/list-property)
 
 ## Trust, Entity & Feeds
 - [About JAWAI CONNECT](https://jawaiconnect.vercel.app/about)
-- [Contact & Listing Corrections](https://jawaiconnect.vercel.app/contact)
 - [Privacy Policy](https://jawaiconnect.vercel.app/privacy)
 - [Disclaimer & OpenStreetMap ODbL Attribution](https://jawaiconnect.vercel.app/disclaimer)
 - [YouTube Official Channel (@jawaiconnect)](https://youtube.com/@jawaiconnect)

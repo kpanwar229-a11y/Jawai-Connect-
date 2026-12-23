@@ -1,16 +1,13 @@
-import { BadgeCheck, Clock, ExternalLink, Globe, Info, MapPin, Phone, Star } from 'lucide-react';
+import { Clock, ExternalLink, Globe, Info, MapPin, Phone, Star } from 'lucide-react';
 import type { OsmPlace } from '../../types/osm';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
-import { useGeoRegion } from '../../context/GeoRegionContext';
 
 interface PlaceCardProps {
   place: OsmPlace;
   isSelected: boolean;
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
   onLocateOnMap: (place: OsmPlace) => void;
-  onReportCorrection: (place: OsmPlace) => void;
-  onClaimProperty?: (place: OsmPlace) => void;
 }
 
 export function PlaceCard({
@@ -18,13 +15,8 @@ export function PlaceCard({
   isSelected,
   onOpenDetails,
   onLocateOnMap,
-  onReportCorrection,
-  onClaimProperty,
 }: PlaceCardProps) {
   const { lang, t } = useLanguage();
-  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
-  const isClaimableBusiness =
-    canSeeIndiaPartnerOnboarding && !place.isDemo && place.primaryCategory !== 'tourist_places';
 
   const sourceLabel = place.isDemo
     ? 'Demo'
@@ -197,16 +189,6 @@ export function PlaceCard({
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-[#4C524E]">
-              {isClaimableBusiness && onClaimProperty && (
-                <button
-                  type="button"
-                  onClick={() => onClaimProperty(place)}
-                  className="inline-flex items-center gap-1 font-medium text-[#1C3B2E] hover:underline whitespace-nowrap cursor-pointer"
-                >
-                  <BadgeCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t.placeCard.claimListing}</span>
-                </button>
-              )}
               <a
                 href={externalUrl}
                 target="_blank"
@@ -216,13 +198,6 @@ export function PlaceCard({
                 {externalLabel}
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={() => onReportCorrection(place)}
-                className="hover:text-[#1A1D1B] underline transition-colors whitespace-nowrap cursor-pointer"
-              >
-                {t.placeCard.correction}
-              </button>
             </div>
           </div>
         </div>

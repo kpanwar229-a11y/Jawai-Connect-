@@ -711,7 +711,7 @@ export const ALL_ARTICLES: ArticleData[] = [
       {
         heading: 'Helping Keep Jawai Accurate',
         paragraphs: [
-          'Open community maps improve when local residents, travelers, and business owners keep records current. Every listing on JAWAI CONNECT links directly to its OpenStreetMap entry and to our Correction & Removal page so errors or outdated details can be addressed transparently.',
+          'Open community maps improve when local residents, travelers, and business owners keep records current. Every listing on JAWAI CONNECT links directly to its OpenStreetMap entry so errors or outdated details can be updated transparently.',
         ],
       },
     ],

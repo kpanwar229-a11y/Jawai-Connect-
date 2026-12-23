@@ -35,7 +35,7 @@ const CURRENCY_OPTIONS: {
 }[] = [
   {
     id: 'from-usa',
-    label: 'USA (USD $)',
+    label: '🇺🇸 USA (USD $)',
     code: 'USD',
     symbol: '$',
     rateFromUsd: 1,
@@ -44,7 +44,7 @@ const CURRENCY_OPTIONS: {
   },
   {
     id: 'from-uk',
-    label: 'UK (GBP £)',
+    label: '🇬🇧 UK (GBP £)',
     code: 'GBP',
     symbol: '£',
     rateFromUsd: 0.79,
@@ -53,7 +53,7 @@ const CURRENCY_OPTIONS: {
   },
   {
     id: 'from-canada',
-    label: 'Canada (CAD C$)',
+    label: '🇨🇦 Canada (CAD C$)',
     code: 'CAD',
     symbol: 'C$',
     rateFromUsd: 1.38,
@@ -62,7 +62,7 @@ const CURRENCY_OPTIONS: {
   },
   {
     id: 'from-australia',
-    label: 'Australia (AUD A$)',
+    label: '🇦🇺 Australia (AUD A$)',
     code: 'AUD',
     symbol: 'A$',
     rateFromUsd: 1.54,
@@ -71,7 +71,7 @@ const CURRENCY_OPTIONS: {
   },
   {
     id: 'from-europe',
-    label: 'Europe (EUR €)',
+    label: '🇪🇺 Europe (EUR €)',
     code: 'EUR',
     symbol: '€',
     rateFromUsd: 0.92,

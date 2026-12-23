@@ -53,6 +53,7 @@ const GoogleMapsContext = createContext<GoogleMapsContextValue>({
 export function GoogleMapsProvider({ children }: { children: ReactNode }) {
   const [quotaExceeded, setQuotaExceeded] = useState<boolean>(() => isGoogleQuotaExhausted());
   const [loadRequested, setLoadRequested] = useState(false);
+  const [placesLib, setPlacesLib] = useState<google.maps.PlacesLibrary | null>(null);
 
   useEffect(() => {
     let idleId: number | undefined;
@@ -145,46 +146,29 @@ export function GoogleMapsProvider({ children }: { children: ReactNode }) {
     </div>
   ) : null;
 
-  const fallbackProvider = (
+  return (
     <GoogleMapsContext.Provider
       value={{
         isConfigured: configured && !quotaExceeded,
-        placesLib: null,
+        placesLib: quotaExceeded ? null : placesLib,
         quotaExceeded,
         requestGoogleMapsLoad,
       }}
     >
       {quotaBanner}
       {children}
+      {/* ZERO-BILL & FAST-LOAD SAFETY: Only lazy-load @vis.gl/react-google-maps and Google Maps JS
+          as a sibling once requested, so app children never unmount/remount. */}
+      {configured && !quotaExceeded && loadRequested && (
+        <Suspense fallback={null}>
+          <LazyGoogleMapsBridge
+            apiKey={apiKey}
+            quotaExceeded={quotaExceeded}
+            onPlacesLibReady={setPlacesLib}
+          />
+        </Suspense>
+      )}
     </GoogleMapsContext.Provider>
-  );
-
-  // ZERO-BILL & FAST-LOAD SAFETY: Only lazy-load @vis.gl/react-google-maps and Google Maps JS
-  // once a map/place detail component actively requests it, and never when quota is exhausted.
-  if (!configured || quotaExceeded || !loadRequested) {
-    return fallbackProvider;
-  }
-
-  return (
-    <Suspense fallback={fallbackProvider}>
-      <LazyGoogleMapsBridge
-        apiKey={apiKey}
-        quotaExceeded={quotaExceeded}
-        renderProvider={(placesLib) => (
-          <GoogleMapsContext.Provider
-            value={{
-              isConfigured: true,
-              placesLib,
-              quotaExceeded,
-              requestGoogleMapsLoad,
-            }}
-          >
-            {quotaBanner}
-            {children}
-          </GoogleMapsContext.Provider>
-        )}
-      />
-    </Suspense>
   );
 }
 

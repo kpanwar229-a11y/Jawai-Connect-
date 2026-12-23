@@ -490,7 +490,7 @@ export const TOURISM_GUIDES: GuidePageData[] = [
           'Check exact village pins on our Live Map so you know real drive times to Bera hills and Jawai Dam.',
           'Confirm meal plans (AP/MAP/CP) upfront, as standalone late-night restaurants are rare outside Sumerpur.',
           'Reserve early for winter weekends, Diwali, Christmas, and New Year when top Jawai luxury camps fill first.',
-          'Own a hotel, camp, or homestay in Jawai? Add your free listing on JAWAI CONNECT for direct traveler inquiries.',
+          'Hotel owners, camp hosts, and local safari drivers can submit a Featured Partner Placement Inquiry on JAWAI CONNECT.',
         ],
       },
     ],

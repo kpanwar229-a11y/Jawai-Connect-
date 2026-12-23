@@ -40,8 +40,6 @@ interface MapExplorerProps {
   initialKeyword?: string;
   onAreaChange: (area: SearchArea) => void;
   onCategoryChange: (category: PlaceCategory) => void;
-  onReportCorrection: (place: OsmPlace) => void;
-  onClaimProperty?: (place: OsmPlace) => void;
   onOpenFullMap?: () => void;
   mode?: 'preview' | 'full';
   triggerNearMeCounter?: number;
@@ -73,8 +71,6 @@ export function MapExplorer({
   initialKeyword = '',
   onAreaChange,
   onCategoryChange,
-  onReportCorrection,
-  onClaimProperty,
   onOpenFullMap,
   mode = 'full',
   triggerNearMeCounter = 0,
@@ -1046,7 +1042,6 @@ export function MapExplorer({
                   setDetailPlace(place);
                 }}
                 onViewportMoved={handleViewportMoved}
-                onReportCorrection={onReportCorrection}
                 userLocation={userLocation}
                 heightClass={mapHeight}
               />
@@ -1070,7 +1065,6 @@ export function MapExplorer({
                   setDetailPlace(place);
                 }}
                 onViewportMoved={handleViewportMoved}
-                onReportCorrection={onReportCorrection}
                 userLocation={userLocation}
                 heightClass={mapHeight}
                 isVisible={mobileTab === 'map'}
@@ -1213,8 +1207,6 @@ export function MapExplorer({
                   setDetailPlace(item);
                 }}
                 onLocateOnMap={handleSelectPlace}
-                onReportCorrection={onReportCorrection}
-                onClaimProperty={onClaimProperty}
               />
             ))
           )}
@@ -1232,8 +1224,6 @@ export function MapExplorer({
           setDetailPlace(other);
         }}
         onFocusOnMap={handleSelectPlace}
-        onReportCorrection={onReportCorrection}
-        onClaimProperty={onClaimProperty}
       />
 
       {/* Mandatory OpenStreetMap & Google Maps Platform Attribution */}

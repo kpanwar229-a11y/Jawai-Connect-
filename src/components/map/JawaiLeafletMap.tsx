@@ -23,7 +23,6 @@ interface JawaiLeafletMapProps {
   onSelectPlace: (place: OsmPlace) => void;
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
   onViewportMoved: (lat: number, lng: number, zoom: number) => void;
-  onReportCorrection: (place: OsmPlace) => void;
   userLocation?: { lat: number; lng: number } | null;
   heightClass?: string;
   isVisible?: boolean;
@@ -214,13 +213,11 @@ function PlaceMarkerItem({
   isSelected,
   onSelect,
   onOpenDetails,
-  onReportCorrection,
 }: {
   place: OsmPlace;
   isSelected: boolean;
   onSelect: (place: OsmPlace) => void;
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
-  onReportCorrection: (place: OsmPlace) => void;
 }) {
   const { t } = useLanguage();
   const markerRef = useRef<L.Marker | null>(null);
@@ -338,13 +335,6 @@ function PlaceMarkerItem({
                 OpenStreetMap
                 <ExternalLink className="w-3 h-3" aria-hidden="true" />
               </a>
-              <button
-                type="button"
-                onClick={() => onReportCorrection(place)}
-                className="text-[#4C524E] hover:text-[#1A1D1B] underline whitespace-nowrap cursor-pointer"
-              >
-                {t.placeModal.suggestCorrection}
-              </button>
             </div>
           </div>
         </div>
@@ -360,7 +350,6 @@ export function JawaiLeafletMap({
   onSelectPlace,
   onOpenDetails,
   onViewportMoved,
-  onReportCorrection,
   userLocation,
   heightClass = 'h-[480px] lg:h-[620px]',
   isVisible = true,
@@ -424,7 +413,6 @@ export function JawaiLeafletMap({
             isSelected={place.id === selectedPlaceId}
             onSelect={onSelectPlace}
             onOpenDetails={onOpenDetails}
-            onReportCorrection={onReportCorrection}
           />
         ))}
       </MapContainer>

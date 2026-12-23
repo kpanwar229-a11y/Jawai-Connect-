@@ -206,6 +206,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
       const emailResult = await submitInquiryWithFallback({
         type: 'driver_registration',
+        listingPlan: 'featured',
         name: fullName.trim(),
         city: zoneLabel(villageZone),
         locationArea: zoneLabel(villageZone),
@@ -224,7 +225,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       if (!emailResult.ok && !savedToDirectory) {
         setFormError(
           emailResult.error ||
-            'Could not send your driver listing right now. Please try again or send directly via email below.'
+            'Could not send your featured partner inquiry right now. Please try again or send directly via email below.'
         );
         if (emailResult.mailtoHref) {
           setFallbackMailto(emailResult.mailtoHref);
@@ -245,8 +246,8 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       const refTag = emailResult.referenceId ? ` (Ref: ${emailResult.referenceId})` : '';
       setFormSuccess(
         isAdmin && savedToDirectory
-          ? `Driver/guide profile published live to the directory and emailed to ${OFFICIAL_INQUIRY_EMAIL}${refTag}.`
-          : `Thank you! Your driver/guide details have been sent to ${OFFICIAL_INQUIRY_EMAIL}${refTag} for quick verification and listing.`
+          ? `Featured partner driver profile published live and emailed to ${OFFICIAL_INQUIRY_EMAIL}${refTag}.`
+          : `Thank you! Your Featured Partner Placement Inquiry has been sent to ${OFFICIAL_INQUIRY_EMAIL}${refTag} for review and follow-up.`
       );
       if (savedToDirectory) {
         await loadData();
@@ -412,7 +413,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               </h3>
               <p className="text-sm text-[#4C524E] max-w-md mx-auto leading-relaxed">
                 {canSeeIndiaPartnerOnboarding
-                  ? 'Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Register free on the right to receive direct tourist calls.'
+                  ? 'Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Send a Featured Partner Placement Inquiry on the right.'
                   : 'Verified local safari drivers and guides for this zone will appear here automatically as soon as they complete verification.'}
               </p>
             </div>
@@ -524,7 +525,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
           )}
         </div>
 
-        {/* Free Driver Registration Sidebar (India & Admin only) */}
+        {/* Featured Partner Safari Driver Inquiry Sidebar (India & Admin only) */}
         {canSeeIndiaPartnerOnboarding && (
         <aside
           id="register-driver"
@@ -532,13 +533,13 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
         >
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#1C3B2E]">
-              Local Driver &amp; Guide Listing (100% Free)
+              For Local Safari Drivers &amp; Guides
             </p>
             <h2 className="font-serif text-2xl font-medium text-[#1A1D1B]">
-              Register as a Local Safari Driver or Guide
+              Featured Partner Placement Inquiry
             </h2>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              Get direct calls and WhatsApp inquiries from Jawai travelers. Listings go live after quick admin verification.
+              Submit your 4x4 Gypsy, Thar, or guiding details to inquire about Featured Partner placement and direct traveler calls.
             </p>
           </div>
 
@@ -796,7 +797,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                 disabled={submitting}
                 className="w-full h-11 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors cursor-pointer disabled:opacity-60"
               >
-                {submitting ? 'Submitting…' : 'Submit Free Listing'}
+                {submitting ? 'Sending Inquiry…' : 'Send Featured Partner Inquiry'}
               </button>
             </form>
         </aside>

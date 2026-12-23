@@ -121,9 +121,8 @@ function resolveClientIp(req: MinimalRequest): string {
 }
 
 function planLabel(plan?: 'free' | 'featured' | 'claim'): string {
-  if (plan === 'featured') return 'Featured / Verified Partner Inquiry';
-  if (plan === 'claim') return 'Claim & Verify Existing Map Listing';
-  return 'Free Directory Listing';
+  void plan;
+  return 'Featured Partner Placement Inquiry';
 }
 
 function buildEmailContent(inquiry: ValidatedInquiry, referenceId: string) {
@@ -542,9 +541,9 @@ export default async function handler(req: MinimalRequest, res: MinimalResponse)
   const whatsappEnabled =
     typeof rawBody.whatsappEnabled === 'boolean' ? rawBody.whatsappEnabled : undefined;
   const listingPlan: 'free' | 'featured' | 'claim' =
-    rawBody.listingPlan === 'featured' || rawBody.listingPlan === 'claim'
-      ? rawBody.listingPlan
-      : 'free';
+    rawBody.listingPlan === 'free' || rawBody.listingPlan === 'claim'
+      ? 'featured'
+      : 'featured';
 
   const mobileDigits = mobile.replace(/\D/g, '');
   if (type === 'property_listing' && propertyName.length < 2) {

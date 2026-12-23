@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { getRouteSeoData } from '../data/seoRoutes';
@@ -52,26 +51,6 @@ export function AboutPage({ onNavigate }: LegalPageProps) {
             <strong>Informational Purpose:</strong> We do not process hotel reservations, safari bookings, or online payments.
           </li>
         </ul>
-      </section>
-
-      <section className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-3">
-        <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-          Need a Listing Corrected or Removed?
-        </h2>
-        <p className="text-sm text-[#4C524E] leading-relaxed">
-          If you manage a property or local attraction around Jawai and notice outdated public data, visit our Contact &amp; Correction page for assistance.
-        </p>
-        <a
-          href="/contact"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigate('/contact');
-          }}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline"
-        >
-          <span>Go to Contact &amp; Corrections</span>
-          <ArrowRight className="w-4 h-4" aria-hidden="true" />
-        </a>
       </section>
     </main>
   );
@@ -139,27 +118,12 @@ export function PrivacyPage({ onNavigate }: LegalPageProps) {
 
         <section className="space-y-2.5">
           <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-            3. Browser Caching &amp; Contact Forms
+            3. Browser Caching &amp; Direct Inquiries
           </h2>
           <p>
-            To respect OpenStreetMap API rate limits and speed up repeat visits, JAWAI CONNECT caches recent Overpass and Nominatim responses temporarily in your browser’s local storage. Correction or contact requests are recorded for administrative follow-up; no payment or financial data is ever collected.
+            To respect OpenStreetMap API rate limits and speed up repeat visits, JAWAI CONNECT caches recent Overpass and Nominatim responses temporarily in your browser’s local storage. Travel inquiries are recorded for administrative follow-up; no payment or financial data is ever collected.
           </p>
         </section>
-
-        <p className="text-sm text-[#4C524E] pt-2">
-          Questions regarding privacy or data removal can be sent via our{' '}
-          <a
-            href="/contact"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/contact');
-            }}
-            className="text-[#1C3B2E] font-medium underline"
-          >
-            Contact &amp; Corrections page
-          </a>
-          .
-        </p>
       </div>
     </main>
   );
@@ -222,26 +186,6 @@ export function DisclaimerPage({ onNavigate }: LegalPageProps) {
           </h2>
           <p>
             Landscape visuals shown on editorial guide and homepage hero sections represent generic regional scenery of Jawai’s granite hills and reservoir—they do not represent any specific hotel, resort, or private property.
-          </p>
-        </section>
-
-        <section className="space-y-2.5">
-          <h2 className="font-serif text-xl font-medium text-[#1A1D1B]">
-            Corrections &amp; Removal Requests
-          </h2>
-          <p>
-            If you believe a listing displayed from OpenStreetMap contains an error or requires removal assistance, please submit a notice through our{' '}
-            <a
-              href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/contact');
-              }}
-              className="text-[#1C3B2E] font-medium underline"
-            >
-              Correction &amp; Removal page
-            </a>
-            .
           </p>
         </section>
       </div>

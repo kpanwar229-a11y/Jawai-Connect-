@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
-  BadgeCheck,
   BookOpen,
   Check,
   CheckCircle2,
@@ -27,7 +27,6 @@ import { fetchRichPlaceInfo, type RichPlaceInfo } from '../../services/placeInfo
 import { fetchGooglePlaceDetails } from '../../services/googlePlaces';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
-import { useGeoRegion } from '../../context/GeoRegionContext';
 import { useGoogleMaps } from '../../context/GoogleMapsContext';
 import {
   getSafeExternalUrl,
@@ -43,8 +42,6 @@ interface PlaceDetailModalProps {
   onClose: () => void;
   onSelectAnotherPlace?: (place: OsmPlace) => void;
   onFocusOnMap: (place: OsmPlace) => void;
-  onReportCorrection: (place: OsmPlace) => void;
-  onClaimProperty?: (place: OsmPlace) => void;
 }
 
 function buildIndianWhatsAppUrl(phone?: string, placeName?: string): string | null {
@@ -73,11 +70,8 @@ export function PlaceDetailModal({
   onClose,
   onSelectAnotherPlace,
   onFocusOnMap,
-  onReportCorrection,
-  onClaimProperty,
 }: PlaceDetailModalProps) {
   const { t } = useLanguage();
-  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const { isConfigured, placesLib, quotaExceeded, requestGoogleMapsLoad } = useGoogleMaps();
   const [activeTab, setActiveTab] = useState<'website' | 'info'>(initialTab);
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -180,10 +174,14 @@ export function PlaceDetailModal({
     };
   }, [place, placesLib, isConfigured, quotaExceeded, requestGoogleMapsLoad, reloadNonce]);
 
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+  const isOpen = Boolean(place);
+
   useEffect(() => {
-    if (!place) return;
+    if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') onCloseRef.current();
     };
     document.addEventListener('keydown', onKeyDown);
     const prevOverflow = document.body.style.overflow;
@@ -192,7 +190,7 @@ export function PlaceDetailModal({
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
     };
-  }, [place, onClose]);
+  }, [isOpen]);
 
   const nearbySuggestions = useMemo(() => {
     if (!place || allPlaces.length <= 1) return [];
@@ -276,9 +274,9 @@ export function PlaceDetailModal({
 
   const isAnyLoading = loadingInfo || loadingGoogleDetails;
 
-  return (
+  const modalContent = (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#1A1D1B]/60 backdrop-blur-[2px] p-0 sm:p-4 lg:p-6"
+      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-[#1A1D1B]/65 sm:backdrop-blur-[2px] p-0 sm:p-4 lg:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="place-detail-title"
@@ -414,7 +412,7 @@ export function PlaceDetailModal({
         )}
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto overscroll-contain">
           {resolvedWebsite && activeTab === 'website' ? (
             <div className="flex flex-col h-[62vh] sm:h-[66vh] min-h-[380px]">
               <div className="px-4 sm:px-6 py-2 bg-[#EFEAE0]/60 border-b border-[#DDD6C9] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4C524E]">
@@ -1113,36 +1111,14 @@ export function PlaceDetailModal({
         {/* Modal Footer */}
         <div className="px-4 sm:px-6 py-3 border-t border-[#DDD6C9] bg-[#F7F4EE] flex flex-wrap items-center justify-between gap-2.5 text-xs text-[#4C524E] shrink-0">
           <span>{t.placeModal.footerDisclaimer}</span>
-          <div className="flex flex-wrap items-center gap-4">
-            {canSeeIndiaPartnerOnboarding &&
-              !place.isDemo &&
-              place.primaryCategory !== 'tourist_places' &&
-              onClaimProperty && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    onClaimProperty(place);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[#1C3B2E] font-semibold hover:underline whitespace-nowrap cursor-pointer"
-                >
-                  <BadgeCheck className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>{t.placeModal.claimProperty}</span>
-                </button>
-              )}
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onReportCorrection(place);
-              }}
-              className="text-[#4C524E] hover:text-[#1C3B2E] font-medium hover:underline whitespace-nowrap cursor-pointer"
-            >
-              {t.placeModal.suggestCorrection}
-            </button>
-          </div>
         </div>
       </div>
     </div>
   );
+
+  if (typeof document === 'undefined') {
+    return null;
+  }
+
+  return createPortal(modalContent, document.body);
 }

@@ -7,6 +7,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useGeoRegion } from '../../context/GeoRegionContext';
 import { PWAInstallButton } from '../PWAInstallButton';
 import { TopicIcon } from '../TopicIcon';
+import { CountryFlag, type CountryFlagCode } from '../CountryFlag';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -223,11 +224,8 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               {JAWAI_VILLAGES.map((village) => (
                 <li key={village.slug}>
                   <a
-                    href={`/map?village=${village.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onExploreVillage(village);
-                    }}
+                    href={`/stays/${village.slug}`}
+                    onClick={(e) => handleLink(e, `/stays/${village.slug}`)}
                     className="jc-footer-link inline-flex items-center gap-1.5 hover:underline text-left"
                   >
                     <MapPin className="w-3 h-3 text-[#D6A461]/70 shrink-0" aria-hidden="true" />
@@ -264,7 +262,7 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                       className="jc-footer-link inline-flex items-center gap-2 text-[#D6A461] font-medium hover:underline"
                     >
                       <TopicIcon topic="safari-driver" className="w-3.5 h-3.5 shrink-0" />
-                      <span>Register Safari Driver</span>
+                      <span>Featured Safari Driver Inquiry</span>
                     </a>
                   </li>
                 </>
@@ -301,16 +299,6 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               </li>
               <li>
                 <a
-                  href="/contact"
-                  onClick={(e) => handleLink(e, '/contact')}
-                  className="jc-footer-link inline-flex items-center gap-2 hover:underline"
-                >
-                  <TopicIcon topic="contact" className="w-3.5 h-3.5 text-[#D6A461]/80 shrink-0" />
-                  <span>{t.footer.contactCorrections}</span>
-                </a>
-              </li>
-              <li>
-                <a
                   href="/privacy"
                   onClick={(e) => handleLink(e, '/privacy')}
                   className="jc-footer-link inline-flex items-center gap-2 hover:underline"
@@ -339,19 +327,20 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
             <Globe className="w-3.5 h-3.5 text-[#D6A461]" aria-hidden="true" />
             <span>International Editions:</span>
           </span>
-          {[
-            { label: 'USA (USD)', path: '/from-usa' },
-            { label: 'UK (GBP)', path: '/from-uk' },
-            { label: 'Canada (CAD)', path: '/from-canada' },
-            { label: 'Australia (AUD)', path: '/from-australia' },
-          ].map((edition) => (
+          {([
+            { label: 'USA (USD)', path: '/from-usa', flag: 'us' },
+            { label: 'UK (GBP)', path: '/from-uk', flag: 'gb' },
+            { label: 'Canada (CAD)', path: '/from-canada', flag: 'ca' },
+            { label: 'Australia (AUD)', path: '/from-australia', flag: 'au' },
+          ] as { label: string; path: string; flag: CountryFlagCode }[]).map((edition) => (
             <a
               key={edition.path}
               href={edition.path}
               onClick={(e) => handleLink(e, edition.path)}
-              className="jc-footer-link text-[#D6A461] hover:underline whitespace-nowrap"
+              className="jc-footer-link inline-flex items-center gap-1.5 text-[#D6A461] hover:underline whitespace-nowrap"
             >
-              {edition.label}
+              <CountryFlag code={edition.flag} className="w-4 h-3" />
+              <span>{edition.label}</span>
             </a>
           ))}
         </div>

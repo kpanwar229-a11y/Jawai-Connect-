@@ -110,7 +110,7 @@ export function getRelevantJawaiActions(
 
   if (includeOwnerLinks && includesAny(q, [/list|add property|owner|register|business/i])) {
     actions.push({
-      label: 'List Your Property (Free)',
+      label: 'Featured Partner Inquiry',
       path: '/list-property',
     });
   }

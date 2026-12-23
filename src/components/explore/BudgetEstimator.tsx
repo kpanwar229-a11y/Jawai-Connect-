@@ -13,12 +13,12 @@ const CURRENCIES: Record<
   CurrencyCode,
   { symbol: string; perInr: number; label: string }
 > = {
-  USD: { symbol: '$', perInr: 1 / 84, label: 'USD ($)' },
-  GBP: { symbol: '£', perInr: 1 / 106, label: 'GBP (£)' },
-  CAD: { symbol: 'C$', perInr: 1 / 61, label: 'CAD (C$)' },
-  AUD: { symbol: 'A$', perInr: 1 / 55, label: 'AUD (A$)' },
-  EUR: { symbol: '€', perInr: 1 / 91, label: 'EUR (€)' },
-  INR: { symbol: '₹', perInr: 1, label: 'INR (₹)' },
+  USD: { symbol: '$', perInr: 1 / 84, label: '🇺🇸 USD ($)' },
+  GBP: { symbol: '£', perInr: 1 / 106, label: '🇬🇧 GBP (£)' },
+  CAD: { symbol: 'C$', perInr: 1 / 61, label: '🇨🇦 CAD (C$)' },
+  AUD: { symbol: 'A$', perInr: 1 / 55, label: '🇦🇺 AUD (A$)' },
+  EUR: { symbol: '€', perInr: 1 / 91, label: '🇪🇺 EUR (€)' },
+  INR: { symbol: '₹', perInr: 1, label: '🇮🇳 INR (₹)' },
 };
 
 const STAY_RATES_PER_ROOM_NIGHT: Record<

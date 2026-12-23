@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
 import {
+  APIProvider,
   AdvancedMarker,
   InfoWindow,
   Map as GoogleMap,
@@ -11,6 +12,7 @@ import type { OsmPlace, SearchArea } from '../../types/osm';
 import { CATEGORY_MAP } from '../../data/categories';
 import { useLanguage } from '../../context/LanguageContext';
 import { consumeGoogleQuota } from '../../services/googleQuotaGuard';
+import { getGoogleMapsApiKey } from '../../services/googlePlaces';
 
 interface JawaiGoogleMapProps {
   centerArea: SearchArea;
@@ -20,7 +22,6 @@ interface JawaiGoogleMapProps {
   onClearSelection?: () => void;
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
   onViewportMoved: (lat: number, lng: number, zoom: number) => void;
-  onReportCorrection: (place: OsmPlace) => void;
   userLocation?: { lat: number; lng: number } | null;
   heightClass?: string;
 }
@@ -160,14 +161,12 @@ function GooglePlaceMarkerItem({
   onSelect,
   onCloseInfoWindow,
   onOpenDetails,
-  onReportCorrection,
 }: {
   place: OsmPlace;
   isSelected: boolean;
   onSelect: (place: OsmPlace) => void;
   onCloseInfoWindow: () => void;
   onOpenDetails: (place: OsmPlace, tab?: 'info' | 'website') => void;
-  onReportCorrection: (place: OsmPlace) => void;
 }) {
   const { t } = useLanguage();
   const [markerRef, marker] = useAdvancedMarkerRef();
@@ -302,13 +301,6 @@ function GooglePlaceMarkerItem({
                   <span>{externalLabel}</span>
                   <ExternalLink className="w-3 h-3" aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={() => onReportCorrection(place)}
-                  className="text-[#4C524E] hover:text-[#1A1D1B] underline whitespace-nowrap cursor-pointer"
-                >
-                  {t.placeModal.suggestCorrection}
-                </button>
               </div>
             </div>
           </div>
@@ -326,7 +318,6 @@ export function JawaiGoogleMap({
   onClearSelection,
   onOpenDetails,
   onViewportMoved,
-  onReportCorrection,
   userLocation,
   heightClass = 'h-[480px] lg:h-[620px]',
 }: JawaiGoogleMapProps) {
@@ -354,56 +345,59 @@ export function JawaiGoogleMap({
     : { lat: 25.0938, lng: 73.1518 };
   const defaultZoom = Number.isFinite(centerArea.zoom) ? centerArea.zoom : 12;
 
+  const apiKey = getGoogleMapsApiKey();
+
   return (
     <div
       className={`relative w-full ${heightClass} rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0]`}
     >
-      <GoogleMap
-        defaultCenter={defaultCenter}
-        defaultZoom={defaultZoom}
-        mapId="DEMO_MAP_ID"
-        gestureHandling="greedy"
-        streetViewControl={false}
-        mapTypeControl={true}
-        fullscreenControl={true}
-        internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
-        style={{ width: '100%', height: '100%' }}
-        onIdle={(ev) => {
-          const mapInstance = ev.map;
-          const center = mapInstance.getCenter();
-          const zoom = mapInstance.getZoom();
-          if (center && typeof zoom === 'number' && isValidLatLng(center.lat(), center.lng())) {
-            onViewportMoved(center.lat(), center.lng(), zoom);
-          }
-        }}
-      >
-        <GoogleMapCameraSync centerArea={centerArea} selectedPlace={selectedPlace} />
+      <APIProvider apiKey={apiKey} libraries={['places', 'marker']} language="en" region="IN">
+        <GoogleMap
+          defaultCenter={defaultCenter}
+          defaultZoom={defaultZoom}
+          mapId="DEMO_MAP_ID"
+          gestureHandling="greedy"
+          streetViewControl={false}
+          mapTypeControl={true}
+          fullscreenControl={true}
+          internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+          style={{ width: '100%', height: '100%' }}
+          onIdle={(ev) => {
+            const mapInstance = ev.map;
+            const center = mapInstance.getCenter();
+            const zoom = mapInstance.getZoom();
+            if (center && typeof zoom === 'number' && isValidLatLng(center.lat(), center.lng())) {
+              onViewportMoved(center.lat(), center.lng(), zoom);
+            }
+          }}
+        >
+          <GoogleMapCameraSync centerArea={centerArea} selectedPlace={selectedPlace} />
 
-        {userLocation && isValidLatLng(userLocation.lat, userLocation.lng) && (
-          <AdvancedMarker
-            position={{ lat: userLocation.lat, lng: userLocation.lng }}
-            title="Your current location"
-            zIndex={900}
-          >
-            <div
-              className="w-[18px] h-[18px] rounded-full bg-[#1D4ED8] border-[3px] border-white"
-              style={{ boxShadow: '0 0 0 5px rgba(29, 78, 216, 0.22)' }}
+          {userLocation && isValidLatLng(userLocation.lat, userLocation.lng) && (
+            <AdvancedMarker
+              position={{ lat: userLocation.lat, lng: userLocation.lng }}
+              title="Your current location"
+              zIndex={900}
+            >
+              <div
+                className="w-[18px] h-[18px] rounded-full bg-[#1D4ED8] border-[3px] border-white"
+                style={{ boxShadow: '0 0 0 5px rgba(29, 78, 216, 0.22)' }}
+              />
+            </AdvancedMarker>
+          )}
+
+          {validPlaces.map((place) => (
+            <GooglePlaceMarkerItem
+              key={place.id}
+              place={place}
+              isSelected={place.id === selectedPlaceId}
+              onSelect={onSelectPlace}
+              onCloseInfoWindow={() => onClearSelection?.()}
+              onOpenDetails={onOpenDetails}
             />
-          </AdvancedMarker>
-        )}
-
-        {validPlaces.map((place) => (
-          <GooglePlaceMarkerItem
-            key={place.id}
-            place={place}
-            isSelected={place.id === selectedPlaceId}
-            onSelect={onSelectPlace}
-            onCloseInfoWindow={() => onClearSelection?.()}
-            onOpenDetails={onOpenDetails}
-            onReportCorrection={onReportCorrection}
-          />
-        ))}
-      </GoogleMap>
+          ))}
+        </GoogleMap>
+      </APIProvider>
     </div>
   );
 }

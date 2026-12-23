@@ -1049,18 +1049,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://jawaiconnect.vercel.app/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="en-GB" href="https://jawaiconnect.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://jawaiconnect.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="en-AU" href="https://jawaiconnect.vercel.app/contact" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jawaiconnect.vercel.app/contact" />
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://jawaiconnect.vercel.app/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://jawaiconnect.vercel.app/privacy" />
     <xhtml:link rel="alternate" hreflang="en-US" href="https://jawaiconnect.vercel.app/privacy" />

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { GUIDE_INDEX } from '../data/guideIndex';
 import { COUNTRY_GUIDES } from '../data/countryGuides';
+import { CountryFlag, resolveCountryFlagCode } from './CountryFlag';
 import { LATEST_ARTICLE_SUMMARIES } from '../data/articleIndex';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { EXPLORE_CATEGORIES } from '../data/categories';
@@ -226,9 +227,9 @@ const INFO_ITEMS: QuickSearchItem[] = [
   },
   {
     id: 'info-list-property',
-    title: 'List Your Property Free',
-    subtitle: 'For Jawai, Bera, Sumerpur & Falna hotels, camps & homestays',
-    keywords: 'list property owner hotel resort camp homestay partner featured claim free',
+    title: 'Featured Partner Placement Inquiry',
+    subtitle: 'For Jawai hotel owners, camps & local 4x4 safari drivers',
+    keywords: 'featured partner inquiry hotel resort camp safari driver gypsy owner placement',
     group: 'Info & Owners',
     path: '/list-property',
   },
@@ -247,14 +248,6 @@ const INFO_ITEMS: QuickSearchItem[] = [
     keywords: 'about mission team who we are editorial',
     group: 'Info & Owners',
     path: '/about',
-  },
-  {
-    id: 'info-contact',
-    title: 'Contact & Listing Corrections',
-    subtitle: 'Ask a travel question or request a map/listing update',
-    keywords: 'contact inquiry help support email correction update report',
-    group: 'Info & Owners',
-    path: '/contact',
   },
   {
     id: 'info-privacy',
@@ -330,11 +323,11 @@ export function QuickSearchModal({ isOpen, onClose, onNavigate }: QuickSearchMod
 
     const villages: QuickSearchItem[] = JAWAI_VILLAGES.map((v) => ({
       id: `village-${v.slug}`,
-      title: `${v.name} (${v.distanceFromDam})`,
+      title: `${v.name} Stay & Safari Guide (${v.distanceFromDam})`,
       subtitle: v.summary,
-      keywords: `${v.name} ${v.slug} ${v.district} village area map`,
+      keywords: `${v.name} ${v.slug} ${v.district} village area stay hotel camp guide map`,
       group: 'Places & Villages',
-      path: `/map?village=${v.slug}`,
+      path: `/stays/${v.slug}`,
     }));
 
     const visibleInfoItems = canSeeIndiaPartnerOnboarding
@@ -518,7 +511,16 @@ export function QuickSearchModal({ isOpen, onClose, onNavigate }: QuickSearchMod
                           {groupIcon(item.group)}
                         </span>
                         <div className="min-w-0">
-                          <p className="text-sm font-medium truncate">{item.title}</p>
+                          <p className="text-sm font-medium truncate inline-flex items-center gap-1.5 max-w-full">
+                            {item.group === 'Country Editions' &&
+                              resolveCountryFlagCode(item.path.replace('/', '')) && (
+                                <CountryFlag
+                                  code={resolveCountryFlagCode(item.path.replace('/', ''))!}
+                                  className="w-4 h-3"
+                                />
+                              )}
+                            <span className="truncate">{item.title}</span>
+                          </p>
                           <p className="text-xs text-[#4C524E] truncate mt-0.5">
                             {item.group} · {item.subtitle}
                           </p>

@@ -119,9 +119,7 @@ export function FloatingHelpWidget({
                 }`}
               >
                 <Mail className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>
-                  {currentPath === '/contact' ? 'Inquiry Form' : 'Send Direct Inquiry'}
-                </span>
+                <span>Send Direct Inquiry</span>
               </button>
             </div>
 

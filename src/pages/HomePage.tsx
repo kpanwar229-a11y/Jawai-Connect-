@@ -31,7 +31,7 @@ import {
   Volume2,
   Wallet,
 } from 'lucide-react';
-import type { OsmPlace, PlaceCategory, SearchArea, VillageArea } from '../types/osm';
+import type { PlaceCategory, SearchArea, VillageArea } from '../types/osm';
 import { EXPLORE_CATEGORIES } from '../data/categories';
 import {
   GENERIC_LANDSCAPE_IMAGES,
@@ -54,6 +54,7 @@ import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
 import { useGeoRegion } from '../context/GeoRegionContext';
 import { HighlightImportantText, KeyFact } from '../components/KeyFactText';
+import { CountryFlag, resolveCountryFlagCode } from '../components/CountryFlag';
 
 const EDITORIAL_KEY_FACTS: Array<{
   stat: string;
@@ -107,8 +108,6 @@ interface HomePageProps {
   onExploreCategory: (category: PlaceCategory) => void;
   onExploreVillage: (village: VillageArea) => void;
   onFindHotelsNearMe: () => void;
-  onReportCorrection: (place: OsmPlace) => void;
-  onClaimProperty: (place: OsmPlace) => void;
   triggerNearMeCounter: number;
 }
 
@@ -121,8 +120,6 @@ export function HomePage({
   onExploreCategory,
   onExploreVillage,
   onFindHotelsNearMe,
-  onReportCorrection,
-  onClaimProperty,
   triggerNearMeCounter,
 }: HomePageProps) {
   const { t } = useLanguage();
@@ -514,6 +511,7 @@ export function HomePage({
             >
               {COUNTRY_GUIDES.map((country) => {
                 const selected = country.slug === activeCountry.slug;
+                const flagCode = resolveCountryFlagCode(country.slug);
                 return (
                   <button
                     key={country.slug}
@@ -521,13 +519,16 @@ export function HomePage({
                     role="tab"
                     aria-selected={selected}
                     onClick={() => setActiveCountrySlug(country.slug)}
-                    className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${
                       selected
                         ? 'bg-[#1C3B2E] text-[#FDFCF9] shadow-sm'
                         : 'text-[#4C524E] hover:text-[#1C3B2E] hover:bg-[#E8EFEA]/60'
                     }`}
                   >
-                    {country.shortLabel.replace('From ', '')} · {country.currencyCode}
+                    {flagCode && <CountryFlag code={flagCode} className="w-4 h-3" />}
+                    <span>
+                      {country.shortLabel.replace('From ', '')} · {country.currencyCode}
+                    </span>
                   </button>
                 );
               })}
@@ -542,8 +543,14 @@ export function HomePage({
           >
             <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
               <div className="space-y-1 max-w-2xl">
-                <p className="text-xs font-mono text-[#1C3B2E]">
-                  {activeCountry.eyebrow}
+                <p className="inline-flex items-center gap-2 text-xs font-mono text-[#1C3B2E]">
+                  {resolveCountryFlagCode(activeCountry.slug) && (
+                    <CountryFlag
+                      code={resolveCountryFlagCode(activeCountry.slug)!}
+                      className="w-4 h-3"
+                    />
+                  )}
+                  <span>{activeCountry.eyebrow}</span>
                 </p>
                 <p className="text-sm text-[#4C524E] leading-relaxed">
                   {activeCountry.heroSummary}
@@ -558,6 +565,12 @@ export function HomePage({
                   }}
                   className="group jc-btn-hover inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-xs sm:text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap"
                 >
+                  {resolveCountryFlagCode(activeCountry.slug) && (
+                    <CountryFlag
+                      code={resolveCountryFlagCode(activeCountry.slug)!}
+                      className="w-4 h-3"
+                    />
+                  )}
                   <span>Open Full {activeCountry.countryName} Guide</span>
                   <ArrowRight className="jc-arrow w-4 h-4 shrink-0" aria-hidden="true" />
                 </a>
@@ -954,8 +967,6 @@ export function HomePage({
                 initialKeyword={heroKeywordFilter}
                 onAreaChange={onAreaChange}
                 onCategoryChange={onCategoryChange}
-                onReportCorrection={onReportCorrection}
-                onClaimProperty={onClaimProperty}
                 onOpenFullMap={() => onNavigate('/map')}
                 mode="preview"
                 triggerNearMeCounter={triggerNearMeCounter}
@@ -1160,22 +1171,34 @@ export function HomePage({
 
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-wider text-[#1C3B2E] mb-3">
-                Explore Jawai Villages on the Map
+                Explore Jawai Village Stay Guides &amp; Maps
               </p>
               <div className="flex flex-wrap gap-2">
                 {JAWAI_VILLAGES.map((village) => (
-                  <a
+                  <div
                     key={village.slug}
-                    href={`/map?village=${village.slug}`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onExploreVillage(village);
-                    }}
-                    className="jc-chip-hover inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] hover:border-[#1C3B2E] hover:text-[#1C3B2E]"
+                    className="jc-chip-hover inline-flex items-center rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-xs font-medium text-[#1A1D1B] overflow-hidden"
                   >
-                    <MapPin className="w-3.5 h-3.5 text-[#1C3B2E] shrink-0" aria-hidden="true" />
-                    <span>{village.name}</span>
-                  </a>
+                    <a
+                      href={`/stays/${village.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(`/stays/${village.slug}`);
+                      }}
+                      className="inline-flex items-center gap-1.5 pl-3.5 pr-2.5 py-2 hover:text-[#1C3B2E]"
+                    >
+                      <span>{village.name}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => onExploreVillage(village)}
+                      title={`Open ${village.name} on Live Map`}
+                      aria-label={`Open ${village.name} on Live Map`}
+                      className="px-2 py-2 border-l border-[#DDD6C9] text-[#1C3B2E] hover:bg-[#E8EFEA] cursor-pointer"
+                    >
+                      <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    </button>
+                  </div>
                 ))}
               </div>
             </div>
@@ -1307,28 +1330,28 @@ export function HomePage({
               <div className="lg:col-span-7 space-y-4">
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D6A461]">
                   <Building2 className="w-4 h-4" aria-hidden="true" />
-                  <span>For Jawai, Bera, Sumerpur &amp; Falna Property Owners</span>
+                  <span>For Jawai Hotels, Camps &amp; Local Safari Drivers</span>
                 </div>
 
                 <h2
                   id="partner-showcase-heading"
                   className="font-serif text-2xl sm:text-3xl font-medium text-[#FDFCF9] leading-tight [text-wrap:balance]"
                 >
-                  Own a Hotel, Resort, Homestay, or Safari Camp Near Jawai?
+                  Featured Partner Placement for Hotels &amp; Safari Drivers
                 </h2>
 
                 <p className="text-sm sm:text-[15px] text-[#E5E0D5] leading-relaxed max-w-2xl">
-                  List your stay free or become a Verified Featured Partner on JAWAI CONNECT.
-                  Travelers exploring our Live Map, Trip Planner, and Travel Guides contact your
-                  desk directly with transparent local communication.
+                  Hotel owners, camp hosts, and local 4x4 safari drivers can submit a Featured
+                  Partner Placement Inquiry on JAWAI CONNECT. Once verified, your card appears
+                  automatically to travelers across every country.
                 </p>
 
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-[#F7F4EE] pt-1">
                   {[
-                    'Free listing & map claim ($0)',
-                    'Direct guest inquiries to your desk',
+                    'Featured Partner placement inquiry only',
+                    'Direct Call & WhatsApp leads to your desk',
                     'Global English reach (USA, UK, CA, AU & EU)',
-                    'Optional Verified Featured Partner spot',
+                    'Open to hotel owners & 4x4 safari drivers',
                   ].map((point) => (
                     <li key={point} className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-[#D6A461] shrink-0" aria-hidden="true" />
@@ -1346,18 +1369,18 @@ export function HomePage({
                     }}
                     className="group jc-btn-hover h-11 px-5 rounded-lg bg-[#FDFCF9] text-[#1C3B2E] text-sm font-semibold hover:bg-[#EFEAE0] inline-flex items-center gap-2 whitespace-nowrap"
                   >
-                    <span>List Your Property Free</span>
+                    <span>Featured Partner Inquiry</span>
                     <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
                   </a>
                   <a
-                    href="/map"
+                    href="/drivers#register-driver"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('/map');
+                      onNavigate('/drivers#register-driver');
                     }}
                     className="jc-btn-hover h-11 px-4 rounded-lg border border-[#FDFCF9]/30 text-[#FDFCF9] text-sm font-medium hover:bg-[#FDFCF9]/12 hover:border-[#FDFCF9]/60 inline-flex items-center gap-1.5 whitespace-nowrap"
                   >
-                    <span>Find &amp; Claim on Map</span>
+                    <span>Safari Driver Inquiry</span>
                   </a>
                 </div>
               </div>
@@ -1373,8 +1396,8 @@ export function HomePage({
                   className="group jc-card-hover block rounded-xl border border-[#DDD6C9]/30 bg-[#FDFCF9] text-[#1A1D1B] overflow-hidden hover:border-[#D6A461]"
                 >
                   <div className="px-4 py-2 bg-[#EFEAE0] border-b border-[#DDD6C9] flex items-center justify-between text-[11px] font-medium text-[#1C3B2E]">
-                    <span>Sample Featured Stay Card</span>
-                    <span className="text-[#4C524E]">Your Property Here</span>
+                    <span>Sample Featured Partner Card</span>
+                    <span className="text-[#4C524E]">Your Stay / Safari</span>
                   </div>
                   <div className="relative aspect-[16/9] bg-[#E8EFEA] overflow-hidden">
                     <img
@@ -1392,13 +1415,13 @@ export function HomePage({
                     <div className="flex items-center gap-2 text-[11px] text-[#4C524E]">
                       <span className="inline-flex items-center gap-1 font-semibold text-[#1C3B2E]">
                         <BadgeCheck className="w-3.5 h-3.5" aria-hidden="true" />
-                        Verified Partner
+                        Featured Partner
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>Bera · Jawai Bandh</span>
                     </div>
                     <p className="font-serif text-lg font-medium text-[#1A1D1B] group-hover:text-[#1C3B2E] transition-colors">
-                      Your Resort or Leopard Camp (Sample)
+                      Your Resort, Camp, or Safari (Sample)
                     </p>
                     <div className="pt-1 flex items-center justify-between text-xs font-medium text-[#1C3B2E]">
                       <span className="inline-flex items-center gap-1">
@@ -1406,7 +1429,7 @@ export function HomePage({
                         Direct Call &amp; WhatsApp
                       </span>
                       <span className="inline-flex items-center gap-1 underline">
-                        Claim Spot
+                        Inquire Now
                         <ArrowRight className="jc-arrow w-3 h-3" aria-hidden="true" />
                       </span>
                     </div>

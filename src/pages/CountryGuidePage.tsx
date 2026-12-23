@@ -24,6 +24,7 @@ import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { PartnerKlookCard } from '../components/PartnerKlookCard';
 import { PartnerAirHelpCard } from '../components/PartnerAirHelpCard';
 import { HighlightImportantText } from '../components/KeyFactText';
+import { CountryFlag, resolveCountryFlagCode } from '../components/CountryFlag';
 import { useSeo } from '../hooks/useSeo';
 
 interface CountryGuidePageProps {
@@ -64,19 +65,23 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
         </span>
         {COUNTRY_GUIDES.map((item) => {
           const active = item.slug === guide.slug;
+          const flagCode = resolveCountryFlagCode(item.slug);
           return (
             <a
               key={item.slug}
               href={`/${item.slug}`}
               onClick={(e) => handleLink(e, `/${item.slug}`)}
               aria-current={active ? 'page' : undefined}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium ${
                 active
                   ? 'bg-[#1C3B2E] text-[#FDFCF9] transition-colors'
                   : 'jc-chip-hover bg-[#F7F4EE] text-[#4C524E] border border-[#DDD6C9]'
               }`}
             >
-              {item.shortLabel} ({item.currencyCode})
+              {flagCode && <CountryFlag code={flagCode} className="w-4 h-3" />}
+              <span>
+                {item.shortLabel} ({item.currencyCode})
+              </span>
             </a>
           );
         })}
@@ -86,7 +91,12 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
       <article className="max-w-5xl space-y-10">
         <header className="space-y-4 pb-6 border-b border-[#DDD6C9]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#4C524E]">
-            <span className="font-semibold text-[#1C3B2E]">{guide.eyebrow}</span>
+            <span className="inline-flex items-center gap-1.5 font-semibold text-[#1C3B2E]">
+              {resolveCountryFlagCode(guide.slug) && (
+                <CountryFlag code={resolveCountryFlagCode(guide.slug)!} className="w-4 h-3" />
+              )}
+              <span>{guide.eyebrow}</span>
+            </span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1 text-[#1C3B2E]">
               <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
