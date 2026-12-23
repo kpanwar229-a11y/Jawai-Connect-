@@ -25,6 +25,7 @@ import { HomePage } from './pages/HomePage';
 import type { ExploreTabId } from './data/exploreData';
 import { LanguageProvider } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
+import { GeoRegionProvider } from './context/GeoRegionContext';
 import { GoogleMapsProvider } from './context/GoogleMapsContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 
@@ -284,17 +285,29 @@ function AppContent() {
 
   const navigate = useCallback(
     (targetPath: string) => {
-      const [rawPathname, rawSearch] = targetPath.split('?');
+      const [withoutHash, rawHash] = targetPath.split('#');
+      const [rawPathname, rawSearch] = withoutHash.split('?');
       const normalized = normalizePath(rawPathname);
-      const fullUrl = rawSearch ? `${normalized}?${rawSearch}` : normalized;
+      const hashPart = rawHash ? `#${rawHash}` : '';
+      const fullUrl = `${normalized}${rawSearch ? `?${rawSearch}` : ''}${hashPart}`;
 
       syncQueryParams(rawSearch ? `?${rawSearch}` : '', normalized);
 
-      if (fullUrl !== `${normalizePath(window.location.pathname)}${window.location.search}`) {
+      if (
+        fullUrl !==
+        `${normalizePath(window.location.pathname)}${window.location.search}${window.location.hash}`
+      ) {
         window.history.pushState({}, '', fullUrl);
       }
-      scrollToTopInstant();
-      setCurrentPath(normalized);
+      if (rawHash) {
+        setCurrentPath(normalized);
+        window.setTimeout(() => {
+          document.getElementById(rawHash)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else {
+        scrollToTopInstant();
+        setCurrentPath(normalized);
+      }
     },
     [syncQueryParams]
   );
@@ -619,11 +632,13 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AuthProvider>
-        <LanguageProvider>
-          <GoogleMapsProvider>
-            <AppContent />
-          </GoogleMapsProvider>
-        </LanguageProvider>
+        <GeoRegionProvider>
+          <LanguageProvider>
+            <GoogleMapsProvider>
+              <AppContent />
+            </GoogleMapsProvider>
+          </LanguageProvider>
+        </GeoRegionProvider>
       </AuthProvider>
     </ErrorBoundary>
   );

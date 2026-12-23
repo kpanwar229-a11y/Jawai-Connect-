@@ -12,6 +12,7 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { TopicIcon } from '../components/TopicIcon';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { HighlightImportantText } from '../components/KeyFactText';
 
 interface ArticlesPageProps {
   slug?: string;
@@ -166,7 +167,7 @@ export function ArticlesPage({ slug, onNavigate }: ArticlesPageProps) {
                       key={pIdx}
                       className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.8]"
                     >
-                      {p}
+                      <HighlightImportantText text={p} maxHighlights={4} />
                     </p>
                   ))}
                 </section>

@@ -1,4 +1,5 @@
 import type { HomeFaqItem } from '../data/seoRoutes';
+import { HighlightImportantText } from './KeyFactText';
 
 interface SeoFaqSectionProps {
   faqs: HomeFaqItem[];
@@ -32,7 +33,7 @@ export function SeoFaqSection({
               {faq.questionEn}
             </summary>
             <p className="mt-2 text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
-              {faq.answerEn}
+              <HighlightImportantText text={faq.answerEn} maxHighlights={4} />
             </p>
           </details>
         ))}

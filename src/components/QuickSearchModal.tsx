@@ -15,6 +15,7 @@ import { COUNTRY_GUIDES } from '../data/countryGuides';
 import { LATEST_ARTICLE_SUMMARIES } from '../data/articleIndex';
 import { JAWAI_VILLAGES } from '../data/villages';
 import { EXPLORE_CATEGORIES } from '../data/categories';
+import { useGeoRegion } from '../context/GeoRegionContext';
 
 type QuickSearchGroup =
   | 'Travel Guides'
@@ -280,6 +281,7 @@ interface QuickSearchModalProps {
 }
 
 export function QuickSearchModal({ isOpen, onClose, onNavigate }: QuickSearchModalProps) {
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const [query, setQuery] = useState('');
   const [activeGroup, setActiveGroup] = useState<'All' | QuickSearchGroup>('All');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -335,8 +337,12 @@ export function QuickSearchModal({ isOpen, onClose, onNavigate }: QuickSearchMod
       path: `/map?village=${v.slug}`,
     }));
 
-    return [...guides, ...TOOL_ITEMS, ...countries, ...articles, ...categories, ...villages, ...INFO_ITEMS];
-  }, []);
+    const visibleInfoItems = canSeeIndiaPartnerOnboarding
+      ? INFO_ITEMS
+      : INFO_ITEMS.filter((item) => item.path !== '/list-property');
+
+    return [...guides, ...TOOL_ITEMS, ...countries, ...articles, ...categories, ...villages, ...visibleInfoItems];
+  }, [canSeeIndiaPartnerOnboarding]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

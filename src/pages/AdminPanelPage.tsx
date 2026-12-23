@@ -108,23 +108,8 @@ function inquiryTypeLabel(type: InquiryRecordType): string {
 }
 
 function mapAreaToGuideZone(area: string): GuideVillageZone {
-  const lower = area.toLowerCase();
-  if (lower.includes('perwa')) return 'perwa';
-  if (lower.includes('sena')) return 'sena';
-  if (lower.includes('jawai') || lower.includes('bandh') || lower.includes('dam')) return 'jawai-bandh';
-  if (lower.includes('sumerpur')) return 'sumerpur';
-  if (lower.includes('falna')) return 'falna';
-  if (lower.includes('bijapur')) return 'bijapur';
-  if (lower.includes('jeewada')) return 'jeewada';
-  if (lower.includes('bhagli')) return 'bhagli';
-  if (lower.includes('bhatund')) return 'bhatund';
-  if (lower.includes('sokda')) return 'sokda';
-  if (lower.includes('velar')) return 'velar';
-  if (lower.includes('kothar')) return 'kothar';
-  if (lower.includes('chamundery')) return 'chamundery';
-  if (lower.includes('varaval')) return 'varaval';
-  if (lower.includes('nana')) return 'nana';
-  return 'bera';
+  const trimmed = area.replace(/\s+/g, ' ').trim().slice(0, 60);
+  return trimmed.length >= 2 ? trimmed : 'Bera';
 }
 
 function mapRoleToGuideRole(role: string): GuideRoleType {
@@ -1369,23 +1354,27 @@ export function AdminPanelPage({ onNavigate }: AdminPanelPageProps) {
                             />
                           </label>
                           <label className="space-y-1 text-xs">
-                            <span className="font-medium text-[#4C524E]">Village Zone</span>
-                            <select
+                            <span className="font-medium text-[#4C524E]">Base Village / Town</span>
+                            <input
+                              type="text"
+                              minLength={2}
+                              maxLength={60}
+                              required
                               value={editingDriver.villageZone}
                               onChange={(e) =>
                                 setEditingDriver({
                                   ...editingDriver,
-                                  villageZone: e.target.value as GuideVillageZone,
+                                  villageZone: e.target.value,
                                 })
                               }
+                              list="admin-village-suggestions"
                               className="w-full h-9 px-3 rounded-lg border border-[#DDD6C9] bg-[#FDFCF9] text-sm"
-                            >
+                            />
+                            <datalist id="admin-village-suggestions">
                               {GUIDE_VILLAGE_ZONES.map((z) => (
-                                <option key={z.id} value={z.id}>
-                                  {z.en}
-                                </option>
+                                <option key={z.id} value={z.en} />
                               ))}
-                            </select>
+                            </datalist>
                           </label>
                           <label className="space-y-1 text-xs">
                             <span className="font-medium text-[#4C524E]">Role</span>

@@ -18,6 +18,7 @@ import {
 import type { OsmPlace } from '../types/osm';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { useLanguage } from '../context/LanguageContext';
+import { useGeoRegion } from '../context/GeoRegionContext';
 import { useSeo } from '../hooks/useSeo';
 import { getRouteSeoData } from '../data/seoRoutes';
 import {
@@ -78,6 +79,7 @@ export function ListPropertyPage({
   onNavigate,
 }: ListPropertyPageProps) {
   const { t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
 
   useSeo(getRouteSeoData('/list-property', window.location.origin));
 
@@ -233,6 +235,63 @@ export function ListPropertyPage({
       setSubmitting(false);
     }
   };
+
+  if (!canSeeIndiaPartnerOnboarding) {
+    return (
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16 space-y-8">
+        <Breadcrumbs
+          items={[
+            { label: t.nav.home, path: '/' },
+            { label: 'Explore Stays' },
+          ]}
+          onNavigate={onNavigate}
+        />
+
+        <section className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-10 space-y-5 text-center">
+          <div className="w-12 h-12 rounded-xl bg-[#E8EFEA] text-[#1C3B2E] flex items-center justify-center mx-auto">
+            <Globe className="w-6 h-6" aria-hidden="true" />
+          </div>
+          <div className="space-y-2 max-w-2xl mx-auto">
+            <p className="text-xs font-medium text-[#1C3B2E]">
+              International Travelers · Verified Jawai Directory
+            </p>
+            <h1 className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] [text-wrap:balance]">
+              Property &amp; Camp Listing Is Open to India / Jawai Hosts Only
+            </h1>
+            <p className="text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
+              Partner onboarding for hotels, resorts, and safari camps is currently available only
+              for local hosts accessing from India. As soon as a property or safari operator is
+              verified, it appears automatically here for travelers in every country worldwide.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a
+              href="/map"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/map');
+              }}
+              className="h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            >
+              <MapPin className="w-4 h-4" aria-hidden="true" />
+              <span>Explore Live Jawai Map</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <a
+              href="/guide/jawai-hotels-resorts-stay"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/guide/jawai-hotels-resorts-stay');
+              }}
+              className="h-11 px-5 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-[#1A1D1B] text-sm font-medium hover:border-[#1C3B2E] hover:text-[#1C3B2E] transition-colors inline-flex items-center gap-2 whitespace-nowrap"
+            >
+              <span>Hotels, Resorts &amp; Camps Guide</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12 space-y-14">

@@ -15,6 +15,7 @@ import { TopicIcon } from '../components/TopicIcon';
 import { PartnerAirHelpCard } from '../components/PartnerAirHelpCard';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { HighlightImportantText } from '../components/KeyFactText';
 
 const GUIDE_MOTION_MAP: Record<string, { variant: TopicMotionVariant; label: string }> = {
   'about-jawai': { variant: 'camel', label: 'Jawai Hills & Village Heritage' },
@@ -240,7 +241,9 @@ export function GuidePage({
               {guide.practicalNotes.map((note) => (
                 <div key={note.label}>
                   <dt className="text-xs font-medium text-[#4C524E]">{note.label}</dt>
-                  <dd className="text-sm font-medium text-[#1A1D1B] mt-0.5">{note.value}</dd>
+                  <dd className="text-sm font-medium text-[#1A1D1B] mt-0.5">
+                    <HighlightImportantText text={note.value} maxHighlights={3} />
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -260,13 +263,15 @@ export function GuidePage({
                       key={pIdx}
                       className="text-[15px] sm:text-base text-[#1A1D1B]/90 leading-[1.75]"
                     >
-                      {paragraph}
+                      <HighlightImportantText text={paragraph} maxHighlights={4} />
                     </p>
                   ))}
                   {section.bullets && (
                     <ul className="space-y-2.5 pl-5 list-disc text-[15px] text-[#1A1D1B]/90 leading-relaxed">
                       {section.bullets.map((bullet, bIdx) => (
-                        <li key={bIdx}>{bullet}</li>
+                        <li key={bIdx}>
+                          <HighlightImportantText text={bullet} maxHighlights={3} />
+                        </li>
                       ))}
                     </ul>
                   )}
@@ -333,7 +338,7 @@ export function GuidePage({
                       {faq.question}
                     </summary>
                     <p className="mt-2 text-sm sm:text-[15px] text-[#4C524E] leading-relaxed">
-                      {faq.answer}
+                      <HighlightImportantText text={faq.answer} maxHighlights={4} />
                     </p>
                   </details>
                 ))}

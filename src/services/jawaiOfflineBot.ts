@@ -19,7 +19,11 @@ function includesAny(text: string, patterns: RegExp[]): boolean {
  * Gemini AI responses and Built-in Offline Jawai Smart Guide responses).
  * Strictly returns internal SPA routes starting with `/`.
  */
-export function getRelevantJawaiActions(query: string): BotActionLink[] {
+export function getRelevantJawaiActions(
+  query: string,
+  options?: { includeOwnerLinks?: boolean }
+): BotActionLink[] {
+  const includeOwnerLinks = options?.includeOwnerLinks ?? true;
   const q = query.toLowerCase();
   const actions: BotActionLink[] = [];
 
@@ -104,7 +108,7 @@ export function getRelevantJawaiActions(query: string): BotActionLink[] {
     });
   }
 
-  if (includesAny(q, [/list|add property|owner|register|business/i])) {
+  if (includeOwnerLinks && includesAny(q, [/list|add property|owner|register|business/i])) {
     actions.push({
       label: 'List Your Property (Free)',
       path: '/list-property',
@@ -133,10 +137,14 @@ export function getRelevantJawaiActions(query: string): BotActionLink[] {
  * 100% Free Built-in Offline Jawai Smart Guide.
  * Runs completely in the browser with zero API calls.
  */
-export function generateOfflineJawaiReply(rawQuery: string): OfflineBotReply {
+export function generateOfflineJawaiReply(
+  rawQuery: string,
+  options?: { includeOwnerLinks?: boolean }
+): OfflineBotReply {
+  const includeOwnerLinks = options?.includeOwnerLinks ?? true;
   const query = rawQuery.trim();
   const q = query.toLowerCase();
-  const actions = getRelevantJawaiActions(query);
+  const actions = getRelevantJawaiActions(query, { includeOwnerLinks });
 
   // Greeting
   if (/^(hi|hello|hey|namaste|namaskar|hlo|hii)\b/i.test(q) && q.length <= 24) {
@@ -244,8 +252,9 @@ export function generateOfflineJawaiReply(rawQuery: string): OfflineBotReply {
   // List property
   if (includesAny(q, [/list|add property|owner|register|business/i])) {
     return {
-      reply:
-        'You can list your Jawai hotel, resort, camp, or local 4x4 Gypsy safari service on JAWAI CONNECT completely free. Tap below to submit your listing.',
+      reply: includeOwnerLinks
+        ? 'You can list your Jawai hotel, resort, camp, or local 4x4 Gypsy safari service on JAWAI CONNECT completely free. Tap below to submit your listing.'
+        : 'Property and safari driver onboarding is currently open to local hosts accessing from India. Verified stays and safari drivers appear automatically for travelers worldwide.',
       actions,
     };
   }

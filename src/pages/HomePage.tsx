@@ -11,8 +11,6 @@ import {
   Car,
   Check,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   CloudSun,
   Compass,
@@ -43,7 +41,7 @@ import {
 import { JAWAI_VILLAGES } from '../data/villages';
 import { getPublishedArticleSummaries } from '../data/articleIndex';
 import { HOME_FAQS, getHomeSeoData } from '../data/homeSeo';
-import { JAWAI_GALLERY_PHOTOS } from '../data/gallery';
+import { GalleryCarouselStrip } from '../components/GalleryCarouselStrip';
 import { LandscapeFigure } from '../components/LandscapeFigure';
 import { PWAInstallButton } from '../components/PWAInstallButton';
 import { COUNTRY_GUIDES, type CountryGuideSlug } from '../data/countryGuides';
@@ -54,33 +52,8 @@ import { SafariRouteMapAnimation } from '../components/SafariRouteMapAnimation';
 import { JawaiLightShiftWidget } from '../components/JawaiLightShiftWidget';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
-
-const HERO_SLIDES = [
-  {
-    src: '/hero-jawai-dam.jpg',
-    alt: 'Sunrise landscape over Jawai Dam reservoir and granite hills in Pali, Rajasthan',
-    coords: '25.0938° N, 73.1518° E · Jawai Dam',
-    caption: 'Calm dawn reflections across the granite reservoir between Udaipur and Jodhpur',
-  },
-  {
-    src: '/gallery-images/leopard-sunrise-ridge.jpg',
-    alt: 'Wild Indian leopard resting on a golden granite ridge at sunrise in Jawai, Rajasthan',
-    coords: '25.0252° N, 73.1665° E · Granite Hills',
-    caption: 'Free-roaming leopards basking along open granite ridges at first light',
-  },
-  {
-    src: '/gallery-images/wilderness-tents-dusk.jpg',
-    alt: 'Luxury wilderness canvas safari tents illuminated at dusk beside granite outcrops in Jawai',
-    coords: 'Bera & Sena Valley · Luxury Tented Camps',
-    caption: 'Lantern-lit canvas suites nestled directly beneath ancient Aravalli boulders',
-  },
-  {
-    src: '/gallery-images/flamingos-dawn-inlet.jpg',
-    alt: 'Flock of migratory flamingos wading along the misty dawn inlet of Jawai Dam reservoir',
-    coords: 'Nov–Feb Winter Migration · Birding Inlet',
-    caption: 'Flamingos, demoiselle cranes, and mugger crocodiles sharing tranquil winter waters',
-  },
-] as const;
+import { useGeoRegion } from '../context/GeoRegionContext';
+import { HighlightImportantText, KeyFact } from '../components/KeyFactText';
 
 const EDITORIAL_KEY_FACTS: Array<{
   stat: string;
@@ -153,78 +126,17 @@ export function HomePage({
   triggerNearMeCounter,
 }: HomePageProps) {
   const { t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const [heroQuery, setHeroQuery] = useState('');
   const [heroCategory, setHeroCategory] = useState<PlaceCategory>('all');
   const [heroSearching, setHeroSearching] = useState(false);
   const [heroError, setHeroError] = useState<string | null>(null);
   const [heroKeywordFilter, setHeroKeywordFilter] = useState('');
   const [shouldLoadMap, setShouldLoadMap] = useState(false);
-  const [heroSlide, setHeroSlide] = useState(0);
-  const [heroPaused, setHeroPaused] = useState(false);
-  const [readyHeroSlides, setReadyHeroSlides] = useState<number[]>([0]);
   const [activeCountrySlug, setActiveCountrySlug] = useState<CountryGuideSlug>('from-usa');
   const mapSectionRef = useRef<HTMLElement | null>(null);
-  const heroParallaxRef = useRef<HTMLDivElement | null>(null);
 
   useSeo(getHomeSeoData(window.location.origin));
-
-  useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return undefined;
-
-    let rafId = 0;
-    const updateParallax = () => {
-      const y = window.scrollY || 0;
-      if (heroParallaxRef.current && y < 900) {
-        const offset = Math.min(36, y * 0.08);
-        heroParallaxRef.current.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.06)`;
-      }
-    };
-    const onScroll = () => {
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = 0;
-        updateParallax();
-      });
-    };
-    updateParallax();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  useEffect(() => {
-    const nextIdx = (heroSlide + 1) % HERO_SLIDES.length;
-    const queueNext = () => {
-      setReadyHeroSlides((prev) => {
-        const next = prev.includes(heroSlide) ? prev : [...prev, heroSlide];
-        return next.includes(nextIdx) ? next : [...next, nextIdx];
-      });
-    };
-    if (heroSlide === 0) {
-      const t = window.setTimeout(queueNext, 1800);
-      return () => window.clearTimeout(t);
-    }
-    queueNext();
-    return undefined;
-  }, [heroSlide]);
-
-  useEffect(() => {
-    if (heroPaused) return undefined;
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return undefined;
-
-    const timer = window.setInterval(() => {
-      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [heroPaused]);
 
   const activeCountry =
     COUNTRY_GUIDES.find((c) => c.slug === activeCountrySlug) ?? COUNTRY_GUIDES[0];
@@ -394,18 +306,16 @@ export function HomePage({
     <main>
       {/* 1. HERO SECTION */}
       <section className="relative border-b border-[#DDD6C9] bg-[#F7F4EE]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-            {/* Left Column: Editorial Headline + Search Form */}
-            <div className="lg:col-span-6 flex flex-col justify-center space-y-6">
-              <div className="space-y-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-16">
+          <div className="max-w-3xl mx-auto flex flex-col justify-center space-y-6">
+              <div className="space-y-3 text-left sm:text-center">
                 <p className="text-xs font-medium text-[#1C3B2E] tracking-wide">
                   {t.hero.regionKicker}
                 </p>
                 <h1 className="font-serif text-[clamp(2.2rem,4.3vw,3.65rem)] font-medium leading-[1.12] tracking-tight text-[#1A1D1B]">
                   {t.hero.headline}
                 </h1>
-                <p className="text-base text-[#4C524E] leading-relaxed max-w-xl">
+                <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl sm:mx-auto">
                   {t.hero.subtitle}
                 </p>
               </div>
@@ -449,14 +359,14 @@ export function HomePage({
                   <button
                     type="submit"
                     disabled={heroSearching}
-                    className="jc-btn-hover h-11 px-5 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap cursor-pointer flex-1 sm:flex-none"
+                    className="jc-btn-hover h-11 px-6 rounded-lg bg-[#1C3B2E] text-[#FDFCF9] text-sm font-medium hover:bg-[#274E3E] whitespace-nowrap cursor-pointer w-full sm:w-auto inline-flex items-center justify-center"
                   >
                     {heroSearching ? t.hero.searching : t.hero.searchBtn}
                   </button>
                   <button
                     type="button"
                     onClick={onFindHotelsNearMe}
-                    className="jc-btn-hover h-11 px-4 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-sm font-medium hover:bg-[#DCE7E0] hover:border-[#1C3B2E]/60 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer"
+                    className="jc-btn-hover h-11 px-5 rounded-lg border border-[#1C3B2E]/30 bg-[#E8EFEA] text-[#1C3B2E] text-sm font-medium hover:bg-[#DCE7E0] hover:border-[#1C3B2E]/60 inline-flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer w-full sm:w-auto"
                   >
                     <LocateFixed className="w-4 h-4 shrink-0" aria-hidden="true" />
                     <span>{t.hero.findNearMe}</span>
@@ -468,114 +378,9 @@ export function HomePage({
                 )}
               </form>
 
-              <p className="text-xs text-[#4C524E] leading-relaxed">
+              <p className="text-xs text-[#4C524E] leading-relaxed sm:text-center">
                 {t.hero.footnote}
               </p>
-            </div>
-
-            {/* Right Column: Cross-Fading Regional Showcase */}
-            <div className="lg:col-span-6 flex">
-              <div
-                className="w-full flex flex-col justify-between"
-                onMouseEnter={() => setHeroPaused(true)}
-                onMouseLeave={() => setHeroPaused(false)}
-                onFocus={() => setHeroPaused(true)}
-                onBlur={() => setHeroPaused(false)}
-              >
-                <div className="group relative flex-1 min-h-[290px] sm:min-h-[340px] lg:min-h-[410px] rounded-2xl overflow-hidden border border-[#DDD6C9] bg-[#1C3B2E] shadow-[0_24px_50px_-30px_rgba(26,29,27,0.45)]">
-                  <div
-                    ref={heroParallaxRef}
-                    className="absolute inset-0 will-change-transform"
-                    style={{ transform: 'translate3d(0, 0, 0) scale(1.06)' }}
-                  >
-                    {HERO_SLIDES.map((slide, idx) => {
-                      const isActiveSlide = idx === heroSlide;
-                      if (!readyHeroSlides.includes(idx)) return null;
-                      return (
-                        <img
-                          key={slide.src}
-                          src={slide.src}
-                          alt={slide.alt}
-                          width={1376}
-                          height={768}
-                          fetchPriority={idx === 0 ? 'high' : 'low'}
-                          loading={idx === 0 ? 'eager' : 'lazy'}
-                          decoding="async"
-                          referrerPolicy="no-referrer"
-                          onError={(e) => {
-                            if (idx !== 0) {
-                              (e.currentTarget as HTMLImageElement).src = GENERIC_LANDSCAPE_IMAGES.damHero;
-                            }
-                          }}
-                          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
-                            isActiveSlide
-                              ? 'opacity-100 z-10 jc-hero-kenburns'
-                              : 'opacity-0 z-0 pointer-events-none'
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
-
-                  {/* Prev / Next Controls (visible on hover/focus and subtle on touch) */}
-                  <div className="absolute inset-y-0 left-3 right-3 z-20 flex items-center justify-between pointer-events-none">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setHeroSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)
-                      }
-                      aria-label="Previous landscape photo"
-                      className="pointer-events-auto w-9 h-9 rounded-full bg-[#1A1D1B]/55 hover:bg-[#1A1D1B]/80 text-[#FDFCF9] backdrop-blur-sm border border-[#FDFCF9]/20 inline-flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length)}
-                      aria-label="Next landscape photo"
-                      className="pointer-events-auto w-9 h-9 rounded-full bg-[#1A1D1B]/55 hover:bg-[#1A1D1B]/80 text-[#FDFCF9] backdrop-blur-sm border border-[#FDFCF9]/20 inline-flex items-center justify-center transition-all opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 cursor-pointer"
-                    >
-                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
-                  </div>
-
-                  {/* Caption & Slide Indicators Scrim */}
-                  <div className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-[#1A1D1B]/88 via-[#1A1D1B]/45 to-transparent p-5 sm:p-6 flex flex-col gap-3">
-                    <div className="space-y-1">
-                      <p className="text-[11px] sm:text-xs text-[#EFEAE0]/95 font-mono tabular-nums">
-                        {HERO_SLIDES[heroSlide].coords}
-                      </p>
-                      <p className="text-sm sm:text-[15px] text-[#FDFCF9] leading-snug max-w-md">
-                        {HERO_SLIDES[heroSlide].caption}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2" role="tablist" aria-label="Hero showcase slides">
-                      {HERO_SLIDES.map((slide, idx) => {
-                        const isActiveSlide = idx === heroSlide;
-                        return (
-                          <button
-                            key={slide.src}
-                            type="button"
-                            role="tab"
-                            aria-selected={isActiveSlide}
-                            aria-label={`View slide ${idx + 1}: ${slide.coords}`}
-                            onClick={() => setHeroSlide(idx)}
-                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                              isActiveSlide
-                                ? 'w-8 bg-[#FDFCF9]'
-                                : 'w-3 bg-[#FDFCF9]/45 hover:bg-[#FDFCF9]/75'
-                            }`}
-                          />
-                        );
-                      })}
-                      <span className="ml-auto font-mono text-[11px] text-[#EFEAE0]/85 tabular-nums">
-                        0{heroSlide + 1} / 0{HERO_SLIDES.length}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
 
           {/* Editorial Key Facts Strip (Hairline-separated, unboxed typography) */}
@@ -611,8 +416,12 @@ export function HomePage({
                     />
                   )}
                 </dd>
-                <p className="text-sm font-semibold text-[#1A1D1B]">{fact.label}</p>
-                <p className="text-xs text-[#4C524E] leading-relaxed">{fact.note}</p>
+                <p className="text-sm font-semibold text-[#1A1D1B]">
+                  <KeyFact>{fact.label}</KeyFact>
+                </p>
+                <p className="text-xs text-[#4C524E] leading-relaxed">
+                  <HighlightImportantText text={fact.note} maxHighlights={2} />
+                </p>
               </div>
             ))}
           </dl>
@@ -666,7 +475,7 @@ export function HomePage({
                       {item.title}
                     </h2>
                     <p className="text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {item.desc}
+                      <HighlightImportantText text={item.desc} maxHighlights={2} />
                     </p>
                   </div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1C3B2E]">
@@ -1376,68 +1185,8 @@ export function HomePage({
 
       <GraniteContourDivider label="Bera · Perwa · Sena · Jawai Dam" />
 
-      {/* 5B. JAWAI PHOTO GALLERY PREVIEW */}
-      <section
-        aria-labelledby="jawai-gallery-preview-heading"
-        className="jc-defer-section max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16 border-b border-[#DDD6C9]"
-      >
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-          <div>
-            <p className="text-xs font-medium text-[#1C3B2E]">
-              {JAWAI_GALLERY_PHOTOS.length} Original Regional Visuals
-            </p>
-            <h2
-              id="jawai-gallery-preview-heading"
-              className="font-serif text-2xl sm:text-3xl font-medium text-[#1A1D1B] mt-1"
-            >
-              Explore Jawai Photo Gallery
-            </h2>
-          </div>
-          <a
-            href="/gallery"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate('/gallery');
-            }}
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-[#1C3B2E] hover:underline whitespace-nowrap"
-          >
-            <span>View all {JAWAI_GALLERY_PHOTOS.length} photos</span>
-            <ArrowRight className="jc-arrow w-4 h-4" aria-hidden="true" />
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {JAWAI_GALLERY_PHOTOS.filter((p) => p.featured)
-            .slice(0, 4)
-            .map((photo) => (
-              <a
-                key={photo.id}
-                href="/gallery"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('/gallery');
-                }}
-                className="group jc-card-hover relative aspect-[4/3] rounded-xl overflow-hidden border border-[#DDD6C9] bg-[#EFEAE0] block"
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.titleEn}
-                  width={960}
-                  height={720}
-                  loading="lazy"
-                  decoding="async"
-                  className="jc-img-zoom w-full h-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1A1D1B]/85 via-[#1A1D1B]/35 to-transparent p-4">
-                  <p className="text-[11px] text-[#D6A461] font-medium">{photo.locationEn}</p>
-                  <p className="font-serif text-base text-[#FDFCF9] mt-0.5 leading-snug">
-                    {photo.titleEn}
-                  </p>
-                </div>
-              </a>
-            ))}
-        </div>
-      </section>
+      {/* 5B. JAWAI PHOTO GALLERY CAROUSEL (Auto-slide + Swipe All Photos) */}
+      <GalleryCarouselStrip onNavigate={onNavigate} />
 
       {/* 6. TRAVEL ARTICLES */}
       <section
@@ -1539,14 +1288,15 @@ export function HomePage({
                   />
                 </summary>
                 <p className="mt-3 text-sm text-[#4C524E] leading-relaxed max-w-3xl">
-                  {faq.answerEn}
+                  <HighlightImportantText text={faq.answerEn} maxHighlights={4} />
                 </p>
               </details>
             ))}
           </div>
         </section>
 
-        {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (Partner Showcase + Sample Preview) */}
+        {/* 7B. FOR LOCAL HOTEL, RESORT & CAMP OWNERS (India & Admin only) */}
+        {canSeeIndiaPartnerOnboarding && (
         <section
           aria-labelledby="partner-showcase-heading"
           className="jc-defer-section mt-16 pt-12 border-t border-[#DDD6C9]"
@@ -1666,6 +1416,7 @@ export function HomePage({
             </div>
           </div>
         </section>
+        )}
 
         {/* 8. VISITOR INQUIRY BOX */}
         <div className="jc-defer-section mt-16 pt-12 border-t border-[#DDD6C9]">

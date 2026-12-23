@@ -2,6 +2,7 @@ import { BadgeCheck, Clock, ExternalLink, Globe, Info, MapPin, Phone, Star } fro
 import type { OsmPlace } from '../../types/osm';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useGeoRegion } from '../../context/GeoRegionContext';
 
 interface PlaceCardProps {
   place: OsmPlace;
@@ -21,8 +22,9 @@ export function PlaceCard({
   onClaimProperty,
 }: PlaceCardProps) {
   const { lang, t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const isClaimableBusiness =
-    !place.isDemo && place.primaryCategory !== 'tourist_places';
+    canSeeIndiaPartnerOnboarding && !place.isDemo && place.primaryCategory !== 'tourist_places';
 
   const sourceLabel = place.isDemo
     ? 'Demo'

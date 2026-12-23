@@ -246,24 +246,7 @@ service cloud.firestore {
     }
 
     function isValidGuideZone(zone) {
-      return zone in [
-        'bera',
-        'perwa',
-        'sena',
-        'jawai-bandh',
-        'sumerpur',
-        'falna',
-        'bijapur',
-        'jeewada',
-        'bhagli',
-        'bhatund',
-        'sokda',
-        'velar',
-        'kothar',
-        'chamundery',
-        'varaval',
-        'nana'
-      ];
+      return zone is string && zone.size() >= 2 && zone.size() <= 60;
     }
 
     function isValidGuideRole(roleType) {

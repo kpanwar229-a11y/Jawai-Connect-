@@ -24,6 +24,76 @@ export const GALLERY_CATEGORIES: {
 
 export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: 'mugger-crocodile-basking',
+    src: '/gallery-images/mugger-crocodile-basking.jpg',
+    category: 'birds',
+    titleEn: 'Marsh Crocodile on Sunlit Granite',
+    captionEn:
+      'Jawai Dam is home to a healthy population of wild Indian mugger crocodiles often spotted basking calmly on rocky waterbanks.',
+    locationEn: 'Jawai Dam Rocky Banks',
+    featured: true,
+  },
+  {
+    id: 'jawai-gypsy-international-safari',
+    src: '/src/assets/images/jawai_gypsy_safari_1797982164264.jpg',
+    category: 'wildlife',
+    titleEn: 'Open-Top 4×4 Maruti Gypsy Leopard Safari',
+    captionEn:
+      'International wildlife travelers explore Jawai granite hills aboard open-top 4×4 Maruti Gypsies with binoculars and telephoto lenses.',
+    locationEn: 'Bera Safari Track, Jawai',
+    featured: true,
+  },
+  {
+    id: 'rabari-chai-katori-goats',
+    src: '/src/assets/images/rabari_chai_goats_1797982165715.jpg',
+    category: 'villages',
+    titleEn: 'Rabari Shepherd Morning Chai in the Fields',
+    captionEn:
+      'A traditional Rabari herdsman sips hot masala chai from a steel katori while tending goats beneath Jawai granite boulders.',
+    locationEn: 'Sena – Bera Farmlands',
+    featured: true,
+  },
+  {
+    id: 'jawai-luxury-camp-demo',
+    src: '/src/assets/images/jawai_luxury_hotel_1797982166460.jpg',
+    category: 'nights',
+    titleEn: 'Luxury Tented Camp Concept in the Hills',
+    captionEn:
+      'Architectural showcase of a boutique canvas safari suite with private plunge pool overlooking Aravalli granite domes at dusk.',
+    locationEn: 'Luxury Camp Demo · Jawai Hills',
+    featured: true,
+  },
+  {
+    id: 'jawai-village-camel',
+    src: '/src/assets/images/jawai_village_camel_1797982164751.jpg',
+    category: 'villages',
+    titleEn: 'Camel Along Rustic Village Stone Lanes',
+    captionEn:
+      'Traditional pastoral travel continues quietly along sunlit stone-walled village lanes framed by rocky Pali hills.',
+    locationEn: 'Jawai Rural Village Belt',
+    featured: true,
+  },
+  {
+    id: 'jawai-aravalli-hills-sunrise',
+    src: '/src/assets/images/jawai_aravalli_hills_1797982165876.jpg',
+    category: 'dam',
+    titleEn: 'Ancient Jawai & Aravalli Hills at Sunrise',
+    captionEn:
+      'Sweeping sunrise panorama over sculpted granite outcrops, rocky caves, and the gleaming curve of Jawai Dam in the Aravalli range.',
+    locationEn: 'Aravalli Range · Jawai Valley',
+    featured: true,
+  },
+  {
+    id: 'leopard-chasing-hare',
+    src: '/src/assets/images/leopard_chasing_hare_1797982168728.jpg',
+    category: 'wildlife',
+    titleEn: 'Wild Leopard Chasing a Hare Across the Scrub',
+    captionEn:
+      'Rare high-speed wildlife moment showing an agile Indian leopard pursuing a hare across golden morning grassland near Jawai boulders.',
+    locationEn: 'Bera Wilderness Zone, Jawai',
+    featured: true,
+  },
+  {
     id: 'leopard-golden-boulder',
     src: '/gallery-images/leopard-golden-boulder.jpg',
     category: 'wildlife',
@@ -118,15 +188,6 @@ export const JAWAI_GALLERY_PHOTOS: GalleryPhoto[] = [
     captionEn:
       'Built in the mid-20th century, the masonry dam wall offers sweeping panoramic views across western Rajasthan’s largest reservoir.',
     locationEn: 'Jawai Bandh Main Wall',
-  },
-  {
-    id: 'mugger-crocodile-basking',
-    src: '/gallery-images/mugger-crocodile-basking.jpg',
-    category: 'birds',
-    titleEn: 'Marsh Crocodile on Sunlit Granite',
-    captionEn:
-      'Jawai Dam is home to a healthy population of Indian mugger crocodiles often spotted basking calmly on rocky waterbanks.',
-    locationEn: 'Jawai Dam Rocky Banks',
   },
   {
     id: 'flamingos-dawn-inlet',

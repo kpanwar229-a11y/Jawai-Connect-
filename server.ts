@@ -14,6 +14,7 @@ import inquiryHandler from './api/inquiry.ts';
 import mapsQuotaHandler from './api/maps-quota.ts';
 import jawaiChatHandler from './api/jawai-chat.ts';
 import identifyWildlifeHandler from './api/identify-wildlife.ts';
+import geoHandler from './api/geo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -733,6 +734,10 @@ async function createServer() {
 
   app.post('/api/inquiry', async (req, res) => {
     await inquiryHandler(req, res);
+  });
+
+  app.get('/api/geo', (req, res) => {
+    geoHandler(req, res);
   });
 
   app.get('/api/maps-quota', async (req, res) => {

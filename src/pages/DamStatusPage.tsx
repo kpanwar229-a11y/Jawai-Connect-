@@ -19,6 +19,7 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
+import { HighlightImportantText, KeyFact } from '../components/KeyFactText';
 import { useSeo } from '../hooks/useSeo';
 import { DAM_STATUS_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
@@ -266,7 +267,10 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
           </h1>
           <TopicMotionStrip variant="bird" label="Jawai Dam & Migratory Bird Corridor" compact />
           <p className="text-base text-[#4C524E] leading-relaxed max-w-2xl">
-            Track Jawai Dam’s 61.25 ft reservoir gauge, 13 spillway gates, historical overflow years since 1957, plus today’s exact morning/evening safari windows, golden hour light, and moon phase.
+            Track Jawai Dam’s <KeyFact>61.25 ft</KeyFact> reservoir gauge,{' '}
+            <KeyFact>13 spillway gates</KeyFact>, historical overflow years{' '}
+            <KeyFact>since 1957</KeyFact>, plus today’s exact morning/evening safari windows,
+            golden hour light, and moon phase.
           </p>
         </div>
 
@@ -783,7 +787,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
               {safariVerdict.label}
             </p>
             <p className="text-xs text-[#4C524E] leading-relaxed">
-              {safariVerdict.detail}
+              <HighlightImportantText text={safariVerdict.detail} maxHighlights={3} />
             </p>
           </div>
         </div>
@@ -829,7 +833,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
                       {row.maxGatesOpened}
                     </td>
                     <td className="py-4 px-5 text-xs sm:text-sm text-[#4C524E] leading-relaxed">
-                      {row.noteEn}
+                      <HighlightImportantText text={row.noteEn} maxHighlights={2} />
                     </td>
                   </tr>
                 ))}
@@ -872,7 +876,7 @@ export function DamStatusPage({ onNavigate }: DamStatusPageProps) {
                   </span>
                 </summary>
                 <p className="mt-3 text-sm text-[#4C524E] leading-relaxed">
-                  {faq.answerEn}
+                  <HighlightImportantText text={faq.answerEn} maxHighlights={4} />
                 </p>
               </details>
             ))}

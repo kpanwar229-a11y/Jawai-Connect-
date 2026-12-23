@@ -23,6 +23,7 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { PartnerKlookCard } from '../components/PartnerKlookCard';
 import { PartnerAirHelpCard } from '../components/PartnerAirHelpCard';
+import { HighlightImportantText } from '../components/KeyFactText';
 import { useSeo } from '../hooks/useSeo';
 
 interface CountryGuidePageProps {
@@ -137,7 +138,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
           {guide.quickFacts.map((fact) => (
             <div key={fact.label} className="space-y-1">
               <dt className="text-xs font-medium text-[#4C524E]">{fact.label}</dt>
-              <dd className="text-sm font-semibold text-[#1A1D1B] leading-snug">{fact.value}</dd>
+              <dd className="text-sm font-semibold text-[#1A1D1B] leading-snug">
+                <HighlightImportantText text={fact.value} maxHighlights={2} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -168,7 +171,7 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
                   {row.label}
                 </p>
                 <p className="sm:col-span-2 text-sm text-[#1A1D1B]/90 leading-relaxed">
-                  {row.value}
+                  <HighlightImportantText text={row.value} maxHighlights={3} />
                 </p>
               </div>
             ))}
@@ -266,7 +269,9 @@ export function CountryGuidePage({ slug, onNavigate }: CountryGuidePageProps) {
               {guide.visaSummary.keyNotes.map((note, idx) => (
                 <li key={idx} className="flex items-start gap-2.5 text-sm text-[#1A1D1B]/90 leading-relaxed">
                   <CheckCircle2 className="w-4 h-4 text-[#1C3B2E] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{note}</span>
+                  <span>
+                    <HighlightImportantText text={note} maxHighlights={3} />
+                  </span>
                 </li>
               ))}
             </ul>

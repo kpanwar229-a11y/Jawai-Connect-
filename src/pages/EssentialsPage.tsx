@@ -17,6 +17,7 @@ import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { OfflinePocketCardGenerator } from '../components/OfflinePocketCardGenerator';
 import { PartnerEsimCard } from '../components/PartnerEsimCard';
 import { SeoFaqSection } from '../components/SeoFaqSection';
+import { KeyFact } from '../components/KeyFactText';
 import { useLanguage } from '../context/LanguageContext';
 import { useSeo } from '../hooks/useSeo';
 import { ESSENTIALS_FAQS, getRouteSeoData } from '../data/seoRoutes';
@@ -102,7 +103,10 @@ export function EssentialsPage({ onNavigate }: EssentialsPageProps) {
             Jawai Travel Essentials, Packing Checklist &amp; Leopard Photography Guide
           </h1>
           <p className="text-base text-[#4C524E] leading-relaxed">
-            Everything practical before driving into Bera and Jawai Bandh—nearest fuel stations, ATMs, medical hubs in Sumerpur &amp; Falna, emergency helplines, an interactive seasonal packing list, and golden-hour camera settings.
+            Everything practical before driving into Bera and Jawai Bandh—nearest{' '}
+            <KeyFact>fuel stations, ATMs &amp; medical hubs</KeyFact> in Sumerpur &amp; Falna,{' '}
+            <KeyFact>emergency helplines</KeyFact>, an interactive seasonal packing list, and
+            golden-hour camera settings.
           </p>
           <TopicMotionStrip variant="car" label="Highway Access & Essentials" compact />
         </div>

@@ -279,24 +279,9 @@
         },
         "villageZone": {
           "type": "string",
-          "enum": [
-            "bera",
-            "perwa",
-            "sena",
-            "jawai-bandh",
-            "sumerpur",
-            "falna",
-            "bijapur",
-            "jeewada",
-            "bhagli",
-            "bhatund",
-            "sokda",
-            "velar",
-            "kothar",
-            "chamundery",
-            "varaval",
-            "nana"
-          ]
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Driver's base village or town entered manually (or legacy village slug)."
         },
         "roleType": {
           "type": "string",

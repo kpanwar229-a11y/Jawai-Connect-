@@ -6,6 +6,7 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { SeoFaqSection } from '../components/SeoFaqSection';
 import { useSeo } from '../hooks/useSeo';
 import { useLanguage } from '../context/LanguageContext';
+import { useGeoRegion } from '../context/GeoRegionContext';
 import { MAP_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import { TopicMotionStrip } from '../components/TopicMotionStrip';
 
@@ -33,6 +34,7 @@ export function LiveMapPage({
   triggerNearMeCounter,
 }: LiveMapPageProps) {
   const { t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
 
   useSeo(getRouteSeoData('/map', window.location.origin));
 
@@ -162,7 +164,8 @@ export function LiveMapPage({
         </div>
       </section>
 
-      {/* Hotel / Resort / Camp Owner CTA */}
+      {/* Hotel / Resort / Camp Owner CTA (India & Admin only) */}
+      {canSeeIndiaPartnerOnboarding && (
       <section className="mt-8 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1C3B2E]">
@@ -188,6 +191,7 @@ export function LiveMapPage({
           <ArrowRight className="w-4 h-4" aria-hidden="true" />
         </a>
       </section>
+      )}
 
       <SeoFaqSection
         faqs={MAP_FAQS}

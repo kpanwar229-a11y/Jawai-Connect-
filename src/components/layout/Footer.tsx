@@ -4,6 +4,7 @@ import { JAWAI_VILLAGES } from '../../data/villages';
 import { JAWAI_HASHTAGS, SOCIAL_LINKS } from '../../data/siteConstants';
 import type { VillageArea } from '../../types/osm';
 import { useLanguage } from '../../context/LanguageContext';
+import { useGeoRegion } from '../../context/GeoRegionContext';
 import { PWAInstallButton } from '../PWAInstallButton';
 import { TopicIcon } from '../TopicIcon';
 
@@ -14,6 +15,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
   const { t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
 
   const handleLink = (e: React.MouseEvent, path: string) => {
     e.preventDefault();
@@ -194,7 +196,9 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
                       {item.label}
                     </a>
                   ))}
-                  {JAWAI_HASHTAGS.map((item) => (
+                  {JAWAI_HASHTAGS.filter(
+                    (item) => canSeeIndiaPartnerOnboarding || item.path !== '/list-property'
+                  ).map((item) => (
                     <a
                       key={item.tag}
                       href={item.path}
@@ -241,16 +245,30 @@ export function Footer({ onNavigate, onExploreVillage }: FooterProps) {
               <span>{t.footer.directory}</span>
             </h2>
             <ul className="space-y-2 text-sm text-[#C7C2B8]">
-              <li>
-                <a
-                  href="/list-property"
-                  onClick={(e) => handleLink(e, '/list-property')}
-                  className="jc-footer-link inline-flex items-center gap-2 text-[#D6A461] font-medium hover:underline"
-                >
-                  <TopicIcon topic="add-property" className="w-3.5 h-3.5 shrink-0" />
-                  <span>{t.footer.listProperty}</span>
-                </a>
-              </li>
+              {canSeeIndiaPartnerOnboarding && (
+                <>
+                  <li>
+                    <a
+                      href="/list-property"
+                      onClick={(e) => handleLink(e, '/list-property')}
+                      className="jc-footer-link inline-flex items-center gap-2 text-[#D6A461] font-medium hover:underline"
+                    >
+                      <TopicIcon topic="add-property" className="w-3.5 h-3.5 shrink-0" />
+                      <span>{t.footer.listProperty}</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/drivers#register-driver"
+                      onClick={(e) => handleLink(e, '/drivers#register-driver')}
+                      className="jc-footer-link inline-flex items-center gap-2 text-[#D6A461] font-medium hover:underline"
+                    >
+                      <TopicIcon topic="safari-driver" className="w-3.5 h-3.5 shrink-0" />
+                      <span>Register Safari Driver</span>
+                    </a>
+                  </li>
+                </>
+              )}
               <li>
                 <a
                   href="/explore"

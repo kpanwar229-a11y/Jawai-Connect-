@@ -13,23 +13,7 @@ import {
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from '../firebase';
 
-export type GuideVillageZone =
-  | 'bera'
-  | 'perwa'
-  | 'sena'
-  | 'jawai-bandh'
-  | 'sumerpur'
-  | 'falna'
-  | 'bijapur'
-  | 'jeewada'
-  | 'bhagli'
-  | 'bhatund'
-  | 'sokda'
-  | 'velar'
-  | 'kothar'
-  | 'chamundery'
-  | 'varaval'
-  | 'nana';
+export type GuideVillageZone = string;
 
 export type GuideRoleType =
   | 'gypsy-driver'
@@ -75,6 +59,8 @@ export interface NewLocalGuideInput {
 export const LOCAL_GUIDE_BOUNDS = {
   fullNameMin: 2,
   fullNameMax: 60,
+  villageZoneMin: 2,
+  villageZoneMax: 60,
   vehicleModelMin: 2,
   vehicleModelMax: 60,
   experienceMin: 0,
@@ -165,6 +151,7 @@ export function validateLocalGuideInput(
   input: Omit<NewLocalGuideInput, 'authorUid' | 'autoApprove'>
 ): string | null {
   const fullName = cleanText(input.fullName, LOCAL_GUIDE_BOUNDS.fullNameMax);
+  const villageZone = cleanText(input.villageZone, LOCAL_GUIDE_BOUNDS.villageZoneMax);
   const vehicleModel = cleanText(input.vehicleModel, LOCAL_GUIDE_BOUNDS.vehicleModelMax);
   const languages = cleanText(input.languages, LOCAL_GUIDE_BOUNDS.languagesMax);
   const bio = cleanText(input.bio, LOCAL_GUIDE_BOUNDS.bioMax);
@@ -172,6 +159,9 @@ export function validateLocalGuideInput(
 
   if (fullName.length < LOCAL_GUIDE_BOUNDS.fullNameMin) {
     return 'Please enter your full name (at least 2 characters).';
+  }
+  if (villageZone.length < LOCAL_GUIDE_BOUNDS.villageZoneMin) {
+    return 'Please enter your base village or town (at least 2 characters).';
   }
   if (vehicleModel.length < LOCAL_GUIDE_BOUNDS.vehicleModelMin) {
     return 'Please enter your vehicle model or guide specialty.';
@@ -245,7 +235,7 @@ export async function submitLocalGuideProfile(input: NewLocalGuideInput): Promis
   const payload = {
     authorUid: input.authorUid,
     fullName: cleanText(input.fullName, LOCAL_GUIDE_BOUNDS.fullNameMax),
-    villageZone: input.villageZone,
+    villageZone: cleanText(input.villageZone, LOCAL_GUIDE_BOUNDS.villageZoneMax),
     roleType: input.roleType,
     vehicleModel: cleanText(input.vehicleModel, LOCAL_GUIDE_BOUNDS.vehicleModelMax),
     experienceYears: Math.max(
@@ -307,7 +297,7 @@ export async function updateLocalGuideAdmin(
   try {
     await updateDoc(doc(db, 'local_guides', guideId), {
       fullName: cleanText(updates.fullName, LOCAL_GUIDE_BOUNDS.fullNameMax),
-      villageZone: updates.villageZone,
+      villageZone: cleanText(updates.villageZone, LOCAL_GUIDE_BOUNDS.villageZoneMax),
       roleType: updates.roleType,
       vehicleModel: cleanText(updates.vehicleModel, LOCAL_GUIDE_BOUNDS.vehicleModelMax),
       experienceYears: Math.max(

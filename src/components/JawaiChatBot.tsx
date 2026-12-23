@@ -6,6 +6,7 @@ import {
   type BotActionLink,
 } from '../services/jawaiOfflineBot';
 import { getGoogleBillingDayKey, getGoogleBillingMonthKey } from '../services/googleQuotaGuard';
+import { useGeoRegion } from '../context/GeoRegionContext';
 
 interface ChatMessage {
   id: string;
@@ -104,6 +105,7 @@ function createWelcomeMessage(): ChatMessage {
 }
 
 export function JawaiChatBot({ onNavigate, onCloseParent }: JawaiChatBotProps) {
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const [messages, setMessages] = useState<ChatMessage[]>(() => [createWelcomeMessage()]);
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
@@ -145,7 +147,9 @@ export function JawaiChatBot({ onNavigate, onCloseParent }: JawaiChatBotProps) {
     setSending(true);
 
     if (usingOfflineMode || isLocalAiPaused()) {
-      const offline = generateOfflineJawaiReply(trimmed);
+      const offline = generateOfflineJawaiReply(trimmed, {
+        includeOwnerLinks: canSeeIndiaPartnerOnboarding,
+      });
       setMessages((prev) => [
         ...prev,
         {
@@ -179,7 +183,9 @@ export function JawaiChatBot({ onNavigate, onCloseParent }: JawaiChatBotProps) {
       };
 
       if (res.ok && data.aiAvailable && typeof data.reply === 'string' && data.reply.trim()) {
-        const actions = getRelevantJawaiActions(trimmed);
+        const actions = getRelevantJawaiActions(trimmed, {
+          includeOwnerLinks: canSeeIndiaPartnerOnboarding,
+        });
         setMessages((prev) => [
           ...prev,
           {
@@ -205,7 +211,9 @@ export function JawaiChatBot({ onNavigate, onCloseParent }: JawaiChatBotProps) {
         setUsingOfflineMode(true);
       }
 
-      const offline = generateOfflineJawaiReply(trimmed);
+      const offline = generateOfflineJawaiReply(trimmed, {
+        includeOwnerLinks: canSeeIndiaPartnerOnboarding,
+      });
       setMessages((prev) => [
         ...prev,
         {
@@ -217,7 +225,9 @@ export function JawaiChatBot({ onNavigate, onCloseParent }: JawaiChatBotProps) {
         },
       ]);
     } catch {
-      const offline = generateOfflineJawaiReply(trimmed);
+      const offline = generateOfflineJawaiReply(trimmed, {
+        includeOwnerLinks: canSeeIndiaPartnerOnboarding,
+      });
       setMessages((prev) => [
         ...prev,
         {

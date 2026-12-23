@@ -27,6 +27,7 @@ import { fetchRichPlaceInfo, type RichPlaceInfo } from '../../services/placeInfo
 import { fetchGooglePlaceDetails } from '../../services/googlePlaces';
 import { NeutralPlaceTile } from '../CategoryIcon';
 import { useLanguage } from '../../context/LanguageContext';
+import { useGeoRegion } from '../../context/GeoRegionContext';
 import { useGoogleMaps } from '../../context/GoogleMapsContext';
 import {
   getSafeExternalUrl,
@@ -76,6 +77,7 @@ export function PlaceDetailModal({
   onClaimProperty,
 }: PlaceDetailModalProps) {
   const { t } = useLanguage();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
   const { isConfigured, placesLib, quotaExceeded, requestGoogleMapsLoad } = useGoogleMaps();
   const [activeTab, setActiveTab] = useState<'website' | 'info'>(initialTab);
   const [iframeLoaded, setIframeLoaded] = useState(false);
@@ -1112,7 +1114,8 @@ export function PlaceDetailModal({
         <div className="px-4 sm:px-6 py-3 border-t border-[#DDD6C9] bg-[#F7F4EE] flex flex-wrap items-center justify-between gap-2.5 text-xs text-[#4C524E] shrink-0">
           <span>{t.placeModal.footerDisclaimer}</span>
           <div className="flex flex-wrap items-center gap-4">
-            {!place.isDemo &&
+            {canSeeIndiaPartnerOnboarding &&
+              !place.isDemo &&
               place.primaryCategory !== 'tourist_places' &&
               onClaimProperty && (
                 <button

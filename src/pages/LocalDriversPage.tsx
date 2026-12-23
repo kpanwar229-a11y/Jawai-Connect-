@@ -19,6 +19,8 @@ import { AdsterraBannerSlot } from '../components/AdsterraBannerSlot';
 import { TopicMotionStrip } from '../components/TopicMotionStrip';
 import { useLanguage } from '../context/LanguageContext';
 import { useAuth } from '../context/AuthContext';
+import { useGeoRegion } from '../context/GeoRegionContext';
+import { KeyFact } from '../components/KeyFactText';
 import { useSeo } from '../hooks/useSeo';
 import { DRIVERS_FAQS, getRouteSeoData } from '../data/seoRoutes';
 import {
@@ -50,8 +52,19 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
   const { t } = useLanguage();
   const { user, isAdmin, authReady, authBusy, authError, signInWithGoogle, signOutUser } =
     useAuth();
+  const { canSeeIndiaPartnerOnboarding } = useGeoRegion();
 
   useSeo(getRouteSeoData('/drivers', window.location.origin));
+
+  useEffect(() => {
+    if (window.location.hash === '#register-driver') {
+      const t = window.setTimeout(() => {
+        document.getElementById('register-driver')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return () => window.clearTimeout(t);
+    }
+    return undefined;
+  }, []);
 
   const [approvedGuides, setApprovedGuides] = useState<LocalSafariGuide[]>([]);
   const [myGuides, setMyGuides] = useState<LocalSafariGuide[]>([]);
@@ -64,7 +77,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
   // Form State
   const [fullName, setFullName] = useState('');
-  const [villageZone, setVillageZone] = useState<GuideVillageZone>('bera');
+  const [villageZone, setVillageZone] = useState<GuideVillageZone>('');
   const [roleType, setRoleType] = useState<GuideRoleType>('gypsy-driver');
   const [vehicleModel, setVehicleModel] = useState('4x4 Open Maruti Gypsy');
   const [experienceYears, setExperienceYears] = useState<number>(5);
@@ -115,14 +128,22 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
   const filteredGuides = useMemo(() => {
     return approvedGuides.filter((g) => {
-      if (zoneFilter !== 'all' && g.villageZone !== zoneFilter) return false;
+      if (zoneFilter !== 'all') {
+        const stored = g.villageZone.trim().toLowerCase();
+        const selected = zoneFilter.toLowerCase();
+        const selectedLabel =
+          GUIDE_VILLAGE_ZONES.find((z) => z.id === selected)?.en.toLowerCase() || selected;
+        if (stored !== selected && stored !== selectedLabel && !stored.includes(selected)) {
+          return false;
+        }
+      }
       if (roleFilter !== 'all' && g.roleType !== roleFilter) return false;
       return true;
     });
   }, [approvedGuides, zoneFilter, roleFilter]);
 
   const zoneLabel = (id: GuideVillageZone) => {
-    const m = GUIDE_VILLAGE_ZONES.find((z) => z.id === id);
+    const m = GUIDE_VILLAGE_ZONES.find((z) => z.id === id.trim().toLowerCase());
     return m ? m.en : id;
   };
 
@@ -216,6 +237,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
       }
 
       setFullName('');
+      setVillageZone('');
       setBusinessPhone('');
       setDriverEmail('');
       setBio('');
@@ -293,8 +315,9 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
 
         <div className="rounded-xl border border-[#DDD6C9] bg-[#EFEAE0]/60 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-[#4C524E]">
           <p className="leading-relaxed">
-            <strong className="text-[#1A1D1B]">Transparent Directory Notice: </strong>
-            JAWAI CONNECT does not process payments or set tariffs—always agree on safari hours, pickup point, and vehicle fare directly with the driver.
+            <KeyFact>Transparent Directory Notice:</KeyFact>{' '}
+            JAWAI CONNECT <KeyFact>does not process payments or set tariffs</KeyFact>—always agree
+            on safari hours, pickup point, and vehicle fare <KeyFact>directly with the driver</KeyFact>.
           </p>
           <a
             href="/articles/jawai-leopard-safari-price-timings-booking-guide"
@@ -309,9 +332,13 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
         </div>
       </section>
 
-      {/* Main Layout: Directory + Free Registration Form */}
+      {/* Main Layout: Verified Directory (All Countries) + Registration Form (India & Admin Only) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-7 space-y-5">
+        <div
+          className={
+            canSeeIndiaPartnerOnboarding ? 'lg:col-span-7 space-y-5' : 'lg:col-span-12 space-y-5'
+          }
+        >
           {/* Filters */}
           <div className="rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-4 space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -384,7 +411,9 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                 No Verified Drivers Listed in This Zone Yet
               </h3>
               <p className="text-sm text-[#4C524E] max-w-md mx-auto leading-relaxed">
-                Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Register free on the right to receive direct tourist calls.
+                {canSeeIndiaPartnerOnboarding
+                  ? 'Operate a 4x4 Gypsy, Thar, or guiding service around Bera, Sena, Jawai Bandh, or Sumerpur? Register free on the right to receive direct tourist calls.'
+                  : 'Verified local safari drivers and guides for this zone will appear here automatically as soon as they complete verification.'}
               </p>
             </div>
           ) : (
@@ -495,8 +524,12 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
           )}
         </div>
 
-        {/* Free Driver Registration Sidebar */}
-        <aside className="lg:col-span-5 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-5">
+        {/* Free Driver Registration Sidebar (India & Admin only) */}
+        {canSeeIndiaPartnerOnboarding && (
+        <aside
+          id="register-driver"
+          className="lg:col-span-5 scroll-mt-24 rounded-xl border border-[#DDD6C9] bg-[#FDFCF9] p-6 space-y-5"
+        >
           <div className="space-y-1">
             <p className="text-xs font-medium text-[#1C3B2E]">
               Local Driver &amp; Guide Listing (100% Free)
@@ -578,18 +611,23 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
                   <label htmlFor="drv-zone" className="block text-xs font-semibold text-[#1A1D1B] mb-1">
                     Base Village / Town
                   </label>
-                  <select
+                  <input
                     id="drv-zone"
+                    type="text"
+                    required
+                    minLength={LOCAL_GUIDE_BOUNDS.villageZoneMin}
+                    maxLength={LOCAL_GUIDE_BOUNDS.villageZoneMax}
                     value={villageZone}
-                    onChange={(e) => setVillageZone(e.target.value as GuideVillageZone)}
+                    onChange={(e) => setVillageZone(e.target.value)}
+                    placeholder="Type your village or town (e.g. Bera, Sena, Falna)"
+                    list="jawai-village-suggestions"
                     className="w-full h-10 px-3 rounded-lg border border-[#DDD6C9] bg-[#F7F4EE] text-sm text-[#1A1D1B] focus:outline-none focus:border-[#1C3B2E]"
-                  >
+                  />
+                  <datalist id="jawai-village-suggestions">
                     {GUIDE_VILLAGE_ZONES.map((z) => (
-                      <option key={z.id} value={z.id}>
-                        {z.en}
-                      </option>
+                      <option key={z.id} value={z.en} />
                     ))}
-                  </select>
+                  </datalist>
                 </div>
               </div>
 
@@ -762,6 +800,7 @@ export function LocalDriversPage({ onNavigate }: LocalDriversPageProps) {
               </button>
             </form>
         </aside>
+        )}
       </section>
 
       {/* Admin Moderation Panel */}
